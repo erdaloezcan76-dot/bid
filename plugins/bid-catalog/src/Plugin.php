@@ -11,6 +11,7 @@ namespace BrauchIchDoch\Catalog;
 
 use BrauchIchDoch\Catalog\Admin\CategoryFields;
 use BrauchIchDoch\Catalog\Admin\FormatFields;
+use BrauchIchDoch\Catalog\Admin\PublishCheckBox;
 use BrauchIchDoch\Catalog\Admin\WorldMetaBox;
 use BrauchIchDoch\Catalog\Domain\Seeder;
 
@@ -32,7 +33,9 @@ final class Plugin {
 	public static function boot(): void {
 		add_action( 'init', array( Registry::class, 'register' ) );
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
+		PublishCheckBox::register_guards();
 		if ( is_admin() ) {
+			( new PublishCheckBox() )->register();
 			( new WorldMetaBox() )->register();
 			( new FormatFields() )->register();
 			( new CategoryFields() )->register();
