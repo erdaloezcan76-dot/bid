@@ -1,45 +1,61 @@
 <?php
 /**
- * Title: Mehr vom gleichen Typ
+ * Title: Passt auch dazu
  * Slug: brauchichdoch/related
  * Categories: query
  * Inserter: no
  *
- * Drei weitere Inhalte desselben Typs, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
+ * Drei weitere Inhalte, bevorzugt aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
  *
  * @package BrauchIchDoch\Theme
  */
 
-$bid_type   = (string) get_post_type();
-$bid_object = get_post_type_object( $bid_type );
-if ( '' === $bid_type || ! $bid_object instanceof WP_Post_Type ) {
+$bid_post = get_post();
+if ( ! $bid_post instanceof WP_Post ) {
 	return;
 }
-$bid_related = get_posts(
-	array(
-		'post_type'        => $bid_type,
-		'numberposts'      => 3,
-		'post__not_in'     => array( (int) get_the_ID() ),
-		'suppress_filters' => false,
-	)
+$bid_category = brauchichdoch_category( $bid_post );
+$bid_args     = array(
+	'post_type'        => brauchichdoch_content_types(),
+	'numberposts'      => 6,
+	'post__not_in'     => array( $bid_post->ID ),
+	'suppress_filters' => false,
 );
+$bid_related  = array();
+if ( null !== $bid_category ) {
+	$bid_related = get_posts(
+		$bid_args + array(
+			'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- ein Begriff.
+				array(
+					'taxonomy' => 'bid_category',
+					'terms'    => array( $bid_category->term_id ),
+				),
+			),
+		)
+	);
+}
+if ( count( $bid_related ) < 3 ) {
+	$bid_seen = array_map( static fn( WP_Post $bid_p ): int => $bid_p->ID, $bid_related );
+	foreach ( get_posts( $bid_args ) as $bid_more ) {
+		if ( ! in_array( $bid_more->ID, $bid_seen, true ) ) {
+			$bid_related[] = $bid_more;
+		}
+	}
+}
+$bid_related = array_slice( array_values( array_filter( $bid_related, 'brauchichdoch_is_listable' ) ), 0, 3 );
 if ( array() === $bid_related ) {
 	return;
 }
-/* translators: %s: Inhaltstyp, z. B. „Kaufberatungen“. */
-$bid_heading = sprintf( __( 'Mehr %s', 'brauchichdoch' ), $bid_object->labels->name );
 ?>
-<!-- wp:group {"style":{"spacing":{"padding":{"top":"24px"}}},"layout":{"type":"constrained","contentSize":"1200px"}} -->
-<div class="wp-block-group" style="padding-top:24px">
-<!-- wp:heading {"fontSize":"large"} -->
-<h2 class="wp-block-heading has-large-font-size"><?php echo esc_html( $bid_heading ); ?></h2>
-<!-- /wp:heading -->
 <!-- wp:html -->
+<section class="bid-related" aria-labelledby="bid-related-title">
+<div class="bid-related__inner">
+<h2 id="bid-related-title"><?php esc_html_e( 'Passt auch dazu', 'brauchichdoch' ); ?></h2>
 <ul class="bid-card-grid">
-<?php foreach ( $bid_related as $bid_post ) : ?>
-<li class="bid-card"><a href="<?php echo esc_url( (string) get_permalink( $bid_post ) ); ?>"><strong class="bid-card__title"><?php echo esc_html( get_the_title( $bid_post ) ); ?></strong><span class="bid-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt( $bid_post ), 14 ) ); ?></span></a></li>
+<?php foreach ( $bid_related as $bid_item ) : ?>
+	<?php echo brauchichdoch_card( $bid_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php endforeach; ?>
 </ul>
-<!-- /wp:html -->
 </div>
-<!-- /wp:group -->
+</section>
+<!-- /wp:html -->
