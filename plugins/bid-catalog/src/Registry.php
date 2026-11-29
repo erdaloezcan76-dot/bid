@@ -10,12 +10,13 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Catalog;
 
 /**
- * Registriert bid_world und bid_format (ADR-0002).
+ * Registriert bid_world, bid_format und bid_category (ADR-0002).
  */
 final class Registry {
 
-	public const WORLD  = 'bid_world';
-	public const FORMAT = 'bid_format';
+	public const WORLD    = 'bid_world';
+	public const FORMAT   = 'bid_format';
+	public const CATEGORY = 'bid_category';
 
 	/**
 	 * Registrieren.
@@ -68,6 +69,52 @@ final class Registry {
 				'rewrite'           => array( 'slug' => 'format' ),
 			)
 		);
+
+		register_taxonomy(
+			self::CATEGORY,
+			array( 'post', 'page' ),
+			array(
+				'labels'            => array(
+					'name'          => __( 'Kategorien der Welten', 'bid-catalog' ),
+					'singular_name' => __( 'Kategorie', 'bid-catalog' ),
+					'add_new_item'  => __( 'Neue Kategorie hinzufügen', 'bid-catalog' ),
+					'edit_item'     => __( 'Kategorie bearbeiten', 'bid-catalog' ),
+					'parent_item'   => __( 'Übergeordnete Kategorie', 'bid-catalog' ),
+					'menu_name'     => __( 'Kategorien', 'bid-catalog' ),
+				),
+				'public'            => true,
+				'hierarchical'      => true,
+				'show_in_rest'      => true,
+				'show_admin_column' => true,
+				'rewrite'           => array(
+					'slug'         => 'kategorie',
+					'hierarchical' => true,
+				),
+			)
+		);
+		register_term_meta(
+			self::CATEGORY,
+			WorldFields::CATEGORY_WORLD,
+			array(
+				'type'              => 'integer',
+				'single'            => true,
+				'show_in_rest'      => true,
+				'sanitize_callback' => 'absint',
+			)
+		);
+
+		foreach ( array( WorldFields::FEED_RULES, WorldFields::EXCLUDE, WorldFields::AMAZON_KEYWORDS, WorldFields::BROWSE_NODES ) as $key ) {
+			register_post_meta(
+				self::WORLD,
+				$key,
+				array(
+					'type'          => 'array',
+					'single'        => true,
+					'show_in_rest'  => false, // Interne Regeln, nicht über die öffentliche REST-API.
+					'auth_callback' => static fn(): bool => current_user_can( 'edit_pages' ),
+				)
+			);
+		}
 
 		register_post_meta(
 			self::WORLD,
