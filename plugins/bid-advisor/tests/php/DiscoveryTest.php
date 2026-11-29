@@ -111,7 +111,7 @@ final class DiscoveryTest extends TestCase {
 	 * Bereiche unter der Mindestzahl oder ausgeschaltet erscheinen nicht.
 	 */
 	public function test_render_hides_unbacked_areas(): void {
-		$areas = Areas::all(
+		$areas   = Areas::all(
 			array(
 				array( 'slug' => 'beliebt', 'label' => 'Beliebt', 'criterion' => 'clicks', 'min' => 4 ),
 				array( 'slug' => 'aus', 'label' => 'Aus', 'criterion' => 'latest', 'active' => false ),
