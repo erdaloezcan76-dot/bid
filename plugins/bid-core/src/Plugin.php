@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core;
 
 use BrauchIchDoch\Core\Admin\Menu;
+use BrauchIchDoch\Core\Content\PageSeeder;
 use BrauchIchDoch\Core\Environment\Indexing;
 
 /**
@@ -29,6 +30,7 @@ final class Plugin {
 		( new Indexing( wp_get_environment_type() ) )->register();
 		if ( is_admin() ) {
 			( new Menu() )->register();
+			( new PageSeeder( dirname( __DIR__ ) . '/data/pages.json' ) )->register();
 		}
 
 		/**
