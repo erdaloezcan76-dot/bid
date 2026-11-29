@@ -116,7 +116,19 @@ final class AdminPage {
 			}
 			echo '</td></tr>';
 		}
-		echo '</tbody></table></div>';
+		echo '</tbody></table>';
+
+		$by_world = Store::count_by_world();
+		if ( array() !== $by_world ) {
+			echo '<h2>' . esc_html__( 'Artikel je Produktwelt', 'bid-sources' ) . '</h2>';
+			echo '<p>' . esc_html__( 'Zuordnung über die Feed-Regeln der Welten (BrauchIchDoch → Produktwelten). Artikel ohne Welt erscheinen in keiner Welt.', 'bid-sources' ) . '</p>';
+			echo '<table class="widefat striped" style="max-width:500px"><tbody>';
+			foreach ( $by_world as $world => $count ) {
+				echo '<tr><td>' . esc_html( '' === $world ? __( 'ohne Welt', 'bid-sources' ) : $world ) . '</td><td>' . esc_html( number_format_i18n( $count ) ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
+		echo '</div>';
 	}
 
 	/**

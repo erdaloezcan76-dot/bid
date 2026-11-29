@@ -200,11 +200,13 @@ final class Importer {
 		}
 
 		$hosts    = Source::hosts( $slug, $partner['network'] );
+		$assign   = function_exists( 'bid_catalog_world_for_item' ) ? 'bid_catalog_world_for_item' : null;
 		$articles = array();
 		foreach ( $result['rows'] as $row ) {
 			$article = Mapping::article( $row, $hosts );
 			if ( null !== $article ) {
-				$articles[] = $article;
+				$article['world'] = Mapping::world( $article['category'], $article['title'], $assign );
+				$articles[]       = $article;
 			}
 		}
 		$run                = (string) ( $status['run'] ?? '' );
