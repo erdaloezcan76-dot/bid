@@ -11,6 +11,7 @@ namespace BrauchIchDoch\Affiliate\Tests;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
+use BrauchIchDoch\Affiliate\Admin\PageSwitches;
 use BrauchIchDoch\Affiliate\Domain\LinkPolicy;
 use BrauchIchDoch\Affiliate\Domain\Partner;
 use BrauchIchDoch\Affiliate\Domain\PartnerRules;
@@ -148,5 +149,14 @@ final class PartnerTest extends TestCase {
 		$this->assertFalse( Rate::is_stale( '2026-11-01', $now ) );
 		$this->assertTrue( Rate::is_stale( '2026-08-01', $now ) );
 		$this->assertTrue( Rate::is_stale( '', $now ) );
+	}
+
+	/**
+	 * Seitenschalter: nur Listen von Schlüsseln, sonst nichts abgeschaltet.
+	 */
+	public function test_page_switches(): void {
+		Functions\when( 'get_post_meta' )->alias( static fn( int $id ): mixed => 1 === $id ? array( 'awin' ) : 'kaputt' );
+		$this->assertSame( array( 'awin' ), PageSwitches::disabled( 1 ) );
+		$this->assertSame( array(), PageSwitches::disabled( 2 ) );
 	}
 }

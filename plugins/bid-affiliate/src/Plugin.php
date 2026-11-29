@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace BrauchIchDoch\Affiliate;
 
+use BrauchIchDoch\Affiliate\Admin\PageSwitches;
 use BrauchIchDoch\Affiliate\Admin\PartnersPage;
 use BrauchIchDoch\Affiliate\Domain\PartnerStore;
 
@@ -24,6 +25,7 @@ final class Plugin {
 		add_filter( 'bid_partner_choices', array( self::class, 'choices' ) );
 		if ( is_admin() ) {
 			( new PartnersPage( new PartnerStore() ) )->register();
+			( new PageSwitches( new PartnerStore() ) )->register();
 		}
 	}
 

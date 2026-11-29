@@ -68,3 +68,15 @@ if ( ! function_exists( 'bid_catalog_content_types' ) ) {
 		return Registry::CONTENT_TYPES;
 	}
 }
+
+if ( ! function_exists( 'bid_catalog_world_partners' ) ) {
+	/**
+	 * In der Welt eines Inhalts freigegebene Partner; null ohne Welt.
+	 *
+	 * @param int $post_id Inhalt.
+	 * @return string[]|null
+	 */
+	function bid_catalog_world_partners( int $post_id ): ?array {
+		return ( new WorldRepository() )->partners_for_post( $post_id );
+	}
+}

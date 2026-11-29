@@ -147,4 +147,41 @@ final class WorldRepository {
 		}
 		return 0;
 	}
+
+	/**
+	 * In der Welt eines Inhalts freigegebene Partner; null, wenn der Inhalt zu keiner Welt gehört.
+	 *
+	 * Weltseiten nutzen ihre eigene Freigabe, andere Inhalte die Welt ihrer Kategorie (Unterkategorien erben).
+	 *
+	 * @param int $post_id Inhalt.
+	 * @return string[]|null
+	 */
+	public function partners_for_post( int $post_id ): ?array {
+		$world_id = Registry::WORLD === get_post_type( $post_id ) ? $post_id : $this->world_id_of_post( $post_id );
+		if ( $world_id <= 0 ) {
+			return null;
+		}
+		$partners = get_post_meta( $world_id, WorldFields::PARTNERS, true );
+		return array_values( array_map( 'strval', is_array( $partners ) ? $partners : array() ) );
+	}
+
+	/**
+	 * Welt eines Inhalts über seine Kategorien, 0 ohne Welt.
+	 *
+	 * @param int $post_id Inhalt.
+	 */
+	public function world_id_of_post( int $post_id ): int {
+		$terms = get_the_terms( $post_id, Registry::CATEGORY );
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			$current = $term;
+			for ( $depth = 0; $depth < 6 && $current instanceof \WP_Term; $depth++ ) {
+				$world_id = (int) get_term_meta( $current->term_id, WorldFields::CATEGORY_WORLD, true );
+				if ( $world_id > 0 ) {
+					return $world_id;
+				}
+				$current = $current->parent > 0 ? get_term( $current->parent, Registry::CATEGORY ) : null;
+			}
+		}
+		return 0;
+	}
 }

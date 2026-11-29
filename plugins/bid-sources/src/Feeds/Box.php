@@ -46,6 +46,10 @@ final class Box {
 		if ( null === $partner || ! $partner['enabled'] ) {
 			return '';
 		}
+		// Freigabe der Produktwelt und Schalter der Seite (bid-affiliate).
+		if ( function_exists( 'bid_affiliate_partner_active' ) && ! bid_affiliate_partner_active( $partner['slug'], (int) get_the_ID() ) ) {
+			return '';
+		}
 		$row = Store::get( $partner['slug'], sanitize_text_field( (string) $atts['id'] ) );
 		if ( null === $row ) {
 			return '';
