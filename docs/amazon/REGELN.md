@@ -15,3 +15,15 @@ Stand 29.11.2026. Grundlage: Programmrichtlinien (Stand 14.04.2026), Betriebsver
 | 1 Anfrage/s, 8.640/Tag zu Beginn; Zugang weg nach 30 Tagen ohne Verkauf | Creators API Rates (US-Seite) | 60 % Budget für Aktualisierung, Ersatzdarstellung ohne API |
 
 `[OFFEN]` Die hinteren Teile der Programmrichtlinien ab TV 3(d) und das PDF zur Aktualisierungshäufigkeit werden vor dem Bau von bid-sources vollständig gelesen und hier ergänzt.
+
+## Zugangsdaten
+
+Die Anbindung liest drei Werte, und zwar nur aus `wp-config.php` oder aus Umgebungsvariablen:
+
+```php
+define( 'BID_AMAZON_CREDENTIAL_ID', '…' );
+define( 'BID_AMAZON_CREDENTIAL_SECRET', '…' );
+define( 'BID_AMAZON_PARTNER_TAG', '…-21' );
+```
+
+Ein Eingabefeld im Admin gibt es bewusst nicht. Fehlt ein Wert, ruft das Plugin Amazon nicht auf, und die Statusseite nennt nur den Namen des fehlenden Werts. Das Tageskontingent steht in der Option `bid_amazon_daily_limit` (Standard 8.640). Die Taktung auf eine Anfrage pro Sekunde übernimmt die Aktualisierung (nächster Schritt).
