@@ -111,7 +111,7 @@ final class Images {
 			array(
 				'post_type'   => self::TYPES,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
-				'numberposts' => 300,
+				'numberposts' => 100,
 				'orderby'     => 'title',
 				'order'       => 'ASC',
 			)
@@ -153,7 +153,7 @@ final class Images {
 	 * @param string $alt           Alt-Text.
 	 */
 	public static function approve( int $post_id, int $attachment_id, string $alt ): bool {
-		if ( (string) $post_id !== (string) get_post_meta( $attachment_id, self::META_DRAFT_FOR, true ) ) {
+		if ( (string) get_post_meta( $attachment_id, self::META_DRAFT_FOR, true ) !== (string) $post_id ) {
 			return false;
 		}
 		delete_post_meta( $attachment_id, self::META_DRAFT_FOR );

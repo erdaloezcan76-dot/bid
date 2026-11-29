@@ -99,7 +99,7 @@ final class AdminPage {
 	 */
 	public static function handle_motif(): void {
 		$post  = self::guard( 'motif' );
-		$motif = Images::clean_motif( isset( $_POST['bid_motif'] ) ? sanitize_textarea_field( wp_unslash( $_POST['bid_motif'] ) ) : '' );
+		$motif = Images::clean_motif( isset( $_POST['bid_motif'] ) ? sanitize_textarea_field( wp_unslash( $_POST['bid_motif'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
 		update_post_meta( $post->ID, Images::META_MOTIF, $motif );
 		self::back( $post->ID, __( 'Motiv gespeichert.', 'bid-core' ) );
 	}
@@ -109,7 +109,7 @@ final class AdminPage {
 	 */
 	public static function handle_generate(): void {
 		$post    = self::guard( 'generate' );
-		$quality = Generator::sanitize_quality( isset( $_POST['bid_quality'] ) ? sanitize_key( wp_unslash( $_POST['bid_quality'] ) ) : 'medium' );
+		$quality = Generator::sanitize_quality( isset( $_POST['bid_quality'] ) ? sanitize_key( wp_unslash( $_POST['bid_quality'] ) ) : 'medium' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
 		$result  = Generator::generate( $post, $quality );
 		if ( is_wp_error( $result ) ) {
 			self::back( $post->ID, $result->get_error_message(), true );
@@ -122,8 +122,8 @@ final class AdminPage {
 	 */
 	public static function handle_approve(): void {
 		$post  = self::guard( 'approve' );
-		$draft = isset( $_POST['bid_draft'] ) ? absint( wp_unslash( $_POST['bid_draft'] ) ) : 0;
-		$alt   = isset( $_POST['bid_alt'] ) ? sanitize_text_field( wp_unslash( $_POST['bid_alt'] ) ) : '';
+		$draft = isset( $_POST['bid_draft'] ) ? absint( wp_unslash( $_POST['bid_draft'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
+		$alt   = isset( $_POST['bid_alt'] ) ? sanitize_text_field( wp_unslash( $_POST['bid_alt'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
 		if ( ! Images::approve( $post->ID, $draft, $alt ) ) {
 			self::back( $post->ID, __( 'Bitte einen Entwurf auswählen.', 'bid-core' ), true );
 		}
@@ -135,7 +135,7 @@ final class AdminPage {
 	 */
 	public static function handle_discard(): void {
 		$post  = self::guard( 'discard' );
-		$draft = isset( $_POST['bid_draft'] ) ? absint( wp_unslash( $_POST['bid_draft'] ) ) : 0;
+		$draft = isset( $_POST['bid_draft'] ) ? absint( wp_unslash( $_POST['bid_draft'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
 		if ( in_array( $draft, Images::drafts( $post->ID ), true ) ) {
 			wp_delete_attachment( $draft, true );
 		}
