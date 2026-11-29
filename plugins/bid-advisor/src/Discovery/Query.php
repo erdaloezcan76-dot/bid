@@ -22,8 +22,32 @@ final class Query {
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
-		add_action( 'save_post_post', array( self::class, 'flush' ) );
+		add_action( 'save_post', array( self::class, 'flush_for_post' ), 10, 2 );
 		add_action( 'update_option_' . Areas::OPTION, array( self::class, 'flush' ) );
+	}
+
+	/**
+	 * Redaktionelle Inhaltstypen; ohne bid-catalog nur Beiträge.
+	 *
+	 * @return string[]
+	 */
+	public static function content_types(): array {
+		return function_exists( 'bid_catalog_content_types' ) ? array_values( array_map( 'strval', bid_catalog_content_types() ) ) : array( 'post' );
+	}
+
+	/**
+	 * Zwischenspeicher leeren, wenn ein redaktioneller Inhalt gespeichert wird.
+	 *
+	 * @param int      $post_id Beitrag.
+	 * @param \WP_Post $post    Beitrag.
+	 */
+	public static function flush_for_post( int $post_id, \WP_Post $post ): void {
+		if ( false !== wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+		if ( in_array( $post->post_type, self::content_types(), true ) ) {
+			self::flush();
+		}
 	}
 
 	/**
@@ -62,7 +86,7 @@ final class Query {
 	public static function fetch( array $area, int $now ): array {
 		$label = (string) $area['label'];
 		$args  = array(
-			'post_type'           => 'post',
+			'post_type'           => self::content_types(),
 			'post_status'         => 'publish',
 			'posts_per_page'      => Areas::MAX_ITEMS,
 			'ignore_sticky_posts' => true,
@@ -84,6 +108,13 @@ final class Query {
 						'terms'    => $area['formats'],
 					),
 				);
+				break;
+			case 'types':
+				$types = array_values( array_intersect( (array) ( $area['types'] ?? array() ), self::content_types() ) );
+				if ( array() === $types ) {
+					return self::none( $label );
+				}
+				$args['post_type'] = $types;
 				break;
 			case 'season':
 				$season = Areas::season( (array) $area['seasons'], $now );
@@ -149,7 +180,7 @@ final class Query {
 				'url'     => (string) get_permalink( $post ),
 				'excerpt' => wp_trim_words( get_the_excerpt( $post ), 18 ),
 				'world'   => $world,
-				'format'  => self::format_of( $post->ID ),
+				'format'  => self::format_of( $post->ID, $post->post_type ),
 			);
 		}
 		return array(
@@ -240,9 +271,26 @@ final class Query {
 	/**
 	 * Name des ersten aktiven Formats eines Beitrags.
 	 *
+	 * Ohne Format zeigt die Karte den Inhaltstyp (Kaufberatung, Kollektion), bei Beiträgen nichts.
+	 *
+	 * @param int    $post_id   Beitrag.
+	 * @param string $post_type Inhaltstyp.
+	 */
+	private static function format_of( int $post_id, string $post_type = 'post' ): string {
+		$format = self::format_term( $post_id );
+		if ( '' !== $format || 'post' === $post_type ) {
+			return $format;
+		}
+		$object = get_post_type_object( $post_type );
+		return $object instanceof \WP_Post_Type ? (string) $object->labels->singular_name : '';
+	}
+
+	/**
+	 * Name des ersten aktiven Formats.
+	 *
 	 * @param int $post_id Beitrag.
 	 */
-	private static function format_of( int $post_id ): string {
+	private static function format_term( int $post_id ): string {
 		if ( ! taxonomy_exists( 'bid_format' ) ) {
 			return '';
 		}

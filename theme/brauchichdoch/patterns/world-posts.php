@@ -17,7 +17,7 @@ if ( array() === $bid_term_ids ) {
 }
 $bid_posts = get_posts(
 	array(
-		'post_type'        => 'post',
+		'post_type'        => function_exists( 'bid_catalog_content_types' ) ? bid_catalog_content_types() : 'post',
 		'numberposts'      => 12,
 		'suppress_filters' => false,
 		'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- eine Taxonomie, wenige Begriffe.

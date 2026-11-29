@@ -99,6 +99,9 @@ final class AdminPage {
 				if ( isset( $raw['formats'] ) ) {
 					$area['formats'] = array_map( 'sanitize_key', explode( ',', sanitize_text_field( (string) $raw['formats'] ) ) );
 				}
+				if ( isset( $raw['types'] ) ) {
+					$area['types'] = array_map( 'sanitize_key', explode( ',', sanitize_text_field( (string) $raw['types'] ) ) );
+				}
 				if ( isset( $raw['seasons'] ) ) {
 					$area['seasons'] = self::text_to_seasons( sanitize_textarea_field( (string) $raw['seasons'] ) );
 				}
@@ -111,6 +114,7 @@ final class AdminPage {
 					'label'     => sanitize_text_field( (string) ( $new['label'] ?? '' ) ),
 					'criterion' => sanitize_key( (string) ( $new['criterion'] ?? 'formats' ) ),
 					'formats'   => array_map( 'sanitize_key', explode( ',', sanitize_text_field( (string) ( $new['formats'] ?? '' ) ) ) ),
+					'types'     => array_map( 'sanitize_key', explode( ',', sanitize_text_field( (string) ( $new['types'] ?? '' ) ) ) ),
 					'active'    => false,
 					'order'     => 999,
 				);
@@ -150,6 +154,8 @@ final class AdminPage {
 				echo '<label><input type="number" min="1" max="365" style="width:70px" name="' . esc_attr( $name . '[days]' ) . '" value="' . esc_attr( (string) $area['days'] ) . '" /> ' . esc_html__( 'Tage', 'bid-advisor' ) . '</label>';
 			} elseif ( 'formats' === $area['criterion'] ) {
 				echo '<input type="text" class="regular-text" name="' . esc_attr( $name . '[formats]' ) . '" value="' . esc_attr( implode( ',', $area['formats'] ) ) . '" /><br /><small>' . esc_html__( 'Schlüssel der Formate, mit Komma getrennt', 'bid-advisor' ) . '</small>';
+			} elseif ( 'types' === $area['criterion'] ) {
+				echo '<input type="text" class="regular-text" name="' . esc_attr( $name . '[types]' ) . '" value="' . esc_attr( implode( ',', $area['types'] ) ) . '" /><br /><small>' . esc_html__( 'Inhaltstypen, mit Komma getrennt (bid_guide = Kaufberatung, bid_collection = Kollektion, post = Beitrag)', 'bid-advisor' ) . '</small>';
 			} elseif ( 'season' === $area['criterion'] ) {
 				echo '<textarea rows="4" class="large-text" name="' . esc_attr( $name . '[seasons]' ) . '">' . esc_textarea( self::seasons_to_text( $area['seasons'] ) ) . '</textarea><small>' . esc_html__( 'Je Zeile: Schlagwort | Überschrift | Monate (z. B. saison-winter | Jetzt im Winter | 12,1,2). Beiträge mit dem Schlagwort erscheinen in diesen Monaten.', 'bid-advisor' ) . '</small>';
 			} else {
@@ -166,7 +172,7 @@ final class AdminPage {
 		foreach ( $labels as $key => $label ) {
 			echo '<option value="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</option>';
 		}
-		echo '</select> <input type="text" name="new[formats]" placeholder="' . esc_attr__( 'Formate (bei Kriterium Formate)', 'bid-advisor' ) . '" /></p>';
+		echo '</select> <input type="text" name="new[formats]" placeholder="' . esc_attr__( 'Formate (bei Kriterium Formate)', 'bid-advisor' ) . '" /> <input type="text" name="new[types]" placeholder="' . esc_attr__( 'Inhaltstypen (bei Kriterium Inhaltstypen)', 'bid-advisor' ) . '" /></p>';
 		echo '<p class="description">' . esc_html__( 'Neue Bereiche starten ausgeschaltet.', 'bid-advisor' ) . '</p>';
 		submit_button( __( 'Speichern', 'bid-advisor' ) );
 		echo '</form>';

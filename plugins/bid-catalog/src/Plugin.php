@@ -20,16 +20,35 @@ use BrauchIchDoch\Catalog\Domain\Seeder;
 final class Plugin {
 
 	/**
+	 * Stand der Pfade; bei Änderung werden die Permalinks einmalig neu geschrieben.
+	 */
+	public const REWRITE_VERSION = '2';
+
+	public const OPTION_REWRITE = 'bid_catalog_rewrite_version';
+
+	/**
 	 * Hooks registrieren.
 	 */
 	public static function boot(): void {
 		add_action( 'init', array( Registry::class, 'register' ) );
+		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		if ( is_admin() ) {
 			( new WorldMetaBox() )->register();
 			( new FormatFields() )->register();
 			( new CategoryFields() )->register();
 			add_action( 'admin_init', array( self::class, 'seed_categories' ) );
 		}
+	}
+
+	/**
+	 * Permalinks nach neuen Inhaltstypen einmalig neu schreiben, auch ohne erneute Aktivierung.
+	 */
+	public static function maybe_flush_rewrites(): void {
+		if ( get_option( self::OPTION_REWRITE ) === self::REWRITE_VERSION ) {
+			return;
+		}
+		flush_rewrite_rules( false );
+		update_option( self::OPTION_REWRITE, self::REWRITE_VERSION, true );
 	}
 
 	/**
@@ -50,5 +69,6 @@ final class Plugin {
 		$seeder->run();
 		$seeder->run_categories();
 		flush_rewrite_rules();
+		update_option( self::OPTION_REWRITE, self::REWRITE_VERSION, true );
 	}
 }
