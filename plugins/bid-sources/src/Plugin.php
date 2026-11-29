@@ -19,6 +19,15 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		add_filter( 'bid_status_items', array( self::class, 'status' ) );
+		Amazon\Refresher::register();
+		Amazon\Box::register();
+	}
+
+	/**
+	 * Deaktivierung: geplante Läufe entfernen.
+	 */
+	public static function deactivate(): void {
+		Amazon\Refresher::unschedule();
 	}
 
 	/**

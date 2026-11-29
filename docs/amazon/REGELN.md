@@ -27,3 +27,9 @@ define( 'BID_AMAZON_PARTNER_TAG', '…-21' );
 ```
 
 Ein Eingabefeld im Admin gibt es bewusst nicht. Fehlt ein Wert, ruft das Plugin Amazon nicht auf, und die Statusseite nennt nur den Namen des fehlenden Werts. Das Tageskontingent steht in der Option `bid_amazon_daily_limit` (Standard 8.640). Die Taktung auf eine Anfrage pro Sekunde übernimmt die Aktualisierung (nächster Schritt).
+
+## Aktualisierung und Produktbox
+
+- Stündlicher Lauf `bid_amazon_refresh`: leert zuerst abgelaufene Inhalte (nur die ASIN bleibt), lädt dann die fälligsten ASINs nach. Je Lauf höchstens ein Vierundzwanzigstel des Aktualisierungsbudgets (Option `bid_amazon_refresh_share`, Standard 0,6), höchstens 30 Anfragen, gut eine Sekunde Abstand. Ergebnis in `bid_amazon_refresh_log`.
+- ASINs kommen in die Pflege, sobald ein Beitrag mit `[bid_amazon asin="…"]` gespeichert wird.
+- Die Box zeigt Titel, Marke, bis zu drei Merkmale und „Bei Amazon ansehen*“, nie einen Preis. Ohne gültige Daten oder bei abgeschaltetem Amazon-Partner erscheint nichts. Bilder nur, wenn `bid_external_images_allowed` true liefert (nach Einwilligung). `[OFFEN]` Einwilligungsverwaltung.

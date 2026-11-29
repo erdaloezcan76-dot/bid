@@ -107,3 +107,30 @@ Text Domain: brauchichdoch
 	text-decoration-color: var(--wp--preset--color--signal);
 	text-decoration-thickness: 4px;
 }
+
+/* Amazon-Produktbox (bid-sources): eigene Vorlage, ohne Preis. */
+.bid-amazon-box {
+	border: 2px solid var(--wp--preset--color--ink, #111);
+	border-radius: 14px;
+	padding: 1rem 1.1rem;
+	display: grid;
+	gap: 0.5rem;
+	background: var(--wp--preset--color--paper, #fff);
+	max-width: 30rem;
+}
+.bid-amazon-box__image img { width: 100%; height: auto; object-fit: contain; }
+.bid-amazon-box__title { font-weight: 800; margin: 0; }
+.bid-amazon-box__title a { color: inherit; text-decoration: none; }
+.bid-amazon-box__brand { margin: 0; color: var(--wp--preset--color--muted, #555); font-size: 0.9rem; }
+.bid-amazon-box__features { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+.bid-amazon-box__button {
+	justify-self: start;
+	background: var(--wp--preset--color--signal, #ffd400);
+	color: var(--wp--preset--color--ink, #111);
+	font-weight: 800;
+	padding: 0.55rem 1rem;
+	border-radius: 999px;
+	text-decoration: none;
+	border: 2px solid var(--wp--preset--color--ink, #111);
+}
+.bid-amazon-box__button:focus-visible { outline: 3px solid var(--wp--preset--color--ink, #111); outline-offset: 2px; }
