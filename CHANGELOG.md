@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben
+- Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
+
 ### Hinzugefügt
 - Projektgrundlage: CLAUDE.md, Entscheidungsprotokolle ADR-0001 bis ADR-0004, Amazon-Regeln, CI.
 - bid-core: erste Seiten als Entwurf („So arbeiten wir“, „Werbung und Partnerlinks“, Impressum und Datenschutz mit Platzhaltern), einmalig angelegt, nie veröffentlicht oder überschrieben.
