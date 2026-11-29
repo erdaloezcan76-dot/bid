@@ -12,6 +12,7 @@ namespace BrauchIchDoch\Core;
 use BrauchIchDoch\Core\Admin\Menu;
 use BrauchIchDoch\Core\Content\PageSeeder;
 use BrauchIchDoch\Core\Environment\Indexing;
+use BrauchIchDoch\Core\Privacy\ExternalMedia;
 
 /**
  * Verdrahtet die Module des Core-Plugins.
@@ -28,6 +29,7 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		( new Indexing( wp_get_environment_type() ) )->register();
+		ExternalMedia::register();
 		if ( is_admin() ) {
 			( new Menu() )->register();
 			( new PageSeeder( dirname( __DIR__ ) . '/data/pages.json' ) )->register();
