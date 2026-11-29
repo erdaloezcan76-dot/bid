@@ -361,7 +361,7 @@ final class Shelf {
 		$html .= '<p class="bid-shelf__note">' . esc_html(
 			'' !== $name
 				/* translators: %s: Name der Kategorie. */
-				? sprintf( __( 'Ausgesucht zu „%s“. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
+				? sprintf( __( 'Passend zu „%s“. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
 				: __( 'Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' )
 		) . '</p>';
 		if ( ! $images && function_exists( 'bid_core_external_image' ) ) {
@@ -398,7 +398,7 @@ final class Shelf {
 		$html  = '<li class="bid-shelf__item">' . $media;
 		$html .= '' !== $brand ? '<span class="bid-shelf__brand">' . esc_html( $brand ) . '</span>' : '';
 		$html .= '<a class="bid-shelf__name"' . $link . '>' . esc_html( $title ) . '</a>';
-		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen*', 'bid-sources' ) . '</a>';
+		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '</a>';
 		return $html . '</li>';
 	}
 }

@@ -9,6 +9,16 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Das Theme zeigt den Werbehinweis selbst im Fuß (Muster brauchichdoch/disclosure); bid-affiliate setzt dann keinen zweiten.
+ */
+add_action(
+	'after_setup_theme',
+	static function (): void {
+		add_theme_support( 'bid-disclosure' );
+	}
+);
+
 add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
@@ -48,10 +58,10 @@ function brauchichdoch_has_partner_links( string $content ): bool {
 add_filter(
 	'render_block_core/post-content',
 	static function ( string $html ): string {
-		if ( ! is_singular( 'post' ) || ! brauchichdoch_has_partner_links( $html ) ) {
+		if ( ! is_singular() || ! brauchichdoch_has_partner_links( $html ) ) {
 			return $html;
 		}
-		$note = '<p class="bid-ad-note">' . esc_html__( 'Anzeige: Dieser Beitrag enthält Partnerlinks (*). Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' ) . '</p>';
+		$note = '<p class="bid-ad-note">' . esc_html__( 'Anzeige: Dieser Beitrag enthält Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' ) . '</p>';
 		return $note . $html;
 	}
 );

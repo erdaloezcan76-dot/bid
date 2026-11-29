@@ -1,0 +1,122 @@
+/**
+ * Einwilligung für Statistik. Speichert die Auswahl nur im Browser (localStorage).
+ *
+ * window.bidConsent.granted( 'statistics' ) liefert erst nach „Erlauben“ true. Andere Skripte
+ * fragen das vor jeder Übertragung ab, damit Ablehnung und Widerruf sofort wirken.
+ * Nach einem Widerruf wird die Seite neu geladen, damit nichts Laufendes übrig bleibt.
+ */
+( function () {
+	'use strict';
+
+	const config = window.bidConsentConfig || {};
+	const key = config.key || 'bid_consent';
+	const known = Array.isArray( config.categories ) ? config.categories : [];
+	const banner = document.getElementById( 'bid-consent' );
+	let state = null;
+
+	const read = () => {
+		try {
+			const data = JSON.parse( window.localStorage.getItem( key ) || 'null' );
+			if ( ! data || data.v !== config.version || ! Array.isArray( data.c ) ) {
+				return null;
+			}
+			return { c: data.c.filter( ( c ) => known.includes( c ) ) };
+		} catch ( e ) {
+			return null;
+		}
+	};
+	const write = ( categories ) => {
+		state = { c: categories };
+		try {
+			window.localStorage.setItem(
+				key,
+				JSON.stringify( { v: config.version, c: categories, t: Math.floor( Date.now() / 1000 ) } )
+			);
+		} catch ( e ) {
+			// Speicher nicht verfügbar: Auswahl gilt nur für diesen Seitenaufruf.
+		}
+	};
+
+	const granted = ( category ) => category === 'necessary' || ( !! state && state.c.includes( category ) );
+
+	window.bidConsent = Object.freeze( {
+		granted,
+		open: () => show( true ),
+	} );
+
+	const summary = () => {
+		document.querySelectorAll( '[data-bid-consent-summary]' ).forEach( ( el ) => {
+			el.textContent = granted( 'statistics' )
+				? 'Statistik ist erlaubt.'
+				: 'Statistik ist aus, solange du sie nicht erlaubst.';
+		} );
+		document.querySelectorAll( '[data-bid-consent-state]' ).forEach( ( el ) => {
+			el.textContent = state ? ( granted( el.getAttribute( 'data-bid-consent-state' ) ) ? '(erlaubt)' : '(aus)' ) : '';
+		} );
+	};
+
+	let lastFocus = null;
+	const show = ( focus ) => {
+		if ( ! banner ) {
+			return;
+		}
+		summary();
+		banner.hidden = false;
+		if ( focus ) {
+			lastFocus = document.activeElement;
+			const title = banner.querySelector( '#bid-consent-title' );
+			if ( title ) {
+				title.focus();
+			}
+		}
+	};
+	const hide = () => {
+		if ( banner ) {
+			banner.hidden = true;
+		}
+		if ( lastFocus && typeof lastFocus.focus === 'function' ) {
+			lastFocus.focus();
+		}
+		lastFocus = null;
+	};
+
+	const choose = ( categories ) => {
+		const before = state ? state.c.slice() : [];
+		write( categories );
+		hide();
+		summary();
+		document.dispatchEvent( new CustomEvent( 'bid:consent', { detail: { categories: categories.slice() } } ) );
+		if ( before.some( ( c ) => ! categories.includes( c ) ) ) {
+			// Widerruf: neu laden, damit keine bereits gestartete Messung weiterläuft.
+			window.location.reload();
+		}
+	};
+
+	document.addEventListener( 'click', ( event ) => {
+		const target = event.target instanceof Element ? event.target : null;
+		if ( ! target ) {
+			return;
+		}
+		const action = target.closest( '[data-bid-consent]' );
+		if ( action ) {
+			choose( action.getAttribute( 'data-bid-consent' ) === 'accept' ? known.slice() : [] );
+			return;
+		}
+		const opener = target.closest( '[data-bid-consent-open], a[href$="#datenschutz-einstellungen"]' );
+		if ( opener ) {
+			event.preventDefault();
+			show( true );
+		}
+	} );
+	document.addEventListener( 'keydown', ( event ) => {
+		if ( event.key === 'Escape' && state && banner && ! banner.hidden ) {
+			hide();
+		}
+	} );
+
+	state = read();
+	summary();
+	if ( ! state ) {
+		show( false );
+	}
+} )();

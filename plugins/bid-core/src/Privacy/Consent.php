@@ -1,0 +1,174 @@
+<?php
+/**
+ * Einwilligungs-Banner für Statistik.
+ *
+ * @package BrauchIchDoch\Core
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Core\Privacy;
+
+use const BrauchIchDoch\Core\PLUGIN_FILE;
+use const BrauchIchDoch\Core\VERSION;
+
+/**
+ * Kleiner Banner, der nur erscheint, wenn ein Plugin eine einwilligungspflichtige Stufe anmeldet
+ * (Filter `bid_consent_categories`, z. B. „Statistik“ aus bid-affiliate).
+ *
+ * Die Auswahl speichert nur der Browser (localStorage `bid_consent`), der Server erfährt sie nicht,
+ * und die Seite bleibt zwischenspeicherbar. Skripte fragen vor jeder Übertragung
+ * `window.bidConsent.granted( 'statistics' )`. „Nur notwendige“ ist gleichwertig zu „Erlauben“.
+ * Widerruf über `[bid_einwilligung]` (Datenschutzseite) oder jedes Element mit `data-bid-consent-open`.
+ */
+final class Consent {
+
+	public const HANDLE    = 'bid-consent';
+	public const SHORTCODE = 'bid_einwilligung';
+	public const OPTION    = 'bid_consent_version';
+	public const STORAGE   = 'bid_consent';
+
+	/**
+	 * Hooks registrieren.
+	 */
+	public static function register(): void {
+		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
+		add_action( 'wp_footer', array( self::class, 'banner' ), 30 );
+		add_shortcode( self::SHORTCODE, array( self::class, 'settings_html' ) );
+	}
+
+	/**
+	 * Angemeldete Stufen, bereinigt.
+	 *
+	 * @param mixed $raw Rückgabe des Filters.
+	 * @return array<string, array{label: string, text: string}>
+	 */
+	public static function sanitize_categories( mixed $raw ): array {
+		$clean = array();
+		foreach ( is_array( $raw ) ? $raw : array() as $key => $row ) {
+			if ( ! is_string( $key ) || 1 !== preg_match( '/^[a-z]{3,20}$/', $key ) || 'necessary' === $key || ! is_array( $row ) ) {
+				continue;
+			}
+			$label = trim( (string) ( $row['label'] ?? '' ) );
+			if ( '' === $label ) {
+				continue;
+			}
+			$clean[ $key ] = array(
+				'label' => $label,
+				'text'  => trim( (string) ( $row['text'] ?? '' ) ),
+			);
+		}
+		return $clean;
+	}
+
+	/**
+	 * Stufen, für die eine Einwilligung nötig ist.
+	 *
+	 * @return array<string, array{label: string, text: string}>
+	 */
+	public static function categories(): array {
+		return self::sanitize_categories( apply_filters( 'bid_consent_categories', array() ) );
+	}
+
+	/**
+	 * Gibt es überhaupt etwas, das eine Einwilligung braucht?
+	 */
+	public static function active(): bool {
+		return array() !== self::categories();
+	}
+
+	/**
+	 * Version der Einwilligungstexte. Eine neue Version fragt alle Besucher neu.
+	 */
+	public static function version(): string {
+		$version = (string) get_option( self::OPTION, '1' );
+		return '' === $version ? '1' : $version;
+	}
+
+	/**
+	 * Skript und Stil laden, nur wenn eine Stufe angemeldet ist.
+	 */
+	public static function enqueue(): void {
+		if ( ! self::active() ) {
+			return;
+		}
+		$dir = dirname( PLUGIN_FILE ) . '/assets/';
+		wp_enqueue_style( self::HANDLE, plugins_url( 'assets/consent.css', PLUGIN_FILE ), array(), VERSION . '.' . (string) filemtime( $dir . 'consent.css' ) );
+		wp_enqueue_script(
+			self::HANDLE,
+			plugins_url( 'assets/consent.js', PLUGIN_FILE ),
+			array(),
+			VERSION . '.' . (string) filemtime( $dir . 'consent.js' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+		wp_add_inline_script(
+			self::HANDLE,
+			'window.bidConsentConfig = ' . wp_json_encode(
+				array(
+					'key'        => self::STORAGE,
+					'version'    => self::version(),
+					'categories' => array_keys( self::categories() ),
+				)
+			) . ';',
+			'before'
+		);
+	}
+
+	/**
+	 * Adresse der veröffentlichten Datenschutzseite oder leer.
+	 */
+	private static function privacy_url(): string {
+		$page = get_page_by_path( 'datenschutz' );
+		return $page instanceof \WP_Post && 'publish' === $page->post_status ? (string) get_permalink( $page ) : '';
+	}
+
+	/**
+	 * Banner ausgeben. Er ist zunächst versteckt; das Skript zeigt ihn, solange keine Auswahl gespeichert ist.
+	 */
+	public static function banner(): void {
+		$categories = self::categories();
+		if ( array() === $categories ) {
+			return;
+		}
+		echo self::banner_html( $categories, self::privacy_url() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in banner_html escapt.
+	}
+
+	/**
+	 * HTML des Banners.
+	 *
+	 * @param array<string, array{label: string, text: string}> $categories Stufen.
+	 * @param string                                            $privacy    Adresse der Datenschutzseite.
+	 */
+	public static function banner_html( array $categories, string $privacy ): string {
+		$html  = '<div class="bid-consent" id="bid-consent" role="dialog" aria-modal="false" aria-labelledby="bid-consent-title" hidden>';
+		$html .= '<p class="bid-consent__title" id="bid-consent-title" tabindex="-1">' . esc_html__( 'Kurz zur Statistik', 'bid-core' ) . '</p>';
+		$html .= '<p class="bid-consent__text">' . esc_html__( 'Notwendig ist nur, was die Seite zum Laufen braucht. Alles andere startet erst, wenn du es erlaubst, und lässt sich jederzeit wieder abschalten.', 'bid-core' );
+		if ( '' !== $privacy ) {
+			$html .= ' <a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Mehr im Datenschutz', 'bid-core' ) . '</a>';
+		}
+		$html .= '</p><ul class="bid-consent__list">';
+		foreach ( $categories as $key => $row ) {
+			$html .= '<li><strong>' . esc_html( $row['label'] ) . '</strong>';
+			$html .= '' !== $row['text'] ? ': ' . esc_html( $row['text'] ) : '';
+			$html .= ' <span class="bid-consent__state" data-bid-consent-state="' . esc_attr( $key ) . '"></span></li>';
+		}
+		$html .= '</ul><div class="bid-consent__actions">';
+		$html .= '<button type="button" class="bid-consent__button" data-bid-consent="reject">' . esc_html__( 'Nur notwendige', 'bid-core' ) . '</button>';
+		$html .= '<button type="button" class="bid-consent__button" data-bid-consent="accept">' . esc_html__( 'Statistik erlauben', 'bid-core' ) . '</button>';
+		$html .= '</div></div>';
+		return $html;
+	}
+
+	/**
+	 * Einstellung für die Datenschutzseite: Stand anzeigen, ändern und widerrufen.
+	 */
+	public static function settings_html(): string {
+		if ( ! self::active() ) {
+			return '<p class="bid-consent-settings">' . esc_html__( 'Zurzeit läuft auf dieser Seite nichts, wofür eine Einwilligung nötig wäre.', 'bid-core' ) . '</p>';
+		}
+		return '<p class="bid-consent-settings" data-bid-consent-settings><span data-bid-consent-summary>' . esc_html__( 'Statistik ist aus, solange du sie nicht erlaubst.', 'bid-core' ) . '</span> <button type="button" data-bid-consent-open>' . esc_html__( 'Auswahl ändern', 'bid-core' ) . '</button></p>';
+	}
+}

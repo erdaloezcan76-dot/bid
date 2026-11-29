@@ -30,6 +30,7 @@ final class ClickSignal {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
 		add_filter( 'bid_discovery_clicks', array( self::class, 'discovery_ids' ) );
+		add_filter( 'bid_consent_categories', array( self::class, 'consent_category' ) );
 		add_action( Clicks::PURGE_HOOK, array( self::class, 'purge' ) );
 		if ( ! wp_next_scheduled( Clicks::PURGE_HOOK ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', Clicks::PURGE_HOOK );
@@ -130,6 +131,21 @@ final class ClickSignal {
 			)
 		);
 		return $response;
+	}
+
+	/**
+	 * Meldet die Einwilligungsstufe „Statistik“ an bid-core, solange die Zählung an ist.
+	 * Ohne Einwilligung sendet das Skript nichts (Abmahn-Checkliste, Punkt 3).
+	 *
+	 * @param mixed $categories Bisherige Stufen.
+	 * @return array<string, array{label: string, text: string}>
+	 */
+	public static function consent_category( mixed $categories ): array {
+		$categories = is_array( $categories ) ? $categories : array();
+		if ( self::settings()['enabled'] ) {
+			$categories['statistics'] = Clicks::consent_category();
+		}
+		return $categories;
 	}
 
 	/**

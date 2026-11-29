@@ -5,6 +5,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Geändert
+- Theme 0.3.2, Plugins: Werbekennzeichnung nach der Abmahn-Checkliste (Prüfbericht: docs/recht/ABMAHN-PRUEFUNG.md): Amazon- und Partnerboxen tragen oben „Anzeige“, das Sternchen an den Knöpfen entfällt. bid-affiliate setzt hinter jeden Partnerlink im Fließtext sichtbar „Anzeige“ und ergänzt rel="sponsored nofollow noopener" (erkannt an rel, `data-bid-partner` oder bekannten Partner-Domains, Filter `bid_affiliate_link_hosts`). Der Hinweis „Anzeige“ über Inhalten mit Partnerlinks gilt jetzt für alle Inhaltstypen, nicht nur Beiträge. Mit einem Standard-Theme zeigt bid-affiliate den Werbehinweis samt Amazon-Pflichtsatz selbst am Seitenende.
+- bid-affiliate: Klicks auf Partnerlinks werden nur noch gezählt, wenn im Banner „Statistik“ erlaubt ist (Entscheidung des Inhabers vom 29.11.2026). Ablehnung und Widerruf wirken sofort.
+- Seitenentwürfe: Datenschutz nennt Server-Protokolle, Einwilligung und Referrer-Regel ehrlich; Impressum mit Platzhalter für den zweiten Kontaktweg; „Sternchen“ durch „Anzeige“ ersetzt. Bereits angelegte Entwürfe ändern sich dadurch nicht.
 - bid-core: KI-Bilder auch für Kategorien. Jede Kategorie bekommt ein Stimmungsbild (Motivvorschläge für alle 36 Kategorien). Beiträge ohne eigenes Bild zeigen auf der Website automatisch das Bild ihrer Kategorie, notfalls das der Elternkategorie. Im Admin bleibt sichtbar, ob ein eigenes Bild gesetzt ist. Template-Tag `bid_core_term_image()`.
 - Theme 0.2.0: neue Gestaltung nach freigegebenem Entwurf. Warmer heller Grund, Gelb als Akzent, Schriften Archivo und Inter lokal eingebunden (OFL, keine externen Server). Neuer Kopf mit Suche, Startseite mit Aufmacher, Formaten, Bildkarten und Produktwelt-Kacheln, Welt-Seite mit Bild und Aufmacher, Beiträge mit Brotkrumen, Lesezeit, großem Bild und „Passt auch dazu“. Rohe Schlagwörter werden nicht mehr angezeigt. „Was interessiert dich?“ erscheint erst ab zwei Welten.
 - bid-advisor: Entdecken-Karten zeigen das Beitragsbild.
@@ -16,6 +19,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
 
 ### Hinzugefügt
+- bid-core: Einwilligungs-Banner „Statistik“ (nur wenn ein Plugin eine Stufe anmeldet, Filter `bid_consent_categories`). „Nur notwendige“ und „Statistik erlauben“ gleichwertig, Auswahl nur im Browser, Widerruf über „Datenschutz-Einstellungen“ im Fuß oder `[bid_einwilligung]` auf der Datenschutzseite. Template-Tag `bid_core_consent_active()`.
+- bid-core: Referrer-Policy `strict-origin-when-cross-origin` (Kopfzeile und Meta-Tag). Fremde Seiten sehen nur die Domain, keine Suchbegriffe oder Parameter.
 - Theme 0.3.1: Kategorieseiten mit eigenem Kopf wie die Produktwelten: Brotkrumen mit Welt, Titel, Beschreibung, Unterkategorien und Kategoriebild.
 - bid-sources: Seite **BrauchIchDoch → Produkte**. Amazon durchsuchen (ohne Preise), Shortcode für Beiträge kopieren, Produkte ins Regal einer Kategorie legen. Regale „Passende Produkte“ je Kategorie: feste Produkte plus tägliche automatische Suche nach Suchbegriffen, entfernte Treffer bleiben weg. Shortcode `[bid_amazon_regal]`, Template-Tag `bid_sources_amazon_shelf()`.
 - bid-catalog: Template-Tag `bid_catalog_world_partners_for_term()`.

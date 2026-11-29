@@ -42,3 +42,12 @@ if ( ! function_exists( 'bid_core_term_image' ) ) {
 		return Images::is_ai( $image_id ) && '' !== $html ? Display::wrap( $html ) : $html;
 	}
 }
+
+if ( ! function_exists( 'bid_core_consent_active' ) ) {
+	/**
+	 * Läuft etwas, das eine Einwilligung braucht (z. B. Statistik)? Dann zeigt das Theme den Link „Datenschutz-Einstellungen“.
+	 */
+	function bid_core_consent_active(): bool {
+		return \BrauchIchDoch\Core\Privacy\Consent::active();
+	}
+}
