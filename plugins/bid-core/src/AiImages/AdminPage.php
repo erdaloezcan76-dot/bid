@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace BrauchIchDoch\Core\AiImages;
 
-
 /**
  * BrauchIchDoch → KI-Bilder: Motiv pflegen, Entwurf erzeugen, prüfen, freigeben.
  */
