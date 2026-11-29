@@ -13,3 +13,4 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-sources: stündliche Aktualisierung der Amazon-Daten (Texte 23 h, Verfügbarkeit 1 h, abgelaufene Inhalte werden geleert), Produktbox `[bid_amazon asin="…"]` ohne Preis; ohne gültige Daten oder bei abgeschaltetem Partner wird nichts gezeigt, Bilder erst nach Einwilligung.
 - bid-advisor 0.1.0: Grundgerüst.
 - Theme brauchichdoch 0.1.0: Block-Theme Richtung A mit Startseite und lokaler Interessenauswahl.
+- Theme: Logo „Brauch ich ~~nicht~~ doch!“ als SVG im Seitenkopf, Favicon und App-Icons („d!“ auf Gelb).

@@ -108,6 +108,12 @@ Text Domain: brauchichdoch
 	text-decoration-thickness: 4px;
 }
 
+/* Logo im Seitenkopf. */
+.bid-brand { display: inline-flex; align-items: center; line-height: 0; }
+.bid-brand__logo { height: 34px; width: auto; }
+@media (max-width: 480px) { .bid-brand__logo { height: 26px; } }
+.bid-brand:focus-visible { outline: 3px solid var(--wp--preset--color--ink, #111); outline-offset: 4px; }
+
 /* Amazon-Produktbox (bid-sources): eigene Vorlage, ohne Preis. */
 .bid-amazon-box {
 	border: 2px solid var(--wp--preset--color--ink, #111);
