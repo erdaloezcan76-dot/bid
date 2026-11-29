@@ -1,0 +1,34 @@
+# Abhängigkeiten
+/vendor/
+node_modules/
+plugins/*/vendor/
+
+# Builds
+/dist/
+plugins/*/assets/build/
+theme/*/assets/build/
+build/
+
+# Umgebung und Geheimnisse
+.env
+.env.*
+!.env.example
+wp-config.php
+*.sql
+*.sql.gz
+
+# Werkzeuge
+.phpunit.result.cache
+.phpcs-cache
+coverage/
+test-results/
+playwright-report/
+.wp-env.override.json
+
+# System
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+artifacts/
+__pycache__/
