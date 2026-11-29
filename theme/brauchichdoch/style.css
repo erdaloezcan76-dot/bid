@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de in Richtung A: Schwarz, Weiß, kräftiges Gelb. Mobil zuerst, ohne externe Schriften.
-Version: 0.1.0
+Version: 0.1.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -175,11 +175,23 @@ ul.bid-card-grid,
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 	gap: 16px;
-	margin: 0;
+	margin: 24px 0 0;
 	padding: 0;
 	list-style: none;
 }
 .bid-card--block {
+	height: 100%;
+	box-sizing: border-box;
+	padding: 18px;
+	border: 2px solid var(--wp--preset--color--ink);
+	border-radius: 16px;
+	gap: 8px;
+}
+.bid-card--block:hover,
+.bid-card--block:focus-within { background: var(--wp--preset--color--signal); }
+.bid-card--block .bid-card__title { margin: 0; }
+.bid-card--block .bid-card__title a { color: inherit; text-decoration: none; }
+.bid-card--block .bid-card__excerpt p { margin: 0; }
 
 /* Entdeckungsbereiche (bid-advisor). */
 .bid-discover { margin: 0 0 40px; }
@@ -212,35 +224,6 @@ ul.bid-card-grid,
 	padding: 18px;
 	border: 2px solid var(--wp--preset--color--ink);
 	border-radius: 16px;
-	gap: 8px;
-}
-.bid-card--block:hover,
-.bid-card--block:focus-within { background: var(--wp--preset--color--signal); }
-.bid-card--block .bid-card__title { margin: 0; }
-.bid-card--block .bid-card__title a { color: inherit; text-decoration: none; }
-.bid-card--block .bid-card__excerpt p { margin: 0; }
-.bid-category-chips {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin: 8px 0 0;
-	padding: 0;
-	list-style: none;
-}
-.bid-category-chips a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 40px;
-	padding: 0 16px;
-	border: 2px solid var(--wp--preset--color--signal);
-	border-radius: 999px;
-	color: var(--wp--preset--color--paper);
-	text-decoration: none;
-	font-weight: 700;
-}
-.bid-category-chips a:hover,
-.bid-category-chips a:focus-visible { background: var(--wp--preset--color--signal); color: var(--wp--preset--color--ink); }
-
 	background: var(--wp--preset--color--paper);
 	color: var(--wp--preset--color--ink);
 	text-decoration: none;

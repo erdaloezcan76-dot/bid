@@ -8,6 +8,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: Startinhalte werden Welt für Welt angelegt (je Welt ein Knopf). Zuerst „Mode & Bekleidung“ mit sechs Beiträgen, die übrigen Welten bleiben Entwürfe, bis sie einzeln angelegt werden.
 
 ### Behoben
+- Theme 0.1.1: Stylesheet repariert, das bei einem früheren Zusammenführen durcheinandergeraten war. Beitragskarten haben wieder Rahmen und Abstände, die Kategorien im Kopf einer Welt sind lesbar, die neue Versionsnummer umgeht den Browser-Zwischenspeicher.
 - Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
 
 ### Hinzugefügt
