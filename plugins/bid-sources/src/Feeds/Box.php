@@ -15,7 +15,7 @@ namespace BrauchIchDoch\Sources\Feeds;
  * Nichts wird ausgegeben, wenn der Partner aus ist, der Artikel fehlt, abgelaufen oder nicht lieferbar ist.
  * Der Tracking-Link bleibt unverändert. Ein Preis erscheint nur, wenn der Partner Preise freigeschaltet hat
  * (Einstellung je Partner, standardmäßig aus), und immer mit Datum.
- * Bilder kommen nur, wenn der Filter `bid_external_images_allowed` es erlaubt (Einwilligung).
+ * Bilder kommen direkt nur, wenn der Filter `bid_external_images_allowed` es erlaubt; sonst lädt ein Platzhalter sie nach Klick.
  */
 final class Box {
 
@@ -106,6 +106,10 @@ final class Box {
 		$html = '<div class="bid-partner-box" data-bid-source="feed">';
 		if ( '' !== $image ) {
 			$html .= '<a class="bid-partner-box__image"' . $link . '><img src="' . esc_url( $image ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" /></a>';
+		} elseif ( function_exists( 'bid_core_external_image' ) ) {
+			// Ohne Einwilligung ein Platzhalter, der das Bild erst nach Klick lädt (bid-core).
+			$holder = bid_core_external_image( (string) ( $row['image_url'] ?? '' ), $title, (string) ( $partner['name'] ?? $slug ) );
+			$html  .= '' === $holder ? '' : '<div class="bid-partner-box__image">' . $holder . '</div>';
 		}
 		$html .= '<p class="bid-partner-box__title"><a' . $link . '>' . esc_html( $title ) . '</a></p>';
 		if ( '' !== (string) ( $row['brand'] ?? '' ) ) {

@@ -38,5 +38,7 @@ if ( ! class_exists( Plugin::class ) ) {
 	);
 }
 
+require_once __DIR__ . '/template-tags.php';
+
 register_activation_hook( __FILE__, array( Capabilities::class, 'grant' ) );
 add_action( 'plugins_loaded', array( Plugin::class, 'boot' ) );

@@ -13,7 +13,7 @@ namespace BrauchIchDoch\Sources\Amazon;
  * Shortcode `[bid_amazon asin="B0…"]`. Eigene Vorlage nur für Amazon, ohne Preis, Link direkt zu Amazon.
  *
  * Ohne gültige Daten oder wenn Amazon als Partner abgeschaltet ist, wird nichts ausgegeben.
- * Bilder kommen nur, wenn der Filter `bid_external_images_allowed` es erlaubt (Einwilligung).
+ * Bilder kommen direkt nur, wenn der Filter `bid_external_images_allowed` es erlaubt; sonst lädt ein Platzhalter sie nach Klick.
  */
 final class Box {
 
@@ -82,6 +82,10 @@ final class Box {
 		$html = '<div class="bid-amazon-box" data-bid-source="amazon">';
 		if ( '' !== $image ) {
 			$html .= '<a class="bid-amazon-box__image"' . $link . '><img src="' . esc_url( $image ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" /></a>';
+		} elseif ( function_exists( 'bid_core_external_image' ) ) {
+			// Ohne Einwilligung ein Platzhalter, der das Bild erst nach Klick lädt (bid-core).
+			$holder = bid_core_external_image( Parser::https_url( $row['image_url'] ?? '' ), $title, 'Amazon' );
+			$html  .= '' === $holder ? '' : '<div class="bid-amazon-box__image">' . $holder . '</div>';
 		}
 		$html .= '<p class="bid-amazon-box__title"><a' . $link . '>' . esc_html( $title ) . '</a></p>';
 		if ( '' !== (string) ( $row['brand'] ?? '' ) ) {
