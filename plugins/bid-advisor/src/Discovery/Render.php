@@ -1,0 +1,73 @@
+<?php
+/**
+ * HTML der Entdeckungsbereiche.
+ *
+ * @package BrauchIchDoch\Advisor
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Advisor\Discovery;
+
+/**
+ * Ein Abschnitt je Bereich. Karten tragen `data-bid-world`, damit die lokale Interessenauswahl
+ * sie im Browser nach vorn sortiert, ohne dass der Server etwas über den Besuch erfährt.
+ */
+final class Render {
+
+	/**
+	 * Alle aktiven Bereiche mit genug Treffern.
+	 *
+	 * @param array<int, array<string, mixed>> $areas   Bereiche in Reihenfolge.
+	 * @param callable                         $resolve Liefert je Bereich `label` und `items`.
+	 */
+	public static function all( array $areas, callable $resolve ): string {
+		$html = '';
+		foreach ( $areas as $area ) {
+			if ( empty( $area['active'] ) ) {
+				continue;
+			}
+			$result = $resolve( $area );
+			$items  = is_array( $result ) && is_array( $result['items'] ?? null ) ? array_values( $result['items'] ) : array();
+			if ( count( $items ) < (int) $area['min'] ) {
+				continue; // Zu wenig belegte Treffer: Bereich erscheint nicht.
+			}
+			$html .= self::area( (string) $area['slug'], (string) ( $result['label'] ?? $area['label'] ), $items );
+		}
+		return $html;
+	}
+
+	/**
+	 * Ein Bereich.
+	 *
+	 * @param string                     $slug  Schlüssel.
+	 * @param string                     $label Überschrift.
+	 * @param list<array<string, mixed>> $items Treffer.
+	 */
+	public static function area( string $slug, string $label, array $items ): string {
+		$id   = 'bid-discover-' . $slug;
+		$html = sprintf( '<section class="bid-discover" data-bid-area="%1$s" aria-labelledby="%2$s"><h2 class="bid-discover__title" id="%2$s">%3$s</h2><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ) );
+		foreach ( $items as $item ) {
+			$html .= self::card( $item );
+		}
+		return $html . '</ul></section>';
+	}
+
+	/**
+	 * Eine Karte.
+	 *
+	 * @param array<string, mixed> $item Treffer.
+	 */
+	public static function card( array $item ): string {
+		$format  = (string) ( $item['format'] ?? '' );
+		$excerpt = (string) ( $item['excerpt'] ?? '' );
+		return sprintf(
+			'<li class="bid-card" data-bid-world="%1$s"><a href="%2$s">%3$s<strong class="bid-card__title">%4$s</strong>%5$s</a></li>',
+			esc_attr( (string) ( $item['world'] ?? '' ) ),
+			esc_url( (string) ( $item['url'] ?? '' ) ),
+			'' === $format ? '' : '<span class="bid-card__format">' . esc_html( $format ) . '</span>',
+			esc_html( (string) ( $item['title'] ?? '' ) ),
+			'' === $excerpt ? '' : '<span class="bid-card__excerpt">' . esc_html( $excerpt ) . '</span>'
+		);
+	}
+}
