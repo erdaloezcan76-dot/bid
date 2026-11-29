@@ -1,5 +1,5 @@
 {
- "_hinweis": "Startinhalte für die geschützte Testumgebung. Werden nur auf Knopfdruck unter BrauchIchDoch → Startinhalte angelegt und lassen sich dort wieder entfernen. Keine Produktdaten, keine Preise, keine erfundenen Bewertungen.",
+ "_hinweis": "Startinhalte für die geschützte Testumgebung. Werden nur auf Knopfdruck unter BrauchIchDoch → Startinhalte angelegt, Welt für Welt, und lassen sich dort wieder entfernen. Keine Produktdaten, keine Preise, keine erfundenen Bewertungen.",
  "worlds": [
   "mode",
   "schuhe-accessoires",
@@ -9,6 +9,74 @@
   "gadgets"
  ],
  "posts": [
+  {
+   "slug": "fusselrasierer",
+   "type": "post",
+   "title": "Kennst du das schon? Der Fusselrasierer",
+   "excerpt": "Kleine Knötchen machen Pullover alt, bevor sie es sind. Ein kleines Gerät holt viel davon zurück.",
+   "category": "Oberteile",
+   "format": "kennst-du-das-schon",
+   "tags": [],
+   "paragraphs": [
+    "Nach ein paar Wochen im Rucksack oder unter dem Mantel bilden viele Pullover kleine Knötchen, vor allem an den Ärmeln und unter den Armen. Fachleute sprechen von Pilling. Der Pullover ist dann nicht kaputt, er sieht nur so aus.",
+    "Ein Fusselrasierer, manchmal auch Fusselentferner genannt, schneidet diese Knötchen mit einem rotierenden Messer hinter einem feinen Gitter ab. Die Fussel landen in einem kleinen Behälter. Danach wirkt das Gewebe oft wieder deutlich glatter.",
+    "Wichtig ist ein leichter Druck. Leg das Kleidungsstück flach auf den Tisch, spann den Stoff etwas und fahr in kleinen Kreisen darüber. Bei sehr feiner Wolle oder losen Strickmustern solltest du zuerst an einer unauffälligen Stelle testen.",
+    "Ein Wundermittel ist das Gerät nicht. Stark beanspruchte Stellen werden mit der Zeit dünner, und Pilling kommt bei vielen Materialien wieder. Aber für den Lieblingspullover, den du noch lange tragen willst, ist es eine kleine Investition mit sichtbarer Wirkung. Und es ist deutlich günstiger als ein neuer Pullover."
+   ],
+   "world": "mode"
+  },
+  {
+   "slug": "jeans-waschen",
+   "type": "post",
+   "title": "Ein Problem, eine Lösung: Jeans verlieren schnell die Farbe",
+   "excerpt": "Die neue Jeans sieht nach ein paar Wäschen ausgeblichen aus. Meistens liegt es an der Wäsche, nicht an der Hose.",
+   "category": "Hosen & Jeans",
+   "format": "ein-problem-eine-loesung",
+   "tags": [],
+   "paragraphs": [
+    "Das Problem: Eine dunkle Jeans sieht nach wenigen Wochen schon verwaschen aus, an den Knien und Taschen zeigen sich helle Streifen. Das ist ärgerlich, vor allem wenn dir gerade die dunkle Farbe gefallen hat.",
+    "Die Lösung beginnt bei der Waschmaschine. Dreh die Jeans vor dem Waschen auf links. So reibt die Außenseite weniger an der Trommel und an anderen Kleidungsstücken. Wasch sie kalt oder bei niedriger Temperatur, mit einem Waschmittel für dunkle Wäsche und ohne Weichspüler.",
+    "Oft hilft auch einfach seltener waschen. Viele Jeans müssen nicht nach jedem Tragen in die Maschine. Auslüften über Nacht reicht häufig, und einzelne Flecken lassen sich mit einem feuchten Tuch entfernen.",
+    "Den Trockner lässt du am besten weg. Die Hitze kann das Material schrumpfen lassen und die Fasern belasten. Häng die Jeans lieber auf, am besten nicht in die pralle Sonne. Ganz verhindern lässt sich das Ausbleichen nicht, aber es geht deutlich langsamer."
+   ],
+   "world": "mode"
+  },
+  {
+   "slug": "zwiebellook",
+   "type": "post",
+   "title": "Clever kombiniert: drei Schichten statt einer dicken",
+   "excerpt": "Morgens kalt, mittags mild, im Büro warm: Mit Schichten kommst du durch einen Herbsttag, ohne zu frieren oder zu schwitzen.",
+   "category": "Oberteile",
+   "format": "clever-kombiniert",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "Im Herbst ändert sich die Temperatur oft mehrmals am Tag. Morgens auf dem Weg zur Arbeit ist es frisch, mittags scheint die Sonne, und drinnen läuft schon die Heizung. Mit einem einzigen dicken Pullover ist dir dann meistens entweder zu kalt oder zu warm.",
+    "Besser funktionieren drei dünnere Schichten. Ganz innen ein Shirt, das Feuchtigkeit gut abgibt, zum Beispiel aus Merino oder einer Funktionsfaser. In der Mitte etwas Wärmendes wie ein leichter Pullover oder eine Fleecejacke. Außen eine Jacke, die Wind und Regen abhält.",
+    "Der Vorteil ist, dass du Schicht für Schicht reagieren kannst. Wird es warm, ziehst du die mittlere Lage aus. Wird es kalt oder nass, schließt du die äußere. Zwischen den Lagen bildet sich außerdem ein Luftpolster, das zusätzlich wärmt.",
+    "Achte darauf, dass die Schichten übereinander passen, ohne zu spannen. Und nimm eine Tasche mit, in die eine ausgezogene Lage passt. Das klingt nach Wanderausrüstung, funktioniert aber genauso gut auf dem Weg ins Büro."
+   ],
+   "world": "mode"
+  },
+  {
+   "slug": "regenjacke-oder-schirm",
+   "type": "post",
+   "title": "Regenjacke oder Schirm? Was im Alltag besser funktioniert",
+   "excerpt": "Beides hält trocken, aber nicht in jeder Situation. Eine ehrliche Abwägung für den Herbst.",
+   "category": "Jacken & Mäntel",
+   "format": "brauch-ich-doch",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "Im Herbst stellt sich jeden Morgen die gleiche Frage: Regenjacke oder Schirm? Die ehrliche Antwort ist, dass beides seine Stärken hat und es auf deinen Alltag ankommt.",
+    "Ein Schirm schützt Kopf und Oberkörper gut, wenn es senkrecht regnet und du zu Fuß unterwegs bist. Du kannst darunter normale Kleidung tragen, und im Büro stellst du ihn einfach ab. Bei Wind wird es schwierig: Der Regen kommt von der Seite, und manche Schirme halten starke Böen nicht aus.",
+    "Eine Regenjacke ist die bessere Wahl, wenn du Rad fährst, die Hände frei brauchst oder oft bei Wind unterwegs bist. Achte auf eine Kapuze, die beim Umschauen mitgeht, und auf Belüftung, damit du darunter nicht schwitzt.",
+    "Viele kommen am besten mit beidem zurecht: Eine leichte Regenjacke für Rad und Wind, ein kleiner Schirm für den Weg zur Bahn. Brauchst du beides? Wenn du oft draußen unterwegs bist, wahrscheinlich doch. Wenn du meist mit dem Auto fährst, reicht vielleicht eines davon."
+   ],
+   "world": "mode"
+  },
   {
    "slug": "merinosocken",
    "type": "post",
@@ -24,7 +92,8 @@
     "Merinowolle verhält sich anders. Die feinen Fasern können Feuchtigkeit aufnehmen und fühlen sich dabei trotzdem noch warm an. Viele Menschen merken außerdem, dass Merinosocken auch nach einem langen Tag weniger riechen als Socken aus Baumwolle oder reiner Kunstfaser.",
     "Ein Paar kostet mehr als ein Fünferpack aus dem Supermarkt. Es hält aber in der Regel deutlich länger, vor allem mit einem Anteil Polyamid an Ferse und Spitze. Wichtig ist die Pflege: im Wollprogramm bei niedriger Temperatur waschen und nicht in den Trockner stecken.",
     "Unser Tipp: Fang mit einem einzigen Paar in mittlerer Stärke an und trag es eine Woche lang im Alltag. Dann weißt du ziemlich schnell, ob sich die Umstellung für dich lohnt oder ob du doch lieber bei deinen alten Socken bleibst. Brauchst du nicht? Vielleicht. Aber kalte Füße brauchst du auch nicht."
-   ]
+   ],
+   "world": "mode"
   },
   {
    "slug": "schuhe-impraegnieren",
@@ -41,7 +110,8 @@
     "Die Lösung ist unspektakulär. Mach die Schuhe zuerst gründlich sauber und lass sie vollständig trocknen. Danach trägst du ein Imprägniermittel auf, das zum Material passt. Für Glattleder eignet sich eher eine Creme oder ein Wachs, für Rauleder und Textil ein Spray. Sprühe am besten draußen oder bei offenem Fenster und mit etwas Abstand zum Schuh.",
     "Nach dem Auftragen sollten die Schuhe einige Stunden ruhen, ideal ist über Nacht. Danach perlen Wasser und Schmutz in der Regel deutlich besser ab. Je nach Wetter und Nutzung lohnt es sich, das Ganze alle paar Wochen zu wiederholen.",
     "Ein Mittel für alles gibt es leider nicht. Achte deshalb auf die Angaben zum Material auf der Verpackung, und probier ein neues Mittel zuerst an einer unauffälligen Stelle aus, vor allem bei hellem Leder."
-   ]
+   ],
+   "world": "schuhe-accessoires"
   },
   {
    "slug": "stirnlampe-im-alltag",
@@ -59,7 +129,8 @@
     "Für den Alltag braucht es kein Profimodell. Achte eher auf ein angenehmes Band, eine Helligkeit, die sich in Stufen einstellen lässt, und ein rotes Licht, das andere nicht blendet. Ein Akku mit USB-Anschluss erspart dir die Suche nach passenden Batterien.",
     "Wenn du draußen unterwegs bist, denk daran, andere nicht direkt anzuleuchten, vor allem Menschen auf dem Rad oder im Auto. Für den Weg zur Mülltonne reicht ohnehin die niedrigste Stufe.",
     "Und wenn der Strom im Haus einmal ausfällt, weißt du sofort, wo die Lampe liegt. Ein fester Platz am Schlüsselbrett hilft."
-   ]
+   ],
+   "world": "outdoor-sport"
   },
   {
    "slug": "festes-shampoo",
@@ -74,7 +145,8 @@
     "Der größte Vorteil ist ganz praktisch: Es gibt keine Plastikflasche, und es kann nichts auslaufen. Im Handgepäck zählt es bei Flugreisen in der Regel nicht zu den Flüssigkeiten. Eine kleine Dose zum Trocknen und Transportieren reicht völlig.",
     "Damit das Stück lange hält, sollte es zwischen den Anwendungen gut abtrocknen können. Eine Seifenschale mit Ablauf ist besser als eine Ecke in der Dusche, in der das Wasser stehen bleibt.",
     "Nicht jedes feste Shampoo passt zu jedem Haar. Die Umstellung kann ein paar Wäschen dauern, bis sich die Haare daran gewöhnt haben. Wenn du unsicher bist, fang mit einer kleinen Größe an und schau, wie deine Haare nach zwei Wochen reagieren. Ob du es wirklich brauchst, merkst du spätestens dann, wenn im Koffer mal wieder etwas ausgelaufen ist."
-   ]
+   ],
+   "world": "beauty-pflege"
   },
   {
    "slug": "silikondeckel",
@@ -90,7 +162,8 @@
     "Ganz ohne Grenzen sind sie nicht. Auf sehr unebenen oder eckigen Gefäßen halten sie schlechter. Bei Rändern aus Metall oder sehr dünnem Glas solltest du vorsichtig ziehen. Wichtig ist auch, dass sie für Lebensmittel geeignet sind. Achte auf eine entsprechende Angabe beim Kauf.",
     "Ein Set mit mehreren Größen deckt die meisten Schüsseln im Haushalt ab. Lagere die Deckel flach in einer Schublade, dann findest du schnell den passenden. Brauchst du das? Wenn du regelmäßig Reste in den Kühlschrank stellst, wahrscheinlich doch.",
     "Kleiner Bonus: Sie passen auch auf halbe Zwiebeln oder Zitronen, die sonst gern im Kühlschrank austrocknen."
-   ]
+   ],
+   "world": "alltag-haushalt"
   },
   {
    "slug": "tracker-am-schluessel",
@@ -105,7 +178,8 @@
     "Je nach System nutzen manche Tracker auch andere Geräte in der Nähe, um einen ungefähren Standort zu melden, wenn du selbst gar nicht in der Nähe bist. Dafür muss der Tracker zum Betriebssystem deines Handys passen. Prüf das vor dem Kauf, denn nicht jeder Tracker arbeitet mit jedem Smartphone zusammen.",
     "Wichtig ist der verantwortungsvolle Umgang. Ein Tracker gehört an deine eigenen Sachen und nicht in die Tasche anderer Menschen. Aktuelle Systeme warnen deshalb, wenn ein fremder Tracker längere Zeit mit dir unterwegs ist.",
     "Achte außerdem auf die Batterie. Viele Modelle nutzen Knopfzellen, die sich wechseln lassen, und die gehören nicht in Kinderhände. Ein Tracker ersetzt keinen festen Platz für den Schlüssel, aber er spart dir die Suche an den Tagen, an denen der feste Platz nicht geklappt hat."
-   ]
+   ],
+   "world": "gadgets"
   },
   {
    "slug": "gute-winterjacke",
@@ -122,7 +196,8 @@
     "Wichtig ist zuerst die Füllung. Daune ist leicht und sehr warm, mag aber keine Dauernässe. Synthetische Füllungen wärmen auch feucht noch gut und sind oft pflegeleichter. Wenn du Daune willst, achte auf Angaben zur Herkunft und zum Tierwohl.",
     "Dann der Schnitt: Die Jacke sollte über einen dicken Pullover passen, ohne dass du die Arme nicht mehr heben kannst. Eine Kapuze, die mitgeht, wenn du den Kopf drehst, und Bündchen, die keinen Wind an die Handgelenke lassen, machen im Alltag mehr aus als jedes Extra-Fach.",
     "Und schließlich die Haltbarkeit. Robuste Reißverschlüsse, saubere Nähte und die Möglichkeit, die Jacke reparieren zu lassen, sind gute Zeichen. Eine gute Jacke darf etwas kosten, wenn sie dafür viele Winter durchhält."
-   ]
+   ],
+   "world": "mode"
   },
   {
    "slug": "mechanische-uhr",
@@ -137,7 +212,8 @@
     "Zwei Arten solltest du kennen. Ein Handaufzug muss regelmäßig von Hand aufgezogen werden. Ein Automatikwerk zieht sich durch die Bewegung am Handgelenk selbst auf. Bleibt es ein paar Tage liegen, bleibt es stehen und muss neu gestellt werden.",
     "Mechanische Uhren gehen in der Regel ein paar Sekunden am Tag vor oder nach. Das ist normal und kein Mangel. Für die Langlebigkeit spielt die Wartung eine Rolle: Alle paar Jahre sollte ein Uhrmacher das Werk prüfen und reinigen.",
     "Wenn du dir eine gönnst, nimm dir Zeit. Probier verschiedene Größen am Handgelenk aus, denn Fotos täuschen oft. Und achte auf die Wasserdichtigkeit, wenn die Uhr auch beim Händewaschen und im Regen am Arm bleiben soll."
-   ]
+   ],
+   "world": "schuhe-accessoires"
   },
   {
    "slug": "kopfhoerer-anc",
@@ -153,7 +229,8 @@
     "Achte vor dem Kauf auf den Tragekomfort, vor allem wenn du Brille trägst, auf die Laufzeit des Akkus und darauf, ob sich ein Transparenzmodus einschalten lässt. Mit ihm hörst du Durchsagen und den Verkehr, ohne die Kopfhörer abzunehmen.",
     "Ein Hinweis zur Sicherheit: Im Straßenverkehr solltest du immer mitbekommen, was um dich herum passiert. Gönnen heißt hier auch, die Ruhe dort zu genießen, wo sie niemandem schadet.",
     "Und noch ein Tipp: Probier die Kopfhörer, wenn möglich, vor dem Kauf aus. Manche Menschen empfinden die Geräuschunterdrückung als leichten Druck auf den Ohren, andere merken davon gar nichts."
-   ]
+   ],
+   "world": "gadgets"
   },
   {
    "slug": "wanderschuhe-kaufen",
@@ -180,7 +257,8 @@
     "Neue Schuhe solltest du nicht direkt auf die erste lange Tour mitnehmen. Trag sie ein paar Mal im Alltag und auf kurzen Strecken. So merkst du rechtzeitig, ob irgendwo etwas drückt.",
     "Ein letzter praktischer Punkt: Achte auf die Schnürung. Haken im oberen Bereich erlauben es, den Schuh bergab fester und bergauf etwas lockerer zu schnüren. Das klingt nach einer Kleinigkeit, macht auf langen Touren aber oft einen spürbaren Unterschied für Zehen und Ferse.",
     "Am Ende ist der beste Wanderschuh der, den du gern anziehst. Lass dich beraten, probier mehrere Modelle aus und kauf nicht nach Farbe oder Logo. Brauchst du wirklich neue? Wenn deine alten Schuhe noch passen und die Sohle noch Profil hat, vielleicht nicht."
-   ]
+   ],
+   "world": "outdoor-sport"
   },
   {
    "slug": "dunkle-jahreszeit",
@@ -196,7 +274,8 @@
     "Wenn es um fünf dunkel wird und der Regen waagerecht kommt, helfen oft keine großen Anschaffungen, sondern ein paar kleine Dinge, die du jeden Tag benutzt.",
     "In dieser Kollektion sammeln wir, was uns durch Herbst und Winter bringt: Licht für die Hände, Schutz für die Schuhe, warme Füße und eine Jacke, die bleibt.",
     "Schau dir dazu auch unsere Beiträge zur Stirnlampe im Alltag, zum Imprägnieren von Schuhen, zu Merinosocken und zur richtig guten Winterjacke an. Produkte ergänzen wir hier, sobald die Partnerdaten angebunden sind."
-   ]
+   ],
+   "world": "alltag-haushalt"
   }
  ]
 }
