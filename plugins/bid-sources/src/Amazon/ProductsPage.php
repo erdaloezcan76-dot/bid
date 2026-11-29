@@ -92,10 +92,10 @@ final class ProductsPage {
 	/**
 	 * Kategorie aus der Anfrage.
 	 *
-	 * @param mixed $value Eingabe.
+	 * @param int $value Eingabe.
 	 */
-	private static function term_from( mixed $value ): int {
-		$term = get_term( absint( is_scalar( $value ) ? $value : 0 ), Shelf::TAXONOMY );
+	private static function term_from( int $value ): int {
+		$term = $value > 0 ? get_term( $value, Shelf::TAXONOMY ) : null;
 		return $term instanceof WP_Term ? $term->term_id : 0;
 	}
 
@@ -105,8 +105,8 @@ final class ProductsPage {
 	public static function handle_search(): void {
 		self::guard( 'search' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
-		$keywords = Shelf::clean_keywords( wp_unslash( $_POST['bid_keywords'] ?? '' ) );
-		$term_id  = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		$keywords = Shelf::clean_keywords( sanitize_text_field( wp_unslash( $_POST['bid_keywords'] ?? '' ) ) );
+		$term_id  = self::term_from( absint( wp_unslash( $_POST['bid_term'] ?? 0 ) ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		$args = array( 'term' => $term_id );
 		if ( '' === $keywords ) {
@@ -144,7 +144,7 @@ final class ProductsPage {
 	public static function handle_pin(): void {
 		self::guard( 'pin' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
-		$term_id = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		$term_id = self::term_from( absint( wp_unslash( $_POST['bid_term'] ?? 0 ) ) );
 		$asin    = Parser::asin( sanitize_text_field( wp_unslash( $_POST['bid_asin'] ?? '' ) ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( $term_id <= 0 || ! Shelf::pin( $term_id, $asin ) ) {
@@ -159,7 +159,7 @@ final class ProductsPage {
 	public static function handle_remove(): void {
 		self::guard( 'remove' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
-		$term_id = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		$term_id = self::term_from( absint( wp_unslash( $_POST['bid_term'] ?? 0 ) ) );
 		$asin    = Parser::asin( sanitize_text_field( wp_unslash( $_POST['bid_asin'] ?? '' ) ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( $term_id > 0 && '' !== $asin ) {
@@ -174,8 +174,8 @@ final class ProductsPage {
 	public static function handle_keywords(): void {
 		self::guard( 'keywords' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
-		$term_id  = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
-		$keywords = Shelf::clean_keywords( wp_unslash( $_POST['bid_keywords'] ?? '' ) );
+		$term_id  = self::term_from( absint( wp_unslash( $_POST['bid_term'] ?? 0 ) ) );
+		$keywords = Shelf::clean_keywords( sanitize_text_field( wp_unslash( $_POST['bid_keywords'] ?? '' ) ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( $term_id <= 0 ) {
 			self::back( __( 'Bitte eine Kategorie wählen.', 'bid-sources' ), false );
@@ -296,7 +296,7 @@ final class ProductsPage {
 			return;
 		}
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
-		$term_id = self::term_from( wp_unslash( $_GET['term'] ?? 0 ) );
+		$term_id = self::term_from( absint( wp_unslash( $_GET['term'] ?? 0 ) ) );
 		$groups  = self::grouped_terms();
 		$notice  = get_transient( self::user_key( 'notice' ) );
 		delete_transient( self::user_key( 'notice' ) );
@@ -356,7 +356,7 @@ final class ProductsPage {
 	/**
 	 * Suchtreffer.
 	 *
-	 * @param list<string>                                     $asins   ASINs.
+	 * @param string[]                                         $asins   ASINs.
 	 * @param list<array{world: string, terms: list<WP_Term>}> $groups  Kategorien.
 	 * @param int                                              $term_id Vorauswahl.
 	 */
