@@ -95,8 +95,8 @@ final class WorldRules {
 	 * Erste passende Welt in der Reihenfolge der Liste.
 	 *
 	 * @param array<int, array<string, mixed>> $worlds   Welten in Menüreihenfolge (slug, feed_rules, exclude).
-	 * @param string                          $category Kategorie aus dem Feed.
-	 * @param string                          $title    Produkttitel.
+	 * @param string                           $category Kategorie aus dem Feed.
+	 * @param string                           $title    Produkttitel.
 	 */
 	public static function assign( array $worlds, string $category, string $title ): ?string {
 		foreach ( $worlds as $world ) {
