@@ -38,7 +38,12 @@
 		holder.replaceChildren( img );
 		holder.classList.add( 'is-loaded' );
 	};
-	const loadAll = () => document.querySelectorAll( '.bid-ext-media:not(.is-loaded)' ).forEach( load );
+	const loadAll = () => {
+		document.querySelectorAll( '.bid-ext-media:not(.is-loaded)' ).forEach( load );
+		document.querySelectorAll( '[data-bid-ext-hint]' ).forEach( ( hint ) => {
+			hint.hidden = true;
+		} );
+	};
 
 	document.addEventListener( 'click', ( event ) => {
 		const target = event.target instanceof Element ? event.target : null;
@@ -48,7 +53,7 @@
 		const holder = target.closest( '.bid-ext-media' );
 		if ( holder && target.closest( '[data-bid-ext-load]' ) ) {
 			load( holder );
-		} else if ( holder && target.closest( '[data-bid-ext-always]' ) ) {
+		} else if ( target.closest( '[data-bid-ext-always]' ) ) {
 			remember( true );
 			loadAll();
 		} else if ( target.closest( '[data-bid-ext-revoke]' ) ) {

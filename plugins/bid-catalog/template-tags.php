@@ -99,3 +99,15 @@ if ( ! function_exists( 'bid_catalog_world_of_post' ) ) {
 		return null;
 	}
 }
+
+if ( ! function_exists( 'bid_catalog_world_partners_for_term' ) ) {
+	/**
+	 * In der Welt einer Kategorie freigegebene Partner; null ohne Welt.
+	 *
+	 * @param int $term_id Kategorie.
+	 * @return string[]|null
+	 */
+	function bid_catalog_world_partners_for_term( int $term_id ): ?array {
+		return ( new WorldRepository() )->partners_for_term( $term_id );
+	}
+}

@@ -1,0 +1,469 @@
+<?php
+/**
+ * BrauchIchDoch → Produkte: Amazon durchsuchen, Produkte in Beiträge und Regale übernehmen.
+ *
+ * @package BrauchIchDoch\Sources
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Sources\Amazon;
+
+use WP_Term;
+
+/**
+ * Verwaltung der Amazon-Produkte. Zeigt nie Preise (ADR-0003).
+ *
+ * Suche: bis zu zehn Treffer je Anfrage, Treffer landen im Zwischenspeicher (höchstens 24 Stunden).
+ * Regale: je Kategorie feste Produkte und Suchbegriffe für die tägliche automatische Suche.
+ */
+final class ProductsPage {
+
+	public const SLUG = 'bid-produkte';
+	public const CAP  = 'manage_categories';
+
+	/**
+	 * Hooks registrieren.
+	 */
+	public static function register(): void {
+		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
+		foreach ( array( 'search', 'pin', 'remove', 'keywords' ) as $action ) {
+			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
+		}
+	}
+
+	/**
+	 * Menüeintrag.
+	 */
+	public static function menu(): void {
+		add_submenu_page( 'bid', __( 'Produkte', 'bid-sources' ), __( 'Produkte', 'bid-sources' ), self::CAP, self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * Adresse der Seite.
+	 *
+	 * @param array<string, string|int> $args Parameter.
+	 */
+	public static function url( array $args = array() ): string {
+		return add_query_arg( array_merge( array( 'page' => self::SLUG ), $args ), admin_url( 'admin.php' ) );
+	}
+
+	/**
+	 * Schlüssel für Zwischenwerte des angemeldeten Nutzers.
+	 *
+	 * @param string $name Name.
+	 */
+	private static function user_key( string $name ): string {
+		return 'bid_products_' . $name . '_' . get_current_user_id();
+	}
+
+	/**
+	 * Rechte und Nonce prüfen.
+	 *
+	 * @param string $action Aktion.
+	 */
+	private static function guard( string $action ): void {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'bid-sources' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'bid_products_' . $action );
+	}
+
+	/**
+	 * Meldung merken und zurück zur Seite.
+	 *
+	 * @param string                    $message Meldung.
+	 * @param bool                      $ok      Erfolg.
+	 * @param array<string, string|int> $args    Parameter.
+	 */
+	private static function back( string $message, bool $ok, array $args = array() ): void {
+		set_transient(
+			self::user_key( 'notice' ),
+			array(
+				'ok'      => $ok,
+				'message' => $message,
+			),
+			120
+		);
+		wp_safe_redirect( self::url( $args ) );
+		exit;
+	}
+
+	/**
+	 * Kategorie aus der Anfrage.
+	 *
+	 * @param mixed $value Eingabe.
+	 */
+	private static function term_from( mixed $value ): int {
+		$term = get_term( absint( is_scalar( $value ) ? $value : 0 ), Shelf::TAXONOMY );
+		return $term instanceof WP_Term ? $term->term_id : 0;
+	}
+
+	/**
+	 * Suche ausführen.
+	 */
+	public static function handle_search(): void {
+		self::guard( 'search' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$keywords = Shelf::clean_keywords( wp_unslash( $_POST['bid_keywords'] ?? '' ) );
+		$term_id  = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$args = array( 'term' => $term_id );
+		if ( '' === $keywords ) {
+			self::back( __( 'Bitte einen Suchbegriff eingeben.', 'bid-sources' ), false, $args );
+		}
+		$result = Client::search_items(
+			array(
+				'keywords' => $keywords,
+				'count'    => Request::MAX_ITEMS,
+			)
+		);
+		if ( ! $result['ok'] ) {
+			self::back( $result['message'], false, $args );
+		}
+		$asins = array();
+		foreach ( $result['items'] as $item ) {
+			Store::save( $item );
+			$asins[] = (string) $item['asin'];
+		}
+		set_transient(
+			self::user_key( 'results' ),
+			array(
+				'keywords' => $keywords,
+				'asins'    => $asins,
+			),
+			HOUR_IN_SECONDS
+		);
+		/* translators: %d: Anzahl Treffer. */
+		self::back( sprintf( _n( '%d Treffer.', '%d Treffer.', count( $asins ), 'bid-sources' ), count( $asins ) ), true, $args );
+	}
+
+	/**
+	 * Produkt fest ins Regal legen.
+	 */
+	public static function handle_pin(): void {
+		self::guard( 'pin' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$term_id = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		$asin    = Parser::asin( sanitize_text_field( wp_unslash( $_POST['bid_asin'] ?? '' ) ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		if ( $term_id <= 0 || ! Shelf::pin( $term_id, $asin ) ) {
+			self::back( __( 'Bitte eine Kategorie wählen.', 'bid-sources' ), false, array( 'term' => $term_id ) );
+		}
+		self::back( __( 'Produkt liegt jetzt im Regal.', 'bid-sources' ), true, array( 'term' => $term_id ) );
+	}
+
+	/**
+	 * Produkt aus dem Regal nehmen.
+	 */
+	public static function handle_remove(): void {
+		self::guard( 'remove' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$term_id = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		$asin    = Parser::asin( sanitize_text_field( wp_unslash( $_POST['bid_asin'] ?? '' ) ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		if ( $term_id > 0 && '' !== $asin ) {
+			Shelf::remove( $term_id, $asin );
+		}
+		self::back( __( 'Produkt aus dem Regal genommen.', 'bid-sources' ), true, array( 'term' => $term_id ) );
+	}
+
+	/**
+	 * Suchbegriffe speichern und das Regal gleich füllen.
+	 */
+	public static function handle_keywords(): void {
+		self::guard( 'keywords' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$term_id  = self::term_from( wp_unslash( $_POST['bid_term'] ?? 0 ) );
+		$keywords = Shelf::clean_keywords( wp_unslash( $_POST['bid_keywords'] ?? '' ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		if ( $term_id <= 0 ) {
+			self::back( __( 'Bitte eine Kategorie wählen.', 'bid-sources' ), false );
+		}
+		$args = array( 'term' => $term_id );
+		if ( '' === $keywords ) {
+			delete_term_meta( $term_id, Shelf::META_KEYWORDS );
+			delete_term_meta( $term_id, Shelf::META_AUTO );
+			self::back( __( 'Automatische Suche ausgeschaltet. Feste Produkte bleiben.', 'bid-sources' ), true, $args );
+		}
+		update_term_meta( $term_id, Shelf::META_KEYWORDS, $keywords );
+		$result = Shelf::fill( $term_id );
+		if ( ! $result['ok'] ) {
+			/* translators: %s: Fehlermeldung. */
+			self::back( sprintf( __( 'Suchbegriffe gespeichert, aber die Suche hat nicht geklappt: %s', 'bid-sources' ), $result['message'] ), false, $args );
+		}
+		/* translators: %d: Anzahl Produkte. */
+		self::back( sprintf( __( 'Suchbegriffe gespeichert, %d Produkte gefunden. Die Suche läuft ab jetzt täglich.', 'bid-sources' ), $result['count'] ), true, $args );
+	}
+
+	/**
+	 * Kategorien, gruppiert nach Produktwelt.
+	 *
+	 * @return list<array{world: string, terms: list<WP_Term>}>
+	 */
+	private static function grouped_terms(): array {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Shelf::TAXONOMY,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		$by_id = array();
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			if ( $term instanceof WP_Term ) {
+				$by_id[ $term->term_id ] = $term;
+			}
+		}
+		$groups = array();
+		if ( function_exists( 'bid_catalog_worlds' ) && function_exists( 'bid_catalog_categories' ) ) {
+			foreach ( bid_catalog_worlds( false ) as $world ) {
+				$list = array();
+				foreach ( bid_catalog_categories( (int) $world['id'] ) as $category ) {
+					if ( isset( $by_id[ (int) $category['id'] ] ) ) {
+						$list[] = $by_id[ (int) $category['id'] ];
+						unset( $by_id[ (int) $category['id'] ] );
+					}
+				}
+				if ( array() !== $list ) {
+					$groups[] = array(
+						'world' => (string) $world['title'],
+						'terms' => $list,
+					);
+				}
+			}
+		}
+		if ( array() !== $by_id ) {
+			$groups[] = array(
+				'world' => __( 'Ohne Produktwelt', 'bid-sources' ),
+				'terms' => array_values( $by_id ),
+			);
+		}
+		return $groups;
+	}
+
+	/**
+	 * Auswahlliste der Kategorien.
+	 *
+	 * @param list<array{world: string, terms: list<WP_Term>}> $groups   Gruppen.
+	 * @param int                                              $selected Gewählt.
+	 * @param string                                           $name     Feldname.
+	 */
+	private static function select( array $groups, int $selected, string $name = 'bid_term' ): string {
+		$html = '<select name="' . esc_attr( $name ) . '"><option value="0">' . esc_html__( 'Kategorie wählen', 'bid-sources' ) . '</option>';
+		foreach ( $groups as $group ) {
+			$html .= '<optgroup label="' . esc_attr( $group['world'] ) . '">';
+			foreach ( $group['terms'] as $term ) {
+				$html .= '<option value="' . esc_attr( (string) $term->term_id ) . '"' . selected( $selected, $term->term_id, false ) . '>' . esc_html( $term->name ) . '</option>';
+			}
+			$html .= '</optgroup>';
+		}
+		return $html . '</select>';
+	}
+
+	/**
+	 * Formularanfang für admin-post.php.
+	 *
+	 * @param string $action Aktion.
+	 */
+	private static function form( string $action ): string {
+		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="bid-products__form">'
+			. '<input type="hidden" name="action" value="' . esc_attr( 'bid_products_' . $action ) . '" />'
+			. wp_nonce_field( 'bid_products_' . $action, '_wpnonce', true, false );
+	}
+
+	/**
+	 * Bild, Titel, Marke und ASIN eines Produkts (Admin, ohne Preis).
+	 *
+	 * @param array<string, mixed> $row Zeile.
+	 */
+	private static function product_cell( array $row ): string {
+		$image = Parser::https_url( $row['image_url'] ?? '' );
+		$url   = Parser::https_url( $row['detail_url'] ?? '' );
+		$html  = '<div class="bid-products__item">';
+		$html .= '' !== $image ? '<img src="' . esc_url( $image ) . '" alt="" width="72" height="72" loading="lazy" />' : '<span class="bid-products__noimg"></span>';
+		$html .= '<div><strong>' . esc_html( (string) ( $row['title'] ?? '' ) ) . '</strong><br />';
+		$html .= '<span class="description">' . esc_html( trim( (string) ( $row['brand'] ?? '' ) . ' · ' . (string) ( $row['asin'] ?? '' ), ' ·' ) ) . '</span>';
+		$html .= '' !== $url ? ' · <a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'bei Amazon ansehen', 'bid-sources' ) . '</a>' : '';
+		return $html . '</div></div>';
+	}
+
+	/**
+	 * Seite ausgeben.
+	 */
+	public static function render(): void {
+		if ( ! current_user_can( self::CAP ) ) {
+			return;
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
+		$term_id = self::term_from( wp_unslash( $_GET['term'] ?? 0 ) );
+		$groups  = self::grouped_terms();
+		$notice  = get_transient( self::user_key( 'notice' ) );
+		delete_transient( self::user_key( 'notice' ) );
+		$results = get_transient( self::user_key( 'results' ) );
+		$results = is_array( $results ) ? $results : array(
+			'keywords' => '',
+			'asins'    => array(),
+		);
+
+		echo '<div class="wrap bid-products"><h1>' . esc_html__( 'Produkte', 'bid-sources' ) . '</h1>';
+		self::styles();
+		if ( is_array( $notice ) ) {
+			printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', ! empty( $notice['ok'] ) ? 'success' : 'error', esc_html( (string) $notice['message'] ) );
+		}
+		self::render_status();
+
+		echo '<h2>' . esc_html__( '1. Produkt suchen', 'bid-sources' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Suche bei Amazon nach Begriffen, wie du sie auch bei Amazon eingeben würdest. Jede Suche kostet eine Anfrage aus dem Tageskontingent. Preise zeigen wir nie.', 'bid-sources' ) . '</p>';
+		echo self::form( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		echo '<input type="hidden" name="bid_term" value="' . esc_attr( (string) $term_id ) . '" />';
+		echo '<input type="search" name="bid_keywords" class="regular-text" value="' . esc_attr( (string) $results['keywords'] ) . '" placeholder="' . esc_attr__( 'z. B. Merinosocken Damen', 'bid-sources' ) . '" /> ';
+		submit_button( __( 'Bei Amazon suchen', 'bid-sources' ), 'primary', 'submit', false );
+		echo '</form>';
+		self::render_results( Shelf::asin_list( $results['asins'] ?? array() ), $groups, $term_id );
+
+		echo '<h2 id="regale">' . esc_html__( '2. Regale je Kategorie', 'bid-sources' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Jede Kategorie kann ein Regal „Passende Produkte“ haben. Es erscheint auf der Kategorieseite und unter jedem Beitrag der Kategorie. Feste Produkte stehen vorn, danach die Treffer der automatischen Suche, die täglich neu läuft.', 'bid-sources' ) . '</p>';
+		if ( $term_id > 0 ) {
+			self::render_shelf( $term_id );
+		}
+		self::render_overview( $groups, $term_id );
+		echo '</div>';
+	}
+
+	/**
+	 * Hinweise zu Zugang und Freigabe.
+	 */
+	private static function render_status(): void {
+		$missing = Credentials::missing();
+		if ( array() !== $missing ) {
+			echo '<div class="notice notice-warning inline"><p>';
+			/* translators: %s: Namen der fehlenden Konstanten. */
+			echo esc_html( sprintf( __( 'Amazon-Zugang fehlt noch: %s. Die Werte gehören in die wp-config.php, nie ins Admin oder ins Repository.', 'bid-sources' ), implode( ', ', $missing ) ) );
+			echo '</p></div>';
+		}
+		$enabled = false;
+		if ( function_exists( 'bid_affiliate_partners' ) ) {
+			foreach ( bid_affiliate_partners() as $partner ) {
+				$enabled = $enabled || ( 'amazon' === ( $partner['network'] ?? '' ) && ! empty( $partner['enabled'] ) );
+			}
+		}
+		if ( ! $enabled ) {
+			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Amazon ist unter „Partner“ noch ausgeschaltet. Regale und Produktboxen erscheinen auf der Website erst, wenn Amazon dort eingeschaltet und in der Produktwelt freigegeben ist.', 'bid-sources' ) . '</p></div>';
+		}
+	}
+
+	/**
+	 * Suchtreffer.
+	 *
+	 * @param list<string>                                     $asins   ASINs.
+	 * @param list<array{world: string, terms: list<WP_Term>}> $groups  Kategorien.
+	 * @param int                                              $term_id Vorauswahl.
+	 */
+	private static function render_results( array $asins, array $groups, int $term_id ): void {
+		$rows = array();
+		foreach ( $asins as $asin ) {
+			$row = Store::get( $asin );
+			if ( null !== $row ) {
+				$rows[] = $row;
+			}
+		}
+		if ( array() === $rows ) {
+			return;
+		}
+		echo '<table class="widefat striped bid-products__table"><thead><tr><th>' . esc_html__( 'Produkt', 'bid-sources' ) . '</th><th>' . esc_html__( 'In einen Beitrag', 'bid-sources' ) . '</th><th>' . esc_html__( 'Ins Regal', 'bid-sources' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$asin = (string) $row['asin'];
+			$code = '[bid_amazon asin="' . $asin . '"]';
+			echo '<tr><td>' . self::product_cell( $row ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in product_cell() escaped.
+			echo '<td><input type="text" readonly class="bid-products__code" value="' . esc_attr( $code ) . '" onclick="this.select()" />';
+			echo '<button type="button" class="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent=\'' . esc_js( __( 'Kopiert', 'bid-sources' ) ) . '\'">' . esc_html__( 'Kopieren', 'bid-sources' ) . '</button>';
+			echo '<p class="description">' . esc_html__( 'Im Beitrag einen Block „Shortcode“ einfügen und den Text hineinkopieren.', 'bid-sources' ) . '</p></td>';
+			echo '<td>' . self::form( 'pin' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+			echo '<input type="hidden" name="bid_asin" value="' . esc_attr( $asin ) . '" />';
+			echo self::select( $groups, $term_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in select() escaped.
+			echo ' <button type="submit" class="button">' . esc_html__( 'Ins Regal', 'bid-sources' ) . '</button></form></td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Ein Regal bearbeiten.
+	 *
+	 * @param int $term_id Kategorie.
+	 */
+	private static function render_shelf( int $term_id ): void {
+		$term = get_term( $term_id, Shelf::TAXONOMY );
+		if ( ! $term instanceof WP_Term ) {
+			return;
+		}
+		$pinned = Shelf::get_list( $term_id, Shelf::META_PINNED );
+		$filled = (string) get_term_meta( $term_id, Shelf::META_FILLED, true );
+		echo '<div class="bid-products__shelf"><h3>';
+		/* translators: %s: Name der Kategorie. */
+		echo esc_html( sprintf( __( 'Regal „%s“', 'bid-sources' ), $term->name ) );
+		echo '</h3>';
+		echo self::form( 'keywords' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		echo '<input type="hidden" name="bid_term" value="' . esc_attr( (string) $term_id ) . '" />';
+		echo '<label for="bid-shelf-keywords"><strong>' . esc_html__( 'Suchbegriffe für die automatische Suche', 'bid-sources' ) . '</strong></label><br />';
+		echo '<input type="text" id="bid-shelf-keywords" name="bid_keywords" class="regular-text" value="' . esc_attr( Shelf::keywords( $term_id ) ) . '" placeholder="' . esc_attr__( 'z. B. Merinosocken', 'bid-sources' ) . '" /> ';
+		submit_button( __( 'Speichern und jetzt suchen', 'bid-sources' ), 'secondary', 'submit', false );
+		echo '<p class="description">' . esc_html__( 'Leer lassen schaltet die automatische Suche aus.', 'bid-sources' );
+		if ( '' !== $filled ) {
+			/* translators: %s: Datum und Uhrzeit. */
+			echo ' ' . esc_html( sprintf( __( 'Zuletzt gesucht: %s.', 'bid-sources' ), wp_date( 'd.m.Y H:i', (int) strtotime( $filled ) ) ) );
+		}
+		echo '</p></form>';
+
+		$asins = Shelf::asins( $term_id );
+		if ( array() === $asins ) {
+			echo '<p>' . esc_html__( 'Das Regal ist noch leer. Suchbegriffe eintragen oder oben ein Produkt suchen und „Ins Regal“ wählen.', 'bid-sources' ) . '</p></div>';
+			return;
+		}
+		echo '<table class="widefat striped bid-products__table"><tbody>';
+		foreach ( $asins as $index => $asin ) {
+			$row = Store::get( $asin );
+			echo '<tr><td>';
+			if ( null === $row ) {
+				echo esc_html( $asin ) . ' <span class="description">' . esc_html__( '(Daten werden bei der nächsten Aktualisierung geladen)', 'bid-sources' ) . '</span>';
+			} else {
+				echo self::product_cell( $row ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in product_cell() escaped.
+			}
+			echo '</td><td>' . esc_html( in_array( $asin, $pinned, true ) ? __( 'fest', 'bid-sources' ) : __( 'automatisch', 'bid-sources' ) );
+			echo $index >= Shelf::MAX_SHOWN ? '<br /><span class="description">' . esc_html__( 'Reserve, wird gerade nicht gezeigt', 'bid-sources' ) . '</span>' : '';
+			echo '</td><td>' . self::form( 'remove' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+			echo '<input type="hidden" name="bid_term" value="' . esc_attr( (string) $term_id ) . '" /><input type="hidden" name="bid_asin" value="' . esc_attr( $asin ) . '" />';
+			echo '<button type="submit" class="button-link button-link-delete">' . esc_html__( 'Entfernen', 'bid-sources' ) . '</button></form></td></tr>';
+		}
+		echo '</tbody></table></div>';
+	}
+
+	/**
+	 * Übersicht aller Regale.
+	 *
+	 * @param list<array{world: string, terms: list<WP_Term>}> $groups  Kategorien.
+	 * @param int                                              $current Gewählte Kategorie.
+	 */
+	private static function render_overview( array $groups, int $current ): void {
+		echo '<table class="widefat striped bid-products__overview"><thead><tr><th>' . esc_html__( 'Kategorie', 'bid-sources' ) . '</th><th>' . esc_html__( 'Suchbegriffe', 'bid-sources' ) . '</th><th>' . esc_html__( 'Produkte', 'bid-sources' ) . '</th><th></th></tr></thead><tbody>';
+		foreach ( $groups as $group ) {
+			echo '<tr class="bid-products__world"><th colspan="4">' . esc_html( $group['world'] ) . '</th></tr>';
+			foreach ( $group['terms'] as $term ) {
+				$count    = count( Shelf::asins( $term->term_id, Shelf::MAX_SHOWN ) );
+				$keywords = Shelf::keywords( $term->term_id );
+				echo '<tr' . ( $current === $term->term_id ? ' class="bid-products__current"' : '' ) . '><td>' . esc_html( $term->name ) . '</td>';
+				echo '<td>' . ( '' !== $keywords ? esc_html( $keywords ) : '<span class="description">' . esc_html__( 'keine', 'bid-sources' ) . '</span>' ) . '</td>';
+				echo '<td>' . esc_html( (string) $count ) . '</td>';
+				echo '<td><a href="' . esc_url( self::url( array( 'term' => $term->term_id ) ) . '#regale' ) . '">' . esc_html__( 'Regal bearbeiten', 'bid-sources' ) . '</a></td></tr>';
+			}
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Kleine Gestaltung für die Seite.
+	 */
+	private static function styles(): void {
+		echo '<style>.bid-products__form{margin:8px 0 16px}.bid-products__item{display:flex;gap:12px;align-items:flex-start}.bid-products__item img,.bid-products__noimg{width:72px;height:72px;object-fit:contain;background:#fff;border:1px solid #dcdcde;border-radius:6px;flex:none}.bid-products__code{width:100%;max-width:260px;font-family:monospace}.bid-products__shelf{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:4px 16px 16px;margin:12px 0 20px}.bid-products__world th{background:#f6f7f7;font-weight:600}.bid-products__current td{background:#fff8d6}.bid-products__table td{vertical-align:top}</style>';
+	}
+}

@@ -15,3 +15,16 @@ if ( ! function_exists( 'bid_sources_loaded' ) ) {
 		return true;
 	}
 }
+
+if ( ! function_exists( 'bid_sources_amazon_shelf' ) ) {
+	/**
+	 * Regal „Passende Produkte“ (nur Amazon, ohne Preis). Leer, wenn Amazon nicht freigegeben ist oder keine gültigen Daten da sind.
+	 *
+	 * @param int $term_id Kategorie (0 = Kategorie des Inhalts).
+	 * @param int $post_id Inhalt (0 auf Kategorieseiten).
+	 * @return string HTML, bereits escaped.
+	 */
+	function bid_sources_amazon_shelf( int $term_id = 0, int $post_id = 0 ): string {
+		return \BrauchIchDoch\Sources\Amazon\Shelf::render( $term_id, $post_id );
+	}
+}
