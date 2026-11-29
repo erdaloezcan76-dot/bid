@@ -85,9 +85,9 @@ final class Box {
 	/**
 	 * HTML der Box.
 	 *
-	 * @param array<string, mixed>                                                               $row     Gültige Zeile.
-	 * @param array{slug: string, name: string, network: string, enabled: bool, show_prices: bool} $partner Partner.
-	 * @param bool                                                                               $images  Bild per Link zeigen.
+	 * @param array<string, mixed> $row     Gültige Zeile.
+	 * @param array<string, mixed> $partner Partner (slug, name, network, show_prices).
+	 * @param bool                 $images  Bild per Link zeigen.
 	 */
 	public static function html( array $row, array $partner, bool $images = false ): string {
 		$url = (string) ( $row['tracking_url'] ?? '' );
@@ -96,8 +96,10 @@ final class Box {
 		}
 		$title = (string) ( $row['title'] ?? '' );
 		$image = $images && Source::is_https( (string) ( $row['image_url'] ?? '' ) ) ? (string) $row['image_url'] : '';
-		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="%s"', esc_url( $url ), esc_attr( $partner['slug'] ) );
-		$price = $partner['show_prices'] && 'amazon' !== $partner['network']
+		$slug  = (string) ( $partner['slug'] ?? '' );
+		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="%s"', esc_url( $url ), esc_attr( $slug ) );
+		$feed  = in_array( (string) ( $partner['network'] ?? '' ), Source::NETWORKS_WITH_FEED, true );
+		$price = $feed && ! empty( $partner['show_prices'] )
 			? self::price_text( isset( $row['price_cents'] ) ? (int) $row['price_cents'] : null, (string) ( $row['currency'] ?? 'EUR' ) )
 			: '';
 
@@ -114,7 +116,7 @@ final class Box {
 			$html .= '<p class="bid-partner-box__note">' . esc_html( self::price_note( (string) ( $row['imported_at'] ?? '' ) ) ) . '</p>';
 		}
 		/* translators: %s: Name des Partners. */
-		$html .= '<a class="bid-partner-box__button"' . $link . '>' . esc_html( sprintf( __( 'Bei %s ansehen*', 'bid-sources' ), $partner['name'] ) ) . '</a>';
+		$html .= '<a class="bid-partner-box__button"' . $link . '>' . esc_html( sprintf( __( 'Bei %s ansehen*', 'bid-sources' ), (string) ( $partner['name'] ?? $slug ) ) ) . '</a>';
 		$html .= '</div>';
 		return $html;
 	}

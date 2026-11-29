@@ -52,7 +52,7 @@ final class Store {
 		$expires = gmdate( 'Y-m-d H:i:s', $expires );
 		foreach ( $articles as $article ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Massendaten in eigener Tabelle.
-			$done = $wpdb->query(
+			$done   = $wpdb->query(
 				$wpdb->prepare(
 					'INSERT INTO %i (partner, product_id, ean, title, brand, category, image_url, tracking_url, price_cents, shipping_cents, currency, in_stock, run_id, imported_at, expires_at)
 					VALUES (%s, %s, NULLIF(%s, \'\'), %s, NULLIF(%s, \'\'), NULLIF(%s, \'\'), NULLIF(%s, \'\'), %s, NULLIF(%s, \'\'), NULLIF(%s, \'\'), %s, %d, %s, %s, %s)
