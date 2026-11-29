@@ -7,7 +7,7 @@ Stand: 29.11.2026. Grundlage ist das freigegebene Gesamtkonzept.
 2. ✓ bid-core: Admin-Zentrale, Rechte, Indexierungsschutz, Systemstatus
 3. ✓ bid-sources: Amazon-Anbindung (ohne Preise) aus Tierstartklar übernehmen, getrennte Tabellen, Regeltests, Awin-Feed-Import
 4. ◐ bid-catalog: Produktwelten, Formate, Startbedingungen, Kategorien, Zuordnungsregeln ✓ · Inhaltstypen, Veröffentlichungsprüfung, Sitemaps ○
-5. ◐ Theme Richtung A: Grundgerüst ✓ · alle Vorlagen ○
+5. ◐ Theme Richtung A: Grundgerüst, Logo, Beitrags-, Archiv-, Welt-, Such- und 404-Vorlagen ✓ · Kaufberatungs- und Kollektionsvorlagen ○
 6. ✓ Geschützte Testumgebung auf Hostinger (Wartungsmodus, Anmeldung plus noindex)
 
 **Freigabe 2:** Testumgebung läuft, Amazon- und Awin-Boxen mit echten Daten, Regeltests grün.
