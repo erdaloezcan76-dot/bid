@@ -94,7 +94,6 @@ final class FeedsTest extends TestCase {
 		$sql = Schema::create_statements( 'wp_', '' )[ Schema::FEED ];
 		$this->assertStringContainsString( 'run_id varchar(32)', $sql );
 		$this->assertStringContainsString( 'shipping_cents', $sql );
-		$this->assertSame( '2', Schema::VERSION );
 	}
 
 	/**
@@ -168,6 +167,18 @@ final class FeedsTest extends TestCase {
 		$this->assertNull( Mapping::article( array( 'link' => 'https://awin1.com.boese.example/x' ) + $base, $hosts ) );
 		$this->assertNull( Mapping::article( array( 'title' => ' ' ) + $base, $hosts ) );
 		$this->assertNotNull( Mapping::article( array( 'link' => 'https://awin1.com/cread.php?x=1' ) + $base, $hosts ) );
+	}
+
+	/**
+	 * Welt über die Zuordnung aus bid-catalog, ohne bid-catalog leer.
+	 */
+	public function test_world_assignment(): void {
+		$assign = static fn( string $category, string $title ): ?string => str_contains( $category, 'Jacken' ) ? 'Mode' : null;
+		$this->assertSame( 'mode', Mapping::world( 'Damen > Jacken', 'Regenjacke', $assign ) );
+		$this->assertSame( '', Mapping::world( 'Küche', 'Pfanne', $assign ) );
+		$this->assertSame( '', Mapping::world( 'Damen > Jacken', 'Regenjacke', null ) );
+		$this->assertSame( '3', Schema::VERSION );
+		$this->assertStringContainsString( 'world varchar(64)', Schema::create_statements( 'wp_', '' )[ Schema::FEED ] );
 	}
 
 	/**

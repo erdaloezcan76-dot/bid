@@ -131,6 +131,21 @@ final class Mapping {
 	}
 
 	/**
+	 * Produktwelt eines Artikels nach den Regeln aus bid-catalog, leer ohne Treffer oder ohne bid-catalog.
+	 *
+	 * @param string        $category Kategorie aus dem Feed.
+	 * @param string        $title    Produkttitel.
+	 * @param callable|null $assign   Zuordnung (Kategorie, Titel) => Welt-Schlüssel oder null.
+	 */
+	public static function world( string $category, string $title, ?callable $assign ): string {
+		if ( null === $assign ) {
+			return '';
+		}
+		$world = $assign( $category, $title );
+		return is_string( $world ) ? (string) preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $world ) ) : '';
+	}
+
+	/**
 	 * Baut einen geprüften Artikel aus Werten je Feld, sonst null.
 	 *
 	 * Der Link muss HTTPS sein und zu einer erlaubten Domain gehören. Er wird nicht verändert.

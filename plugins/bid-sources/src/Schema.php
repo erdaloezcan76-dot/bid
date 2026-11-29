@@ -14,7 +14,7 @@ namespace BrauchIchDoch\Sources;
  */
 final class Schema {
 
-	public const VERSION = '2';
+	public const VERSION = '3';
 
 	public const AMAZON = 'bid_amazon_items';
 	public const FEED   = 'bid_feed_items';
@@ -56,6 +56,7 @@ final class Schema {
   title text NULL,
   brand varchar(191) NULL,
   category varchar(191) NULL,
+  world varchar(64) NULL,
   image_url varchar(500) NULL,
   tracking_url text NULL,
   price_cents int unsigned NULL,
@@ -68,6 +69,7 @@ final class Schema {
   PRIMARY KEY  (id),
   UNIQUE KEY partner_product (partner, product_id),
   KEY partner_run (partner, run_id),
+  KEY world (world),
   KEY ean (ean),
   KEY expires_at (expires_at)
 ) {$collate};",
