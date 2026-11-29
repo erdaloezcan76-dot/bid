@@ -5,6 +5,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Geändert
+- bid-core: KI-Bilder auch für Kategorien. Jede Kategorie bekommt ein Stimmungsbild (Motivvorschläge für alle 36 Kategorien). Beiträge ohne eigenes Bild zeigen auf der Website automatisch das Bild ihrer Kategorie, notfalls das der Elternkategorie. Im Admin bleibt sichtbar, ob ein eigenes Bild gesetzt ist. Template-Tag `bid_core_term_image()`.
 - Theme 0.2.0: neue Gestaltung nach freigegebenem Entwurf. Warmer heller Grund, Gelb als Akzent, Schriften Archivo und Inter lokal eingebunden (OFL, keine externen Server). Neuer Kopf mit Suche, Startseite mit Aufmacher, Formaten, Bildkarten und Produktwelt-Kacheln, Welt-Seite mit Bild und Aufmacher, Beiträge mit Brotkrumen, Lesezeit, großem Bild und „Passt auch dazu“. Rohe Schlagwörter werden nicht mehr angezeigt. „Was interessiert dich?“ erscheint erst ab zwei Welten.
 - bid-advisor: Entdecken-Karten zeigen das Beitragsbild.
 - bid-catalog: Template-Tag `bid_catalog_world_of_post()`.

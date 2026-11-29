@@ -1,6 +1,6 @@
 <?php
 /**
- * KI-Bilder: Ziele, Motive, Entwürfe und Freigabe als Beitragsbild.
+ * KI-Bilder: Ziele, Motive, Entwürfe und Freigabe.
  *
  * @package BrauchIchDoch\Core
  */
@@ -10,12 +10,14 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core\AiImages;
 
 use WP_Post;
+use WP_Term;
 
 /**
- * Verwaltet KI-Bilder für Beiträge, Kaufberatungen, Kollektionen und Produktwelten.
+ * Verwaltet KI-Bilder für Produktwelten, Kategorien und einzelne Inhalte.
  *
- * Ein freigegebenes Bild wird zum Beitragsbild. KI-Bilder sind nur Stimmungsbilder,
- * nie Produktfotos (Entscheidung E vom 29.11.2026).
+ * Ein freigegebenes Bild wird Beitragsbild (Inhalte) oder Kategoriebild (Kategorien).
+ * Inhalte ohne eigenes Bild zeigen das Bild ihrer Kategorie (Entscheidung E vom 29.11.2026).
+ * KI-Bilder sind nur Stimmungsbilder, nie Produktfotos.
  */
 final class Images {
 
@@ -23,6 +25,8 @@ final class Images {
 	public const META_PROMPT    = 'bid_ai_prompt';
 	public const META_DRAFT_FOR = 'bid_ai_draft_for';
 	public const META_MOTIF     = 'bid_ai_motif';
+	public const TERM_IMAGE     = 'bid_category_image';
+	public const TAXONOMY       = 'bid_category';
 
 	/**
 	 * Inhaltstypen, die ein KI-Bild bekommen können.
@@ -83,31 +87,31 @@ final class Images {
 	}
 
 	/**
-	 * Motiv eines Inhalts: gespeichert oder Vorschlag aus den Startinhalten.
+	 * Motiv eines Ziels: gespeichert oder Vorschlag aus den Startinhalten.
 	 *
-	 * @param WP_Post $post Inhalt.
+	 * @param Target $target Ziel.
 	 */
-	public static function motif( WP_Post $post ): string {
-		$motif = self::clean_motif( get_post_meta( $post->ID, self::META_MOTIF, true ) );
+	public static function motif( Target $target ): string {
+		$motif = self::clean_motif( $target->get_meta( self::META_MOTIF ) );
 		if ( '' !== $motif ) {
 			return $motif;
 		}
 		/**
 		 * Vorschlag für ein Motiv, wenn keins gespeichert ist.
 		 *
-		 * @param string  $motif Vorschlag.
-		 * @param WP_Post $post  Inhalt.
+		 * @param string $motif  Vorschlag.
+		 * @param Target $target Ziel.
 		 */
-		return self::clean_motif( apply_filters( 'bid_ai_default_motif', '', $post ) );
+		return self::clean_motif( apply_filters( 'bid_ai_default_motif', '', $target ) );
 	}
 
 	/**
-	 * Inhalte, die ein KI-Bild bekommen können, Produktwelten zuerst.
+	 * Alle Ziele: Produktwelten, dann Kategorien, dann Inhalte.
 	 *
-	 * @return list<WP_Post>
+	 * @return list<Target>
 	 */
 	public static function targets(): array {
-		$posts = get_posts(
+		$posts   = get_posts(
 			array(
 				'post_type'   => self::TYPES,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
@@ -116,18 +120,40 @@ final class Images {
 				'order'       => 'ASC',
 			)
 		);
-		$posts = array_values( array_filter( $posts, static fn( mixed $post ): bool => $post instanceof WP_Post ) );
-		usort( $posts, static fn( WP_Post $a, WP_Post $b ): int => (int) ( 'bid_world' !== $a->post_type ) <=> (int) ( 'bid_world' !== $b->post_type ) );
-		return $posts;
+		$worlds  = array();
+		$content = array();
+		foreach ( $posts as $post ) {
+			if ( ! $post instanceof WP_Post ) {
+				continue;
+			}
+			if ( 'bid_world' === $post->post_type ) {
+				$worlds[] = Target::from_post( $post );
+			} else {
+				$content[] = Target::from_post( $post );
+			}
+		}
+		$terms = taxonomy_exists( self::TAXONOMY ) ? get_terms(
+			array(
+				'taxonomy'   => self::TAXONOMY,
+				'hide_empty' => false,
+			)
+		) : array();
+		$cats  = array();
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			if ( $term instanceof WP_Term ) {
+				$cats[] = Target::from_term( $term );
+			}
+		}
+		return array_merge( $worlds, $cats, $content );
 	}
 
 	/**
-	 * Wartende Entwürfe eines Inhalts.
+	 * Wartende Entwürfe eines Ziels.
 	 *
-	 * @param int $post_id Inhalt.
+	 * @param Target $target Ziel.
 	 * @return list<int>
 	 */
-	public static function drafts( int $post_id ): array {
+	public static function drafts( Target $target ): array {
 		return array_values(
 			array_map(
 				'intval',
@@ -138,7 +164,7 @@ final class Images {
 						'numberposts' => 20,
 						'fields'      => 'ids',
 						'meta_key'    => self::META_DRAFT_FOR, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin.
-						'meta_value'  => (string) $post_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- selten, nur im Admin.
+						'meta_value'  => $target->key(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- selten, nur im Admin.
 					)
 				)
 			)
@@ -146,28 +172,61 @@ final class Images {
 	}
 
 	/**
-	 * Gibt einen Entwurf frei: wird Beitragsbild, die anderen Entwürfe werden gelöscht.
+	 * Gibt einen Entwurf frei: wird Bild des Ziels, die anderen Entwürfe werden gelöscht.
 	 *
-	 * @param int    $post_id       Inhalt.
+	 * @param Target $target        Ziel.
 	 * @param int    $attachment_id Entwurf.
 	 * @param string $alt           Alt-Text.
 	 */
-	public static function approve( int $post_id, int $attachment_id, string $alt ): bool {
-		if ( (string) get_post_meta( $attachment_id, self::META_DRAFT_FOR, true ) !== (string) $post_id ) {
+	public static function approve( Target $target, int $attachment_id, string $alt ): bool {
+		if ( (string) get_post_meta( $attachment_id, self::META_DRAFT_FOR, true ) !== $target->key() ) {
 			return false;
 		}
 		delete_post_meta( $attachment_id, self::META_DRAFT_FOR );
 		update_post_meta( $attachment_id, '_wp_attachment_image_alt', sanitize_text_field( $alt ) );
-		wp_update_post(
-			array(
-				'ID'          => $attachment_id,
-				'post_parent' => $post_id,
-			)
-		);
-		set_post_thumbnail( $post_id, $attachment_id );
-		foreach ( self::drafts( $post_id ) as $other ) {
+		if ( 'post' === $target->type ) {
+			wp_update_post(
+				array(
+					'ID'          => $attachment_id,
+					'post_parent' => $target->id,
+				)
+			);
+		}
+		$target->set_image( $attachment_id );
+		foreach ( self::drafts( $target ) as $other ) {
 			wp_delete_attachment( $other, true );
 		}
 		return true;
+	}
+
+	/**
+	 * Bild eines Inhalts: eigenes Beitragsbild, sonst das Bild seiner Kategorie oder deren Elternkategorie.
+	 *
+	 * @param int $post_id Inhalt.
+	 */
+	public static function image_for_post( int $post_id ): int {
+		$own = (int) get_post_meta( $post_id, '_thumbnail_id', true );
+		if ( $own > 0 ) {
+			return $own;
+		}
+		return self::image_for_terms( taxonomy_exists( self::TAXONOMY ) ? get_the_terms( $post_id, self::TAXONOMY ) : false );
+	}
+
+	/**
+	 * Erstes vorhandenes Kategoriebild aus einer Liste von Kategorien (mit Elternkategorien).
+	 *
+	 * @param mixed $terms Kategorien.
+	 */
+	public static function image_for_terms( mixed $terms ): int {
+		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+			while ( $term instanceof WP_Term ) {
+				$image = (int) get_term_meta( $term->term_id, self::TERM_IMAGE, true );
+				if ( $image > 0 && wp_attachment_is_image( $image ) ) {
+					return $image;
+				}
+				$term = $term->parent > 0 ? get_term( $term->parent, self::TAXONOMY ) : null;
+			}
+		}
+		return 0;
 	}
 }

@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core\AiImages;
 
 use WP_Error;
-use WP_Post;
 
 /**
  * Erzeugt Entwürfe über die OpenAI-API und speichert sie als WebP in der Mediathek.
@@ -173,13 +172,13 @@ final class Generator {
 	}
 
 	/**
-	 * Erzeugt Entwürfe für einen Inhalt und legt sie in der Mediathek ab.
+	 * Erzeugt Entwürfe für ein Ziel und legt sie in der Mediathek ab.
 	 *
-	 * @param WP_Post $post    Inhalt.
-	 * @param string  $quality Qualität `medium` oder `high`.
+	 * @param Target $target  Ziel.
+	 * @param string $quality Qualität `medium` oder `high`.
 	 * @return list<int>|WP_Error IDs der neuen Anhänge.
 	 */
-	public static function generate( WP_Post $post, string $quality ): array|WP_Error {
+	public static function generate( Target $target, string $quality ): array|WP_Error {
 		$key = self::key();
 		if ( null === $key ) {
 			return new WP_Error( 'bid_ki_key', __( 'Der OpenAI-Schlüssel fehlt in wp-config.php (BID_OPENAI_KEY).', 'bid-core' ) );
@@ -189,15 +188,15 @@ final class Generator {
 		if ( ! self::within_budget( $count, $quality ) ) {
 			return new WP_Error( 'bid_ki_budget', __( 'Das Monatsbudget für KI-Bilder ist erreicht. Neue Bilder sind ab dem nächsten Monat oder nach Anheben des Budgets möglich.', 'bid-core' ) );
 		}
-		if ( count( Images::drafts( $post->ID ) ) >= self::MAX_PENDING ) {
+		if ( count( Images::drafts( $target ) ) >= self::MAX_PENDING ) {
 			return new WP_Error( 'bid_ki_pending', __( 'Es warten schon fünf Entwürfe. Bitte erst einen freigeben oder verwerfen.', 'bid-core' ) );
 		}
-		$motif = Images::motif( $post );
+		$motif = Images::motif( $target );
 		if ( '' === $motif ) {
-			return new WP_Error( 'bid_ki_motiv', __( 'Für diesen Inhalt ist noch kein Motiv hinterlegt.', 'bid-core' ) );
+			return new WP_Error( 'bid_ki_motiv', __( 'Für dieses Ziel ist noch kein Motiv hinterlegt.', 'bid-core' ) );
 		}
 		$prompt = self::prompt( $motif );
-		$alt    = get_the_title( $post );
+		$alt    = $target->title;
 
 		$response = wp_remote_post(
 			self::ENDPOINT,
@@ -236,7 +235,7 @@ final class Generator {
 			if ( false === $raw || '' === $raw ) {
 				continue;
 			}
-			$saved = self::save( Optimizer::shrink_bytes( self::to_webp( $raw ) ), $post, $prompt, $alt, (int) $index + 1 );
+			$saved = self::save( Optimizer::shrink_bytes( self::to_webp( $raw ) ), $target, $prompt, $alt, (int) $index + 1 );
 			if ( $saved > 0 ) {
 				$ids[] = $saved;
 			}
@@ -275,16 +274,16 @@ final class Generator {
 	/**
 	 * Speichert ein Bild als Entwurf in der Mediathek.
 	 *
-	 * @param string  $data   WebP-Daten.
-	 * @param WP_Post $post   Inhalt.
-	 * @param string  $prompt Prompt.
-	 * @param string  $alt    Alt-Text-Vorschlag.
-	 * @param int     $number Nummer des Entwurfs.
+	 * @param string $data   WebP-Daten.
+	 * @param Target $target Ziel.
+	 * @param string $prompt Prompt.
+	 * @param string $alt    Alt-Text-Vorschlag.
+	 * @param int    $number Nummer des Entwurfs.
 	 * @return int Anhang-ID oder 0.
 	 */
-	private static function save( string $data, WP_Post $post, string $prompt, string $alt, int $number ): int {
+	private static function save( string $data, Target $target, string $prompt, string $alt, int $number ): int {
 		$is_webp = 'RIFF' === substr( $data, 0, 4 );
-		$name    = sanitize_file_name( 'ki-' . ( '' !== $post->post_name ? $post->post_name : (string) $post->ID ) . '-' . gmdate( 'Ymd-His' ) . '-' . $number ) . ( $is_webp ? '.webp' : '.png' );
+		$name    = sanitize_file_name( 'ki-' . ( '' !== $target->slug ? $target->slug : $target->type . '-' . $target->id ) . '-' . gmdate( 'Ymd-His' ) . '-' . $number ) . ( $is_webp ? '.webp' : '.png' );
 		if ( $is_webp ) {
 			$data = Xmp::add( $data );
 		}
@@ -306,7 +305,7 @@ final class Generator {
 		}
 		update_post_meta( $attachment_id, Images::META_AI, '1' );
 		update_post_meta( $attachment_id, Images::META_PROMPT, $prompt );
-		update_post_meta( $attachment_id, Images::META_DRAFT_FOR, (string) $post->ID );
+		update_post_meta( $attachment_id, Images::META_DRAFT_FOR, $target->key() );
 		update_post_meta( $attachment_id, '_wp_attachment_image_alt', sanitize_text_field( $alt ) );
 
 		require_once ABSPATH . 'wp-admin/includes/image.php';
