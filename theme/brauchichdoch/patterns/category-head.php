@@ -15,7 +15,7 @@ if ( ! $bid_term instanceof WP_Term ) {
 	return;
 }
 $bid_image       = function_exists( 'bid_core_term_image' ) ? bid_core_term_image( $bid_term->term_id, 'large' ) : '';
-$bid_description = trim( wp_strip_all_tags( term_description( $bid_term ) ) );
+$bid_description = trim( wp_strip_all_tags( term_description( $bid_term->term_id ) ) );
 $bid_children    = get_terms(
 	array(
 		'taxonomy'   => $bid_term->taxonomy,
