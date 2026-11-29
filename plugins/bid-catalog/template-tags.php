@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use BrauchIchDoch\Catalog\Domain\WorldRepository;
 use BrauchIchDoch\Catalog\Domain\WorldRules;
+use BrauchIchDoch\Catalog\Registry;
 
 if ( ! function_exists( 'bid_catalog_worlds' ) ) {
 	/**
