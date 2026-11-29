@@ -60,7 +60,7 @@
 
 ### Indexierung (ADR-0004)
 - robots.txt (Crawl-Sperre) und noindex werden getrennt behandelt. Was noindex tragen soll, darf nicht per robots.txt gesperrt sein.
-- Testumgebung: Passwortschutz auf Serverebene plus noindex.
+- Testumgebung: Zugang nur nach Anmeldung (Hostinger-Wartungsmodus plus `bid-staging-gate`) plus noindex (ADR-0004, Nachtrag 29.11.2026).
 
 ## 5. Git-Arbeitsablauf
 - `main` ist immer releasefähig. Arbeit in Branches `feature/…`, `fix/…`, `docs/…`, `chore/…`, jede Änderung per PR mit grüner CI.

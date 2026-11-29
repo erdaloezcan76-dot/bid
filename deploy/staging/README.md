@@ -6,7 +6,7 @@ Stand 29.11.2026. Eingerichtet im vorhandenen Hostinger-Business-Paket des Inhab
 |---|---|
 | Adresse | brauchichdoch.de (eigene WordPress-Installation) |
 | Admin-Konto | `brauchichdoch-admin`; das Passwort setzt der Inhaber selbst, Anmeldung über hPanel |
-| Sichtbarkeit | nur für angemeldete Nutzer, `noindex, nofollow`, robots.txt `Disallow: /` |
+| Sichtbarkeit | Hostinger-Wartungsmodus an (seit 29.11.2026, Entscheidung von E statt Verzeichnis-Passwort), nur für angemeldete Nutzer, `noindex, nofollow`, robots.txt `Disallow: /` |
 | Kosten | keine zusätzlichen (Website im bestehenden Paket) |
 
 ## Schutz (ADR-0004)
@@ -16,7 +16,7 @@ Stand 29.11.2026. Eingerichtet im vorhandenen Hostinger-Business-Paket des Inhab
 - sendet `X-Robots-Tag: noindex, nofollow` und setzt `wp_robots` auf noindex,
 - robots.txt bleibt erreichbar und sperrt alles.
 
-Beim Start wird die Datei nur nach Freigabe des Inhabers entfernt.
+Zusätzlich ist der Hostinger-Wartungsmodus eingeschaltet (hPanel oder API `wordpress_maintenance_toggle`). Beim Start werden beide nur nach Freigabe des Inhabers entfernt.
 
 ## Einspielen
 
