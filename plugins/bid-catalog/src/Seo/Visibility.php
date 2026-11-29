@@ -159,7 +159,7 @@ final class Visibility {
 	 *
 	 * @param string $key   Meta-Schlüssel.
 	 * @param string $value Ausgeschlossener Wert.
-	 * @return array<string, mixed>
+	 * @return array<int|string, mixed>
 	 */
 	public static function not_set( string $key, string $value = '1' ): array {
 		return array(
@@ -218,7 +218,7 @@ final class Visibility {
 	}
 
 	/**
-	 * noindex im Kopf einzelner Inhalte.
+	 * Robots-Angabe: noindex für einzelne Inhalte.
 	 *
 	 * @param array<string, bool|string> $robots Direktiven.
 	 * @return array<string, bool|string>
