@@ -19,8 +19,21 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		add_filter( 'bid_status_items', array( self::class, 'status' ) );
+		add_action( 'admin_init', array( self::class, 'maybe_upgrade' ) );
 		Amazon\Refresher::register();
 		Amazon\Box::register();
+		Feeds\Importer::register();
+		Feeds\Box::register();
+		Feeds\AdminPage::register();
+	}
+
+	/**
+	 * Tabellen nachziehen, wenn sich das Schema geändert hat (z. B. nach einem Datei-Upload ohne Aktivierung).
+	 */
+	public static function maybe_upgrade(): void {
+		if ( Schema::VERSION !== get_option( 'bid_sources_schema' ) ) {
+			self::activate();
+		}
 	}
 
 	/**
@@ -28,6 +41,7 @@ final class Plugin {
 	 */
 	public static function deactivate(): void {
 		Amazon\Refresher::unschedule();
+		Feeds\Importer::unschedule();
 	}
 
 	/**
@@ -67,6 +81,20 @@ final class Plugin {
 			'state' => Amazon\Client::paused() ? 'warn' : 'ok',
 			'hint'  => __( 'Bei Drosselung pausiert die Anbindung fünf Minuten.', 'bid-sources' ),
 		);
+		foreach ( Feeds\Source::partners() as $partner ) {
+			$status  = Feeds\Importer::status( $partner['slug'] );
+			$state   = (string) ( $status['state'] ?? '' );
+			$items[] = array(
+				/* translators: %s: Name des Partners. */
+				'label' => sprintf( __( 'Feed %s', 'bid-sources' ), $partner['name'] ),
+				'value' => Feeds\AdminPage::state_label( $state ),
+				'state' => Feeds\Importer::FAILED === $state || '' === Feeds\Source::url( $partner['slug'] ) ? 'warn' : 'ok',
+				'hint'  => '' === Feeds\Source::url( $partner['slug'] )
+					/* translators: %s: Name der Konstante. */
+					? sprintf( __( 'Feed-Adresse fehlt: %s in wp-config.php.', 'bid-sources' ), Feeds\Source::constant_name( $partner['slug'] ) )
+					: (string) ( $status['message'] ?? '' ),
+			);
+		}
 		return $items;
 	}
 }

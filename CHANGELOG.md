@@ -12,6 +12,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-sources 0.1.0: getrennte Tabellen für Amazon und Feeds, Anfrage-Budget; Amazon-Anbindung (Creators API) ohne Preise, Zugangsdaten nur aus wp-config.php oder Umgebungsvariablen, Tageszähler mit Kontingent, Pause bei Drosselung.
 - bid-sources: stündliche Aktualisierung der Amazon-Daten (Texte 23 h, Verfügbarkeit 1 h, abgelaufene Inhalte werden geleert), Produktbox `[bid_amazon asin="…"]` ohne Preis; ohne gültige Daten oder bei abgeschaltetem Partner wird nichts gezeigt, Bilder erst nach Einwilligung.
 - bid-catalog: Kategorien der Welten (hierarchisch, je Kategorie eine Welt, Unterkategorien erben); je Welt pflegbar: Feed-Regeln für die automatische Zuordnung von Partnerartikeln, Ausschlussliste, Amazon-Suchbegriffe und Browse Nodes; Startkategorien und Regeln für die sechs Welten werden einmalig angelegt.
+- bid-sources: Partner-Feed-Import (zuerst Awin) für CSV und XML, auch gzip, in Hintergrund-Abschnitten; Feed-Adresse nur aus wp-config.php (`BID_FEED_URL_<PARTNER>`); nur Tracking-Links der Netzwerk-Domains, nie direkte Shop-Links; einstellbarer Importabstand, Zustand und „Jetzt importieren“ unter BrauchIchDoch → Feeds; alte Artikel werden erst nach einem vollständigen, brauchbaren Lauf entfernt.
+- bid-sources: Partner-Produktbox `[bid_partner partner="…" id="…"]` mit eigener Vorlage; Preis nur bei Freigabe des Partners, mit Datum und MwSt.-Hinweis; nicht lieferbare oder abgelaufene Artikel werden nicht gezeigt.
 - bid-advisor 0.1.0: Grundgerüst.
 - Theme brauchichdoch 0.1.0: Block-Theme Richtung A mit Startseite und lokaler Interessenauswahl.
 - Theme: Logo „Brauch ich ~~nicht~~ doch!“ als SVG im Seitenkopf, Favicon und App-Icons („d!“ auf Gelb).
