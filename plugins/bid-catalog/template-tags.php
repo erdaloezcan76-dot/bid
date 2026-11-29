@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use BrauchIchDoch\Catalog\Domain\WorldRepository;
+use BrauchIchDoch\Catalog\Domain\WorldRules;
 
 if ( ! function_exists( 'bid_catalog_worlds' ) ) {
 	/**
@@ -18,5 +19,40 @@ if ( ! function_exists( 'bid_catalog_worlds' ) ) {
 	 */
 	function bid_catalog_worlds( bool $public_only = true ): array {
 		return ( new WorldRepository() )->all( $public_only );
+	}
+}
+
+if ( ! function_exists( 'bid_catalog_categories' ) ) {
+	/**
+	 * Kategorien einer Produktwelt.
+	 *
+	 * @param int $world_id Welt.
+	 * @return list<array{id: int, slug: string, name: string, parent: int, url: string}>
+	 */
+	function bid_catalog_categories( int $world_id ): array {
+		return ( new WorldRepository() )->categories( $world_id );
+	}
+}
+
+if ( ! function_exists( 'bid_catalog_world_rules' ) ) {
+	/**
+	 * Zuordnungsregeln, Amazon-Suchbegriffe und Browse Nodes aller Welten (intern, auch Entwürfe).
+	 *
+	 * @return list<array{id: int, slug: string, status: string, feed_rules: list<string>, exclude: list<string>, amazon_keywords: list<string>, browse_nodes: list<string>}>
+	 */
+	function bid_catalog_world_rules(): array {
+		return ( new WorldRepository() )->rules();
+	}
+}
+
+if ( ! function_exists( 'bid_catalog_world_for_item' ) ) {
+	/**
+	 * Welt eines Partnerartikels nach den Feed-Regeln, sonst null.
+	 *
+	 * @param string $category Kategorie aus dem Feed.
+	 * @param string $title    Produkttitel.
+	 */
+	function bid_catalog_world_for_item( string $category, string $title ): ?string {
+		return WorldRules::assign( ( new WorldRepository() )->rules(), $category, $title );
 	}
 }

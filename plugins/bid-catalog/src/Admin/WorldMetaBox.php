@@ -10,11 +10,12 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Catalog\Admin;
 
 use BrauchIchDoch\Catalog\Domain\StartConditions;
+use BrauchIchDoch\Catalog\Domain\WorldRules;
 use BrauchIchDoch\Catalog\Registry;
 use BrauchIchDoch\Catalog\WorldFields;
 
 /**
- * Kurzbeschreibung, erlaubte Partner und Startbedingungen.
+ * Kurzbeschreibung, erlaubte Partner, Startbedingungen, Feed-Regeln, Ausschlüsse und Amazon-Suche.
  */
 final class WorldMetaBox {
 
@@ -90,6 +91,43 @@ final class WorldMetaBox {
 			);
 		}
 		echo '<p class="description">' . esc_html__( 'Unveröffentlichte Welten erscheinen nirgends öffentlich. Die Bedingungen sind ein Hinweis für die Redaktion.', 'bid-catalog' ) . '</p>';
+
+		foreach ( self::rule_fields() as $key => $field ) {
+			$value = WorldRules::lines( (array) get_post_meta( $post->ID, $key, true ) );
+			printf(
+				'<p style="margin-top:16px"><label for="%1$s"><strong>%2$s</strong></label><br><textarea class="widefat" rows="4" id="%1$s" name="%1$s">%3$s</textarea><span class="description">%4$s</span></p>',
+				esc_attr( $key ),
+				esc_html( $field['label'] ),
+				esc_textarea( implode( "\n", $value ) ),
+				esc_html( $field['hint'] )
+			);
+		}
+	}
+
+	/**
+	 * Listenfelder der Welt (eine Angabe je Zeile).
+	 *
+	 * @return array<string, array{label: string, hint: string}>
+	 */
+	public static function rule_fields(): array {
+		return array(
+			WorldFields::FEED_RULES      => array(
+				'label' => __( 'Feed-Regeln', 'bid-catalog' ),
+				'hint'  => __( 'Ein Begriff je Zeile. Passt er zur Kategorie eines Partnerartikels, gehört der Artikel in diese Welt. Mit „titel:“ davor wird der Produkttitel geprüft. Die erste passende Welt in der Menüreihenfolge gewinnt.', 'bid-catalog' ),
+			),
+			WorldFields::EXCLUDE         => array(
+				'label' => __( 'Ausschlussliste', 'bid-catalog' ),
+				'hint'  => __( 'Ein Begriff je Zeile. Artikel mit diesem Begriff in Kategorie oder Titel kommen nie in diese Welt.', 'bid-catalog' ),
+			),
+			WorldFields::AMAZON_KEYWORDS => array(
+				'label' => __( 'Amazon-Suchbegriffe', 'bid-catalog' ),
+				'hint'  => __( 'Ein Suchbegriff je Zeile, für die spätere automatische Amazon-Suche dieser Welt.', 'bid-catalog' ),
+			),
+			WorldFields::BROWSE_NODES    => array(
+				'label' => __( 'Amazon Browse Nodes', 'bid-catalog' ),
+				'hint'  => __( 'Eine Amazon-Kategorie-ID je Zeile (nur Ziffern).', 'bid-catalog' ),
+			),
+		);
 	}
 
 	/**
@@ -116,7 +154,14 @@ final class WorldMetaBox {
 		$raw = isset( $_POST['bid_conditions'] ) ? map_deep( (array) wp_unslash( $_POST['bid_conditions'] ), 'absint' ) : array();
 		update_post_meta( $post_id, WorldFields::CONDITIONS, StartConditions::sanitize( $raw ) );
 
+		foreach ( array_keys( self::rule_fields() ) as $key ) {
+			$text  = isset( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : '';
+			$lines = WorldFields::BROWSE_NODES === $key ? WorldRules::nodes( $text ) : WorldRules::lines( $text );
+			update_post_meta( $post_id, $key, $lines );
+		}
+
 		wp_cache_delete( 'bid_worlds_public', 'bid' );
+		wp_cache_delete( 'bid_world_rules', 'bid' );
 		wp_cache_delete( 'bid_worlds_all', 'bid' );
 	}
 
