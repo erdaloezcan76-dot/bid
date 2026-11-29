@@ -566,7 +566,8 @@ ul.bid-card-grid,
 @media (max-width: 600px) {
 	.bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.bid-shelf__item { padding: 10px; }
-	.bid-shelf__button { font-size: 13px; padding: 7px 11px; }
+	.bid-shelf__button { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
+	.bid-shelf__image .bid-ext-media__load { padding: 5px 9px; font-size: 12px; }
 }
 
 /* Amazon-Produktbox (bid-sources): eigene Vorlage, ohne Preis. */
