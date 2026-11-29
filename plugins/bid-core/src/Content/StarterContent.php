@@ -196,7 +196,7 @@ final class StarterContent {
 			wp_die( esc_html__( 'Keine Berechtigung.', 'bid-core' ), 403 );
 		}
 		check_admin_referer( self::ACTION );
-		$task = isset( $_POST['bid_task'] ) ? sanitize_key( wp_unslash( $_POST['bid_task'] ) ) : '';
+		$task  = isset( $_POST['bid_task'] ) ? sanitize_key( wp_unslash( $_POST['bid_task'] ) ) : '';
 		$world = isset( $_POST['bid_world'] ) ? sanitize_title( wp_unslash( $_POST['bid_world'] ) ) : '';
 		if ( 'create' === $task && '' !== $world ) {
 			$this->create( $world );
