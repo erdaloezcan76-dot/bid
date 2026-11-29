@@ -12,3 +12,4 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-sources 0.1.0: getrennte Tabellen für Amazon und Feeds, Anfrage-Budget; Amazon-Anbindung (Creators API) ohne Preise, Zugangsdaten nur aus wp-config.php oder Umgebungsvariablen, Tageszähler mit Kontingent, Pause bei Drosselung.
 - bid-advisor 0.1.0: Grundgerüst.
 - Theme brauchichdoch 0.1.0: Block-Theme Richtung A mit Startseite und lokaler Interessenauswahl.
+- Theme: Logo „Brauch ich ~~nicht~~ doch!“ als SVG im Seitenkopf, Favicon und App-Icons („d!“ auf Gelb).
