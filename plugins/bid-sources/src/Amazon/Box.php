@@ -48,14 +48,18 @@ final class Box {
 	}
 
 	/**
-	 * Ist Amazon als Partner eingeschaltet? Ohne bid-affiliate: nein (sicherer Standard).
+	 * Ist Amazon als Partner eingeschaltet, in der Welt freigegeben und auf der Seite nicht aus? Ohne bid-affiliate: nein (sicherer Standard).
 	 */
 	public static function amazon_enabled(): bool {
 		if ( ! function_exists( 'bid_affiliate_partners' ) ) {
 			return false;
 		}
 		foreach ( bid_affiliate_partners() as $partner ) {
-			if ( 'amazon' === ( $partner['network'] ?? '' ) && ! empty( $partner['enabled'] ) ) {
+			if ( 'amazon' !== ( $partner['network'] ?? '' ) || empty( $partner['enabled'] ) ) {
+				continue;
+			}
+			// Freigabe der Produktwelt und Schalter der Seite (bid-affiliate).
+			if ( ! function_exists( 'bid_affiliate_partner_active' ) || bid_affiliate_partner_active( (string) $partner['slug'], (int) get_the_ID() ) ) {
 				return true;
 			}
 		}
