@@ -101,7 +101,7 @@ final class EarningsTest extends TestCase {
 	 * Summen getrennt nach Status und Währung.
 	 */
 	public function test_summarize(): void {
-		$rows = array(
+		$rows       = array(
 			array(
 				'partner'          => 'awin',
 				'day'              => '2026-11-03',
