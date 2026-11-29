@@ -101,7 +101,7 @@ final class Store {
 	/**
 	 * Von Amazon nicht mehr gelieferte ASINs: Inhalte sofort leeren.
 	 *
-	 * @param list<string> $asins ASINs.
+	 * @param string[] $asins ASINs.
 	 */
 	public static function invalidate( array $asins ): void {
 		global $wpdb;

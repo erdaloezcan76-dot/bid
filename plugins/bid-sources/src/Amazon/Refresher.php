@@ -19,11 +19,11 @@ use BrauchIchDoch\Sources\Budget;
  */
 final class Refresher {
 
-	public const HOOK          = 'bid_amazon_refresh';
-	public const SHARE_OPTION  = 'bid_amazon_refresh_share';
-	public const MAX_PER_RUN   = 30;
-	public const PAUSE_MICROS  = 1100000;
-	public const LOG_OPTION    = 'bid_amazon_refresh_log';
+	public const HOOK         = 'bid_amazon_refresh';
+	public const SHARE_OPTION = 'bid_amazon_refresh_share';
+	public const MAX_PER_RUN  = 30;
+	public const PAUSE_MICROS = 1100000;
+	public const LOG_OPTION   = 'bid_amazon_refresh_log';
 
 	/**
 	 * Hooks registrieren.
