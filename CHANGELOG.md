@@ -16,6 +16,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
 
 ### Hinzugefügt
+- Theme 0.3.1: Kategorieseiten mit eigenem Kopf wie die Produktwelten: Brotkrumen mit Welt, Titel, Beschreibung, Unterkategorien und Kategoriebild.
 - bid-sources: Seite **BrauchIchDoch → Produkte**. Amazon durchsuchen (ohne Preise), Shortcode für Beiträge kopieren, Produkte ins Regal einer Kategorie legen. Regale „Passende Produkte“ je Kategorie: feste Produkte plus tägliche automatische Suche nach Suchbegriffen, entfernte Treffer bleiben weg. Shortcode `[bid_amazon_regal]`, Template-Tag `bid_sources_amazon_shelf()`.
 - bid-catalog: Template-Tag `bid_catalog_world_partners_for_term()`.
 - Theme 0.3.0: Regal „Passende Produkte“ unter Beiträgen und auf Kategorieseiten, mit einem Hinweis zum Laden der Produktbilder statt eines Hinweises je Bild.
