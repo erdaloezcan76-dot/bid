@@ -33,7 +33,7 @@ final class StartConditions {
 	/**
 	 * Bedingungen bereinigen: nur bekannte Schlüssel, ganze Zahlen ab 0.
 	 *
-	 * @param array<mixed> $raw Eingabe.
+	 * @param array<mixed>       $raw      Eingabe.
 	 * @param array<string, int> $fallback Werte für fehlende Schlüssel.
 	 * @return array<string, int>
 	 */

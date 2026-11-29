@@ -10,5 +10,5 @@ declare(strict_types=1);
 require_once dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
 if ( ! defined( 'ABSPATH' ) ) {
-	define( 'ABSPATH', __DIR__ . '/' );
+	define( 'ABSPATH', __DIR__ . '/' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WordPress-Konstante für Tests.
 }

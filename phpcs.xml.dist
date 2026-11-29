@@ -27,11 +27,20 @@
 	</rule>
 	<rule ref="PHPCompatibilityWP"/>
 
+	<!-- Tests: kompakte Testdaten in einer Zeile sind lesbarer; Brain-Monkey-Stubs ersetzen WP-Funktionen. -->
+	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+
 	<!-- Präfixe laut ADR-0002. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="bid"/>
+				<element value="bid_"/>
+				<element value="brauchichdoch_"/>
 				<element value="BrauchIchDoch"/>
 			</property>
 		</properties>

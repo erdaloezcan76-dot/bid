@@ -43,9 +43,9 @@ final class StartConditionsTest extends TestCase {
 	public function test_sanitize_keeps_known_keys_and_clamps(): void {
 		$clean = StartConditions::sanitize(
 			array(
-				'min_pages'    => '7',
-				'min_partners' => -3,
-				'evil'         => 5,
+				'min_pages'     => '7',
+				'min_partners'  => -3,
+				'evil'          => 5,
 				'min_knowledge' => 5000,
 			)
 		);

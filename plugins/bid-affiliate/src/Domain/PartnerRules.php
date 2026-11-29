@@ -18,8 +18,8 @@ final class PartnerRules {
 	 * Darf der Partner hier erscheinen?
 	 *
 	 * @param Partner           $partner        Partner.
-	 * @param list<string>|null $world_partners In der Welt freigegebene Partner; null = Seite gehört zu keiner Welt.
-	 * @param list<string>      $page_disabled  Auf dieser Seite abgeschaltete Partner.
+	 * @param string[]|null     $world_partners In der Welt freigegebene Partner; null = Seite gehört zu keiner Welt.
+	 * @param string[]          $page_disabled  Auf dieser Seite abgeschaltete Partner.
 	 */
 	public static function is_active( Partner $partner, ?array $world_partners, array $page_disabled = array() ): bool {
 		if ( ! $partner->enabled ) {

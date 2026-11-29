@@ -34,7 +34,7 @@ final class WorldRepository {
 			array(
 				'post_type'        => Registry::WORLD,
 				'post_status'      => $public_only ? array( 'publish' ) : array( 'publish', 'draft', 'pending', 'private' ),
-				'numberposts'      => 200,
+				'numberposts'      => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_numberposts -- Welten sind wenige Dutzend, Ergebnis wird gecacht.
 				'orderby'          => array(
 					'menu_order' => 'ASC',
 					'title'      => 'ASC',

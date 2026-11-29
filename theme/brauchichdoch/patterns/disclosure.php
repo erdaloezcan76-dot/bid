@@ -18,7 +18,11 @@ if ( function_exists( 'bid_affiliate_partners' ) ) {
 		}
 	}
 }
+$bid_disclosure = __( '* Anzeige: Mit Sternchen markierte Links sind Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' );
+if ( $bid_amazon_active ) {
+	$bid_disclosure .= ' ' . __( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' );
+}
 ?>
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"14px"}}} -->
-<p style="font-size:14px"><?php esc_html_e( '* Anzeige: Mit Sternchen markierte Links sind Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' ); ?><?php if ( $bid_amazon_active ) : ?> <?php esc_html_e( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' ); ?><?php endif; ?></p>
+<p style="font-size:14px"><?php echo esc_html( $bid_disclosure ); ?></p>
 <!-- /wp:paragraph -->
