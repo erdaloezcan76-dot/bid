@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use BrauchIchDoch\Catalog\Domain\WorldRepository;
 use BrauchIchDoch\Catalog\Domain\WorldRules;
+use BrauchIchDoch\Catalog\Registry;
 
 if ( ! function_exists( 'bid_catalog_worlds' ) ) {
 	/**
@@ -54,5 +55,16 @@ if ( ! function_exists( 'bid_catalog_world_for_item' ) ) {
 	 */
 	function bid_catalog_world_for_item( string $category, string $title ): ?string {
 		return WorldRules::assign( ( new WorldRepository() )->rules(), $category, $title );
+	}
+}
+
+if ( ! function_exists( 'bid_catalog_content_types' ) ) {
+	/**
+	 * Redaktionelle Inhaltstypen (Beitrag, Kaufberatung, Kollektion).
+	 *
+	 * @return string[]
+	 */
+	function bid_catalog_content_types(): array {
+		return Registry::CONTENT_TYPES;
 	}
 }

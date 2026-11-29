@@ -19,7 +19,7 @@ final class Areas {
 
 	public const OPTION = 'bid_discovery_areas';
 
-	public const CRITERIA = array( 'latest', 'formats', 'season', 'clicks', 'provider' );
+	public const CRITERIA = array( 'latest', 'formats', 'types', 'season', 'clicks', 'provider' );
 
 	public const MAX_ITEMS = 12;
 
@@ -32,6 +32,7 @@ final class Areas {
 		return array(
 			'latest'   => __( 'Neu veröffentlicht (Tage)', 'bid-advisor' ),
 			'formats'  => __( 'Formate', 'bid-advisor' ),
+			'types'    => __( 'Inhaltstypen (z. B. Kollektionen)', 'bid-advisor' ),
 			'season'   => __( 'Saison (Monate und Schlagwort)', 'bid-advisor' ),
 			'clicks'   => __( 'Klicks der letzten 30 Tage (ab Phase 2)', 'bid-advisor' ),
 			'provider' => __( 'Von einem Plugin geliefert', 'bid-advisor' ),
@@ -122,7 +123,8 @@ final class Areas {
 			array(
 				'slug'      => 'kollektionen',
 				'label'     => 'Kollektionen',
-				'criterion' => 'provider',
+				'criterion' => 'types',
+				'types'     => array( 'bid_collection' ),
 				'min'       => 3,
 			),
 		);
@@ -132,7 +134,7 @@ final class Areas {
 	 * Einen Bereich bereinigen; unbekannte Kriterien führen zu null.
 	 *
 	 * @param array<mixed> $raw Eingabe.
-	 * @return array{slug: string, label: string, criterion: string, active: bool, min: int, days: int, formats: string[], seasons: list<array{tag: string, label: string, months: int[]}>}|null
+	 * @return array{slug: string, label: string, criterion: string, active: bool, min: int, days: int, formats: string[], types: string[], seasons: list<array{tag: string, label: string, months: int[]}>}|null
 	 */
 	public static function sanitize( array $raw ): ?array {
 		$slug      = self::key( (string) ( $raw['slug'] ?? '' ) );
@@ -146,6 +148,13 @@ final class Areas {
 			$format = self::key( (string) $format );
 			if ( '' !== $format && ! in_array( $format, $formats, true ) ) {
 				$formats[] = $format;
+			}
+		}
+		$types = array();
+		foreach ( (array) ( $raw['types'] ?? array() ) as $type ) {
+			$type = self::key( (string) $type );
+			if ( '' !== $type && ! in_array( $type, $types, true ) ) {
+				$types[] = $type;
 			}
 		}
 		$seasons = array();
@@ -171,6 +180,7 @@ final class Areas {
 			'min'       => max( 1, min( self::MAX_ITEMS, (int) ( $raw['min'] ?? 3 ) ) ),
 			'days'      => max( 1, min( 365, (int) ( $raw['days'] ?? 30 ) ) ),
 			'formats'   => $formats,
+			'types'     => $types,
 			'seasons'   => $seasons,
 		);
 	}
@@ -188,7 +198,7 @@ final class Areas {
 	 * Alle Bereiche in gespeicherter Reihenfolge; ohne Speicherung die Startwerte.
 	 *
 	 * @param array<mixed>|null $stored Gespeicherte Liste (null = aus der Option lesen).
-	 * @return list<array{slug: string, label: string, criterion: string, active: bool, min: int, days: int, formats: string[], seasons: list<array{tag: string, label: string, months: int[]}>}>
+	 * @return list<array{slug: string, label: string, criterion: string, active: bool, min: int, days: int, formats: string[], types: string[], seasons: list<array{tag: string, label: string, months: int[]}>}>
 	 */
 	public static function all( ?array $stored = null ): array {
 		if ( null === $stored ) {

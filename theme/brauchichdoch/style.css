@@ -290,3 +290,12 @@ ul.bid-card-grid,
 	border: 2px solid var(--wp--preset--color--ink, #111);
 }
 .bid-partner-box__button:focus-visible { outline: 3px solid var(--wp--preset--color--signal, #ffd400); outline-offset: 2px; }
+
+/* Kaufberatung und Kollektionen in der Weltnavigation, nach den Welten abgesetzt. */
+.bid-world-nav li:not(.bid-world-nav__area) + .bid-world-nav__area {
+	margin-inline-start: auto;
+}
+
+.bid-world-nav__area a {
+	font-weight: 800;
+}

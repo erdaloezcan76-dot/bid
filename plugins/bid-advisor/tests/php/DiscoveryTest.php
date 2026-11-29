@@ -97,6 +97,18 @@ final class DiscoveryTest extends TestCase {
 	}
 
 	/**
+	 * Kriterium Inhaltstypen: Schlüssel bereinigt, doppelte entfernt; Kollektionen nutzen es ab Start.
+	 */
+	public function test_types_criterion(): void {
+		$area = Areas::sanitize( array( 'slug' => 'k', 'criterion' => 'types', 'types' => array( 'BID_Collection', 'bid_collection', '', 'bid guide' ) ) );
+		$this->assertNotNull( $area );
+		$this->assertSame( array( 'bid_collection', 'bidguide' ), $area['types'] );
+		$by_slug = array_column( Areas::all( Areas::defaults() ), null, 'slug' );
+		$this->assertSame( 'types', $by_slug['kollektionen']['criterion'] );
+		$this->assertSame( array( 'bid_collection' ), $by_slug['kollektionen']['types'] );
+	}
+
+	/**
 	 * Saison nach Monat.
 	 */
 	public function test_season(): void {
