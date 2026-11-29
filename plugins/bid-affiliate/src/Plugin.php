@@ -13,6 +13,7 @@ use BrauchIchDoch\Affiliate\Admin\PageSwitches;
 use BrauchIchDoch\Affiliate\Admin\PartnersPage;
 use BrauchIchDoch\Affiliate\Clicks\ClickSignal;
 use BrauchIchDoch\Affiliate\Domain\PartnerStore;
+use BrauchIchDoch\Affiliate\Earnings\EarningsBoard;
 
 /**
  * Verdrahtet Partner, Regeln und Admin.
@@ -25,6 +26,7 @@ final class Plugin {
 	public static function boot(): void {
 		add_filter( 'bid_partner_choices', array( self::class, 'choices' ) );
 		ClickSignal::register();
+		EarningsBoard::register();
 		if ( is_admin() ) {
 			( new PartnersPage( new PartnerStore() ) )->register();
 			( new PageSwitches( new PartnerStore() ) )->register();
@@ -37,6 +39,7 @@ final class Plugin {
 	public static function activate(): void {
 		( new PartnerStore() )->seed_defaults();
 		ClickSignal::maybe_install();
+		EarningsBoard::maybe_install();
 	}
 
 	/**
