@@ -26,6 +26,7 @@ final class StarterContentTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 		Functions\stubEscapeFunctions();
+		Functions\when( 'sanitize_title' )->alias( static fn( $value ): string => strtolower( (string) $value ) );
 	}
 
 	/**
@@ -53,8 +54,13 @@ final class StarterContentTest extends TestCase {
 	public function test_data_file(): void {
 		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
 		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
-		$this->assertCount( 11, $posts );
-		$this->assertCount( 6, $data['worlds'] );
+		$this->assertCount( 15, $posts );
+		$worlds = StarterContent::worlds( is_array( $data ) ? $data : array() );
+		$this->assertCount( 6, $worlds );
+		foreach ( $posts as $post ) {
+			$this->assertContains( $post['world'], $worlds, $post['slug'] );
+		}
+		$this->assertGreaterThanOrEqual( 5, count( array_filter( $posts, static fn( array $post ): bool => 'mode' === $post['world'] ) ) );
 		$text = implode( ' ', array_column( $posts, 'content' ) );
 		$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|\[bid_|amazon\.|amzn\./i', $text );
 		$this->assertDoesNotMatchRegularExpression( '/Testsieger|Bestseller|meistverkauft|Nr\. 1|beliebteste|unschlagbar|garantiert/i', $text );

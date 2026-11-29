@@ -10,9 +10,9 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core\Content;
 
 /**
- * Veröffentlicht die sechs Startwelten und legt redaktionelle Startbeiträge an.
+ * Veröffentlicht Startwelten und legt redaktionelle Startbeiträge an, Welt für Welt.
  *
- * Läuft nur auf Knopfdruck unter BrauchIchDoch → Startinhalte. Jeder angelegte Beitrag trägt
+ * Läuft nur auf Knopfdruck unter BrauchIchDoch → Startinhalte, je Welt ein Knopf. Jeder angelegte Beitrag trägt
  * das Merkmal `bid_starter`, damit er sich mit einem Klick wieder entfernen lässt. Autor ist der
  * angemeldete Nutzer, keine erfundene Person. Keine Produktdaten, keine Preise.
  */
@@ -53,7 +53,7 @@ final class StarterContent {
 	 * Gültige Beiträge aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return list<array{slug: string, type: string, title: string, excerpt: string, category: string, format: string, tags: string[], content: string}>
+	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, category: string, format: string, tags: string[], content: string}>
 	 */
 	public static function posts( array $data ): array {
 		$posts = array();
@@ -69,6 +69,7 @@ final class StarterContent {
 			}
 			$posts[] = array(
 				'slug'     => $slug,
+				'world'    => sanitize_title( (string) ( $row['world'] ?? '' ) ),
 				'type'     => $type,
 				'title'    => $title,
 				'excerpt'  => trim( (string) ( $row['excerpt'] ?? '' ) ),
@@ -79,6 +80,16 @@ final class StarterContent {
 			);
 		}
 		return $posts;
+	}
+
+	/**
+	 * Gültige Welten aus den Daten.
+	 *
+	 * @param array<mixed> $data Inhalt der Datei.
+	 * @return string[]
+	 */
+	public static function worlds( array $data ): array {
+		return array_values( array_filter( array_map( static fn( $slug ): string => sanitize_title( (string) $slug ), (array) ( $data['worlds'] ?? array() ) ) ) );
 	}
 
 	/**
@@ -120,21 +131,41 @@ final class StarterContent {
 		$posts  = self::posts( $data );
 		$exists = self::starter_ids();
 		echo '<div class="wrap"><h1>' . esc_html__( 'Startinhalte', 'bid-core' ) . '</h1>';
-		echo '<p>' . esc_html__( 'Für die geschützte Testseite: veröffentlicht die sechs Startwelten und legt redaktionelle Beiträge, eine Kaufberatung und eine Kollektion an. Keine Produktdaten, keine Preise. Autor bist du. Alles lässt sich hier wieder entfernen.', 'bid-core' ) . '</p>';
+		echo '<p>' . esc_html__( 'Für die geschützte Testseite, Welt für Welt: ein Knopf veröffentlicht genau eine Welt und legt nur deren redaktionelle Beiträge an. Keine Produktdaten, keine Preise. Autor bist du. Alles lässt sich hier wieder entfernen.', 'bid-core' ) . '</p>';
 		/* translators: 1: Anzahl in der Datei, 2: Anzahl bereits angelegt. */
 		echo '<p>' . esc_html( sprintf( __( '%1$d Startinhalte vorbereitet, %2$d davon angelegt.', 'bid-core' ), count( $posts ), count( $exists ) ) ) . '</p>';
-		$buttons = array(
-			'create' => __( 'Startwelten veröffentlichen und Startinhalte anlegen', 'bid-core' ),
-			'remove' => __( 'Startinhalte entfernen', 'bid-core' ),
-		);
-		foreach ( $buttons as $task => $label ) {
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block;margin-right:12px">';
-			wp_nonce_field( self::ACTION );
-			echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="bid_task" value="' . esc_attr( $task ) . '" />';
-			submit_button( $label, 'create' === $task ? 'primary' : 'secondary', 'submit', false );
-			echo '</form>';
+		echo '<table class="widefat striped" style="max-width:720px"><tbody>';
+		foreach ( self::worlds( $data ) as $slug ) {
+			$world = get_page_by_path( $slug, OBJECT, 'bid_world' );
+			$name  = $world instanceof \WP_Post ? $world->post_title : $slug;
+			$count = count( array_filter( $posts, static fn( array $post ): bool => $post['world'] === $slug ) );
+			$live  = $world instanceof \WP_Post && 'publish' === $world->post_status;
+			echo '<tr><td><strong>' . esc_html( $name ) . '</strong><br />';
+			/* translators: %d: Anzahl Beiträge. */
+			echo esc_html( sprintf( _n( '%d Beitrag', '%d Beiträge', $count, 'bid-core' ), $count ) ) . ' · ' . esc_html( $live ? __( 'veröffentlicht', 'bid-core' ) : __( 'Entwurf', 'bid-core' ) ) . '</td><td>';
+			self::button( 'create', $slug, __( 'Anlegen', 'bid-core' ), 'primary' );
+			echo '</td></tr>';
 		}
+		echo '</tbody></table><p>';
+		self::button( 'remove', '', __( 'Startinhalte entfernen', 'bid-core' ), 'secondary' );
+		echo '</p>';
 		echo '</div>';
+	}
+
+	/**
+	 * Ein Formular mit einem Knopf.
+	 *
+	 * @param string $task  Aufgabe.
+	 * @param string $world Welt-Slug oder leer.
+	 * @param string $label Beschriftung.
+	 * @param string $kind  Knopfart.
+	 */
+	private static function button( string $task, string $world, string $label, string $kind ): void {
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block">';
+		wp_nonce_field( self::ACTION );
+		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="bid_task" value="' . esc_attr( $task ) . '" /><input type="hidden" name="bid_world" value="' . esc_attr( $world ) . '" />';
+		submit_button( $label, $kind, 'submit', false );
+		echo '</form>';
 	}
 
 	/**
@@ -165,9 +196,10 @@ final class StarterContent {
 			wp_die( esc_html__( 'Keine Berechtigung.', 'bid-core' ), 403 );
 		}
 		check_admin_referer( self::ACTION );
-		$task = isset( $_POST['bid_task'] ) ? sanitize_key( wp_unslash( $_POST['bid_task'] ) ) : '';
-		if ( 'create' === $task ) {
-			$this->create();
+		$task  = isset( $_POST['bid_task'] ) ? sanitize_key( wp_unslash( $_POST['bid_task'] ) ) : '';
+		$world = isset( $_POST['bid_world'] ) ? sanitize_title( wp_unslash( $_POST['bid_world'] ) ) : '';
+		if ( 'create' === $task && '' !== $world ) {
+			$this->create( $world );
 		} elseif ( 'remove' === $task ) {
 			foreach ( self::starter_ids() as $id ) {
 				wp_delete_post( $id, true );
@@ -178,23 +210,26 @@ final class StarterContent {
 	}
 
 	/**
-	 * Welten veröffentlichen und Beiträge anlegen; vorhandene werden übersprungen.
+	 * Eine Welt veröffentlichen und nur ihre Beiträge anlegen; vorhandene werden übersprungen.
+	 *
+	 * @param string $slug Welt-Slug aus der Datei.
 	 */
-	private function create(): void {
+	private function create( string $slug ): void {
 		$data = $this->read();
-		foreach ( (array) ( $data['worlds'] ?? array() ) as $slug ) {
-			$world = get_page_by_path( sanitize_title( (string) $slug ), OBJECT, 'bid_world' );
-			if ( $world instanceof \WP_Post && 'publish' !== $world->post_status ) {
-				wp_update_post(
-					array(
-						'ID'          => $world->ID,
-						'post_status' => 'publish',
-					)
-				);
-			}
+		if ( ! in_array( $slug, self::worlds( $data ), true ) ) {
+			return;
+		}
+		$world = get_page_by_path( $slug, OBJECT, 'bid_world' );
+		if ( $world instanceof \WP_Post && 'publish' !== $world->post_status ) {
+			wp_update_post(
+				array(
+					'ID'          => $world->ID,
+					'post_status' => 'publish',
+				)
+			);
 		}
 		foreach ( self::posts( $data ) as $post ) {
-			if ( ! post_type_exists( $post['type'] ) || get_page_by_path( $post['slug'], OBJECT, $post['type'] ) ) {
+			if ( $post['world'] !== $slug || ! post_type_exists( $post['type'] ) || get_page_by_path( $post['slug'], OBJECT, $post['type'] ) ) {
 				continue;
 			}
 			$id = wp_insert_post(
