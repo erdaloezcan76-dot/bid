@@ -13,7 +13,7 @@ Stand: 29.11.2026. Grundlage ist das freigegebene Gesamtkonzept.
 **Freigabe 2:** Testumgebung läuft, Amazon- und Awin-Boxen mit echten Daten, Regeltests grün.
 
 ## Phase 2 · Start mit sechs Welten
-7. ◐ bid-affiliate: Klicksignal ✓ · Netzwerkberichte, Business Dashboard ○
+7. ◐ bid-affiliate: Klicksignal, Einnahmen-Übersicht mit Awin-Abruf ✓ · Business Dashboard mit Chancenmonitor ○
 8. bid-advisor: Brauch-ich-das-Check, Personalisierung
 9. Chancenmonitor und Entdeckungsbereiche
 10. Inhalte, Rechtsseiten, Einwilligung
