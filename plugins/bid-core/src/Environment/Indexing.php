@@ -29,6 +29,16 @@ final class Indexing {
 	public function register(): void {
 		add_filter( 'wp_robots', array( $this, 'filter_robots' ), 99 );
 		add_filter( 'robots_txt', array( $this, 'filter_robots_txt' ), 99, 2 );
+		add_filter( 'wp_sitemaps_enabled', array( $this, 'filter_sitemaps_enabled' ), 99 );
+	}
+
+	/**
+	 * Sitemaps nur in der Produktion.
+	 *
+	 * @param bool $enabled Bisheriger Wert.
+	 */
+	public function filter_sitemaps_enabled( bool $enabled ): bool {
+		return $enabled && ! $this->is_protected();
 	}
 
 	/**
