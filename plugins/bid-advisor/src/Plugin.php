@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Advisor;
 
 /**
- * Registriert die Personalisierung. Der Brauch-ich-das-Check folgt in Phase 2.
+ * Registriert Personalisierung und Entdeckungsbereiche. Der Brauch-ich-das-Check folgt in Phase 2.
  */
 final class Plugin {
 
@@ -20,6 +20,11 @@ final class Plugin {
 	public static function boot(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'register_assets' ) );
 		add_shortcode( 'bid_interessen', static fn(): string => bid_advisor_interest_picker() );
+		add_shortcode( 'bid_entdecken', static fn(): string => bid_advisor_discovery() );
+		Discovery\Query::register();
+		if ( is_admin() ) {
+			Discovery\AdminPage::register();
+		}
 	}
 
 	/**

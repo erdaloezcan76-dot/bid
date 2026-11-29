@@ -15,5 +15,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-sources: Partner-Feed-Import (zuerst Awin) für CSV und XML, auch gzip, in Hintergrund-Abschnitten; Feed-Adresse nur aus wp-config.php (`BID_FEED_URL_<PARTNER>`); nur Tracking-Links der Netzwerk-Domains, nie direkte Shop-Links; einstellbarer Importabstand, Zustand und „Jetzt importieren“ unter BrauchIchDoch → Feeds; alte Artikel werden erst nach einem vollständigen, brauchbaren Lauf entfernt.
 - bid-sources: Partner-Produktbox `[bid_partner partner="…" id="…"]` mit eigener Vorlage; Preis nur bei Freigabe des Partners, mit Datum und MwSt.-Hinweis; nicht lieferbare oder abgelaufene Artikel werden nicht gezeigt.
 - bid-advisor 0.1.0: Grundgerüst.
+- bid-advisor: Entdeckungsbereiche (Neu bei uns, Fundstücke, Alltagshelfer, Saison, Gönn ich mir, Beliebt, Häufig geklickt, Markenwelten, Kollektionen) als Einstellung unter BrauchIchDoch → Entdecken: umbenennen, sortieren, schalten, Kriterium und Mindestzahl einstellen, neue Bereiche anlegen; ein Bereich erscheint nur mit genug belegten Treffern; Beiträge aus unveröffentlichten Welten erscheinen nie; Shortcode `[bid_entdecken]`.
+- Theme: Abschnitt „Entdecken“ auf der Startseite mit Karten, die sich nach der lokalen Interessenauswahl sortieren.
 - Theme brauchichdoch 0.1.0: Block-Theme Richtung A mit Startseite und lokaler Interessenauswahl.
 - Theme: Logo „Brauch ich ~~nicht~~ doch!“ als SVG im Seitenkopf, Favicon und App-Icons („d!“ auf Gelb).

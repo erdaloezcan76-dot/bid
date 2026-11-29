@@ -1,0 +1,170 @@
+<?php
+/**
+ * Tests für die Entdeckungsbereiche.
+ *
+ * @package BrauchIchDoch\Advisor\Tests
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Advisor\Tests;
+
+use Brain\Monkey;
+use Brain\Monkey\Functions;
+use BrauchIchDoch\Advisor\Discovery\AdminPage;
+use BrauchIchDoch\Advisor\Discovery\Areas;
+use BrauchIchDoch\Advisor\Discovery\Query;
+use BrauchIchDoch\Advisor\Discovery\Render;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Bereiche als Daten, nur mit belegten Treffern sichtbar, Karten für die lokale Sortierung.
+ */
+final class DiscoveryTest extends TestCase {
+
+	/**
+	 * Brain Monkey starten.
+	 */
+	protected function setUp(): void {
+		parent::setUp();
+		Monkey\setUp();
+		Functions\stubTranslationFunctions();
+		Functions\when( 'wp_strip_all_tags' )->alias( static fn( $t ): string => trim( strip_tags( (string) $t ) ) );
+		Functions\when( 'esc_url' )->returnArg();
+		Functions\when( 'esc_attr' )->alias( static fn( $t ): string => htmlspecialchars( (string) $t, ENT_QUOTES ) );
+		Functions\when( 'esc_html' )->alias( static fn( $t ): string => htmlspecialchars( (string) $t, ENT_QUOTES ) );
+	}
+
+	/**
+	 * Brain Monkey beenden.
+	 */
+	protected function tearDown(): void {
+		Monkey\tearDown();
+		parent::tearDown();
+	}
+
+	/**
+	 * Treffer für Tests.
+	 *
+	 * @param int $count Anzahl.
+	 * @return list<array<string, mixed>>
+	 */
+	private function items( int $count ): array {
+		$items = array();
+		for ( $i = 1; $i <= $count; $i++ ) {
+			$items[] = array(
+				'id'      => $i,
+				'title'   => 'Artikel ' . $i,
+				'url'     => 'https://brauchichdoch.de/artikel-' . $i . '/',
+				'excerpt' => 'Kurz',
+				'world'   => 1 === $i % 2 ? 'mode' : 'gadgets',
+				'format'  => 'Gönn ich mir',
+			);
+		}
+		return $items;
+	}
+
+	/**
+	 * Alle neun freigegebenen Bereiche sind gültig und eindeutig.
+	 */
+	public function test_defaults(): void {
+		$areas = Areas::all( Areas::defaults() );
+		$this->assertSame(
+			array( 'neu', 'fundstuecke', 'alltagshelfer', 'saison', 'goenn-ich-mir', 'beliebt', 'haeufig-geklickt', 'markenwelten', 'kollektionen' ),
+			array_column( $areas, 'slug' )
+		);
+		foreach ( $areas as $area ) {
+			$this->assertTrue( $area['active'] );
+			$this->assertGreaterThanOrEqual( 1, $area['min'] );
+		}
+		$this->assertCount( 4, $areas[3]['seasons'] );
+	}
+
+	/**
+	 * Unbekannte Kriterien fallen weg, Werte werden begrenzt, doppelte Schlüssel ignoriert.
+	 */
+	public function test_sanitize(): void {
+		$this->assertNull( Areas::sanitize( array( 'slug' => 'x', 'criterion' => 'zufall' ) ) );
+		$this->assertNull( Areas::sanitize( array( 'slug' => '', 'criterion' => 'latest' ) ) );
+		$area = Areas::sanitize( array( 'slug' => 'Neu Heute!', 'label' => '<b>Neu</b>', 'criterion' => 'latest', 'min' => 99, 'days' => 0, 'active' => '' ) );
+		$this->assertNotNull( $area );
+		$this->assertSame( 'neuheute', $area['slug'] );
+		$this->assertSame( 'Neu', $area['label'] );
+		$this->assertSame( Areas::MAX_ITEMS, $area['min'] );
+		$this->assertSame( 1, $area['days'] );
+		$this->assertFalse( $area['active'] );
+		$this->assertCount( 1, Areas::all( array( array( 'slug' => 'a', 'criterion' => 'latest' ), array( 'slug' => 'a', 'criterion' => 'formats' ) ) ) );
+	}
+
+	/**
+	 * Saison nach Monat.
+	 */
+	public function test_season(): void {
+		$seasons = Areas::all( Areas::defaults() )[3]['seasons'];
+		$this->assertSame( 'saison-winter', Areas::season( $seasons, 1795939200 + 3 * 86400 )['tag'] ?? '' ); // 2. Dezember 2026.
+		$this->assertSame( 'saison-herbst', Areas::season( $seasons, 1795939200 )['tag'] ?? '' ); // 29. November 2026.
+		$this->assertSame( 'saison-sommer', Areas::season( $seasons, 1783000000 )['tag'] ?? '' ); // Juli 2026.
+		$this->assertNull( Areas::season( array(), 1795939200 ) );
+	}
+
+	/**
+	 * Bereiche unter der Mindestzahl oder ausgeschaltet erscheinen nicht.
+	 */
+	public function test_render_hides_unbacked_areas(): void {
+		$areas   = Areas::all(
+			array(
+				array( 'slug' => 'beliebt', 'label' => 'Beliebt', 'criterion' => 'clicks', 'min' => 4 ),
+				array( 'slug' => 'aus', 'label' => 'Aus', 'criterion' => 'latest', 'active' => false ),
+				array( 'slug' => 'neu', 'label' => 'Neu bei uns', 'criterion' => 'latest', 'min' => 3 ),
+			)
+		);
+		$counts  = array( 'beliebt' => 3, 'aus' => 5, 'neu' => 3 );
+		$resolve = fn( array $area ): array => array( 'label' => $area['label'], 'items' => $this->items( $counts[ $area['slug'] ] ) );
+		$html    = Render::all( $areas, $resolve );
+		$this->assertStringNotContainsString( 'Beliebt', $html );
+		$this->assertStringNotContainsString( 'data-bid-area="aus"', $html );
+		$this->assertStringContainsString( 'data-bid-area="neu"', $html );
+		$this->assertSame( '', Render::all( $areas, static fn(): array => array( 'label' => 'x', 'items' => array() ) ) );
+	}
+
+	/**
+	 * Karten tragen die Welt für die lokale Sortierung und werden escaped.
+	 */
+	public function test_card(): void {
+		$html = Render::area( 'neu', 'Neu & frisch', array( array( 'title' => 'Jacke <script>', 'url' => 'https://brauchichdoch.de/jacke/', 'world' => 'mode', 'format' => '', 'excerpt' => '' ) ) );
+		$this->assertStringContainsString( 'data-bid-world-list', $html );
+		$this->assertStringContainsString( '<li class="bid-card" data-bid-world="mode">', $html );
+		$this->assertStringContainsString( 'Jacke &lt;script&gt;', $html );
+		$this->assertStringContainsString( 'Neu &amp; frisch', $html );
+		$this->assertStringNotContainsString( 'bid-card__format', $html );
+	}
+
+	/**
+	 * Einträge von Plugins: ohne Titel oder mit fremdem Schema fallen weg.
+	 */
+	public function test_clean_items(): void {
+		$items = Query::clean_items(
+			array(
+				array( 'title' => 'Marke A', 'url' => '/marke/a/' ),
+				array( 'title' => '', 'url' => '/leer/' ),
+				array( 'title' => 'Böse', 'url' => 'javascript:alert(1)' ),
+				'kein array',
+			)
+		);
+		$this->assertCount( 1, $items );
+		$this->assertSame( 'Marke A', $items[0]['title'] );
+	}
+
+	/**
+	 * Saisons als Text hin und zurück.
+	 */
+	public function test_seasons_text(): void {
+		$text    = "saison-winter | Jetzt im Winter | 12,1,2\nkaputt\nsaison-sommer|Sommer|6,7";
+		$seasons = AdminPage::text_to_seasons( $text );
+		$this->assertCount( 2, $seasons );
+		$area = Areas::sanitize( array( 'slug' => 's', 'criterion' => 'season', 'seasons' => $seasons ) );
+		$this->assertNotNull( $area );
+		$this->assertSame( array( 12, 1, 2 ), $area['seasons'][0]['months'] );
+		$this->assertSame( "saison-winter | Jetzt im Winter | 12,1,2\nsaison-sommer | Sommer | 6,7", AdminPage::seasons_to_text( $area['seasons'] ) );
+	}
+}
