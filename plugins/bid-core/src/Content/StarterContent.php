@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace BrauchIchDoch\Core\Content;
 
+use BrauchIchDoch\Core\AiImages\Target;
+
 /**
  * Veröffentlicht Startwelten und legt redaktionelle Startbeiträge an, Welt für Welt.
  *
@@ -42,27 +44,31 @@ final class StarterContent {
 	/**
 	 * Motiv-Vorschlag für KI-Bilder aus der Datei.
 	 *
-	 * @param mixed $motif Bisheriger Vorschlag.
-	 * @param mixed $post  Inhalt.
+	 * @param mixed $motif  Bisheriger Vorschlag.
+	 * @param mixed $target Ziel (Inhalt oder Kategorie).
 	 */
-	public function default_motif( mixed $motif, mixed $post ): string {
+	public function default_motif( mixed $motif, mixed $target ): string {
 		$motif = is_string( $motif ) ? $motif : '';
-		if ( '' !== $motif || ! $post instanceof \WP_Post ) {
+		if ( '' !== $motif || ! $target instanceof Target ) {
 			return $motif;
 		}
-		return self::motif_for( $this->read(), $post->post_type, $post->post_name );
+		if ( 'term' === $target->type ) {
+			return self::motif_for( $this->read(), 'bid_category', $target->title );
+		}
+		$post = get_post( $target->id );
+		return $post instanceof \WP_Post ? self::motif_for( $this->read(), $post->post_type, $post->post_name ) : '';
 	}
 
 	/**
 	 * Motiv zu einem Inhalt aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @param string       $type Inhaltstyp.
-	 * @param string       $slug Slug.
+	 * @param string       $type Inhaltstyp oder `bid_category`.
+	 * @param string       $slug Slug, bei Kategorien der Name.
 	 */
 	public static function motif_for( array $data, string $type, string $slug ): string {
-		if ( 'bid_world' === $type ) {
-			$motifs = (array) ( $data['world_motifs'] ?? array() );
+		if ( 'bid_world' === $type || 'bid_category' === $type ) {
+			$motifs = (array) ( $data[ 'bid_world' === $type ? 'world_motifs' : 'category_motifs' ] ?? array() );
 			return is_string( $motifs[ $slug ] ?? null ) ? $motifs[ $slug ] : '';
 		}
 		foreach ( (array) ( $data['posts'] ?? array() ) as $row ) {

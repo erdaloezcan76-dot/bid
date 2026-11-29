@@ -66,6 +66,12 @@ final class StarterContentTest extends TestCase {
 		foreach ( $worlds as $world ) {
 			$this->assertNotSame( '', StarterContent::motif_for( is_array( $data ) ? $data : array(), 'bid_world', $world ), $world );
 		}
+		$categories = json_decode( (string) file_get_contents( dirname( __DIR__, 3 ) . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
+		foreach ( (array) ( is_array( $categories ) ? $categories['worlds'] : array() ) as $world ) {
+			foreach ( (array) $world['categories'] as $name ) {
+				$this->assertNotSame( '', StarterContent::motif_for( is_array( $data ) ? $data : array(), 'bid_category', (string) $name ), (string) $name );
+			}
+		}
 		$this->assertGreaterThanOrEqual( 5, count( array_filter( $posts, static fn( array $post ): bool => 'mode' === $post['world'] ) ) );
 		$text = implode( ' ', array_column( $posts, 'content' ) );
 		$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|\[bid_|amazon\.|amzn\./i', $text );
