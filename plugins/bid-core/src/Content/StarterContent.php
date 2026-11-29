@@ -36,6 +36,41 @@ final class StarterContent {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ), 30 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_filter( 'bid_ai_default_motif', array( $this, 'default_motif' ), 10, 2 );
+	}
+
+	/**
+	 * Motiv-Vorschlag für KI-Bilder aus der Datei.
+	 *
+	 * @param mixed $motif Bisheriger Vorschlag.
+	 * @param mixed $post  Inhalt.
+	 */
+	public function default_motif( mixed $motif, mixed $post ): string {
+		$motif = is_string( $motif ) ? $motif : '';
+		if ( '' !== $motif || ! $post instanceof \WP_Post ) {
+			return $motif;
+		}
+		return self::motif_for( $this->read(), $post->post_type, $post->post_name );
+	}
+
+	/**
+	 * Motiv zu einem Inhalt aus den Daten.
+	 *
+	 * @param array<mixed> $data Inhalt der Datei.
+	 * @param string       $type Inhaltstyp.
+	 * @param string       $slug Slug.
+	 */
+	public static function motif_for( array $data, string $type, string $slug ): string {
+		if ( 'bid_world' === $type ) {
+			$motifs = (array) ( $data['world_motifs'] ?? array() );
+			return is_string( $motifs[ $slug ] ?? null ) ? $motifs[ $slug ] : '';
+		}
+		foreach ( (array) ( $data['posts'] ?? array() ) as $row ) {
+			if ( is_array( $row ) && ( $row['slug'] ?? '' ) === $slug ) {
+				return (string) ( $row['motif'] ?? '' );
+			}
+		}
+		return '';
 	}
 
 	/**

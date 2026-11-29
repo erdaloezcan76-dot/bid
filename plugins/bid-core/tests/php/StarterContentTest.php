@@ -60,6 +60,12 @@ final class StarterContentTest extends TestCase {
 		foreach ( $posts as $post ) {
 			$this->assertContains( $post['world'], $worlds, $post['slug'] );
 		}
+		foreach ( $posts as $post ) {
+			$this->assertNotSame( '', StarterContent::motif_for( is_array( $data ) ? $data : array(), $post['type'], $post['slug'] ), $post['slug'] );
+		}
+		foreach ( $worlds as $world ) {
+			$this->assertNotSame( '', StarterContent::motif_for( is_array( $data ) ? $data : array(), 'bid_world', $world ), $world );
+		}
 		$this->assertGreaterThanOrEqual( 5, count( array_filter( $posts, static fn( array $post ): bool => 'mode' === $post['world'] ) ) );
 		$text = implode( ' ', array_column( $posts, 'content' ) );
 		$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|\[bid_|amazon\.|amzn\./i', $text );
