@@ -18,7 +18,9 @@ use BrauchIchDoch\Core\AiImages\Optimizer as AiImagesOptimizer;
 use BrauchIchDoch\Core\Content\PageSeeder;
 use BrauchIchDoch\Core\Content\StarterContent;
 use BrauchIchDoch\Core\Environment\Indexing;
+use BrauchIchDoch\Core\Privacy\Consent;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
+use BrauchIchDoch\Core\Privacy\ReferrerPolicy;
 
 /**
  * Verdrahtet die Module des Core-Plugins.
@@ -36,6 +38,8 @@ final class Plugin {
 	public static function boot(): void {
 		( new Indexing( wp_get_environment_type() ) )->register();
 		ExternalMedia::register();
+		Consent::register();
+		ReferrerPolicy::register();
 		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {
 			AiImages::hooks();
 			AiImagesOptimizer::hooks();

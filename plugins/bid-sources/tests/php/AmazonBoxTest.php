@@ -112,6 +112,8 @@ final class AmazonBoxTest extends TestCase {
 		$this->assertStringNotContainsString( '<img', $html );
 		$this->assertStringNotContainsString( '/go/', $html );
 		$this->assertDoesNotMatchRegularExpression( '/€|EUR|preis/i', $html );
+		$this->assertStringContainsString( '<span class="bid-box__ad">Anzeige</span>', $html );
+		$this->assertStringContainsString( 'data-bid-no-label', $html );
 		$this->assertStringContainsString( '<img', Box::html( $row, true ) );
 		$this->assertSame( '', Box::html( array( 'detail_url' => 'http://unsicher.example' ) ) );
 	}

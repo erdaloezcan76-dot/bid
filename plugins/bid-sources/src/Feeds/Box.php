@@ -101,13 +101,14 @@ final class Box {
 		$title = (string) ( $row['title'] ?? '' );
 		$image = $images && Source::is_https( (string) ( $row['image_url'] ?? '' ) ) ? (string) $row['image_url'] : '';
 		$slug  = (string) ( $partner['slug'] ?? '' );
-		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="%s"', esc_url( $url ), esc_attr( $slug ) );
+		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="%s" data-bid-no-label', esc_url( $url ), esc_attr( $slug ) );
 		$feed  = in_array( (string) ( $partner['network'] ?? '' ), Source::NETWORKS_WITH_FEED, true );
 		$price = $feed && ! empty( $partner['show_prices'] )
 			? self::price_text( isset( $row['price_cents'] ) ? (int) $row['price_cents'] : null, (string) ( $row['currency'] ?? 'EUR' ) )
 			: '';
 
-		$html = '<div class="bid-partner-box" data-bid-source="feed">';
+		$html  = '<div class="bid-partner-box" data-bid-source="feed">';
+		$html .= '<span class="bid-box__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
 		if ( '' !== $image ) {
 			$html .= '<a class="bid-partner-box__image"' . $link . '><img src="' . esc_url( $image ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" /></a>';
 		} elseif ( function_exists( 'bid_core_external_image' ) ) {
@@ -124,7 +125,7 @@ final class Box {
 			$html .= '<p class="bid-partner-box__note">' . esc_html( self::price_note( (string) ( $row['imported_at'] ?? '' ) ) ) . '</p>';
 		}
 		/* translators: %s: Name des Partners. */
-		$html .= '<a class="bid-partner-box__button"' . $link . '>' . esc_html( sprintf( __( 'Bei %s ansehen*', 'bid-sources' ), (string) ( $partner['name'] ?? $slug ) ) ) . '</a>';
+		$html .= '<a class="bid-partner-box__button"' . $link . '>' . esc_html( sprintf( __( 'Bei %s ansehen', 'bid-sources' ), (string) ( $partner['name'] ?? $slug ) ) ) . '</a>';
 		$html .= '</div>';
 		return $html;
 	}

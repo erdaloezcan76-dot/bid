@@ -12,6 +12,7 @@ namespace BrauchIchDoch\Affiliate;
 use BrauchIchDoch\Affiliate\Admin\PageSwitches;
 use BrauchIchDoch\Affiliate\Admin\PartnersPage;
 use BrauchIchDoch\Affiliate\Clicks\ClickSignal;
+use BrauchIchDoch\Affiliate\Domain\DisclosureOutput;
 use BrauchIchDoch\Affiliate\Domain\PartnerStore;
 use BrauchIchDoch\Affiliate\Earnings\EarningsBoard;
 
@@ -26,6 +27,7 @@ final class Plugin {
 	public static function boot(): void {
 		add_filter( 'bid_partner_choices', array( self::class, 'choices' ) );
 		ClickSignal::register();
+		DisclosureOutput::register();
 		EarningsBoard::register();
 		if ( is_admin() ) {
 			( new PartnersPage( new PartnerStore() ) )->register();

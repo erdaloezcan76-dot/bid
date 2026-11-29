@@ -28,3 +28,10 @@ Kein zusätzlicher Dienst, keine Kosten. Es werden keine personenbezogenen Daten
 ## Folgen
 - [OFFEN] Rechtliche Prüfung zusammen mit der Datenschutzerklärung vor dem öffentlichen Start. Der Entwurf der Datenschutzseite nennt die Zählung.
 - Netzwerkberichte (bestätigte und offene Provisionen) folgen getrennt davon.
+
+## Nachtrag 29.11.2026: nur nach Einwilligung
+Nach der Abmahn-Checkliste gilt jede Besuchermessung, auch eine cookielose Klickzählung, erst nach aktiver Einwilligung. E hat am 29.11.2026 entschieden: Zählung nur nach Einwilligung per Banner (statt ganz abschalten).
+- bid-affiliate meldet die Stufe „Statistik“ über den Filter `bid_consent_categories` an, solange die Zählung eingeschaltet ist. bid-core zeigt dann den Banner.
+- Das Skript prüft vor jedem Senden `window.bidConsent.granted( 'statistics' )`. Ohne bid-core gibt es keine Einwilligung und damit keine Zählung.
+- Die Auswahl liegt nur im Browser (localStorage `bid_consent`, mit Version). Ein Einwilligungsprotokoll auf dem Server gibt es bewusst nicht, weil die Zählung keine personenbezogenen Daten speichert. [OFFEN] mit der rechtlichen Prüfung der Datenschutzerklärung bestätigen.
+- Folge: „Beliebt“, „Häufig geklickt“ und die Klickzahlen im Dashboard beruhen nur auf Besuchern, die zugestimmt haben. Die Mindestzahl an Klicks bleibt, damit kein Begriff ohne Beleg erscheint.

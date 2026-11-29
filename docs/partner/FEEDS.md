@@ -18,7 +18,7 @@ Stand: 29.11.2026. Grundlage: ADR-0003 (Amazon und Partner strikt getrennt).
    define( 'BID_FEED_URL_AWIN_BEISPIELSHOP', 'https://productdata.awin.com/…' );
    ```
    Der Name ergibt sich aus dem Partnerschlüssel: `awin-beispielshop` → `BID_FEED_URL_AWIN_BEISPIELSHOP`. Alternativ als Umgebungsvariable gleichen Namens.
-3. Unter BrauchIchDoch → Partner einen Partner mit Schlüssel `awin-beispielshop`, Netzwerk „awin“ und dem Shopnamen anlegen. Der Shopname erscheint auf dem Knopf („Bei Beispielshop ansehen*“).
+3. Unter BrauchIchDoch → Partner einen Partner mit Schlüssel `awin-beispielshop`, Netzwerk „awin“ und dem Shopnamen anlegen. Der Shopname erscheint auf dem Knopf („Bei Beispielshop ansehen“, darüber „Anzeige“).
 4. Partner einschalten. Unter BrauchIchDoch → Feeds „Jetzt importieren“ wählen oder auf den stündlichen Lauf warten.
 
 ## Darstellung

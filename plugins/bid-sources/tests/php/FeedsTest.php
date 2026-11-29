@@ -290,7 +290,7 @@ final class FeedsTest extends TestCase {
 		$html = Box::html( $row, $partner );
 		$this->assertStringContainsString( 'href="https://www.awin1.com/pclick.php?p=1&a=1&m=2" rel="sponsored nofollow noopener"', $html );
 		$this->assertStringContainsString( 'data-bid-source="feed"', $html );
-		$this->assertStringContainsString( 'Bei Beispielshop ansehen*', $html );
+		$this->assertStringContainsString( 'Bei Beispielshop ansehen', $html );
 		$this->assertStringContainsString( '&lt;script&gt;', $html );
 		$this->assertStringNotContainsString( 'bid-amazon-box', $html );
 		$this->assertStringNotContainsString( '/go/', $html );

@@ -42,6 +42,18 @@ final class Clicks {
 	}
 
 	/**
+	 * Beschreibung der Einwilligungsstufe „Statistik“ für den Banner.
+	 *
+	 * @return array{label: string, text: string}
+	 */
+	public static function consent_category(): array {
+		return array(
+			'label' => __( 'Statistik', 'bid-affiliate' ),
+			'text'  => __( 'Wir zählen Klicks auf Partnerlinks, je Tag, Seite und Partner. Ohne Cookie, ohne Kennung, ohne IP-Adresse in der Zählung. So sehen wir, welche Inhalte wirklich helfen.', 'bid-affiliate' ),
+		);
+	}
+
+	/**
 	 * Einstellungen bereinigen.
 	 *
 	 * @param array<mixed> $raw Eingabe.
