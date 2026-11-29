@@ -181,7 +181,7 @@ final class ClickSignal {
 			? $wpdb->prepare( 'SELECT partner, SUM(clicks) AS clicks FROM %i WHERE day >= %s GROUP BY partner ORDER BY clicks DESC LIMIT 200', self::table(), $since )
 			: $wpdb->prepare( 'SELECT post_id, SUM(clicks) AS clicks FROM %i WHERE day >= %s GROUP BY post_id ORDER BY clicks DESC LIMIT 200', self::table(), $since );
 		$rows  = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- oben vorbereitet, eigener Zähler, Ergebnis wird gecacht.
-		$rows = is_array( $rows ) ? $rows : array();
+		$rows  = is_array( $rows ) ? $rows : array();
 		wp_cache_set( $cache, $rows, 'bid', 10 * MINUTE_IN_SECONDS );
 		return $rows;
 	}
