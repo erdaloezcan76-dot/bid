@@ -361,7 +361,7 @@ final class Shelf {
 		$html .= '<p class="bid-shelf__note">' . esc_html(
 			'' !== $name
 				/* translators: %s: Name der Kategorie. */
-				? sprintf( __( 'Ausgesucht zu „%s“. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
+				? sprintf( __( 'Passend zu „%s“. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
 				: __( 'Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' )
 		) . '</p>';
 		if ( ! $images && function_exists( 'bid_core_external_image' ) ) {

@@ -55,7 +55,7 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 | Keine Versprechen auf fehlende Funktionen | 🔧 | „Beiträge mit Partnerlinks tragen oben einen Hinweis ‚Anzeige‘“ stimmte nur für Beiträge, jetzt für alle Inhalte. „Eigener Bereich für Dinge, die du nicht brauchst“ gibt es (Format „Brauch ich wirklich nicht“). |
 | Keine Prüf- oder Test-Behauptungen ohne Test | ✅ | Startinhalte geprüft: keine Testsiege, Bewertungen oder „getestet“. „So arbeiten wir“ sagt ausdrücklich, dass Selbstausprobiertes gekennzeichnet wird. Hinweis: Beim Format „Was taugt das?“ darauf achten, dass es nach Einordnung klingt, nicht nach Test. |
 | Gesundheits- und Rechtstexte vorsichtig | ✅ | Beauty- und Alltagsbeiträge formulieren vorsichtig („in der Regel“, „kann“). Keine Diagnosen oder Dosen. |
-| Regal-Untertitel | ⚠️ | Das Regal sagt „Ausgesucht zu …“, obwohl ein Teil automatisch per Suchbegriff kommt. Vorschlag: „Passend zu …“. Liegt beim Regal-Bau, nicht in diesem PR. |
+| Regal-Untertitel | 🔧 | Das Regal sagte „Ausgesucht zu …“, obwohl ein Teil automatisch per Suchbegriff kommt. Jetzt: „Passend zu …“. |
 
 ## 6. Testdaten
 
