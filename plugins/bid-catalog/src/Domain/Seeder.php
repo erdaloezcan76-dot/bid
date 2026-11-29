@@ -62,7 +62,11 @@ final class Seeder {
 			if ( ! $post instanceof \WP_Post || ! is_array( $world ) ) {
 				continue;
 			}
-			foreach ( array( WorldFields::FEED_RULES => 'feed_rules', WorldFields::EXCLUDE => 'exclude' ) as $key => $field ) {
+			$fields = array(
+				WorldFields::FEED_RULES => 'feed_rules',
+				WorldFields::EXCLUDE    => 'exclude',
+			);
+			foreach ( $fields as $key => $field ) {
 				if ( array() === WorldRules::lines( (array) get_post_meta( $post->ID, $key, true ) ) ) {
 					update_post_meta( $post->ID, $key, WorldRules::lines( (array) ( $world[ $field ] ?? array() ) ) );
 				}

@@ -61,10 +61,10 @@ final class WorldRules {
 	/**
 	 * Passt ein Artikel zu den Regeln einer Welt?
 	 *
-	 * @param list<string> $rules    Feed-Regeln.
-	 * @param list<string> $exclude  Ausschlüsse.
-	 * @param string       $category Kategorie aus dem Feed.
-	 * @param string       $title    Produkttitel.
+	 * @param string[] $rules    Feed-Regeln.
+	 * @param string[] $exclude  Ausschlüsse.
+	 * @param string   $category Kategorie aus dem Feed.
+	 * @param string   $title    Produkttitel.
 	 */
 	public static function matches( array $rules, array $exclude, string $category, string $title ): bool {
 		$category = mb_strtolower( $category );
@@ -94,14 +94,14 @@ final class WorldRules {
 	/**
 	 * Erste passende Welt in der Reihenfolge der Liste.
 	 *
-	 * @param list<array{slug: string, feed_rules: list<string>, exclude: list<string>}&array<string, mixed>> $worlds   Welten in Menüreihenfolge.
-	 * @param string                                                                                         $category Kategorie aus dem Feed.
-	 * @param string                                                                                         $title    Produkttitel.
+	 * @param array<int, array<string, mixed>> $worlds   Welten in Menüreihenfolge (slug, feed_rules, exclude).
+	 * @param string                          $category Kategorie aus dem Feed.
+	 * @param string                          $title    Produkttitel.
 	 */
 	public static function assign( array $worlds, string $category, string $title ): ?string {
 		foreach ( $worlds as $world ) {
-			if ( self::matches( $world['feed_rules'], $world['exclude'], $category, $title ) ) {
-				return $world['slug'];
+			if ( self::matches( (array) ( $world['feed_rules'] ?? array() ), (array) ( $world['exclude'] ?? array() ), $category, $title ) ) {
+				return (string) ( $world['slug'] ?? '' );
 			}
 		}
 		return null;
