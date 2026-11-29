@@ -41,4 +41,5 @@ if ( ! class_exists( Plugin::class ) ) {
 require_once __DIR__ . '/template-tags.php';
 
 register_activation_hook( __FILE__, array( Plugin::class, 'activate' ) );
+register_deactivation_hook( __FILE__, array( Plugin::class, 'deactivate' ) );
 add_action( 'plugins_loaded', array( Plugin::class, 'boot' ) );
