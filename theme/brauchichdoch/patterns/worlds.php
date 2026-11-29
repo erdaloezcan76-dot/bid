@@ -23,7 +23,7 @@ if ( array() === $bid_worlds ) {
 	<?php $bid_image = has_post_thumbnail( $bid_world['id'] ) ? (string) get_the_post_thumbnail( $bid_world['id'], 'large', array( 'loading' => 'lazy' ) ) : ''; ?>
 <li data-bid-world="<?php echo esc_attr( $bid_world['slug'] ); ?>"><a href="<?php echo esc_url( $bid_world['url'] ); ?>">
 <span class="bid-worlds__media<?php echo '' === $bid_image ? ' bid-card__media--empty' : ''; ?>"><?php echo wp_kses_post( $bid_image ); ?></span>
-<span class="bid-worlds__label"><strong><?php echo esc_html( $bid_world['title'] ); ?></strong><?php if ( '' !== $bid_world['tagline'] ) : ?><span><?php echo esc_html( $bid_world['tagline'] ); ?></span><?php endif; ?></span>
+<span class="bid-worlds__label"><strong><?php echo esc_html( $bid_world['title'] ); ?></strong><?php echo '' !== $bid_world['tagline'] ? '<span>' . esc_html( $bid_world['tagline'] ) . '</span>' : ''; ?></span>
 <span class="bid-worlds__arrow" aria-hidden="true">→</span>
 </a></li>
 <?php endforeach; ?>

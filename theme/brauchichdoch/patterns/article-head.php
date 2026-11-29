@@ -31,8 +31,11 @@ if ( '' === $bid_format && 'post' !== $bid_post->post_type && $bid_type instance
 / <a href="<?php echo esc_url( $bid_world['url'] ); ?>"><?php echo esc_html( $bid_world['title'] ); ?></a>
 <?php endif; ?>
 <?php if ( null !== $bid_category ) : ?>
-	<?php $bid_cat_link = get_term_link( $bid_category ); ?>
-/ <?php if ( is_string( $bid_cat_link ) ) : ?><a href="<?php echo esc_url( $bid_cat_link ); ?>"><?php echo esc_html( $bid_category->name ); ?></a><?php else : ?><?php echo esc_html( $bid_category->name ); ?><?php endif; ?>
+	<?php
+	$bid_cat_link = get_term_link( $bid_category );
+	$bid_cat_html = is_string( $bid_cat_link ) ? '<a href="' . esc_url( $bid_cat_link ) . '">' . esc_html( $bid_category->name ) . '</a>' : esc_html( $bid_category->name );
+	?>
+/ <?php echo $bid_cat_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- oben escapt. ?>
 <?php endif; ?>
 </nav>
 <?php if ( '' !== $bid_format ) : ?>
