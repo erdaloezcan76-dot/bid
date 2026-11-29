@@ -43,6 +43,9 @@ final class IndexingTest extends TestCase {
 		$this->assertTrue( ( new Indexing( 'staging' ) )->is_protected() );
 		$this->assertTrue( ( new Indexing( 'development' ) )->is_protected() );
 		$this->assertTrue( ( new Indexing( 'local' ) )->is_protected() );
+		$this->assertFalse( ( new Indexing( 'staging' ) )->filter_sitemaps_enabled( true ) );
+		$this->assertTrue( ( new Indexing( 'production' ) )->filter_sitemaps_enabled( true ) );
+		$this->assertFalse( ( new Indexing( 'production' ) )->filter_sitemaps_enabled( false ) );
 	}
 
 	/**
