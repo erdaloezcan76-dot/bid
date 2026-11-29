@@ -77,8 +77,8 @@ final class Request {
 	 * @return array<string, mixed>
 	 */
 	public static function search( array $query, string $tag ): array {
-		$index = (string) preg_replace( '/[^A-Za-z]/', '', $query['search_index'] ?? '' );
-		$body  = array(
+		$index    = (string) preg_replace( '/[^A-Za-z]/', '', $query['search_index'] ?? '' );
+		$body     = array(
 			'searchIndex'           => '' !== $index ? $index : 'All',
 			'itemCount'             => max( 1, min( self::MAX_ITEMS, (int) ( $query['count'] ?? self::MAX_ITEMS ) ) ),
 			'partnerTag'            => $tag,

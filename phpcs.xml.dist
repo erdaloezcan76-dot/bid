@@ -34,6 +34,9 @@
 	<rule ref="WordPress.WP.AlternativeFunctions">
 		<exclude-pattern>*/tests/*</exclude-pattern>
 	</rule>
+	<rule ref="WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_putenv">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
 
 	<!-- Präfixe laut ADR-0002. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">

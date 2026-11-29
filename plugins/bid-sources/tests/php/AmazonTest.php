@@ -50,7 +50,7 @@ final class AmazonTest extends TestCase {
 	}
 
 	/**
-	 * getItems: höchstens zehn ASINs, deutscher Marktplatz, Varianten-Hinweis.
+	 * Für getItems: höchstens zehn ASINs, deutscher Marktplatz, Varianten-Hinweis.
 	 */
 	public function test_items_body(): void {
 		$body = Request::items( array_fill( 0, 12, 'B000000001' ), 'tag-21' );
@@ -62,7 +62,7 @@ final class AmazonTest extends TestCase {
 	}
 
 	/**
-	 * searchItems: Suchindex und Browse Node aus der Welt, bereinigt, ohne Preisfilter.
+	 * Für searchItems: Suchindex und Browse Node aus der Welt, bereinigt, ohne Preisfilter.
 	 */
 	public function test_search_body_is_sanitized(): void {
 		$body = Request::search(
