@@ -61,4 +61,90 @@ final class WorldRepository {
 		wp_cache_set( $cache_key, $worlds, 'bid', HOUR_IN_SECONDS );
 		return $worlds;
 	}
+
+	/**
+	 * Zuordnungsregeln aller Welten in Menüreihenfolge, auch Entwürfe (für den Import).
+	 * Ob eine Welt öffentlich erscheint, entscheidet weiterhin allein ihr Status.
+	 *
+	 * @return list<array{id: int, slug: string, status: string, feed_rules: list<string>, exclude: list<string>, amazon_keywords: list<string>, browse_nodes: list<string>}>
+	 */
+	public function rules(): array {
+		$cached = wp_cache_get( 'bid_world_rules', 'bid' );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$rules = array();
+		foreach ( $this->all( false ) as $world ) {
+			$rules[] = array(
+				'id'              => $world['id'],
+				'slug'            => $world['slug'],
+				'status'          => $world['status'],
+				'feed_rules'      => WorldRules::lines( (array) get_post_meta( $world['id'], WorldFields::FEED_RULES, true ) ),
+				'exclude'         => WorldRules::lines( (array) get_post_meta( $world['id'], WorldFields::EXCLUDE, true ) ),
+				'amazon_keywords' => WorldRules::lines( (array) get_post_meta( $world['id'], WorldFields::AMAZON_KEYWORDS, true ) ),
+				'browse_nodes'    => WorldRules::nodes( (array) get_post_meta( $world['id'], WorldFields::BROWSE_NODES, true ) ),
+			);
+		}
+		wp_cache_set( 'bid_world_rules', $rules, 'bid', HOUR_IN_SECONDS );
+		return $rules;
+	}
+
+	/**
+	 * Kategorien einer Welt (direkt zugeordnet oder über die übergeordnete Kategorie).
+	 *
+	 * @param int $world_id Welt.
+	 * @return list<array{id: int, slug: string, name: string, parent: int, url: string}>
+	 */
+	public function categories( int $world_id ): array {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Registry::CATEGORY,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		if ( ! is_array( $terms ) ) {
+			return array();
+		}
+		$by_id = array();
+		foreach ( $terms as $term ) {
+			if ( $term instanceof \WP_Term ) {
+				$by_id[ $term->term_id ] = $term;
+			}
+		}
+		$result = array();
+		foreach ( $by_id as $term ) {
+			if ( self::world_of( $term, $by_id ) !== $world_id ) {
+				continue;
+			}
+			$link     = get_term_link( $term );
+			$result[] = array(
+				'id'     => $term->term_id,
+				'slug'   => $term->slug,
+				'name'   => $term->name,
+				'parent' => $term->parent,
+				'url'    => is_string( $link ) ? $link : '',
+			);
+		}
+		return $result;
+	}
+
+	/**
+	 * Welt einer Kategorie, geerbt von oben, wenn nicht gesetzt.
+	 *
+	 * @param \WP_Term             $term  Kategorie.
+	 * @param array<int, \WP_Term> $by_id Alle Kategorien.
+	 */
+	private static function world_of( \WP_Term $term, array $by_id ): int {
+		$seen = array();
+		while ( ! isset( $seen[ $term->term_id ] ) ) {
+			$seen[ $term->term_id ] = true;
+			$world                  = (int) get_term_meta( $term->term_id, WorldFields::CATEGORY_WORLD, true );
+			if ( $world > 0 || 0 === $term->parent || ! isset( $by_id[ $term->parent ] ) ) {
+				return $world;
+			}
+			$term = $by_id[ $term->parent ];
+		}
+		return 0;
+	}
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace BrauchIchDoch\Catalog;
 
+use BrauchIchDoch\Catalog\Admin\CategoryFields;
 use BrauchIchDoch\Catalog\Admin\FormatFields;
 use BrauchIchDoch\Catalog\Admin\WorldMetaBox;
 use BrauchIchDoch\Catalog\Domain\Seeder;
@@ -26,6 +27,17 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new WorldMetaBox() )->register();
 			( new FormatFields() )->register();
+			( new CategoryFields() )->register();
+			add_action( 'admin_init', array( self::class, 'seed_categories' ) );
+		}
+	}
+
+	/**
+	 * Startkategorien nachziehen (einmalig, auch nach einem Datei-Update ohne Aktivierung).
+	 */
+	public static function seed_categories(): void {
+		if ( current_user_can( 'manage_categories' ) ) {
+			( new Seeder( dirname( PLUGIN_FILE ) . '/data' ) )->run_categories();
 		}
 	}
 
@@ -34,7 +46,9 @@ final class Plugin {
 	 */
 	public static function activate(): void {
 		Registry::register();
-		( new Seeder( dirname( PLUGIN_FILE ) . '/data' ) )->run();
+		$seeder = new Seeder( dirname( PLUGIN_FILE ) . '/data' );
+		$seeder->run();
+		$seeder->run_categories();
 		flush_rewrite_rules();
 	}
 }
