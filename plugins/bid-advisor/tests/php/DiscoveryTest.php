@@ -149,6 +149,7 @@ final class DiscoveryTest extends TestCase {
 		$this->assertStringContainsString( 'Jacke &lt;script&gt;', $html );
 		$this->assertStringContainsString( 'Neu &amp; frisch', $html );
 		$this->assertStringNotContainsString( 'bid-card__format', $html );
+		$this->assertStringContainsString( 'bid-card__media--empty', $html );
 	}
 
 	/**

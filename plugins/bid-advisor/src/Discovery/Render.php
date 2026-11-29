@@ -62,12 +62,26 @@ final class Render {
 		$format  = (string) ( $item['format'] ?? '' );
 		$excerpt = (string) ( $item['excerpt'] ?? '' );
 		return sprintf(
-			'<li class="bid-card" data-bid-world="%1$s"><a href="%2$s">%3$s<strong class="bid-card__title">%4$s</strong>%5$s</a></li>',
+			'<li class="bid-card" data-bid-world="%1$s"><a href="%2$s">%6$s%3$s<strong class="bid-card__title">%4$s</strong>%5$s</a></li>',
 			esc_attr( (string) ( $item['world'] ?? '' ) ),
 			esc_url( (string) ( $item['url'] ?? '' ) ),
 			'' === $format ? '' : '<span class="bid-card__format">' . esc_html( $format ) . '</span>',
 			esc_html( (string) ( $item['title'] ?? '' ) ),
-			'' === $excerpt ? '' : '<span class="bid-card__excerpt">' . esc_html( $excerpt ) . '</span>'
+			'' === $excerpt ? '' : '<span class="bid-card__excerpt">' . esc_html( $excerpt ) . '</span>',
+			self::media( (int) ( $item['id'] ?? 0 ) )
 		);
+	}
+
+	/**
+	 * Beitragsbild einer Karte; ohne Bild eine ruhige Fläche.
+	 *
+	 * @param int $post_id Inhalt.
+	 */
+	public static function media( int $post_id ): string {
+		$image = $post_id > 0 && function_exists( 'get_the_post_thumbnail' ) ? (string) get_the_post_thumbnail( $post_id, 'medium_large', array( 'loading' => 'lazy' ) ) : '';
+		if ( '' === $image ) {
+			return '<span class="bid-card__media bid-card__media--empty" aria-hidden="true"></span>';
+		}
+		return '<span class="bid-card__media">' . wp_kses_post( $image ) . '</span>';
 	}
 }

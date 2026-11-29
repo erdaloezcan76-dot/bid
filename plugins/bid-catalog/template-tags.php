@@ -80,3 +80,22 @@ if ( ! function_exists( 'bid_catalog_world_partners' ) ) {
 		return ( new WorldRepository() )->partners_for_post( $post_id );
 	}
 }
+
+if ( ! function_exists( 'bid_catalog_world_of_post' ) ) {
+	/**
+	 * Veröffentlichte Produktwelt eines Inhalts; null ohne Welt oder bei unveröffentlichter Welt.
+	 *
+	 * @param int $post_id Inhalt.
+	 * @return array{id: int, slug: string, title: string, tagline: string, url: string, status: string}|null
+	 */
+	function bid_catalog_world_of_post( int $post_id ): ?array {
+		$repository = new WorldRepository();
+		$world_id   = $repository->world_id_of_post( $post_id );
+		foreach ( $repository->all( true ) as $world ) {
+			if ( $world['id'] === $world_id ) {
+				return $world;
+			}
+		}
+		return null;
+	}
+}

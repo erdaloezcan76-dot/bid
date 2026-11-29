@@ -22,7 +22,8 @@ $bid_disclosure = __( '* Anzeige: Mit Sternchen markierte Links sind Partnerlink
 if ( $bid_amazon_active ) {
 	$bid_disclosure .= ' ' . __( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' );
 }
+$bid_disclosure .= ' ' . __( 'Bilder mit dem Hinweis „KI“ sind mit künstlicher Intelligenz erstellt.', 'brauchichdoch' );
 ?>
-<!-- wp:paragraph {"style":{"typography":{"fontSize":"14px"}}} -->
-<p style="font-size:14px"><?php echo esc_html( $bid_disclosure ); ?></p>
+<!-- wp:paragraph {"className":"bid-disclosure"} -->
+<p class="bid-disclosure"><?php echo esc_html( $bid_disclosure ); ?></p>
 <!-- /wp:paragraph -->
