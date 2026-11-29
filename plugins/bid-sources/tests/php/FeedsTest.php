@@ -173,7 +173,7 @@ final class FeedsTest extends TestCase {
 	 * Welt über die Zuordnung aus bid-catalog, ohne bid-catalog leer.
 	 */
 	public function test_world_assignment(): void {
-		$assign = static fn( string $category, string $title ): ?string => str_contains( $category, 'Jacken' ) ? 'Mode' : null;
+		$assign = static fn( string $category, string $title ): ?string => str_contains( $category . ' ' . $title, 'Jacke' ) ? 'Mode' : null;
 		$this->assertSame( 'mode', Mapping::world( 'Damen > Jacken', 'Regenjacke', $assign ) );
 		$this->assertSame( '', Mapping::world( 'Küche', 'Pfanne', $assign ) );
 		$this->assertSame( '', Mapping::world( 'Damen > Jacken', 'Regenjacke', null ) );
