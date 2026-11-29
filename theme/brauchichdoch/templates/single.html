@@ -1,8 +1,18 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"48px","bottom":"48px","left":"16px","right":"16px"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="padding-top:48px;padding-right:16px;padding-bottom:48px;padding-left:16px">
-<!-- wp:post-title {"level":1,"fontSize":"large"} /-->
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"40px","bottom":"56px","left":"16px","right":"16px"},"blockGap":"20px"}},"layout":{"type":"constrained","contentSize":"760px"}} -->
+<main class="wp-block-group" style="padding-top:40px;padding-right:16px;padding-bottom:56px;padding-left:16px">
+<!-- wp:post-terms {"term":"bid_format","className":"bid-format-badge"} /-->
+<!-- wp:post-title {"level":1,"fontSize":"huge"} /-->
+<!-- wp:post-excerpt {"className":"bid-lead"} /-->
+<!-- wp:group {"className":"bid-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group bid-meta">
+<!-- wp:post-terms {"term":"bid_category"} /-->
+<!-- wp:post-date {"format":"j. F Y"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:post-featured-image {"aspectRatio":"16/9","style":{"border":{"radius":"16px"}}} /-->
 <!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+<!-- wp:post-terms {"term":"post_tag","className":"bid-tags"} /-->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","area":"footer"} /-->
