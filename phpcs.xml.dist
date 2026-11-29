@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<ruleset name="BrauchIchDoch">
+	<description>WordPress Coding Standards für Theme und Plugins von BrauchIchDoch.de.</description>
+
+	<file>./plugins</file>
+	<file>./theme</file>
+	<file>./tests/php</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/assets/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.3-"/>
+	<config name="minimum_wp_version" value="7.0"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- Klassen nach PSR-4 (src/Plugin.php statt class-plugin.php), siehe ADR-0002. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*/plugins/*/src/*</exclude-pattern>
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Tests: kompakte Testdaten in einer Zeile sind lesbarer; Brain-Monkey-Stubs ersetzen WP-Funktionen. -->
+	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.AlternativeFunctions">
+		<exclude-pattern>*/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Präfixe laut ADR-0002. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="bid_"/>
+				<element value="brauchichdoch_"/>
+				<element value="BrauchIchDoch"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

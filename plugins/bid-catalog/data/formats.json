@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Die zwölf freigegebenen Formate. Werden nur beim ersten Aktivieren angelegt, danach im Admin gepflegt.",
+  "formats": [
+    { "slug": "brauch-ich-doch", "name": "Brauch ich doch!", "description": "Warum sich etwas wirklich lohnt." },
+    { "slug": "kennst-du-das-schon", "name": "Kennst du das schon?", "description": "Dinge, die kaum jemand kennt und viele brauchen." },
+    { "slug": "kleines-geld", "name": "Kleines Geld, große Wirkung", "description": "Kleinigkeiten mit spürbarem Nutzen." },
+    { "slug": "goenn-ich-mir", "name": "Gönn ich mir", "description": "Besondere und hochwertige Produkte, bei denen sich mehr Geld lohnt." },
+    { "slug": "ein-problem-eine-loesung", "name": "Ein Problem, eine Lösung", "description": "Ein Alltagsproblem und was es löst." },
+    { "slug": "frueher-gebraucht", "name": "Das hätte ich früher gebraucht", "description": "Erkenntnisse, die man gern früher gehabt hätte." },
+    { "slug": "clever-kombiniert", "name": "Clever kombiniert", "description": "Produkte, die zusammen mehr bringen." },
+    { "slug": "teuer-oder-guenstig", "name": "Teuer oder günstig?", "description": "Wo sich mehr Geld lohnt und wo nicht." },
+    { "slug": "brauch-ich-wirklich-nicht", "name": "Brauch ich wirklich nicht", "description": "Ehrlich: Dinge, für die man sein Geld behält." },
+    { "slug": "was-taugt-das", "name": "Was taugt das?", "description": "Einordnung eines Produkts oder Materials." },
+    { "slug": "neu-entdeckt", "name": "Neu entdeckt", "description": "Neuheiten, belegt durch die Datenquelle." },
+    { "slug": "jetzt-gerade", "name": "Jetzt gerade", "description": "Passend zur Saison oder zum Anlass." }
+  ]
+}

@@ -1,0 +1,13 @@
+# Changelog
+
+Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
+
+## [Unreleased]
+
+### Hinzugefügt
+- Projektgrundlage: CLAUDE.md, Entscheidungsprotokolle ADR-0001 bis ADR-0004, Amazon-Regeln, CI.
+- bid-core 0.1.0: Admin-Zentrale „BrauchIchDoch“, eigene Rechte, Schutz der Testumgebung (noindex, robots.txt-Regeln), Systemstatus.
+- bid-catalog 0.1.0: Produktwelten als Datensätze mit Status, Partnerfreigabe und einstellbaren Startbedingungen; zwölf redaktionelle Formate, im Admin änderbar; sechs Welten und vorbereitete Welten als Entwürfe beim Aktivieren.
+- bid-affiliate 0.1.0: Partnerverzeichnis mit Schaltern je Partner, Welt und Seite; Linkregeln (Amazon direkt, Partner-Tracking unverändert); Vergütungssätze mit Quelle und Prüfdatum.
+- bid-sources 0.1.0 und bid-advisor 0.1.0: Grundgerüst.
+- Theme brauchichdoch 0.1.0: Block-Theme Richtung A mit Startseite und lokaler Interessenauswahl.

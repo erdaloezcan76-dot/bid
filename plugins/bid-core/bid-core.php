@@ -1,0 +1,42 @@
+<?php
+/**
+ * Plugin Name:       BrauchIchDoch Core
+ * Description:       Grundlagen von BrauchIchDoch.de: Admin-Zentrale, Rechte, Schutz der Testumgebung vor Indexierung und Systemstatus.
+ * Version:           0.1.0
+ * Requires at least: 7.0
+ * Requires PHP:      8.3
+ * Author:            BrauchIchDoch.de
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       bid-core
+ * Domain Path:       /languages
+ *
+ * @package BrauchIchDoch\Core
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Core;
+
+defined( 'ABSPATH' ) || exit;
+
+const VERSION     = '0.1.0';
+const PLUGIN_FILE = __FILE__;
+
+if ( ! class_exists( Plugin::class ) ) {
+	spl_autoload_register(
+		static function ( string $class_name ): void {
+			$prefix = __NAMESPACE__ . '\\';
+			if ( ! str_starts_with( $class_name, $prefix ) ) {
+				return;
+			}
+			$file = __DIR__ . '/src/' . str_replace( '\\', '/', substr( $class_name, strlen( $prefix ) ) ) . '.php';
+			if ( is_readable( $file ) ) {
+				require_once $file;
+			}
+		}
+	);
+}
+
+register_activation_hook( __FILE__, array( Capabilities::class, 'grant' ) );
+add_action( 'plugins_loaded', array( Plugin::class, 'boot' ) );

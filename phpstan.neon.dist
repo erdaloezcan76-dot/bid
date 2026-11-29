@@ -1,0 +1,16 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	paths:
+		- plugins
+		- theme
+	excludePaths:
+		- */vendor/*
+		- */node_modules/*
+		- */assets/build/*
+		- */tests/*
+	# Filter-Rückgaben fremder Plugins sind zur Laufzeit nicht garantiert;
+	# Typprüfungen nach apply_filters() bleiben deshalb erlaubt.
+	treatPhpDocTypesAsCertain: false

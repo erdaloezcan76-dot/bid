@@ -1,0 +1,17 @@
+# Amazon-Regeln für BrauchIchDoch.de
+
+Stand 29.11.2026. Grundlage: Programmrichtlinien (Stand 14.04.2026), Betriebsvereinbarung (Stand 15.10.2025), IP-Lizenz, Regeln für Preisvergleichsseiten (DE), Creators API Rates and Limits. Die vollständige Prüftabelle steht im Gesamtkonzept, Abschnitt 5.
+
+| Regel | Fundstelle | Umsetzung |
+|---|---|---|
+| Inhalte nur, um Verkäufe zu Amazon zu leiten | IP-Lizenz Ziff. 1 | Amazon-Boxen als eigene Module, kein Partnerlink darin |
+| API nur für Seiten, die in erster Linie Amazon dienen | IP-Lizenz 2(c)(i) | `[OFFEN]` schriftliche Rückfrage vor öffentlichem Start |
+| Links direkt, keine zwischengeschaltete Seite | Richtlinien TV 2(b), Vergütungskatalog 2(e) | kein `/go/`, Klicksignal per `sendBeacon` |
+| Daten höchstens 24 h, Bilder nie speichern | Lizenz 2(c)(viii) | Texte 23 h, Verfügbarkeit 1 h, Bilder per Link nach Einwilligung |
+| Keine Analyse oder Umfunktionierung ohne Zustimmung | Lizenz 2(c)(v) | keine externe KI, nur feste Regeln |
+| Keine irreführenden Aussagen | Richtlinien TV 2(b) | „Beliebt bei Amazon“ nur aus Verkaufsrang, keine „Deals“ |
+| Bilder nur auf der eigenen Website, Seitenverhältnis erhalten | Lizenz 1(a) | nicht in Newsletter, Pinterest, Social |
+| Pflichthinweis wörtlich | Vereinbarung §5 | „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen“ |
+| 1 Anfrage/s, 8.640/Tag zu Beginn; Zugang weg nach 30 Tagen ohne Verkauf | Creators API Rates (US-Seite) | 60 % Budget für Aktualisierung, Ersatzdarstellung ohne API |
+
+`[OFFEN]` Die hinteren Teile der Programmrichtlinien ab TV 3(d) und das PDF zur Aktualisierungshäufigkeit werden vor dem Bau von bid-sources vollständig gelesen und hier ergänzt.

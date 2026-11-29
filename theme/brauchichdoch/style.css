@@ -1,0 +1,109 @@
+/*
+Theme Name: BrauchIchDoch
+Theme URI: https://brauchichdoch.de
+Description: Block-Theme für BrauchIchDoch.de in Richtung A: Schwarz, Weiß, kräftiges Gelb. Mobil zuerst, ohne externe Schriften.
+Version: 0.1.0
+Requires at least: 7.0
+Requires PHP: 8.3
+Author: BrauchIchDoch.de
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: brauchichdoch
+*/
+
+.bid-chip {
+	min-height: 44px;
+	padding: 0 18px;
+	border: 2px solid var(--wp--preset--color--ink);
+	border-radius: 999px;
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	font: 600 15px/1 var(--wp--preset--font-family--body);
+	cursor: pointer;
+}
+
+.bid-chip[aria-pressed="true"] {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--signal);
+}
+
+.bid-chip:focus-visible,
+.bid-interests__reset:focus-visible {
+	outline: 3px solid var(--wp--preset--color--signal);
+	outline-offset: 2px;
+}
+
+.bid-interests__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.bid-interests__note {
+	font-size: 14px;
+	color: var(--wp--preset--color--muted);
+}
+
+.bid-interests__reset {
+	border: 0;
+	background: none;
+	padding: 8px 0;
+	text-decoration: underline;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.bid-worlds {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.bid-worlds > li > a {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 4px;
+	min-height: 150px;
+	padding: 20px;
+	border: 2px solid var(--wp--preset--color--ink);
+	border-radius: 16px;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.bid-worlds > li > a:hover,
+.bid-worlds > li > a:focus-visible {
+	background: var(--wp--preset--color--signal);
+}
+
+.bid-worlds strong {
+	font: 900 22px/1.15 var(--wp--preset--font-family--display);
+}
+
+.bid-world-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 14px;
+}
+
+.bid-world-nav a {
+	display: inline-block;
+	padding: 10px 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.bid-strike {
+	text-decoration: line-through;
+	text-decoration-color: var(--wp--preset--color--signal);
+	text-decoration-thickness: 4px;
+}
