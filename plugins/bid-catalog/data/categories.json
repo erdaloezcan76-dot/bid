@@ -1,0 +1,35 @@
+{
+  "_hinweis": "Startkategorien und Feed-Regeln je Welt. Werden nur einmal angelegt, danach im Admin gepflegt. Feed-Regeln: Text, der in der Kategorie eines Partnerartikels vorkommt; mit „titel:“ davor wird der Produkttitel geprüft.",
+  "worlds": {
+    "mode": {
+      "categories": ["Jacken & Mäntel", "Oberteile", "Hosen & Jeans", "Kleider & Röcke", "Unterwäsche & Socken", "Funktionskleidung"],
+      "feed_rules": ["Bekleidung", "Damenmode", "Herrenmode", "Jacken", "Hosen", "Kleider", "Shirts", "Pullover"],
+      "exclude": ["Kinderkostüm", "Faschingskostüm"]
+    },
+    "schuhe-accessoires": {
+      "categories": ["Sneaker", "Stiefel", "Sandalen", "Taschen & Rucksäcke", "Schmuck", "Uhren", "Gürtel & Kleinleder"],
+      "feed_rules": ["Schuhe", "Sneaker", "Stiefel", "Taschen", "Schmuck", "Uhren", "Accessoires"],
+      "exclude": []
+    },
+    "outdoor-sport": {
+      "categories": ["Wandern", "Camping", "Laufen", "Radsport", "Fitness", "Wintersport"],
+      "feed_rules": ["Outdoor", "Wandern", "Camping", "Zelt", "Schlafsack", "Laufschuhe", "Fahrrad", "Fitness", "Ski"],
+      "exclude": []
+    },
+    "beauty-pflege": {
+      "categories": ["Gesichtspflege", "Körperpflege", "Haare", "Make-up", "Düfte", "Rasur"],
+      "feed_rules": ["Beauty", "Kosmetik", "Pflege", "Make-up", "Parfum", "Duft", "Haarpflege", "Rasur"],
+      "exclude": []
+    },
+    "alltag-haushalt": {
+      "categories": ["Putzen & Ordnung", "Wäsche", "Aufbewahrung", "Werkzeug", "Bad", "Kleine Helfer"],
+      "feed_rules": ["Haushalt", "Reinigung", "Putzen", "Aufbewahrung", "Werkzeug", "Badezimmer", "Wäsche"],
+      "exclude": []
+    },
+    "gadgets": {
+      "categories": ["Smart Home", "Audio", "Smartphone-Zubehör", "Laden & Strom", "Kleine Technik"],
+      "feed_rules": ["Elektronik", "Gadget", "Smart Home", "Kopfhörer", "Lautsprecher", "Powerbank", "Ladegerät", "Smartphone-Zubehör"],
+      "exclude": []
+    }
+  }
+}

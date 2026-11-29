@@ -140,3 +140,153 @@ Text Domain: brauchichdoch
 	border: 2px solid var(--wp--preset--color--ink, #111);
 }
 .bid-amazon-box__button:focus-visible { outline: 3px solid var(--wp--preset--color--ink, #111); outline-offset: 2px; }
+
+/* Beiträge, Archive, Welten. */
+.bid-format-badge a,
+.bid-card__format a { color: inherit; text-decoration: none; }
+.bid-format-badge {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--signal);
+	color: var(--wp--preset--color--ink);
+	font-weight: 800;
+	font-size: 14px;
+}
+.bid-lead { font-size: 21px; line-height: 1.5; }
+.bid-meta { gap: 6px 18px; color: var(--wp--preset--color--muted); font-size: 14px; }
+.bid-meta a { color: inherit; }
+.bid-eyebrow {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.bid-ad-note {
+	padding: 10px 14px;
+	border-left: 6px solid var(--wp--preset--color--signal);
+	background: var(--wp--preset--color--mist);
+	font-size: 14px;
+}
+.bid-tags a { color: var(--wp--preset--color--muted); }
+ul.bid-card-grid,
+.wp-block-post-template.bid-card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.bid-card--block {
+
+/* Entdeckungsbereiche (bid-advisor). */
+.bid-discover { margin: 0 0 40px; }
+.bid-discover__title {
+	display: inline-block;
+	margin: 0 0 16px;
+	padding: 2px 10px;
+	background: var(--wp--preset--color--signal);
+	color: var(--wp--preset--color--ink);
+	font: 900 22px/1.2 var(--wp--preset--font-family--display);
+}
+.bid-discover__list {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(240px, 300px);
+	gap: 16px;
+	margin: 0;
+	padding: 0 0 8px;
+	list-style: none;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+.bid-card { scroll-snap-align: start; }
+.bid-card > a {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	height: 100%;
+	box-sizing: border-box;
+	padding: 18px;
+	border: 2px solid var(--wp--preset--color--ink);
+	border-radius: 16px;
+	gap: 8px;
+}
+.bid-card--block:hover,
+.bid-card--block:focus-within { background: var(--wp--preset--color--signal); }
+.bid-card--block .bid-card__title { margin: 0; }
+.bid-card--block .bid-card__title a { color: inherit; text-decoration: none; }
+.bid-card--block .bid-card__excerpt p { margin: 0; }
+.bid-category-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.bid-category-chips a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 16px;
+	border: 2px solid var(--wp--preset--color--signal);
+	border-radius: 999px;
+	color: var(--wp--preset--color--paper);
+	text-decoration: none;
+	font-weight: 700;
+}
+.bid-category-chips a:hover,
+.bid-category-chips a:focus-visible { background: var(--wp--preset--color--signal); color: var(--wp--preset--color--ink); }
+
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+.bid-card > a:hover,
+.bid-card > a:focus-visible { background: var(--wp--preset--color--signal); }
+.bid-card > a:focus-visible { outline: 3px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+.bid-card__format {
+	align-self: flex-start;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--signal);
+	font-size: 12px;
+	font-weight: 700;
+}
+.bid-card__title { font: 900 19px/1.2 var(--wp--preset--font-family--display); }
+.bid-card__excerpt { font-size: 15px; color: var(--wp--preset--color--muted); }
+@media (min-width: 900px) {
+	.bid-discover__list { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+}
+
+/* Partner-Produktbox (bid-sources, Feeds): eigene Vorlage, getrennt von Amazon. */
+.bid-partner-box {
+	border: 2px solid var(--wp--preset--color--ink, #111);
+	border-radius: 14px;
+	padding: 1rem 1.1rem;
+	display: grid;
+	gap: 0.5rem;
+	background: var(--wp--preset--color--paper, #fff);
+	max-width: 30rem;
+}
+.bid-partner-box__image img { width: 100%; height: auto; object-fit: contain; }
+.bid-partner-box__title { font-weight: 800; margin: 0; }
+.bid-partner-box__title a { color: inherit; text-decoration: none; }
+.bid-partner-box__brand { margin: 0; color: var(--wp--preset--color--muted, #555); font-size: 0.9rem; }
+.bid-partner-box__price { margin: 0; font-weight: 800; font-size: 1.25rem; }
+.bid-partner-box__note { margin: 0; color: var(--wp--preset--color--muted, #555); font-size: 0.8rem; }
+.bid-partner-box__button {
+	justify-self: start;
+	background: var(--wp--preset--color--ink, #111);
+	color: var(--wp--preset--color--paper, #fff);
+	font-weight: 800;
+	padding: 0.55rem 1rem;
+	border-radius: 999px;
+	text-decoration: none;
+	border: 2px solid var(--wp--preset--color--ink, #111);
+}
+.bid-partner-box__button:focus-visible { outline: 3px solid var(--wp--preset--color--signal, #ffd400); outline-offset: 2px; }

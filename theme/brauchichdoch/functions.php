@@ -33,3 +33,25 @@ add_action(
 	},
 	5
 );
+
+/**
+ * Hinweis über Beiträgen mit Partnerlinks (Kennzeichnung als Werbung), nur Darstellung.
+ *
+ * Erkannt werden die Boxen aus bid-sources und Links mit rel="sponsored".
+ *
+ * @param string $content Inhalt.
+ */
+function brauchichdoch_has_partner_links( string $content ): bool {
+	return str_contains( $content, 'data-bid-partner=' ) || 1 === preg_match( '/rel="[^"]*\bsponsored\b/', $content );
+}
+
+add_filter(
+	'render_block_core/post-content',
+	static function ( string $html ): string {
+		if ( ! is_singular( 'post' ) || ! brauchichdoch_has_partner_links( $html ) ) {
+			return $html;
+		}
+		$note = '<p class="bid-ad-note">' . esc_html__( 'Anzeige: Dieser Beitrag enthält Partnerlinks (*). Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' ) . '</p>';
+		return $note . $html;
+	}
+);
