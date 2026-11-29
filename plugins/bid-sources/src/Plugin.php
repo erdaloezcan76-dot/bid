@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Sources;
 
 /**
- * Legt die getrennten Tabellen an. Die Amazon-Anbindung folgt in Phase 1, Schritt 3.
+ * Legt die getrennten Tabellen an und meldet den Zustand der Amazon-Anbindung.
  */
 final class Plugin {
 
@@ -40,12 +40,23 @@ final class Plugin {
 	 * @return list<array<string, string>>
 	 */
 	public static function status( array $items ): array {
-		$ok      = defined( 'BID_AMAZON_CREDENTIAL_ID' ) && defined( 'BID_AMAZON_CREDENTIAL_SECRET' );
+		$missing = Amazon\Credentials::missing();
+		$usage   = Amazon\Client::usage();
 		$items[] = array(
 			'label' => __( 'Amazon-Zugang', 'bid-sources' ),
-			'value' => $ok ? __( 'in wp-config.php hinterlegt', 'bid-sources' ) : __( 'fehlt', 'bid-sources' ),
-			'state' => $ok ? 'ok' : 'warn',
-			'hint'  => __( 'Zugangsdaten nur in wp-config.php, nie im Admin oder Repository.', 'bid-sources' ),
+			'value' => array() === $missing
+				? __( 'in wp-config.php hinterlegt', 'bid-sources' )
+				/* translators: %s: Namen der fehlenden Konstanten. */
+				: sprintf( __( 'fehlt: %s', 'bid-sources' ), implode( ', ', $missing ) ),
+			'state' => array() === $missing ? 'ok' : 'warn',
+			'hint'  => __( 'Zugangsdaten nur in wp-config.php oder als Umgebungsvariable, nie im Admin oder Repository.', 'bid-sources' ),
+		);
+		$items[] = array(
+			'label' => __( 'Amazon-Anfragen heute', 'bid-sources' ),
+			/* translators: 1: Anfragen heute, 2: Tageskontingent. */
+			'value' => sprintf( __( '%1$d von %2$d', 'bid-sources' ), $usage->count, Amazon\Client::daily_limit() ),
+			'state' => Amazon\Client::paused() ? 'warn' : 'ok',
+			'hint'  => __( 'Bei Drosselung pausiert die Anbindung fünf Minuten.', 'bid-sources' ),
 		);
 		return $items;
 	}
