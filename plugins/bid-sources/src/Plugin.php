@@ -22,6 +22,10 @@ final class Plugin {
 		add_action( 'admin_init', array( self::class, 'maybe_upgrade' ) );
 		Amazon\Refresher::register();
 		Amazon\Box::register();
+		Amazon\Shelf::register();
+		if ( is_admin() ) {
+			Amazon\ProductsPage::register();
+		}
 		Feeds\Importer::register();
 		Feeds\Box::register();
 		Feeds\AdminPage::register();
@@ -41,6 +45,7 @@ final class Plugin {
 	 */
 	public static function deactivate(): void {
 		Amazon\Refresher::unschedule();
+		Amazon\Shelf::unschedule();
 		Feeds\Importer::unschedule();
 	}
 

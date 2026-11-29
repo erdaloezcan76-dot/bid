@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, Schwarz, Gelb als Akzent, große Bildflächen. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -539,6 +539,36 @@ ul.bid-card-grid,
 .bid-format-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--bid-signal); font-size: 13px; font-weight: 600; }
 .bid-format-badge a { color: inherit; text-decoration: none; }
 .bid-strike { text-decoration: line-through; text-decoration-color: var(--bid-signal); text-decoration-thickness: 4px; }
+
+/* Regal „Passende Produkte“ (bid-sources): nur Amazon, ohne Preis. */
+.bid-shelf-wrap { box-sizing: border-box; width: 100%; max-width: var(--bid-wrap); margin-inline: auto; padding: 16px var(--bid-gutter) 72px; }
+.bid-shelf { border-top: 1.5px solid var(--bid-ink); padding-top: 28px; }
+.bid-shelf__head { display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
+.bid-shelf__ad { align-self: flex-start; padding: 3px 9px; border: 1px solid var(--bid-line); border-radius: 999px; color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.bid-shelf__title { margin: 0; font-size: clamp(28px, 3vw, 32px); }
+.bid-shelf__note, .bid-shelf__consent { margin: 0; color: var(--bid-muted); font-size: 15px; }
+.bid-shelf__consent { font-size: 13px; }
+.bid-shelf__load { padding: 0; border: 0; background: none; color: var(--bid-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.bid-shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+.bid-shelf__item { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--bid-line); border-radius: var(--bid-radius); background: #fff; }
+.bid-shelf__image { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #fff; }
+.bid-shelf__image--empty { background: var(--wp--preset--color--mist); }
+.bid-shelf__image img { width: 100%; height: 100%; object-fit: contain; }
+.bid-shelf__image .bid-ext-media { display: grid; place-items: center; width: 100%; height: 100%; background: var(--wp--preset--color--mist); }
+.bid-shelf__image .bid-ext-media.is-loaded { background: #fff; }
+.bid-shelf__image .bid-ext-media__always, .bid-shelf__image .bid-ext-media__note { display: none; }
+.bid-shelf__image .bid-ext-media__load { padding: 6px 12px; border: 1px solid var(--bid-ink); border-radius: 999px; background: #fff; color: var(--bid-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+.bid-shelf__brand { color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.bid-shelf__name { display: -webkit-box; overflow: hidden; color: var(--bid-ink); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.bid-shelf__name:hover { text-decoration: underline; }
+.bid-shelf__button { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.bid-shelf__button:hover { background: var(--bid-ink); color: #fff; }
+@media (max-width: 600px) {
+	.bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.bid-shelf__item { padding: 10px; }
+	.bid-shelf__button { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
+	.bid-shelf__image .bid-ext-media__load { padding: 5px 9px; font-size: 12px; }
+}
 
 /* Amazon-Produktbox (bid-sources): eigene Vorlage, ohne Preis. */
 .bid-amazon-box {

@@ -38,7 +38,7 @@ final class ExternalMedia {
 			self::HANDLE,
 			plugins_url( 'assets/external-media.js', PLUGIN_FILE ),
 			array(),
-			VERSION,
+			VERSION . '.' . (string) filemtime( dirname( PLUGIN_FILE ) . '/assets/external-media.js' ),
 			array(
 				'strategy'  => 'defer',
 				'in_footer' => true,

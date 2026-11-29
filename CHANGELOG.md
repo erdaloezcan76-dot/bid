@@ -16,6 +16,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
 
 ### Hinzugefügt
+- bid-sources: Seite **BrauchIchDoch → Produkte**. Amazon durchsuchen (ohne Preise), Shortcode für Beiträge kopieren, Produkte ins Regal einer Kategorie legen. Regale „Passende Produkte“ je Kategorie: feste Produkte plus tägliche automatische Suche nach Suchbegriffen, entfernte Treffer bleiben weg. Shortcode `[bid_amazon_regal]`, Template-Tag `bid_sources_amazon_shelf()`.
+- bid-catalog: Template-Tag `bid_catalog_world_partners_for_term()`.
+- Theme 0.3.0: Regal „Passende Produkte“ unter Beiträgen und auf Kategorieseiten, mit einem Hinweis zum Laden der Produktbilder statt eines Hinweises je Bild.
 - bid-core: KI-Bilder (BrauchIchDoch → KI-Bilder). Stimmungsbilder für Beiträge und Welten über die OpenAI-Bild-API, Schlüssel nur in wp-config.php, Budgetsperre 10 € im Monat, Kennzeichnung „KI“ sichtbar und in der Datei. Motive für alle Startinhalte vorbereitet. Anleitung: docs/ki-bilder/README.md.
 - Projektgrundlage: CLAUDE.md, Entscheidungsprotokolle ADR-0001 bis ADR-0004, Amazon-Regeln, CI.
 - bid-core: erste Seiten als Entwurf („So arbeiten wir“, „Werbung und Partnerlinks“, Impressum und Datenschutz mit Platzhaltern), einmalig angelegt, nie veröffentlicht oder überschrieben.
