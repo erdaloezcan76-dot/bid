@@ -23,7 +23,8 @@
     "Wichtig ist ein leichter Druck. Leg das Kleidungsstück flach auf den Tisch, spann den Stoff etwas und fahr in kleinen Kreisen darüber. Bei sehr feiner Wolle oder losen Strickmustern solltest du zuerst an einer unauffälligen Stelle testen.",
     "Ein Wundermittel ist das Gerät nicht. Stark beanspruchte Stellen werden mit der Zeit dünner, und Pilling kommt bei vielen Materialien wieder. Aber für den Lieblingspullover, den du noch lange tragen willst, ist es eine kleine Investition mit sichtbarer Wirkung. Und es ist deutlich günstiger als ein neuer Pullover."
    ],
-   "world": "mode"
+   "world": "mode",
+   "motif": "a soft knitted wool sweater with a few small pills, folded on a wooden table, with a small handheld fabric shaver beside it"
   },
   {
    "slug": "jeans-waschen",
@@ -39,7 +40,8 @@
     "Oft hilft auch einfach seltener waschen. Viele Jeans müssen nicht nach jedem Tragen in die Maschine. Auslüften über Nacht reicht häufig, und einzelne Flecken lassen sich mit einem feuchten Tuch entfernen.",
     "Den Trockner lässt du am besten weg. Die Hitze kann das Material schrumpfen lassen und die Fasern belasten. Häng die Jeans lieber auf, am besten nicht in die pralle Sonne. Ganz verhindern lässt sich das Ausbleichen nicht, aber es geht deutlich langsamer."
    ],
-   "world": "mode"
+   "world": "mode",
+   "motif": "neatly folded dark blue jeans turned inside out next to a washing machine with a laundry basket"
   },
   {
    "slug": "zwiebellook",
@@ -57,7 +59,8 @@
     "Der Vorteil ist, dass du Schicht für Schicht reagieren kannst. Wird es warm, ziehst du die mittlere Lage aus. Wird es kalt oder nass, schließt du die äußere. Zwischen den Lagen bildet sich außerdem ein Luftpolster, das zusätzlich wärmt.",
     "Achte darauf, dass die Schichten übereinander passen, ohne zu spannen. Und nimm eine Tasche mit, in die eine ausgezogene Lage passt. Das klingt nach Wanderausrüstung, funktioniert aber genauso gut auf dem Weg ins Büro."
    ],
-   "world": "mode"
+   "world": "mode",
+   "motif": "three clothing layers laid out flat on linen: a t-shirt, a fine knit sweater and a light jacket"
   },
   {
    "slug": "regenjacke-oder-schirm",
@@ -75,7 +78,8 @@
     "Eine Regenjacke ist die bessere Wahl, wenn du Rad fährst, die Hände frei brauchst oder oft bei Wind unterwegs bist. Achte auf eine Kapuze, die beim Umschauen mitgeht, und auf Belüftung, damit du darunter nicht schwitzt.",
     "Viele kommen am besten mit beidem zurecht: Eine leichte Regenjacke für Rad und Wind, ein kleiner Schirm für den Weg zur Bahn. Brauchst du beides? Wenn du oft draußen unterwegs bist, wahrscheinlich doch. Wenn du meist mit dem Auto fährst, reicht vielleicht eines davon."
    ],
-   "world": "mode"
+   "world": "mode",
+   "motif": "a rain jacket hanging on a hook by the front door next to a closed umbrella, raindrops on the window"
   },
   {
    "slug": "merinosocken",
@@ -93,7 +97,8 @@
     "Ein Paar kostet mehr als ein Fünferpack aus dem Supermarkt. Es hält aber in der Regel deutlich länger, vor allem mit einem Anteil Polyamid an Ferse und Spitze. Wichtig ist die Pflege: im Wollprogramm bei niedriger Temperatur waschen und nicht in den Trockner stecken.",
     "Unser Tipp: Fang mit einem einzigen Paar in mittlerer Stärke an und trag es eine Woche lang im Alltag. Dann weißt du ziemlich schnell, ob sich die Umstellung für dich lohnt oder ob du doch lieber bei deinen alten Socken bleibst. Brauchst du nicht? Vielleicht. Aber kalte Füße brauchst du auch nicht."
    ],
-   "world": "mode"
+   "world": "mode",
+   "motif": "a pair of thick merino wool socks on wooden floorboards in soft window light"
   },
   {
    "slug": "schuhe-impraegnieren",
@@ -111,7 +116,8 @@
     "Nach dem Auftragen sollten die Schuhe einige Stunden ruhen, ideal ist über Nacht. Danach perlen Wasser und Schmutz in der Regel deutlich besser ab. Je nach Wetter und Nutzung lohnt es sich, das Ganze alle paar Wochen zu wiederholen.",
     "Ein Mittel für alles gibt es leider nicht. Achte deshalb auf die Angaben zum Material auf der Verpackung, und probier ein neues Mittel zuerst an einer unauffälligen Stelle aus, vor allem bei hellem Leder."
    ],
-   "world": "schuhe-accessoires"
+   "world": "schuhe-accessoires",
+   "motif": "leather ankle boots on a doormat with a plain unlabeled spray bottle, autumn leaves outside"
   },
   {
    "slug": "stirnlampe-im-alltag",
@@ -130,7 +136,8 @@
     "Wenn du draußen unterwegs bist, denk daran, andere nicht direkt anzuleuchten, vor allem Menschen auf dem Rad oder im Auto. Für den Weg zur Mülltonne reicht ohnehin die niedrigste Stufe.",
     "Und wenn der Strom im Haus einmal ausfällt, weißt du sofort, wo die Lampe liegt. Ein fester Platz am Schlüsselbrett hilft."
    ],
-   "world": "outdoor-sport"
+   "world": "outdoor-sport",
+   "motif": "a headlamp lying on a wooden shelf in a dim hallway, a warm beam of light"
   },
   {
    "slug": "festes-shampoo",
@@ -146,7 +153,8 @@
     "Damit das Stück lange hält, sollte es zwischen den Anwendungen gut abtrocknen können. Eine Seifenschale mit Ablauf ist besser als eine Ecke in der Dusche, in der das Wasser stehen bleibt.",
     "Nicht jedes feste Shampoo passt zu jedem Haar. Die Umstellung kann ein paar Wäschen dauern, bis sich die Haare daran gewöhnt haben. Wenn du unsicher bist, fang mit einer kleinen Größe an und schau, wie deine Haare nach zwei Wochen reagieren. Ob du es wirklich brauchst, merkst du spätestens dann, wenn im Koffer mal wieder etwas ausgelaufen ist."
    ],
-   "world": "beauty-pflege"
+   "world": "beauty-pflege",
+   "motif": "a round solid shampoo bar on a wooden soap dish in a bright bathroom"
   },
   {
    "slug": "silikondeckel",
@@ -163,7 +171,8 @@
     "Ein Set mit mehreren Größen deckt die meisten Schüsseln im Haushalt ab. Lagere die Deckel flach in einer Schublade, dann findest du schnell den passenden. Brauchst du das? Wenn du regelmäßig Reste in den Kühlschrank stellst, wahrscheinlich doch.",
     "Kleiner Bonus: Sie passen auch auf halbe Zwiebeln oder Zitronen, die sonst gern im Kühlschrank austrocknen."
    ],
-   "world": "alltag-haushalt"
+   "world": "alltag-haushalt",
+   "motif": "stretchy silicone lids covering bowls of leftovers on a kitchen counter"
   },
   {
    "slug": "tracker-am-schluessel",
@@ -179,7 +188,8 @@
     "Wichtig ist der verantwortungsvolle Umgang. Ein Tracker gehört an deine eigenen Sachen und nicht in die Tasche anderer Menschen. Aktuelle Systeme warnen deshalb, wenn ein fremder Tracker längere Zeit mit dir unterwegs ist.",
     "Achte außerdem auf die Batterie. Viele Modelle nutzen Knopfzellen, die sich wechseln lassen, und die gehören nicht in Kinderhände. Ein Tracker ersetzt keinen festen Platz für den Schlüssel, aber er spart dir die Suche an den Tagen, an denen der feste Platz nicht geklappt hat."
    ],
-   "world": "gadgets"
+   "world": "gadgets",
+   "motif": "a set of house keys with a small round tracker on a keyring, on a hallway sideboard"
   },
   {
    "slug": "gute-winterjacke",
@@ -197,7 +207,8 @@
     "Dann der Schnitt: Die Jacke sollte über einen dicken Pullover passen, ohne dass du die Arme nicht mehr heben kannst. Eine Kapuze, die mitgeht, wenn du den Kopf drehst, und Bündchen, die keinen Wind an die Handgelenke lassen, machen im Alltag mehr aus als jedes Extra-Fach.",
     "Und schließlich die Haltbarkeit. Robuste Reißverschlüsse, saubere Nähte und die Möglichkeit, die Jacke reparieren zu lassen, sind gute Zeichen. Eine gute Jacke darf etwas kosten, wenn sie dafür viele Winter durchhält."
    ],
-   "world": "mode"
+   "world": "mode",
+   "motif": "a warm winter parka hanging on a coat hook in morning light, a scarf draped beside it"
   },
   {
    "slug": "mechanische-uhr",
@@ -213,7 +224,8 @@
     "Mechanische Uhren gehen in der Regel ein paar Sekunden am Tag vor oder nach. Das ist normal und kein Mangel. Für die Langlebigkeit spielt die Wartung eine Rolle: Alle paar Jahre sollte ein Uhrmacher das Werk prüfen und reinigen.",
     "Wenn du dir eine gönnst, nimm dir Zeit. Probier verschiedene Größen am Handgelenk aus, denn Fotos täuschen oft. Und achte auf die Wasserdichtigkeit, wenn die Uhr auch beim Händewaschen und im Regen am Arm bleiben soll."
    ],
-   "world": "schuhe-accessoires"
+   "world": "schuhe-accessoires",
+   "motif": "a mechanical wristwatch with a leather strap resting on a wooden desk, close-up"
   },
   {
    "slug": "kopfhoerer-anc",
@@ -230,7 +242,8 @@
     "Ein Hinweis zur Sicherheit: Im Straßenverkehr solltest du immer mitbekommen, was um dich herum passiert. Gönnen heißt hier auch, die Ruhe dort zu genießen, wo sie niemandem schadet.",
     "Und noch ein Tipp: Probier die Kopfhörer, wenn möglich, vor dem Kauf aus. Manche Menschen empfinden die Geräuschunterdrückung als leichten Druck auf den Ohren, andere merken davon gar nichts."
    ],
-   "world": "gadgets"
+   "world": "gadgets",
+   "motif": "over-ear headphones resting on a desk next to a cup of coffee and a notebook"
   },
   {
    "slug": "wanderschuhe-kaufen",
@@ -258,7 +271,8 @@
     "Ein letzter praktischer Punkt: Achte auf die Schnürung. Haken im oberen Bereich erlauben es, den Schuh bergab fester und bergauf etwas lockerer zu schnüren. Das klingt nach einer Kleinigkeit, macht auf langen Touren aber oft einen spürbaren Unterschied für Zehen und Ferse.",
     "Am Ende ist der beste Wanderschuh der, den du gern anziehst. Lass dich beraten, probier mehrere Modelle aus und kauf nicht nach Farbe oder Logo. Brauchst du wirklich neue? Wenn deine alten Schuhe noch passen und die Sohle noch Profil hat, vielleicht nicht."
    ],
-   "world": "outdoor-sport"
+   "world": "outdoor-sport",
+   "motif": "a pair of hiking boots on a forest trail with moss and fallen leaves"
   },
   {
    "slug": "dunkle-jahreszeit",
@@ -275,7 +289,16 @@
     "In dieser Kollektion sammeln wir, was uns durch Herbst und Winter bringt: Licht für die Hände, Schutz für die Schuhe, warme Füße und eine Jacke, die bleibt.",
     "Schau dir dazu auch unsere Beiträge zur Stirnlampe im Alltag, zum Imprägnieren von Schuhen, zu Merinosocken und zur richtig guten Winterjacke an. Produkte ergänzen wir hier, sobald die Partnerdaten angebunden sind."
    ],
-   "world": "alltag-haushalt"
+   "world": "alltag-haushalt",
+   "motif": "a cosy living room corner at dusk with a warm lamp, a blanket and a mug of tea"
   }
- ]
+ ],
+ "world_motifs": {
+  "mode": "a clothing rail with knitwear and coats in natural colours in a calm bright room",
+  "schuhe-accessoires": "leather boots, a wristwatch and a belt arranged on a wooden bench",
+  "outdoor-sport": "a backpack and hiking boots on a viewpoint above autumn hills",
+  "beauty-pflege": "plain unlabeled skincare bottles and a towel on a bathroom shelf in soft light",
+  "alltag-haushalt": "a tidy kitchen drawer with useful small helpers neatly arranged",
+  "gadgets": "small tech gadgets and headphones on a clean desk by a window"
+ }
 }

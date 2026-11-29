@@ -12,6 +12,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
 
 ### Hinzugefügt
+- bid-core: KI-Bilder (BrauchIchDoch → KI-Bilder). Stimmungsbilder für Beiträge und Welten über die OpenAI-Bild-API, Schlüssel nur in wp-config.php, Budgetsperre 10 € im Monat, Kennzeichnung „KI“ sichtbar und in der Datei. Motive für alle Startinhalte vorbereitet. Anleitung: docs/ki-bilder/README.md.
 - Projektgrundlage: CLAUDE.md, Entscheidungsprotokolle ADR-0001 bis ADR-0004, Amazon-Regeln, CI.
 - bid-core: erste Seiten als Entwurf („So arbeiten wir“, „Werbung und Partnerlinks“, Impressum und Datenschutz mit Platzhaltern), einmalig angelegt, nie veröffentlicht oder überschrieben.
 - bid-core 0.1.0: Admin-Zentrale „BrauchIchDoch“, eigene Rechte, Schutz der Testumgebung (noindex, robots.txt-Regeln), Systemstatus.

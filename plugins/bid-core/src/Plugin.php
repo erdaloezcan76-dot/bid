@@ -10,6 +10,11 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core;
 
 use BrauchIchDoch\Core\Admin\Menu;
+use BrauchIchDoch\Core\AiImages\AdminPage as AiImagesAdmin;
+use BrauchIchDoch\Core\AiImages\Display as AiImagesDisplay;
+use BrauchIchDoch\Core\AiImages\Generator as AiImagesGenerator;
+use BrauchIchDoch\Core\AiImages\Images as AiImages;
+use BrauchIchDoch\Core\AiImages\Optimizer as AiImagesOptimizer;
 use BrauchIchDoch\Core\Content\PageSeeder;
 use BrauchIchDoch\Core\Content\StarterContent;
 use BrauchIchDoch\Core\Environment\Indexing;
@@ -31,6 +36,15 @@ final class Plugin {
 	public static function boot(): void {
 		( new Indexing( wp_get_environment_type() ) )->register();
 		ExternalMedia::register();
+		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {
+			AiImages::hooks();
+			AiImagesOptimizer::hooks();
+			AiImagesGenerator::hooks();
+			AiImagesDisplay::hooks();
+			if ( is_admin() ) {
+				AiImagesAdmin::hooks();
+			}
+		}
 		if ( is_admin() ) {
 			( new Menu() )->register();
 			( new PageSeeder( dirname( __DIR__ ) . '/data/pages.json' ) )->register();
