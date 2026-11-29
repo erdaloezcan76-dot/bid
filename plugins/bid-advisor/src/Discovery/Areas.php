@@ -34,7 +34,7 @@ final class Areas {
 			'formats'  => __( 'Formate', 'bid-advisor' ),
 			'types'    => __( 'Inhaltstypen (z. B. Kollektionen)', 'bid-advisor' ),
 			'season'   => __( 'Saison (Monate und Schlagwort)', 'bid-advisor' ),
-			'clicks'   => __( 'Klicks der letzten 30 Tage (ab Phase 2)', 'bid-advisor' ),
+			'clicks'   => __( 'Klicks auf Partnerlinks, letzte 30 Tage', 'bid-advisor' ),
 			'provider' => __( 'Von einem Plugin geliefert', 'bid-advisor' ),
 		);
 	}
