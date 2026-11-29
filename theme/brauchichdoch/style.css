@@ -347,3 +347,31 @@ ul.bid-card-grid,
 .bid-ext-media__note {
 	opacity: 0.75;
 }
+
+/* Kategorien im Kopf einer Produktwelt (dunkler Hintergrund). */
+.bid-category-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bid-category-chips a {
+	display: inline-block;
+	padding: 8px 14px;
+	border: 2px solid var(--wp--preset--color--paper);
+	border-radius: 999px;
+	color: var(--wp--preset--color--paper);
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.bid-category-chips a:hover,
+.bid-category-chips a:focus-visible {
+	background: var(--wp--preset--color--signal);
+	border-color: var(--wp--preset--color--signal);
+	color: var(--wp--preset--color--ink);
+}
