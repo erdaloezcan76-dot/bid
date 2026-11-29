@@ -6,6 +6,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ### Hinzugefügt
 - Projektgrundlage: CLAUDE.md, Entscheidungsprotokolle ADR-0001 bis ADR-0004, Amazon-Regeln, CI.
+- bid-core: erste Seiten als Entwurf („So arbeiten wir“, „Werbung und Partnerlinks“, Impressum und Datenschutz mit Platzhaltern), einmalig angelegt, nie veröffentlicht oder überschrieben.
 - bid-core 0.1.0: Admin-Zentrale „BrauchIchDoch“, eigene Rechte, Schutz der Testumgebung (noindex, robots.txt-Regeln), Systemstatus.
 - bid-catalog 0.1.0: Produktwelten als Datensätze mit Status, Partnerfreigabe und einstellbaren Startbedingungen; zwölf redaktionelle Formate, im Admin änderbar; sechs Welten und vorbereitete Welten als Entwürfe beim Aktivieren.
 - bid-affiliate 0.1.0: Partnerverzeichnis mit Schaltern je Partner, Welt und Seite; Linkregeln (Amazon direkt, Partner-Tracking unverändert); Vergütungssätze mit Quelle und Prüfdatum.
