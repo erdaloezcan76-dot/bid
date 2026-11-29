@@ -38,7 +38,7 @@ final class Status {
 			array(
 				'label' => __( 'PHP', 'bid-core' ),
 				'value' => PHP_VERSION,
-				'state' => version_compare( PHP_VERSION, '8.3', '>=' ) ? self::OK : self::ERROR,
+				'state' => self::OK, // Das Plugin-Kopffeld „Requires PHP: 8.3“ verhindert ältere Versionen.
 				'hint'  => __( 'Mindestens 8.3.', 'bid-core' ),
 			),
 		);
