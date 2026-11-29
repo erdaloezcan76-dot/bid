@@ -1,0 +1,63 @@
+<?php
+/**
+ * Tests für die Startinhalte.
+ *
+ * @package BrauchIchDoch\Core\Tests
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Core\Tests;
+
+use Brain\Monkey;
+use Brain\Monkey\Functions;
+use BrauchIchDoch\Core\Content\StarterContent;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Daten und Blockaufbau ohne Datenbank.
+ */
+final class StarterContentTest extends TestCase {
+
+	/**
+	 * Brain Monkey starten.
+	 */
+	protected function setUp(): void {
+		parent::setUp();
+		Monkey\setUp();
+		Functions\stubEscapeFunctions();
+	}
+
+	/**
+	 * Brain Monkey beenden.
+	 */
+	protected function tearDown(): void {
+		Monkey\tearDown();
+		parent::tearDown();
+	}
+
+	/**
+	 * Absätze und Überschriften werden zu Blöcken, HTML wird escaped.
+	 */
+	public function test_blocks(): void {
+		$html = StarterContent::blocks( array( 'h2:Titel', 'Text <b>fett</b>', '' ) );
+		$this->assertStringContainsString( '<!-- wp:heading -->', $html );
+		$this->assertStringContainsString( '<h2 class="wp-block-heading">Titel</h2>', $html );
+		$this->assertStringContainsString( '&lt;b&gt;', $html );
+		$this->assertSame( 2, substr_count( $html, '<!-- /wp:' ) );
+	}
+
+	/**
+	 * Die Datei ist gültig: genug Inhalte, keine Produktdaten, keine Preise, keine unbelegten Superlative.
+	 */
+	public function test_data_file(): void {
+		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
+		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
+		$this->assertCount( 11, $posts );
+		$this->assertCount( 6, $data['worlds'] );
+		$text = implode( ' ', array_column( $posts, 'content' ) );
+		$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|\[bid_|amazon\.|amzn\./i', $text );
+		$this->assertDoesNotMatchRegularExpression( '/Testsieger|Bestseller|meistverkauft|Nr\. 1|beliebteste|unschlagbar|garantiert/i', $text );
+		$this->assertSame( array( 'post', 'bid_guide', 'bid_collection' ), array_values( array_unique( array_column( $posts, 'type' ) ) ) );
+	}
+}

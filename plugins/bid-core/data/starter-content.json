@@ -1,0 +1,202 @@
+{
+ "_hinweis": "Startinhalte für die geschützte Testumgebung. Werden nur auf Knopfdruck unter BrauchIchDoch → Startinhalte angelegt und lassen sich dort wieder entfernen. Keine Produktdaten, keine Preise, keine erfundenen Bewertungen.",
+ "worlds": [
+  "mode",
+  "schuhe-accessoires",
+  "outdoor-sport",
+  "beauty-pflege",
+  "alltag-haushalt",
+  "gadgets"
+ ],
+ "posts": [
+  {
+   "slug": "merinosocken",
+   "type": "post",
+   "title": "Ein Paar Merinosocken statt fünf Paar Baumwolle",
+   "excerpt": "Warme, trockene Füße im Herbst sind kein Luxus. Oft reicht ein einziges gutes Paar Socken.",
+   "category": "Unterwäsche & Socken",
+   "format": "kleines-geld",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "Kalte Füße sind im Herbst fast immer nasse Füße. Baumwolle saugt Feuchtigkeit auf und gibt sie nur langsam wieder ab. Den Rest des Tages läufst du dann mit einem klammen Gefühl herum, auch wenn es draußen gar nicht so kalt ist.",
+    "Merinowolle verhält sich anders. Die feinen Fasern können Feuchtigkeit aufnehmen und fühlen sich dabei trotzdem noch warm an. Viele Menschen merken außerdem, dass Merinosocken auch nach einem langen Tag weniger riechen als Socken aus Baumwolle oder reiner Kunstfaser.",
+    "Ein Paar kostet mehr als ein Fünferpack aus dem Supermarkt. Es hält aber in der Regel deutlich länger, vor allem mit einem Anteil Polyamid an Ferse und Spitze. Wichtig ist die Pflege: im Wollprogramm bei niedriger Temperatur waschen und nicht in den Trockner stecken.",
+    "Unser Tipp: Fang mit einem einzigen Paar in mittlerer Stärke an und trag es eine Woche lang im Alltag. Dann weißt du ziemlich schnell, ob sich die Umstellung für dich lohnt oder ob du doch lieber bei deinen alten Socken bleibst. Brauchst du nicht? Vielleicht. Aber kalte Füße brauchst du auch nicht."
+   ]
+  },
+  {
+   "slug": "schuhe-impraegnieren",
+   "type": "post",
+   "title": "Schuhe imprägnieren, bevor der erste Regen kommt",
+   "excerpt": "Nasse Schuhe sind meist kein Materialfehler, sondern fehlender Schutz. Das lässt sich in zehn Minuten ändern.",
+   "category": "Stiefel",
+   "format": "ein-problem-eine-loesung",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "Das Problem kennt fast jeder: Die Lieblingsschuhe sehen im Oktober nach drei Regentagen schon müde aus. Auf dem Leder zeichnen sich Wasserränder ab, und der Stoff saugt sich voll. Das liegt selten an schlechten Schuhen, sondern meistens daran, dass sie nie geschützt wurden.",
+    "Die Lösung ist unspektakulär. Mach die Schuhe zuerst gründlich sauber und lass sie vollständig trocknen. Danach trägst du ein Imprägniermittel auf, das zum Material passt. Für Glattleder eignet sich eher eine Creme oder ein Wachs, für Rauleder und Textil ein Spray. Sprühe am besten draußen oder bei offenem Fenster und mit etwas Abstand zum Schuh.",
+    "Nach dem Auftragen sollten die Schuhe einige Stunden ruhen, ideal ist über Nacht. Danach perlen Wasser und Schmutz in der Regel deutlich besser ab. Je nach Wetter und Nutzung lohnt es sich, das Ganze alle paar Wochen zu wiederholen.",
+    "Ein Mittel für alles gibt es leider nicht. Achte deshalb auf die Angaben zum Material auf der Verpackung, und probier ein neues Mittel zuerst an einer unauffälligen Stelle aus, vor allem bei hellem Leder."
+   ]
+  },
+  {
+   "slug": "stirnlampe-im-alltag",
+   "type": "post",
+   "title": "Die Stirnlampe gehört nicht nur in den Rucksack",
+   "excerpt": "Gebaut für Berg und Zelt, im Alltag erstaunlich nützlich: zwei freie Hände, wenn es dunkel ist.",
+   "category": "Wandern",
+   "format": "frueher-gebraucht",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "Stirnlampen kennt man vom Wandern und Campen. Seit es im Herbst schon am Nachmittag dämmert, liegt bei uns aber eine im Flur, und das hätten wir früher gebraucht.",
+    "Der Grund ist simpel: Du hast beide Hände frei. Beim Fahrradschlauch im dunklen Hof, beim Suchen im Keller, beim Gassigehen mit Leine und Beutel oder beim Wechseln der Sicherung im Sicherungskasten. Eine Taschenlampe musst du halten oder irgendwo hinklemmen, die Stirnlampe leuchtet einfach dahin, wo du hinschaust.",
+    "Für den Alltag braucht es kein Profimodell. Achte eher auf ein angenehmes Band, eine Helligkeit, die sich in Stufen einstellen lässt, und ein rotes Licht, das andere nicht blendet. Ein Akku mit USB-Anschluss erspart dir die Suche nach passenden Batterien.",
+    "Wenn du draußen unterwegs bist, denk daran, andere nicht direkt anzuleuchten, vor allem Menschen auf dem Rad oder im Auto. Für den Weg zur Mülltonne reicht ohnehin die niedrigste Stufe.",
+    "Und wenn der Strom im Haus einmal ausfällt, weißt du sofort, wo die Lampe liegt. Ein fester Platz am Schlüsselbrett hilft."
+   ]
+  },
+  {
+   "slug": "festes-shampoo",
+   "type": "post",
+   "title": "Kennst du das schon? Festes Shampoo",
+   "excerpt": "Ein Stück statt einer Flasche: weniger Verpackung, wenig Platz im Gepäck und nichts, was im Bad ausläuft.",
+   "category": "Haare",
+   "format": "kennst-du-das-schon",
+   "tags": [],
+   "paragraphs": [
+    "Festes Shampoo sieht aus wie ein Stück Seife, ist aber für die Haare gemacht. Du machst es nass, reibst es zwischen den Händen oder direkt über das Haar, und es schäumt ähnlich wie ein flüssiges Shampoo.",
+    "Der größte Vorteil ist ganz praktisch: Es gibt keine Plastikflasche, und es kann nichts auslaufen. Im Handgepäck zählt es bei Flugreisen in der Regel nicht zu den Flüssigkeiten. Eine kleine Dose zum Trocknen und Transportieren reicht völlig.",
+    "Damit das Stück lange hält, sollte es zwischen den Anwendungen gut abtrocknen können. Eine Seifenschale mit Ablauf ist besser als eine Ecke in der Dusche, in der das Wasser stehen bleibt.",
+    "Nicht jedes feste Shampoo passt zu jedem Haar. Die Umstellung kann ein paar Wäschen dauern, bis sich die Haare daran gewöhnt haben. Wenn du unsicher bist, fang mit einer kleinen Größe an und schau, wie deine Haare nach zwei Wochen reagieren. Ob du es wirklich brauchst, merkst du spätestens dann, wenn im Koffer mal wieder etwas ausgelaufen ist."
+   ]
+  },
+  {
+   "slug": "silikondeckel",
+   "type": "post",
+   "title": "Kennst du das schon? Dehnbare Silikondeckel",
+   "excerpt": "Schüssel auf, Deckel drüber, fertig. Eine kleine Sache, die Frischhaltefolie in vielen Fällen ersetzt.",
+   "category": "Kleine Helfer",
+   "format": "kennst-du-das-schon",
+   "tags": [],
+   "paragraphs": [
+    "Dehnbare Silikondeckel sehen ein bisschen aus wie flache Saugnäpfe in verschiedenen Größen. Du ziehst sie über eine Schüssel, ein Glas oder eine angeschnittene Gurke, und sie legen sich eng um den Rand.",
+    "Im Alltag ersetzen sie damit oft Frischhaltefolie, die beim Abreißen zusammenklebt und am Ende im Müll landet. Die Deckel kannst du abwaschen und immer wieder benutzen, viele vertragen auch die Spülmaschine.",
+    "Ganz ohne Grenzen sind sie nicht. Auf sehr unebenen oder eckigen Gefäßen halten sie schlechter. Bei Rändern aus Metall oder sehr dünnem Glas solltest du vorsichtig ziehen. Wichtig ist auch, dass sie für Lebensmittel geeignet sind. Achte auf eine entsprechende Angabe beim Kauf.",
+    "Ein Set mit mehreren Größen deckt die meisten Schüsseln im Haushalt ab. Lagere die Deckel flach in einer Schublade, dann findest du schnell den passenden. Brauchst du das? Wenn du regelmäßig Reste in den Kühlschrank stellst, wahrscheinlich doch.",
+    "Kleiner Bonus: Sie passen auch auf halbe Zwiebeln oder Zitronen, die sonst gern im Kühlschrank austrocknen."
+   ]
+  },
+  {
+   "slug": "tracker-am-schluessel",
+   "type": "post",
+   "title": "Neu entdeckt: Bluetooth-Tracker am Schlüsselbund",
+   "excerpt": "Ein kleiner Anhänger zeigt auf dem Handy, wo der Schlüssel zuletzt war. Praktisch, aber mit ein paar Regeln.",
+   "category": "Kleine Technik",
+   "format": "neu-entdeckt",
+   "tags": [],
+   "paragraphs": [
+    "Bluetooth-Tracker sind kleine Anhänger für Schlüssel, Taschen oder Koffer. Sie verbinden sich mit dem Smartphone und zeigen in einer App an, wo sie zuletzt in der Nähe waren. Viele können auf Knopfdruck einen Ton abspielen, wenn der Schlüssel irgendwo unter dem Sofa liegt.",
+    "Je nach System nutzen manche Tracker auch andere Geräte in der Nähe, um einen ungefähren Standort zu melden, wenn du selbst gar nicht in der Nähe bist. Dafür muss der Tracker zum Betriebssystem deines Handys passen. Prüf das vor dem Kauf, denn nicht jeder Tracker arbeitet mit jedem Smartphone zusammen.",
+    "Wichtig ist der verantwortungsvolle Umgang. Ein Tracker gehört an deine eigenen Sachen und nicht in die Tasche anderer Menschen. Aktuelle Systeme warnen deshalb, wenn ein fremder Tracker längere Zeit mit dir unterwegs ist.",
+    "Achte außerdem auf die Batterie. Viele Modelle nutzen Knopfzellen, die sich wechseln lassen, und die gehören nicht in Kinderhände. Ein Tracker ersetzt keinen festen Platz für den Schlüssel, aber er spart dir die Suche an den Tagen, an denen der feste Platz nicht geklappt hat."
+   ]
+  },
+  {
+   "slug": "gute-winterjacke",
+   "type": "post",
+   "title": "Gönn ich mir: eine richtig gute Winterjacke",
+   "excerpt": "Eine Jacke für viele Winter statt jedes Jahr eine neue. Worauf es ankommt, wenn du einmal mehr ausgibst.",
+   "category": "Jacken & Mäntel",
+   "format": "goenn-ich-mir",
+   "tags": [
+    "saison-winter"
+   ],
+   "paragraphs": [
+    "Eine Winterjacke trägst du von November bis März fast jeden Tag. Wenn es eine Sache gibt, bei der sich mehr Geld lohnen kann, dann ist es diese. Gönnen heißt hier aber nicht, das teuerste Logo zu kaufen. Es heißt, genau hinzuschauen.",
+    "Wichtig ist zuerst die Füllung. Daune ist leicht und sehr warm, mag aber keine Dauernässe. Synthetische Füllungen wärmen auch feucht noch gut und sind oft pflegeleichter. Wenn du Daune willst, achte auf Angaben zur Herkunft und zum Tierwohl.",
+    "Dann der Schnitt: Die Jacke sollte über einen dicken Pullover passen, ohne dass du die Arme nicht mehr heben kannst. Eine Kapuze, die mitgeht, wenn du den Kopf drehst, und Bündchen, die keinen Wind an die Handgelenke lassen, machen im Alltag mehr aus als jedes Extra-Fach.",
+    "Und schließlich die Haltbarkeit. Robuste Reißverschlüsse, saubere Nähte und die Möglichkeit, die Jacke reparieren zu lassen, sind gute Zeichen. Eine gute Jacke darf etwas kosten, wenn sie dafür viele Winter durchhält."
+   ]
+  },
+  {
+   "slug": "mechanische-uhr",
+   "type": "post",
+   "title": "Gönn ich mir: eine mechanische Uhr",
+   "excerpt": "Keine Notwendigkeit, aber eine schöne Sache für viele Jahre. Was du vor dem Kauf wissen solltest.",
+   "category": "Uhren",
+   "format": "goenn-ich-mir",
+   "tags": [],
+   "paragraphs": [
+    "Brauchen tut heute niemand eine Armbanduhr, das Handy zeigt die Zeit genauer an. Eine mechanische Uhr kauft man trotzdem, und zwar aus anderen Gründen: weil sie ohne Batterie läuft, weil man ihr beim Ticken zusehen kann und weil sie bei guter Pflege sehr lange hält.",
+    "Zwei Arten solltest du kennen. Ein Handaufzug muss regelmäßig von Hand aufgezogen werden. Ein Automatikwerk zieht sich durch die Bewegung am Handgelenk selbst auf. Bleibt es ein paar Tage liegen, bleibt es stehen und muss neu gestellt werden.",
+    "Mechanische Uhren gehen in der Regel ein paar Sekunden am Tag vor oder nach. Das ist normal und kein Mangel. Für die Langlebigkeit spielt die Wartung eine Rolle: Alle paar Jahre sollte ein Uhrmacher das Werk prüfen und reinigen.",
+    "Wenn du dir eine gönnst, nimm dir Zeit. Probier verschiedene Größen am Handgelenk aus, denn Fotos täuschen oft. Und achte auf die Wasserdichtigkeit, wenn die Uhr auch beim Händewaschen und im Regen am Arm bleiben soll."
+   ]
+  },
+  {
+   "slug": "kopfhoerer-anc",
+   "type": "post",
+   "title": "Gönn ich mir: Kopfhörer mit Geräuschunterdrückung",
+   "excerpt": "Ruhe auf Knopfdruck in Bahn, Großraumbüro und Flugzeug. Für wen sich das lohnt und für wen eher nicht.",
+   "category": "Audio",
+   "format": "goenn-ich-mir",
+   "tags": [],
+   "paragraphs": [
+    "Kopfhörer mit aktiver Geräuschunterdrückung nehmen Umgebungsgeräusche über kleine Mikrofone auf und erzeugen einen Gegenschall. Gleichmäßige tiefe Geräusche wie Motorbrummen, Klimaanlagen oder das Rauschen im Zug werden dadurch spürbar leiser. Stimmen und plötzliche Geräusche bleiben eher hörbar.",
+    "Lohnen kann sich das, wenn du viel pendelst, oft fliegst oder in einer lauten Umgebung arbeitest. Viele empfinden es als entspannend, Musik oder Podcasts dann leiser hören zu können, weil der Lärm nicht übertönt werden muss.",
+    "Achte vor dem Kauf auf den Tragekomfort, vor allem wenn du Brille trägst, auf die Laufzeit des Akkus und darauf, ob sich ein Transparenzmodus einschalten lässt. Mit ihm hörst du Durchsagen und den Verkehr, ohne die Kopfhörer abzunehmen.",
+    "Ein Hinweis zur Sicherheit: Im Straßenverkehr solltest du immer mitbekommen, was um dich herum passiert. Gönnen heißt hier auch, die Ruhe dort zu genießen, wo sie niemandem schadet.",
+    "Und noch ein Tipp: Probier die Kopfhörer, wenn möglich, vor dem Kauf aus. Manche Menschen empfinden die Geräuschunterdrückung als leichten Druck auf den Ohren, andere merken davon gar nichts."
+   ]
+  },
+  {
+   "slug": "wanderschuhe-kaufen",
+   "type": "bid_guide",
+   "title": "Wanderschuhe kaufen: worauf es wirklich ankommt",
+   "excerpt": "Passform vor Marke, Einsatz vor Optik. So findest du Wanderschuhe, die zu deinen Wegen passen.",
+   "category": "Wandern",
+   "format": "",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "h2:Erst klären, wo du gehst",
+    "Die wichtigste Frage stellst du dir, bevor du ein Geschäft betrittst: Wo willst du mit den Schuhen gehen? Für gut ausgebaute Wege im Mittelgebirge brauchst du etwas anderes als für Geröll, Schnee oder mehrtägige Touren mit schwerem Rucksack. Für leichte Touren reichen oft flexible, niedrige Schuhe. Je steiniger und steiler das Gelände und je schwerer das Gepäck, desto mehr Halt und eine festere Sohle werden sinnvoll.",
+    "h2:Passform schlägt alles",
+    "Ein Wanderschuh kann noch so gut gemacht sein, wenn er nicht passt, wird jede Tour zur Qual. Probier Schuhe am besten am Nachmittag an, weil die Füße im Lauf des Tages etwas anschwellen. Nimm die Socken mit, die du beim Wandern trägst. Vorn sollte ungefähr eine Daumenbreite Platz sein, damit die Zehen bergab nicht anstoßen. Die Ferse sollte beim Gehen nicht nach oben rutschen. Viele Geschäfte haben eine kleine Rampe, auf der du das Bergabgehen testen kannst. Nutze sie.",
+    "h2:Hoch oder niedrig",
+    "Hohe Schuhe stützen den Knöchel und halten Schmutz und Schnee besser draußen. Niedrige Schuhe sind leichter und für viele auf einfachen Wegen angenehmer. Ob du den zusätzlichen Halt brauchst, hängt auch von deiner Erfahrung und deinen Knöcheln ab. Hast du schon einmal umgeknickt, kann ein höherer Schaft sinnvoll sein.",
+    "h2:Mit oder ohne Membran",
+    "Eine wasserdichte Membran hält Regen und nasses Gras ab. Dafür wird der Schuh weniger luftig, und an warmen Tagen schwitzen die Füße schneller. Wenn du vor allem im Sommer auf trockenen Wegen unterwegs bist, kann ein Schuh ohne Membran angenehmer sein. Für Herbst, Winter und wechselhaftes Wetter ist sie oft die bessere Wahl.",
+    "h2:Sohle und Gewicht",
+    "Eine profilierte Sohle gibt auf nassem Untergrund und auf Wurzeln mehr Halt. Sehr weiche Sohlen sind bequem, ermüden auf steinigen Wegen aber schneller. Achte auch auf das Gewicht. Jedes Gramm am Fuß spürst du nach ein paar Stunden.",
+    "h2:Einlaufen nicht vergessen",
+    "Neue Schuhe solltest du nicht direkt auf die erste lange Tour mitnehmen. Trag sie ein paar Mal im Alltag und auf kurzen Strecken. So merkst du rechtzeitig, ob irgendwo etwas drückt.",
+    "Ein letzter praktischer Punkt: Achte auf die Schnürung. Haken im oberen Bereich erlauben es, den Schuh bergab fester und bergauf etwas lockerer zu schnüren. Das klingt nach einer Kleinigkeit, macht auf langen Touren aber oft einen spürbaren Unterschied für Zehen und Ferse.",
+    "Am Ende ist der beste Wanderschuh der, den du gern anziehst. Lass dich beraten, probier mehrere Modelle aus und kauf nicht nach Farbe oder Logo. Brauchst du wirklich neue? Wenn deine alten Schuhe noch passen und die Sohle noch Profil hat, vielleicht nicht."
+   ]
+  },
+  {
+   "slug": "dunkle-jahreszeit",
+   "type": "bid_collection",
+   "title": "Gut durch die dunkle Jahreszeit",
+   "excerpt": "Kleine Dinge für mehr Licht, Wärme und trockene Füße, wenn die Tage kürzer werden.",
+   "category": "Kleine Helfer",
+   "format": "jetzt-gerade",
+   "tags": [
+    "saison-herbst"
+   ],
+   "paragraphs": [
+    "Wenn es um fünf dunkel wird und der Regen waagerecht kommt, helfen oft keine großen Anschaffungen, sondern ein paar kleine Dinge, die du jeden Tag benutzt.",
+    "In dieser Kollektion sammeln wir, was uns durch Herbst und Winter bringt: Licht für die Hände, Schutz für die Schuhe, warme Füße und eine Jacke, die bleibt.",
+    "Schau dir dazu auch unsere Beiträge zur Stirnlampe im Alltag, zum Imprägnieren von Schuhen, zu Merinosocken und zur richtig guten Winterjacke an. Produkte ergänzen wir hier, sobald die Partnerdaten angebunden sind."
+   ]
+  }
+ ]
+}

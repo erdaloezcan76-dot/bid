@@ -11,6 +11,7 @@ namespace BrauchIchDoch\Core;
 
 use BrauchIchDoch\Core\Admin\Menu;
 use BrauchIchDoch\Core\Content\PageSeeder;
+use BrauchIchDoch\Core\Content\StarterContent;
 use BrauchIchDoch\Core\Environment\Indexing;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
 
@@ -33,6 +34,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Menu() )->register();
 			( new PageSeeder( dirname( __DIR__ ) . '/data/pages.json' ) )->register();
+			( new StarterContent( dirname( __DIR__ ) . '/data/starter-content.json' ) )->register();
 		}
 
 		/**
