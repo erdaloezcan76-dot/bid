@@ -1,0 +1,75 @@
+# Prüft Pull Requests: PHP-Syntax, PHPCS, PHPStan, PHPUnit, Sicherheit.
+# Sparsam ausgelegt (kostenlose Actions-Minuten):
+# - nur Pull Requests und Handstart, Entwürfe werden übersprungen
+# - neuer Push auf denselben PR bricht den laufenden Lauf ab
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP 8.3 – Lint, Analyse, Tests
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-8.3-${{ hashFiles('composer.json', 'composer.lock') }}
+      - name: Composer-Abhängigkeiten
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: PHP-Syntax
+        run: find plugins theme tests -name '*.php' -print0 | xargs -0 -r -n1 php -l > /dev/null
+      - name: PHPCS (WordPress Coding Standards)
+        run: composer lint
+      - name: PHPStan
+        run: composer analyse
+      - name: PHPUnit
+        run: composer test
+
+  security:
+    name: Sicherheit
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Secret-Scan (gitleaks, gesamte Historie)
+        env:
+          GITLEAKS_VERSION: 8.24.3
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --exit-code 1 .
+      - name: Verbotene Muster
+        run: |
+          if grep -rnE '\b(eval|create_function|shell_exec|passthru|system)\s*\(' plugins theme --include='*.php'; then
+            echo "::error::Gefährliche Funktion gefunden – bitte prüfen."
+            exit 1
+          fi
+      - name: Keine Amazon-Preise
+        run: |
+          # ADR-0003: Amazon-Preise werden nie gespeichert oder angezeigt.
+          if grep -rniE 'amazon[^\n]*(price|preis)|(price|preis)[^\n]*amazon' plugins theme --include='*.php' --include='*.html' --include='*.js' --exclude-dir=tests | grep -viE 'never|nie |no price|keine preis|show_prices.*false|//|\*'; then
+            echo "::error::Möglicher Amazon-Preisbezug gefunden – ADR-0003 prüfen."
+            exit 1
+          fi

@@ -1,0 +1,39 @@
+<?php
+/**
+ * Startet bid-core.
+ *
+ * @package BrauchIchDoch\Core
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Core;
+
+use BrauchIchDoch\Core\Admin\Menu;
+use BrauchIchDoch\Core\Environment\Indexing;
+
+/**
+ * Verdrahtet die Module des Core-Plugins.
+ */
+final class Plugin {
+
+	/**
+	 * Slug der Admin-Zentrale, unter der alle BID-Plugins ihre Seiten einhängen.
+	 */
+	public const ADMIN_SLUG = 'bid';
+
+	/**
+	 * Hooks registrieren.
+	 */
+	public static function boot(): void {
+		( new Indexing( wp_get_environment_type() ) )->register();
+		if ( is_admin() ) {
+			( new Menu() )->register();
+		}
+
+		/**
+		 * Signalisiert anderen BID-Plugins, dass bid-core geladen ist.
+		 */
+		do_action( 'bid_core_loaded' );
+	}
+}

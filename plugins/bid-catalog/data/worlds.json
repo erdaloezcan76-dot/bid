@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Startdaten. Werden nur beim ersten Aktivieren angelegt, danach im Admin gepflegt.",
+  "worlds": [
+    { "slug": "mode", "title": "Mode & Bekleidung", "tagline": "Materialien, funktionale Mode, Trends, Kombinationen", "order": 10, "prepared": false },
+    { "slug": "schuhe-accessoires", "title": "Schuhe & Accessoires", "tagline": "Passform, Verwendung, Komfort, Taschen, Schmuck", "order": 20, "prepared": false },
+    { "slug": "outdoor-sport", "title": "Outdoor & Sport", "tagline": "Bekleidung, Ausrüstung, Zubehör", "order": 30, "prepared": false },
+    { "slug": "beauty-pflege", "title": "Beauty & Pflege", "tagline": "Pflegeprodukte, Routinen, Nachkauf", "order": 40, "prepared": false },
+    { "slug": "alltag-haushalt", "title": "Alltag & Haushalt", "tagline": "Konkrete Problemlösungen, praktische Produkte", "order": 50, "prepared": false },
+    { "slug": "gadgets", "title": "Gadgets & Entdeckungen", "tagline": "Neugier, Innovation, kleine Aha-Momente", "order": 60, "prepared": false },
+    { "slug": "kaffee-genuss", "title": "Kaffee & Genuss", "tagline": "", "order": 110, "prepared": true },
+    { "slug": "kueche", "title": "Küche", "tagline": "", "order": 120, "prepared": true },
+    { "slug": "wohnen-schlafen", "title": "Wohnen & Schlafen", "tagline": "", "order": 130, "prepared": true },
+    { "slug": "auto-zubehoer", "title": "Auto & Zubehör", "tagline": "", "order": 140, "prepared": true },
+    { "slug": "freizeit-reisen", "title": "Freizeit & Reisen", "tagline": "", "order": 150, "prepared": true }
+  ],
+  "conditions": { "min_pages": 5, "min_collections": 3, "min_knowledge": 2, "min_partners": 1 }
+}

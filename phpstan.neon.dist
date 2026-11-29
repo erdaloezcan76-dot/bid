@@ -1,0 +1,13 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	paths:
+		- plugins
+		- theme
+	excludePaths:
+		- */vendor/*
+		- */node_modules/*
+		- */assets/build/*
+		- */tests/*
