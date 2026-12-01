@@ -40,6 +40,7 @@ final class Plugin {
 		ExternalMedia::register();
 		Consent::register();
 		ReferrerPolicy::register();
+		Content\Kernsatz::register();
 		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {
 			AiImages::hooks();
 			AiImagesOptimizer::hooks();

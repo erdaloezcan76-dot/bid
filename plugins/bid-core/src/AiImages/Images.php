@@ -16,7 +16,8 @@ use WP_Term;
  * Verwaltet KI-Bilder für Produktwelten, Kategorien und einzelne Inhalte.
  *
  * Ein freigegebenes Bild wird Beitragsbild (Inhalte) oder Kategoriebild (Kategorien).
- * Inhalte ohne eigenes Bild zeigen das Bild ihrer Kategorie (Entscheidung E vom 29.11.2026).
+ * Bilder gibt es nur für Produktwelten und Hauptkategorien, nie für Unterkategorien; Beiträge
+ * ohne eigenes Bild zeigen im Theme eine Textkachel (Entscheidung E vom 01.12.2026).
  * KI-Bilder sind nur Stimmungsbilder, nie Produktfotos.
  */
 final class Images {
@@ -29,11 +30,11 @@ final class Images {
 	public const TAXONOMY       = 'bid_category';
 
 	/**
-	 * Inhaltstypen, die ein KI-Bild bekommen können.
+	 * Inhaltstypen, die ein KI-Bild bekommen können: nur Produktwelten.
 	 *
 	 * @var list<string>
 	 */
-	public const TYPES = array( 'post', 'bid_guide', 'bid_collection', 'bid_world' );
+	public const TYPES = array( 'bid_world' );
 
 	/**
 	 * Hooks registrieren.
@@ -106,12 +107,12 @@ final class Images {
 	}
 
 	/**
-	 * Alle Ziele: Produktwelten, dann Kategorien, dann Inhalte.
+	 * Alle Ziele: Produktwelten, dann Hauptkategorien. Beiträge bekommen kein Bild (Entscheidung vom 01.12.2026).
 	 *
 	 * @return list<Target>
 	 */
 	public static function targets(): array {
-		$posts   = get_posts(
+		$posts  = get_posts(
 			array(
 				'post_type'   => self::TYPES,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
@@ -120,16 +121,10 @@ final class Images {
 				'order'       => 'ASC',
 			)
 		);
-		$worlds  = array();
-		$content = array();
+		$worlds = array();
 		foreach ( $posts as $post ) {
-			if ( ! $post instanceof WP_Post ) {
-				continue;
-			}
-			if ( 'bid_world' === $post->post_type ) {
+			if ( $post instanceof WP_Post ) {
 				$worlds[] = Target::from_post( $post );
-			} else {
-				$content[] = Target::from_post( $post );
 			}
 		}
 		$terms = taxonomy_exists( self::TAXONOMY ) ? get_terms(
@@ -140,11 +135,11 @@ final class Images {
 		) : array();
 		$cats  = array();
 		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-			if ( $term instanceof WP_Term ) {
+			if ( $term instanceof WP_Term && self::term_allowed( $term ) ) {
 				$cats[] = Target::from_term( $term );
 			}
 		}
-		return array_merge( $worlds, $cats, $content );
+		return array_merge( $worlds, $cats );
 	}
 
 	/**
@@ -200,33 +195,24 @@ final class Images {
 	}
 
 	/**
-	 * Bild eines Inhalts: eigenes Beitragsbild, sonst das Bild seiner Kategorie oder deren Elternkategorie.
+	 * Ob eine Kategorie ein Bild bekommen darf: nur Hauptkategorien (ohne Elternkategorie).
 	 *
-	 * @param int $post_id Inhalt.
+	 * @param WP_Term $term Kategorie.
 	 */
-	public static function image_for_post( int $post_id ): int {
-		$own = (int) get_post_meta( $post_id, '_thumbnail_id', true );
-		if ( $own > 0 ) {
-			return $own;
-		}
-		return self::image_for_terms( taxonomy_exists( self::TAXONOMY ) ? get_the_terms( $post_id, self::TAXONOMY ) : false );
+	public static function term_allowed( WP_Term $term ): bool {
+		return 0 === (int) $term->parent;
 	}
 
 	/**
-	 * Erstes vorhandenes Kategoriebild aus einer Liste von Kategorien (mit Elternkategorien).
+	 * Bild einer Kategorie, nur bei Hauptkategorien; 0 ohne Bild.
 	 *
-	 * @param mixed $terms Kategorien.
+	 * @param mixed $term Kategorie.
 	 */
-	public static function image_for_terms( mixed $terms ): int {
-		foreach ( is_array( $terms ) ? $terms : array() as $term ) {
-			while ( $term instanceof WP_Term ) {
-				$image = (int) get_term_meta( $term->term_id, self::TERM_IMAGE, true );
-				if ( $image > 0 && wp_attachment_is_image( $image ) ) {
-					return $image;
-				}
-				$term = $term->parent > 0 ? get_term( $term->parent, self::TAXONOMY ) : null;
-			}
+	public static function image_for_term( mixed $term ): int {
+		if ( ! $term instanceof WP_Term || ! self::term_allowed( $term ) ) {
+			return 0;
 		}
-		return 0;
+		$image = (int) get_term_meta( $term->term_id, self::TERM_IMAGE, true );
+		return $image > 0 && wp_attachment_is_image( $image ) ? $image : 0;
 	}
 }

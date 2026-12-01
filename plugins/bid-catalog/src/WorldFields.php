@@ -24,4 +24,5 @@ final class WorldFields {
 	public const AMAZON_KEYWORDS = 'bid_amazon_keywords';
 	public const BROWSE_NODES    = 'bid_browse_nodes';
 	public const CATEGORY_WORLD  = 'bid_world';
+	public const CATEGORY_TEXT   = 'bid_text_bottom';
 }

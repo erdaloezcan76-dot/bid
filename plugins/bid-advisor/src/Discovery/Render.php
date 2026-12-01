@@ -59,6 +59,16 @@ final class Render {
 	 * @param array<string, mixed> $item Treffer.
 	 */
 	public static function card( array $item ): string {
+		/**
+		 * Eigene Darstellung einer Karte (z. B. vom Theme). Leer lässt die Standardkarte stehen.
+		 *
+		 * @param string               $html Karte oder leer.
+		 * @param array<string, mixed> $item Eintrag.
+		 */
+		$custom = apply_filters( 'bid_advisor_card', '', $item );
+		if ( is_string( $custom ) && '' !== $custom ) {
+			return $custom;
+		}
 		$format  = (string) ( $item['format'] ?? '' );
 		$excerpt = (string) ( $item['excerpt'] ?? '' );
 		return sprintf(

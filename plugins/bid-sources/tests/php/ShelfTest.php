@@ -99,4 +99,15 @@ final class ShelfTest extends TestCase {
 		$this->assertStringNotContainsString( '€', $html );
 		$this->assertStringNotContainsString( '/go/', $html );
 	}
+
+	/**
+	 * Regal einer Welt mischt die Kategorien abwechselnd, ohne Doppelte.
+	 */
+	public function test_interleave(): void {
+		$this->assertSame(
+			array( 'A1', 'B1', 'A2', 'B2', 'A3' ),
+			Shelf::interleave( array( array( 'A1', 'A2', 'A3' ), array( 'B1', 'B2', 'A1' ) ), 5 )
+		);
+		$this->assertSame( array(), Shelf::interleave( array(), 8 ) );
+	}
 }

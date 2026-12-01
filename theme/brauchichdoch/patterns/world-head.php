@@ -5,41 +5,30 @@
  * Categories: banner
  * Inserter: no
  *
- * Titel, Kurzbeschreibung, Kategorien und Bild der Welt. Kategorien kommen aus bid-catalog.
+ * Brotkrumen, Titel, Kurzbeschreibung (Text oben, im Admin pflegbar) und Bild der Welt. Ohne Bild einspaltig.
  *
  * @package BrauchIchDoch\Theme
  */
 
-$bid_world_id   = (int) get_the_ID();
-$bid_tagline    = (string) get_post_meta( $bid_world_id, 'bid_tagline', true );
-$bid_categories = function_exists( 'bid_catalog_categories' ) ? bid_catalog_categories( $bid_world_id ) : array();
-$bid_image      = has_post_thumbnail( $bid_world_id ) ? (string) get_the_post_thumbnail( $bid_world_id, 'large' ) : '';
+$bid_world_id = (int) get_the_ID();
+$bid_tagline  = (string) get_post_meta( $bid_world_id, 'bid_tagline', true );
+$bid_count    = count( brauchichdoch_top_categories( $bid_world_id ) );
+$bid_image    = brauchichdoch_world_image( $bid_world_id, 'large', true );
 ?>
 <!-- wp:html -->
-<section class="bid-world-head">
-<div class="bid-world-head__inner<?php echo '' === $bid_image ? ' bid-world-head__inner--solo' : ''; ?>">
-<div class="bid-world-head__text">
+<section class="bid-head<?php echo '' === $bid_image ? ' bid-head--solo' : ''; ?>">
+<div class="bid-head__text">
 <nav class="bid-crumbs" aria-label="<?php esc_attr_e( 'Brotkrumen', 'brauchichdoch' ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Start', 'brauchichdoch' ); ?></a> / <?php esc_html_e( 'Produktwelten', 'brauchichdoch' ); ?></nav>
-<h1><?php echo esc_html( get_the_title( $bid_world_id ) ); ?></h1>
+<h1 class="bid-head__title"><?php echo esc_html( get_the_title( $bid_world_id ) ); ?></h1>
 <?php if ( '' !== $bid_tagline ) : ?>
-<p class="bid-world-head__lead"><?php echo esc_html( $bid_tagline ); ?></p>
+<p class="bid-head__lead"><?php echo esc_html( $bid_tagline ); ?></p>
 <?php endif; ?>
-<?php if ( array() !== $bid_categories ) : ?>
-<nav aria-label="<?php esc_attr_e( 'Kategorien', 'brauchichdoch' ); ?>"><ul class="bid-category-chips">
-	<?php foreach ( $bid_categories as $bid_category ) : ?>
-		<?php
-		if ( 0 !== $bid_category['parent'] || '' === $bid_category['url'] ) {
-			continue;
-		}
-		?>
-<li><a href="<?php echo esc_url( $bid_category['url'] ); ?>"><?php echo esc_html( $bid_category['name'] ); ?></a></li>
-	<?php endforeach; ?>
-</ul></nav>
+<?php if ( $bid_count > 0 ) : ?>
+<p class="bid-head__facts"><span><?php echo brauchichdoch_icon( 'list', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- festes SVG. ?><?php echo esc_html( sprintf( /* translators: %d: Anzahl. */ _n( '%d Kategorie', '%d Kategorien', $bid_count, 'brauchichdoch' ), $bid_count ) ); ?></span></p>
 <?php endif; ?>
 </div>
 <?php if ( '' !== $bid_image ) : ?>
-<div class="bid-world-head__media"><?php echo wp_kses_post( $bid_image ); ?></div>
+<div class="bid-head__media"><?php echo wp_kses_post( $bid_image ); ?></div>
 <?php endif; ?>
-</div>
 </section>
 <!-- /wp:html -->

@@ -5,7 +5,7 @@
  * Categories: banner
  * Inserter: no
  *
- * Markenaussage links, rechts der neueste Inhalt mit Bild als Aufmacher. Ohne Inhalte nur die Aussage.
+ * Markenaussage, Schnellzugriff auf Hauptkategorien und der neueste Inhalt als Aufmacher (mit dem Bild seiner Welt oder als Textkachel).
  *
  * @package BrauchIchDoch\Theme
  */
@@ -14,48 +14,39 @@ $bid_lead = null;
 foreach ( get_posts(
 	array(
 		'post_type'        => brauchichdoch_content_types(),
-		'numberposts'      => 12,
+		'numberposts'      => 6,
 		'suppress_filters' => false,
 	)
 ) as $bid_candidate ) {
-	if ( ! brauchichdoch_is_listable( $bid_candidate ) ) {
-		continue;
-	}
-	if ( null === $bid_lead || ( has_post_thumbnail( $bid_candidate ) && ! has_post_thumbnail( $bid_lead ) ) ) {
+	if ( brauchichdoch_is_listable( $bid_candidate ) ) {
 		$bid_lead = $bid_candidate;
-	}
-	if ( has_post_thumbnail( $bid_lead ) ) {
 		break;
 	}
 }
-$bid_guides = get_post_type_archive_link( 'bid_guide' );
+$bid_quick = array();
+foreach ( function_exists( 'bid_catalog_worlds' ) ? bid_catalog_worlds() : array() as $bid_world ) {
+	foreach ( brauchichdoch_top_categories( (int) $bid_world['id'] ) as $bid_category ) {
+		$bid_quick[] = $bid_category;
+	}
+}
+$bid_quick = array_slice( $bid_quick, 0, 6 );
 ?>
 <!-- wp:html -->
 <section class="bid-hero<?php echo null === $bid_lead ? ' bid-hero--solo' : ''; ?>">
 <div class="bid-hero__text">
-<p class="bid-eyebrow"><?php esc_html_e( 'Das Shopping-Magazin', 'brauchichdoch' ); ?></p>
-<h1 class="bid-hero__title"><?php echo wp_kses( __( 'Brauch ich nicht? <mark>Brauch ich doch.</mark>', 'brauchichdoch' ), array( 'mark' => array() ) ); ?></h1>
-<p class="bid-hero__lead"><?php esc_html_e( 'Dinge, die den Alltag ein bisschen besser machen. Wir zeigen, was sich lohnt, und erklären, warum. Und manchmal sagen wir auch: Brauchst du wirklich nicht.', 'brauchichdoch' ); ?></p>
-<p class="bid-hero__actions">
-<a class="bid-button" href="#entdecken"><?php esc_html_e( 'Jetzt entdecken', 'brauchichdoch' ); ?></a>
-<?php if ( is_string( $bid_guides ) && (int) ( wp_count_posts( 'bid_guide' )->publish ?? 0 ) > 0 ) : ?>
-<a class="bid-button bid-button--ghost" href="<?php echo esc_url( $bid_guides ); ?>"><?php esc_html_e( 'Zur Kaufberatung', 'brauchichdoch' ); ?></a>
+<p class="bid-eyebrow"><?php esc_html_e( 'Ehrliche Kaufberatung für den Alltag', 'brauchichdoch' ); ?></p>
+<h1 class="bid-hero__title"><?php echo wp_kses( __( 'Was sich wirklich lohnt. <span>Und was du dir sparen kannst.</span>', 'brauchichdoch' ), array( 'span' => array() ) ); ?></h1>
+<p class="bid-hero__lead"><?php esc_html_e( 'Wir schauen uns Dinge an, die den Alltag ein bisschen besser machen, und sagen dir ehrlich, wofür sie taugen. Manchmal lautet die Antwort auch: Brauchst du nicht.', 'brauchichdoch' ); ?></p>
+<?php if ( array() !== $bid_quick ) : ?>
+<nav class="bid-hero__quick" aria-labelledby="bid-hero-quick"><p id="bid-hero-quick"><?php esc_html_e( 'Direkt zu:', 'brauchichdoch' ); ?></p><ul class="bid-chips">
+	<?php foreach ( $bid_quick as $bid_category ) : ?>
+<li><a class="bid-chip-link" href="<?php echo esc_url( $bid_category['url'] ); ?>"><?php echo esc_html( $bid_category['name'] ); ?></a></li>
+	<?php endforeach; ?>
+</ul></nav>
 <?php endif; ?>
-</p>
 </div>
 <?php if ( null !== $bid_lead ) : ?>
-	<?php $bid_format = brauchichdoch_format( $bid_lead ); ?>
-<a class="bid-hero__feature" href="<?php echo esc_url( (string) get_permalink( $bid_lead ) ); ?>">
-	<?php echo brauchichdoch_media( $bid_lead, 'large' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
-<span class="bid-hero__card">
-	<?php if ( '' !== $bid_format ) : ?>
-<span class="bid-pill"><?php echo esc_html( $bid_format ); ?></span>
-	<?php endif; ?>
-<strong><?php echo esc_html( get_the_title( $bid_lead ) ); ?></strong>
-<span class="bid-hero__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt( $bid_lead ), 16 ) ); ?></span>
-<span class="bid-hero__more"><?php esc_html_e( 'Weiterlesen →', 'brauchichdoch' ); ?></span>
-</span>
-</a>
+	<?php echo brauchichdoch_lead_card( $bid_lead, __( 'Aufmacher', 'brauchichdoch' ), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php endif; ?>
 </section>
 <!-- /wp:html -->

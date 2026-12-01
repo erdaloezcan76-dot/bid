@@ -111,3 +111,16 @@ if ( ! function_exists( 'bid_catalog_world_partners_for_term' ) ) {
 		return ( new WorldRepository() )->partners_for_term( $term_id );
 	}
 }
+
+if ( ! function_exists( 'bid_catalog_term_text' ) ) {
+	/**
+	 * Text unten auf einer Kategorieseite (im Admin gepflegt), als HTML mit Absätzen. Leer, wenn keiner da ist.
+	 *
+	 * @param int $term_id Kategorie.
+	 * @return string HTML, bereinigt.
+	 */
+	function bid_catalog_term_text( int $term_id ): string {
+		$text = trim( (string) get_term_meta( $term_id, \BrauchIchDoch\Catalog\WorldFields::CATEGORY_TEXT, true ) );
+		return '' === $text ? '' : wp_kses_post( wpautop( $text ) );
+	}
+}

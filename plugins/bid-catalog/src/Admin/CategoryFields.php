@@ -74,6 +74,17 @@ final class CategoryFields {
 		echo '<tr class="form-field"><th scope="row"><label for="bid_world">' . esc_html__( 'Produktwelt', 'bid-catalog' ) . '</label></th><td>';
 		echo $this->select( (int) get_term_meta( $term->term_id, WorldFields::CATEGORY_WORLD, true ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in select() escaped.
 		echo '</td></tr>';
+		echo '<tr class="form-field"><th scope="row"><label for="bid_text_bottom">' . esc_html__( 'Text unten auf der Seite', 'bid-catalog' ) . '</label></th><td>';
+		wp_editor(
+			(string) get_term_meta( $term->term_id, WorldFields::CATEGORY_TEXT, true ),
+			'bid_text_bottom',
+			array(
+				'textarea_name' => 'bid_text_bottom',
+				'textarea_rows' => 10,
+				'media_buttons' => false,
+			)
+		);
+		echo '<p class="description">' . esc_html__( 'Erscheint unter Beiträgen und Produkten: Begriffe, Kaufhilfe, häufige Fragen. Die „Beschreibung“ oben erscheint im Kopf der Seite.', 'bid-catalog' ) . '</p></td></tr>';
 	}
 
 	/**
@@ -93,6 +104,9 @@ final class CategoryFields {
 			$world = 0;
 		}
 		update_term_meta( $term_id, WorldFields::CATEGORY_WORLD, $world );
+		if ( isset( $_POST['bid_text_bottom'] ) ) {
+			update_term_meta( $term_id, WorldFields::CATEGORY_TEXT, wp_kses_post( wp_unslash( $_POST['bid_text_bottom'] ) ) );
+		}
 		wp_cache_delete( 'bid_world_rules', 'bid' );
 	}
 

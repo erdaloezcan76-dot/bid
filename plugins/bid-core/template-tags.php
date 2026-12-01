@@ -26,19 +26,20 @@ if ( ! function_exists( 'bid_core_external_image' ) ) {
 
 if ( ! function_exists( 'bid_core_term_image' ) ) {
 	/**
-	 * Bild einer Kategorie (mit Elternkategorien). KI-Bilder tragen den Hinweis „KI“.
+	 * Bild einer Hauptkategorie. Unterkategorien haben nie ein Bild. KI-Bilder tragen den Hinweis „KI“.
 	 *
 	 * @param int    $term_id Kategorie.
 	 * @param string $size    Bildgröße.
+	 * @param bool   $eager   Oben auf der Seite (sofort laden), sonst verzögert.
 	 * @return string HTML oder leer.
 	 */
-	function bid_core_term_image( int $term_id, string $size = 'large' ): string {
+	function bid_core_term_image( int $term_id, string $size = 'large', bool $eager = true ): string {
 		$term     = get_term( $term_id, Images::TAXONOMY );
-		$image_id = Images::image_for_terms( $term instanceof WP_Term ? array( $term ) : array() );
+		$image_id = Images::image_for_term( $term );
 		if ( $image_id <= 0 ) {
 			return '';
 		}
-		$html = wp_get_attachment_image( $image_id, $size, false, array( 'loading' => 'lazy' ) );
+		$html = wp_get_attachment_image( $image_id, $size, false, $eager ? array( 'fetchpriority' => 'high' ) : array( 'loading' => 'lazy' ) );
 		return Images::is_ai( $image_id ) && '' !== $html ? Display::wrap( $html ) : $html;
 	}
 }
@@ -49,5 +50,16 @@ if ( ! function_exists( 'bid_core_consent_active' ) ) {
 	 */
 	function bid_core_consent_active(): bool {
 		return \BrauchIchDoch\Core\Privacy\Consent::active();
+	}
+}
+
+if ( ! function_exists( 'bid_core_kernsatz' ) ) {
+	/**
+	 * Kernsatz eines Beitrags (gepflegt oder erster Satz des Auszugs). Reiner Text, nicht escaped.
+	 *
+	 * @param int $post_id Beitrag.
+	 */
+	function bid_core_kernsatz( int $post_id ): string {
+		return \BrauchIchDoch\Core\Content\Kernsatz::for_post( $post_id, (string) get_the_excerpt( $post_id ) );
 	}
 }

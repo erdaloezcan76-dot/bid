@@ -28,3 +28,15 @@ if ( ! function_exists( 'bid_sources_amazon_shelf' ) ) {
 		return \BrauchIchDoch\Sources\Amazon\Shelf::render( $term_id, $post_id );
 	}
 }
+
+if ( ! function_exists( 'bid_sources_amazon_world_shelf' ) ) {
+	/**
+	 * Regal „Passende Produkte“ einer Produktwelt, gemischt aus den Regalen ihrer Kategorien. Leer ohne Freigabe oder Daten.
+	 *
+	 * @param int $world_id Produktwelt.
+	 * @return string HTML, bereits escaped.
+	 */
+	function bid_sources_amazon_world_shelf( int $world_id ): string {
+		return \BrauchIchDoch\Sources\Amazon\Shelf::render_world( $world_id );
+	}
+}

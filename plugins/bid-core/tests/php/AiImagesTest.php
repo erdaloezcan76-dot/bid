@@ -163,35 +163,22 @@ final class AiImagesTest extends TestCase {
 	}
 
 	/**
-	 * Inhalte ohne eigenes Bild erben das Bild ihrer Kategorie, notfalls der Elternkategorie.
+	 * Nur Hauptkategorien haben ein Bild, Unterkategorien nie (Entscheidung E vom 01.12.2026).
 	 */
-	public function test_inherit_category_image(): void {
-		$post            = new \WP_Post();
-		$post->ID        = 3;
-		$post->post_type = 'post';
-		$child           = new \WP_Term();
-		$child->term_id  = 20;
-		$child->parent   = 10;
-		$parent          = new \WP_Term();
-		$parent->term_id = 10;
-		$parent->parent  = 0;
-		$admin           = false;
-		Functions\when( 'is_admin' )->alias(
-			static function () use ( &$admin ): bool {
-				return $admin;
-			}
-		);
-		Functions\when( 'taxonomy_exists' )->justReturn( true );
-		Functions\when( 'get_the_terms' )->justReturn( array( $child ) );
-		Functions\when( 'get_term' )->justReturn( $parent );
-		Functions\when( 'get_term_meta' )->alias( static fn( int $id ): string => 10 === $id ? '77' : '' );
+	public function test_only_top_level_categories_have_images(): void {
+		$top            = new \WP_Term();
+		$top->term_id   = 10;
+		$top->parent    = 0;
+		$child          = new \WP_Term();
+		$child->term_id = 20;
+		$child->parent  = 10;
+		Functions\when( 'get_term_meta' )->justReturn( '77' );
 		Functions\when( 'wp_attachment_is_image' )->justReturn( true );
 
-		$this->assertSame( 9, Display::inherit_thumbnail( 9, $post ) );
-		$this->assertSame( 77, Display::inherit_thumbnail( 0, $post ) );
-		$this->assertSame( 77, Display::inherit_thumbnail( '', $post ) );
-		$this->assertSame( 0, Display::inherit_thumbnail( 0, null ) );
-		$admin = true;
-		$this->assertSame( 0, Display::inherit_thumbnail( 0, $post ) );
+		$this->assertTrue( Images::term_allowed( $top ) );
+		$this->assertFalse( Images::term_allowed( $child ) );
+		$this->assertSame( 77, Images::image_for_term( $top ) );
+		$this->assertSame( 0, Images::image_for_term( $child ) );
+		$this->assertSame( 0, Images::image_for_term( null ) );
 	}
 }
