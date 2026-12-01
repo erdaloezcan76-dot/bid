@@ -1,11 +1,11 @@
 <?php
 /**
- * Title: Startseite: Nach Format stöbern
+ * Title: Startseite: Jeder Beitrag hat ein Format
  * Slug: brauchichdoch/formats
  * Categories: featured
  * Inserter: no
  *
- * Formate mit mindestens einem Inhalt als Chips. Ohne bid-catalog oder ohne Inhalte bleibt der Abschnitt leer.
+ * Formate mit mindestens einem Inhalt, mit Symbol und Beschreibung (Beschreibung des Formats im Admin). Ohne Inhalte bleibt der Abschnitt leer.
  *
  * @package BrauchIchDoch\Theme
  */
@@ -24,18 +24,29 @@ if ( ! is_array( $bid_formats ) || array() === $bid_formats ) {
 }
 ?>
 <!-- wp:html -->
-<section class="bid-section bid-formats" aria-labelledby="bid-formats-title">
-<p class="bid-eyebrow" id="bid-formats-title"><?php esc_html_e( 'Nach Format stöbern', 'brauchichdoch' ); ?></p>
-<ul class="bid-chips">
+<section class="bid-band" aria-labelledby="bid-formats-title">
+<div class="bid-section">
+<?php
+echo brauchichdoch_section_head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt.
+	'bid-formats-title',
+	__( 'So findest du dich zurecht', 'brauchichdoch' ),
+	__( 'Jeder Beitrag hat ein Format', 'brauchichdoch' ),
+	__( 'Am Format erkennst du sofort, was dich erwartet: eine ehrliche Abwägung, ein kleiner Kauf mit großer Wirkung oder etwas, das du dir einfach mal gönnst.', 'brauchichdoch' )
+);
+?>
+<ul class="bid-formats">
 <?php foreach ( $bid_formats as $bid_term ) : ?>
 	<?php
 	$bid_link = $bid_term instanceof WP_Term ? get_term_link( $bid_term ) : '';
 	if ( ! is_string( $bid_link ) || '' === $bid_link ) {
 		continue;
 	}
+	$bid_text = trim( wp_strip_all_tags( term_description( $bid_term->term_id ) ) );
 	?>
-<li><a class="bid-chip-link" href="<?php echo esc_url( $bid_link ); ?>"><?php echo esc_html( $bid_term->name ); ?></a></li>
+<li><a class="bid-format" href="<?php echo esc_url( $bid_link ); ?>"><span class="bid-format__icon"><?php echo brauchichdoch_icon( brauchichdoch_format_icon( $bid_term->slug ), 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- festes SVG. ?></span>
+<span class="bid-format__text"><strong><?php echo esc_html( $bid_term->name ); ?></strong><?php echo '' !== $bid_text ? '<span>' . esc_html( $bid_text ) . '</span>' : ''; ?></span></a></li>
 <?php endforeach; ?>
 </ul>
+</div>
 </section>
 <!-- /wp:html -->

@@ -166,7 +166,7 @@ final class AdminPage {
 			echo '<div class="notice ' . esc_attr( empty( $message['error'] ) ? 'notice-success' : 'notice-error' ) . '"><p>' . esc_html( (string) ( $message['text'] ?? '' ) ) . '</p></div>';
 		}
 		$key = null !== Generator::key();
-		echo '<p>' . esc_html__( 'Stimmungsbilder für Beiträge und Produktwelten, nie als Produktfoto. Jedes Bild wird vor der Freigabe geprüft und auf der Seite mit „KI“ gekennzeichnet.', 'bid-core' ) . '</p>';
+		echo '<p>' . esc_html__( 'Stimmungsbilder für Produktwelten und Hauptkategorien, nie als Produktfoto. Beiträge und Unterkategorien bekommen kein Bild. Jedes Bild wird vor der Freigabe geprüft und auf der Seite mit „KI“ gekennzeichnet.', 'bid-core' ) . '</p>';
 		/* translators: 1: Schlüssel-Status, 2: verbraucht, 3: Budget, 4: Modell. */
 		echo '<p><strong>' . esc_html( sprintf( __( 'OpenAI-Schlüssel: %1$s · Verbrauch diesen Monat: %2$s von %3$s · Modell: %4$s', 'bid-core' ), $key ? __( 'gesetzt', 'bid-core' ) : __( 'fehlt (BID_OPENAI_KEY in wp-config.php)', 'bid-core' ), self::euro( Generator::spent_cent() ), self::euro( Generator::budget_cent() ), Generator::model() ) ) . '</strong></p>';
 		$target = Target::from_key( isset( $_GET['target'] ) ? sanitize_text_field( wp_unslash( $_GET['target'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
@@ -199,7 +199,7 @@ final class AdminPage {
 	 * @param Target $target Ziel.
 	 */
 	private static function render_detail( Target $target ): void {
-		echo '<p><a href="' . esc_url( self::url() ) . '">← ' . esc_html__( 'Alle Inhalte', 'bid-core' ) . '</a></p>';
+		echo '<p><a href="' . esc_url( self::url() ) . '">← ' . esc_html__( 'Alle Bildplätze', 'bid-core' ) . '</a></p>';
 		echo '<h2>' . esc_html( $target->title ) . '</h2>';
 		if ( 'term' === $target->type ) {
 			echo '<p>' . esc_html__( 'Dieses Bild zeigen alle Artikel der Kategorie, die kein eigenes Bild haben.', 'bid-core' ) . '</p>';

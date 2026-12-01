@@ -1,30 +1,13 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"40px","bottom":"56px","left":"16px","right":"16px"},"blockGap":"24px"}},"layout":{"type":"constrained","contentSize":"1240px"}} -->
-<main class="wp-block-group" style="padding-top:40px;padding-right:16px;padding-bottom:56px;padding-left:16px">
-<!-- wp:query-title {"type":"search","level":1,"fontSize":"large"} /-->
-<!-- wp:search {"label":"Suche","showLabel":false,"placeholder":"Was brauchst du?","buttonText":"Finden","buttonPosition":"button-inside"} /-->
-<!-- wp:query {"queryId":1,"query":{"inherit":true,"perPage":12}} -->
-<div class="wp-block-query">
-<!-- wp:post-template {"className":"bid-card-grid","layout":{"type":"grid","columnCount":3}} -->
-<!-- wp:group {"className":"bid-card bid-card--block","layout":{"type":"flex","orientation":"vertical","flexWrap":"nowrap"}} -->
-<div class="wp-block-group bid-card bid-card--block">
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","className":"bid-card__media"} /-->
-<!-- wp:post-terms {"term":"bid_format","className":"bid-card__format"} /-->
-<!-- wp:post-title {"isLink":true,"level":3,"className":"bid-card__title"} /-->
-<!-- wp:post-excerpt {"excerptLength":18,"className":"bid-card__excerpt"} /-->
-</div>
+<!-- wp:group {"tagName":"main","className":"bid-main","layout":{"type":"default"}} -->
+<main class="wp-block-group bid-main">
+<!-- wp:group {"className":"bid-head bid-head--solo","layout":{"type":"default"}} -->
+<div class="wp-block-group bid-head bid-head--solo"><!-- wp:group {"className":"bid-head__text","layout":{"type":"default"}} -->
+<div class="wp-block-group bid-head__text"><!-- wp:query-title {"type":"search","level":1,"className":"bid-head__title"} /-->
+<!-- wp:search {"label":"Suche","showLabel":false,"placeholder":"Was brauchst du?","buttonText":"Suchen","buttonPosition":"button-inside","buttonUseIcon":true,"className":"bid-search"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
-<!-- /wp:post-template -->
-<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
-<!-- wp:query-pagination-previous {"label":"Zurück"} /-->
-<!-- wp:query-pagination-numbers /-->
-<!-- wp:query-pagination-next {"label":"Weiter"} /-->
-<!-- /wp:query-pagination -->
-<!-- wp:query-no-results -->
-<!-- wp:paragraph --><p>Dazu haben wir nichts gefunden. Vielleicht brauchst du es ja doch nicht? Versuch es mit einem anderen Begriff.</p><!-- /wp:paragraph -->
-<!-- /wp:query-no-results -->
-</div>
-<!-- /wp:query -->
+<!-- wp:pattern {"slug":"brauchichdoch/archive-posts"} /-->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","area":"footer"} /-->

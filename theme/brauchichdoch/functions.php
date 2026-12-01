@@ -97,42 +97,293 @@ function brauchichdoch_format( WP_Post $post ): string {
 }
 
 /**
- * Bildfläche einer Karte: Beitragsbild oder ruhige Fläche.
+ * Strich-Symbol als Inline-SVG (dekorativ). Unbekannte Namen ergeben einen Punkt.
  *
- * @param WP_Post $post Inhalt.
- * @param string  $size Bildgröße.
+ * @param string $name Name.
+ * @param int    $size Größe in Pixeln.
  */
-function brauchichdoch_media( WP_Post $post, string $size = 'medium_large' ): string {
-	$image = has_post_thumbnail( $post ) ? (string) get_the_post_thumbnail( $post, $size, array( 'loading' => 'lazy' ) ) : '';
-	if ( '' === $image ) {
-		return '<span class="bid-card__media bid-card__media--empty" aria-hidden="true"></span>';
-	}
-	return '<span class="bid-card__media">' . wp_kses_post( $image ) . '</span>';
+function brauchichdoch_icon( string $name, int $size = 18 ): string {
+	$paths = array(
+		'need'       => 'M5 12l5 5 9-10',
+		'smallmoney' => 'M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+		'treat'      => 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+		'combo'      => 'M4 7h16M4 12h16M4 17h16',
+		'problem'    => 'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
+		'known'      => 'M12 8v5M12 16h.01M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
+		'compare'    => 'M8 3v18M16 3v18M3 8h5M16 16h5',
+		'season'     => 'M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5L19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5L19 5M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0',
+		'clock'      => 'M12 7v5l3 2M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
+		'no'         => 'M6 6l12 12M18 6L6 18',
+		'search'     => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+		'spark'      => 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
+		'list'       => 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+		'arrow'      => 'M5 12h14M13 6l6 6-6 6',
+		'check'      => 'M5 12l5 5 9-10',
+		'dot'        => 'M12 12h.01',
+	);
+	$path  = $paths[ $name ] ?? $paths['dot'];
+	return sprintf( '<svg class="bid-icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="%2$s"/></svg>', $size, esc_attr( $path ) );
 }
 
 /**
- * Eine Beitragskarte mit Bild, Format, Titel, Anriss und Meta-Zeile. Ausgabe ist escaped.
+ * Symbol eines Formats anhand des Slugs; unbekannte Formate bekommen ein Listen-Symbol.
+ *
+ * @param string $slug Format-Slug.
+ */
+function brauchichdoch_format_icon( string $slug ): string {
+	$map = array(
+		'brauch-ich-doch'           => 'need',
+		'kennst-du-das-schon'       => 'known',
+		'kleines-geld'              => 'smallmoney',
+		'goenn-ich-mir'             => 'treat',
+		'ein-problem-eine-loesung'  => 'problem',
+		'frueher-gebraucht'         => 'clock',
+		'clever-kombiniert'         => 'combo',
+		'teuer-oder-guenstig'       => 'compare',
+		'brauch-ich-wirklich-nicht' => 'no',
+		'was-taugt-das'             => 'search',
+		'neu-entdeckt'              => 'spark',
+		'jetzt-gerade'              => 'season',
+	);
+	return $map[ $slug ] ?? 'list';
+}
+
+/**
+ * Format-Begriff eines Inhalts, sonst null.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_format_term( WP_Post $post ): ?WP_Term {
+	$terms = taxonomy_exists( 'bid_format' ) ? get_the_terms( $post, 'bid_format' ) : false;
+	return is_array( $terms ) && isset( $terms[0] ) && $terms[0] instanceof WP_Term ? $terms[0] : null;
+}
+
+/**
+ * Slug der Produktwelt eines Inhalts (für die Farbe der Textkachel), sonst leer.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_world_slug( WP_Post $post ): string {
+	if ( 'bid_world' === $post->post_type ) {
+		return $post->post_name;
+	}
+	$world = function_exists( 'bid_catalog_world_of_post' ) ? bid_catalog_world_of_post( $post->ID ) : null;
+	return is_array( $world ) ? (string) ( $world['slug'] ?? '' ) : '';
+}
+
+/**
+ * Farbklasse einer Produktwelt: eine von sechs ruhigen Flächenfarben, fest aus dem Slug abgeleitet.
+ *
+ * @param string $world_slug Slug der Welt, leer für die neutrale Fläche.
+ */
+function brauchichdoch_tint( string $world_slug ): string {
+	return '' === $world_slug ? 'bid-tint-0' : 'bid-tint-' . ( 1 + crc32( $world_slug ) % 6 );
+}
+
+/**
+ * Kernsatz eines Inhalts: gepflegt (bid-core), sonst erster Satz des Auszugs, sonst der Titel. Reiner Text.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_kernsatz( WP_Post $post ): string {
+	$text = function_exists( 'bid_core_kernsatz' ) ? bid_core_kernsatz( $post->ID ) : '';
+	if ( '' === $text ) {
+		$excerpt = trim( wp_strip_all_tags( get_the_excerpt( $post ) ) );
+		$text    = 1 === preg_match( '/^(.+?[.!?])(\s|$)/u', $excerpt, $match ) ? $match[1] : $excerpt;
+	}
+	return '' !== $text ? $text : get_the_title( $post );
+}
+
+/**
+ * Textkachel statt Bild: Format mit Symbol und Kernsatz auf der Farbe der Welt. Ausgabe ist escaped.
+ *
+ * @param WP_Post $post  Inhalt.
+ * @param string  $extra Zusätzliche Klasse.
+ */
+function brauchichdoch_tile( WP_Post $post, string $extra = '' ): string {
+	$format = brauchichdoch_format_term( $post );
+	$world  = brauchichdoch_world_slug( $post );
+	$class  = trim( 'bid-tile ' . brauchichdoch_tint( $world ) . ' ' . $extra );
+	$label  = null !== $format
+		? '<span class="bid-tile__format">' . brauchichdoch_icon( brauchichdoch_format_icon( $format->slug ) ) . esc_html( $format->name ) . '</span>'
+		: '<span class="bid-tile__format"></span>';
+	return '<span class="' . esc_attr( $class ) . '">' . $label
+		/* translators: %s: Kernsatz des Beitrags. */
+		. '<span class="bid-tile__quote">' . esc_html( sprintf( __( '„%s“', 'brauchichdoch' ), brauchichdoch_kernsatz( $post ) ) ) . '</span></span>';
+}
+
+/**
+ * Bild einer Produktwelt (eigenes Beitragsbild der Welt), sonst leer.
+ *
+ * @param int    $world_id Welt.
+ * @param string $size     Bildgröße.
+ * @param bool   $eager    Oben auf der Seite.
+ */
+function brauchichdoch_world_image( int $world_id, string $size = 'large', bool $eager = false ): string {
+	if ( $world_id <= 0 || ! has_post_thumbnail( $world_id ) ) {
+		return '';
+	}
+	return (string) get_the_post_thumbnail( $world_id, $size, $eager ? array( 'fetchpriority' => 'high' ) : array( 'loading' => 'lazy' ) );
+}
+
+/**
+ * Aufmacher-Karte: Bild der Welt (falls vorhanden) oder Textkachel, dazu Titel, Anriss und Meta-Zeile. Ausgabe ist escaped.
+ *
+ * Beiträge selbst haben kein Bild (Entscheidung vom 01.12.2026). Das Bild gehört zur Welt.
+ *
+ * @param WP_Post $post    Inhalt.
+ * @param string  $eyebrow Überzeile.
+ * @param bool    $image   Bild der Welt zeigen, wenn es eines gibt.
+ */
+function brauchichdoch_lead_card( WP_Post $post, string $eyebrow, bool $image = false ): string {
+	$world = function_exists( 'bid_catalog_world_of_post' ) ? bid_catalog_world_of_post( $post->ID ) : null;
+	$media = $image && is_array( $world ) ? brauchichdoch_world_image( (int) $world['id'], 'large', true ) : '';
+	$media = '' !== $media ? '<span class="bid-card__media bid-card__media--photo">' . wp_kses_post( $media ) . '</span>' : brauchichdoch_tile( $post, 'bid-card__media' );
+	$label = trim( $eyebrow . ( '' !== brauchichdoch_format( $post ) ? ' · ' . brauchichdoch_format( $post ) : '' ) );
+	return '<a class="bid-lead-card" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $media
+		. '<span class="bid-card__body">'
+		. '<span class="bid-eyebrow bid-eyebrow--ink">' . esc_html( $label ) . '</span>'
+		. '<strong class="bid-lead-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
+		. '<span class="bid-card__excerpt">' . esc_html( wp_trim_words( get_the_excerpt( $post ), 26 ) ) . '</span>'
+		. '<span class="bid-card__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
+		. '</span></a>';
+}
+
+/**
+ * Kopf eines Abschnitts: Überzeile, Überschrift, optional Text und Link. Ausgabe ist escaped.
+ *
+ * @param string $id      ID der Überschrift.
+ * @param string $eyebrow Überzeile.
+ * @param string $title   Überschrift.
+ * @param string $lead    Text daneben.
+ * @param string $url     Link.
+ * @param string $label   Linktext.
+ */
+function brauchichdoch_section_head( string $id, string $eyebrow, string $title, string $lead = '', string $url = '', string $label = '' ): string {
+	$html = '<div class="bid-section__head"><div class="bid-section__titles">'
+		. ( '' !== $eyebrow ? '<p class="bid-eyebrow">' . esc_html( $eyebrow ) . '</p>' : '' )
+		. '<h2 id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2></div>';
+	if ( '' !== $lead ) {
+		$html .= '<p class="bid-section__lead">' . esc_html( $lead ) . '</p>';
+	}
+	if ( '' !== $url && '' !== $label ) {
+		$html .= '<a class="bid-section__link" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+	}
+	return $html . '</div>';
+}
+
+/**
+ * Veröffentlichte Produktwelt einer Kategorie, sonst null.
+ *
+ * @param WP_Term $term Kategorie.
+ * @return array{id: int, slug: string, title: string, tagline: string, url: string, status: string}|null
+ */
+function brauchichdoch_world_of_term( WP_Term $term ): ?array {
+	if ( ! function_exists( 'bid_catalog_worlds' ) || ! function_exists( 'bid_catalog_categories' ) ) {
+		return null;
+	}
+	foreach ( bid_catalog_worlds() as $world ) {
+		foreach ( bid_catalog_categories( (int) $world['id'] ) as $category ) {
+			if ( (int) $category['id'] === $term->term_id ) {
+				return $world;
+			}
+		}
+	}
+	return null;
+}
+
+/**
+ * Hauptkategorien einer Welt (ohne Unterkategorien).
+ *
+ * @param int $world_id Welt.
+ * @return list<array{id: int, slug: string, name: string, parent: int, url: string}>
+ */
+function brauchichdoch_top_categories( int $world_id ): array {
+	$all = function_exists( 'bid_catalog_categories' ) ? bid_catalog_categories( $world_id ) : array();
+	return array_values( array_filter( $all, static fn( array $c ): bool => 0 === (int) $c['parent'] && '' !== $c['url'] ) );
+}
+
+/**
+ * Meta-Zeile eines Inhalts: Kategorie und Lesezeit.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_meta( WP_Post $post ): string {
+	$category = brauchichdoch_category( $post );
+	$meta     = null !== $category ? array( $category->name ) : array();
+	/* translators: %d: Minuten. */
+	$meta[] = sprintf( __( '%d Min.', 'brauchichdoch' ), brauchichdoch_reading_minutes( $post ) );
+	return implode( ' · ', $meta );
+}
+
+/**
+ * Eine Beitragskarte: Textkachel (Beiträge haben kein Bild), Titel, Anriss, Meta-Zeile. Ausgabe ist escaped.
  *
  * @param WP_Post $post  Inhalt.
  * @param string  $extra Zusätzliche Klasse.
  */
 function brauchichdoch_card( WP_Post $post, string $extra = '' ): string {
-	$format   = brauchichdoch_format( $post );
-	$category = brauchichdoch_category( $post );
-	$meta     = array();
-	if ( null !== $category ) {
-		$meta[] = $category->name;
-	}
-	/* translators: %d: Minuten. */
-	$meta[] = sprintf( __( '%d Min.', 'brauchichdoch' ), brauchichdoch_reading_minutes( $post ) );
-	return '<li class="' . esc_attr( trim( 'bid-card ' . $extra ) ) . '"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
-		. brauchichdoch_media( $post )
-		. ( '' !== $format ? '<span class="bid-card__format">' . esc_html( $format ) . '</span>' : '' )
+	return '<li class="' . esc_attr( trim( 'bid-card ' . $extra ) ) . '" data-bid-world="' . esc_attr( brauchichdoch_world_slug( $post ) ) . '"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
+		. brauchichdoch_tile( $post, 'bid-card__media' )
+		. '<span class="bid-card__body">'
 		. '<strong class="bid-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
 		. '<span class="bid-card__excerpt">' . esc_html( wp_trim_words( get_the_excerpt( $post ), 20 ) ) . '</span>'
-		. '<span class="bid-card__meta">' . esc_html( implode( ' · ', $meta ) ) . '</span>'
-		. '</a></li>';
+		. '<span class="bid-card__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
+		. '</span></a></li>';
 }
+
+/**
+ * Eine Listenzeile: Format, Titel, Meta-Zeile, Pfeil. Ausgabe ist escaped.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_row( WP_Post $post ): string {
+	$format = brauchichdoch_format( $post );
+	return '<li class="bid-row"><a href="' . esc_url( (string) get_permalink( $post ) ) . '"><span class="bid-row__text">'
+		. ( '' !== $format ? '<span class="bid-row__format">' . esc_html( $format ) . '</span>' : '' )
+		. '<strong class="bid-row__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
+		. '<span class="bid-row__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
+		. '</span>' . brauchichdoch_icon( 'arrow', 20 ) . '</a></li>';
+}
+
+/**
+ * Beitragsliste: die ersten drei als Karten, die übrigen als Zeilen. Ausgabe ist escaped.
+ *
+ * @param WP_Post[] $posts Inhalte.
+ * @param int       $cards Anzahl Karten.
+ */
+function brauchichdoch_post_list( array $posts, int $cards = 3 ): string {
+	if ( array() === $posts ) {
+		return '';
+	}
+	$html = '<ul class="bid-card-grid">';
+	foreach ( array_slice( $posts, 0, $cards ) as $post ) {
+		$html .= brauchichdoch_card( $post );
+	}
+	$html .= '</ul>';
+	$rest  = array_slice( $posts, $cards );
+	if ( array() !== $rest ) {
+		$html .= '<ul class="bid-rows">';
+		foreach ( $rest as $post ) {
+			$html .= brauchichdoch_row( $post );
+		}
+		$html .= '</ul>';
+	}
+	return $html;
+}
+
+/**
+ * Entdecken-Karten aus bid-advisor in der Theme-Darstellung (mit Textkachel).
+ */
+add_filter(
+	'bid_advisor_card',
+	static function ( mixed $html, mixed $item ): mixed {
+		$post = is_array( $item ) ? get_post( (int) ( $item['id'] ?? 0 ) ) : null;
+		return $post instanceof WP_Post ? brauchichdoch_card( $post ) : $html;
+	},
+	10,
+	2
+);
 
 /**
  * Inhaltstypen für Listen (aus bid-catalog, sonst nur Beiträge).

@@ -347,6 +347,60 @@ final class Shelf {
 	}
 
 	/**
+	 * Regal einer Produktwelt: abwechselnd aus den Regalen ihrer Kategorien, ohne Doppelte.
+	 *
+	 * @param int $world_id Produktwelt.
+	 */
+	public static function render_world( int $world_id ): string {
+		$categories = function_exists( 'bid_catalog_categories' ) ? bid_catalog_categories( $world_id ) : array();
+		if ( array() === $categories || ! self::enabled( (int) $categories[0]['id'], $world_id ) ) {
+			return '';
+		}
+		$lists = array();
+		foreach ( $categories as $category ) {
+			$lists[] = self::asins( (int) $category['id'], self::MAX_SHOWN );
+		}
+		$rows = array();
+		foreach ( self::interleave( $lists, self::MAX_STORED ) as $asin ) {
+			$row = Store::get( $asin );
+			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
+				$rows[] = $row;
+			}
+			if ( count( $rows ) >= self::MAX_SHOWN ) {
+				break;
+			}
+		}
+		if ( array() === $rows ) {
+			return '';
+		}
+		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
+		return self::html( $rows, get_the_title( $world_id ), $images );
+	}
+
+	/**
+	 * Listen im Reißverschluss mischen (erste aus jeder Liste, dann die zweiten …), ohne Doppelte.
+	 *
+	 * @param string[][] $lists Listen.
+	 * @param int        $max   Höchstzahl.
+	 * @return list<string>
+	 */
+	public static function interleave( array $lists, int $max ): array {
+		$result = array();
+		$depth  = array() === $lists ? 0 : max( array_map( 'count', $lists ) );
+		for ( $i = 0; $i < $depth; $i++ ) {
+			if ( count( $result ) >= $max ) {
+				break;
+			}
+			foreach ( $lists as $list ) {
+				if ( isset( $list[ $i ] ) && ! isset( $result[ $list[ $i ] ] ) ) {
+					$result[ $list[ $i ] ] = $list[ $i ];
+				}
+			}
+		}
+		return array_slice( array_values( $result ), 0, max( 0, $max ) );
+	}
+
+	/**
 	 * HTML des Regals.
 	 *
 	 * @param list<array<string, mixed>> $rows   Gültige Zeilen aus dem Speicher.

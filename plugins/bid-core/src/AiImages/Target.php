@@ -69,7 +69,7 @@ final class Target {
 			return Images::is_target( $post ) ? self::from_post( $post ) : null;
 		}
 		$term = get_term( $parsed[1], Images::TAXONOMY );
-		return $term instanceof WP_Term ? self::from_term( $term ) : null;
+		return $term instanceof WP_Term && Images::term_allowed( $term ) ? self::from_term( $term ) : null;
 	}
 
 	/**

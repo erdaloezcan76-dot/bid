@@ -1,12 +1,12 @@
 # KI-Bilder: Einrichtung und Bedienung
 
-> Stand 29.11.2026. Gehört zu bid-core. Freigabe durch E am 29.11.2026 (Karte „KI-Bilder für Redaktionelles“ und Nachricht „mach ruhig dieses ChatGPT-Foto-Ding rein“). Übernommen aus Tierstartklar (Modul AiImages) und angepasst, ohne Zugangsdaten oder Konfiguration.
+> Stand 01.12.2026. Gehört zu bid-core. Freigabe durch E am 29.11.2026 (Karte „KI-Bilder für Redaktionelles“ und Nachricht „mach ruhig dieses ChatGPT-Foto-Ding rein“). Übernommen aus Tierstartklar (Modul AiImages) und angepasst, ohne Zugangsdaten oder Konfiguration.
 
 ## Was das Modul macht
 
-- Erzeugt **Stimmungsbilder** für Produktwelten, **Kategorien** und einzelne Inhalte über die OpenAI-Bild-API. **Nie Produktfotos.**
-- Ein freigegebenes Bild wird zum **Beitragsbild** des Inhalts oder zum **Kategoriebild**.
-- **Kategoriebild wird vererbt** (Entscheidung E vom 29.11.2026, Karte „KI-Bild der Kategorie erben“): Ein Beitrag ohne eigenes Bild zeigt auf der Website das Bild seiner Kategorie, ohne Kategoriebild das der Elternkategorie. So reichen wenige Bilder je Welt statt eines Bildes je Artikel. Im Admin bleibt das Feld „Beitragsbild“ leer, damit sichtbar ist, ob ein eigenes Bild gesetzt ist.
+- Erzeugt **Stimmungsbilder** nur für **Produktwelten** und **Hauptkategorien** über die OpenAI-Bild-API. **Nie Produktfotos.**
+- Ein freigegebenes Bild wird zum **Bild der Welt** oder zum **Kategoriebild**.
+- **Bilder nur für Welten und Hauptkategorien** (verbindliche Entscheidung E vom 01.12.2026, ersetzt die Vererbung vom 29.11.2026): Unterkategorien bekommen kein Bild, Beiträge auch nicht. Karten und Beiträge zeigen stattdessen eine Textkachel mit Format-Symbol und **Kernsatz** (Feld „Kernsatz“ am Beitrag, ohne Eintrag der erste Satz des Auszugs). So bleibt die Zahl der Bilder klein und die Seite ruhig.
 - Jedes KI-Bild trägt auf der Seite den Hinweis **„KI“** und in der Datei die technische Kennzeichnung „KI-erzeugt“ (IPTC, `trainedAlgorithmicMedia`).
 - Bilder werden als **WebP** gespeichert, je Datei höchstens etwa 100 KB.
 - Motive (englisch) sind für alle Startinhalte und Welten vorbereitet (`plugins/bid-core/data/starter-content.json`, Felder `motif`, `world_motifs` und `category_motifs`) und lassen sich je Inhalt ändern.
@@ -37,7 +37,7 @@ Der Schlüssel gehört **nie** ins Repository, in eine E-Mail oder in den Chat.
 
 ## Bedienung
 
-1. **BrauchIchDoch → KI-Bilder** öffnen. Oben stehen die Produktwelten, dann die Kategorien, dann die einzelnen Inhalte. Empfehlung: zuerst je Kategorie ein Bild, einzelne Beiträge nur bei Bedarf. Beim gewünschten Ziel **„Bild bearbeiten“**.
+1. **BrauchIchDoch → KI-Bilder** öffnen. Oben stehen die Produktwelten, dann die Hauptkategorien. Beim gewünschten Ziel **„Bild bearbeiten“**.
 2. Motiv prüfen und bei Bedarf ändern. Stil, Farben und Verbote (kein Text, keine Logos, keine Marken, keine erkennbaren Gesichter) ergänzt das Plugin.
 3. **„Entwurf erzeugen“**. Nach bis zu einer Minute erscheint das Bild. Passt es nicht: noch einmal klicken (höchstens fünf wartende Entwürfe).
 4. Entwurf ansehen, Alt-Text prüfen, **„Ausgewählten Entwurf freigeben“**. Die übrigen Entwürfe werden gelöscht.

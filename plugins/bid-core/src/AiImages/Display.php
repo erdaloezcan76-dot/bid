@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core\AiImages;
 
 /**
- * Setzt an jedes KI-Beitragsbild einen sichtbaren Hinweis „KI“ und lässt Inhalte das Kategoriebild erben.
+ * Setzt an jedes KI-Beitragsbild einen sichtbaren Hinweis „KI“.
  */
 final class Display {
 
@@ -19,23 +19,6 @@ final class Display {
 	 */
 	public static function hooks(): void {
 		add_filter( 'post_thumbnail_html', array( self::class, 'filter_thumbnail' ), 10, 3 );
-		add_filter( 'post_thumbnail_id', array( self::class, 'inherit_thumbnail' ), 10, 2 );
-	}
-
-	/**
-	 * Inhalte ohne eigenes Beitragsbild zeigen auf der Website das Bild ihrer Kategorie.
-	 *
-	 * Gilt nur außerhalb des Admins, damit im Editor sichtbar bleibt, ob ein eigenes Bild gesetzt ist.
-	 *
-	 * @param mixed $thumbnail_id Beitragsbild oder 0.
-	 * @param mixed $post         Inhalt.
-	 */
-	public static function inherit_thumbnail( mixed $thumbnail_id, mixed $post ): int {
-		$thumbnail_id = is_numeric( $thumbnail_id ) ? (int) $thumbnail_id : 0;
-		if ( $thumbnail_id > 0 || is_admin() || ! Images::is_target( $post ) ) {
-			return $thumbnail_id;
-		}
-		return Images::image_for_terms( taxonomy_exists( Images::TAXONOMY ) ? get_the_terms( $post, Images::TAXONOMY ) : false );
 	}
 
 	/**
