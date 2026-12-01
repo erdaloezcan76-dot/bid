@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt
+- bid-core: KI-Bilder im Stapel. Unter BrauchIchDoch → KI-Bilder „Nächste 10“, „Nächste 20“ oder „Alle offenen erzeugen“, wahlweise nur Welten oder nur Hauptkategorien. Ein Bild nach dem anderen im Hintergrund (WP-Cron, sonst solange die Seite offen ist), Halt beim Monatsbudget, „Anhalten“ jederzeit. Auf Wunsch werden Entwürfe ohne Prüfung freigegeben. Die Liste zeigt je Bildplatz den Status (Offen, In der Warteschlange, Entwurf prüfen, Freigegeben).
+
 ### Geändert
 - Theme 0.4.0: Gestaltung nach Entwurf 2 (Entscheidung des Inhabers vom 01.12.2026), seitenweit. Heller Kopf, dünne Linien statt dicker schwarzer Rahmen, ruhige Flächenfarben je Welt. Beiträge haben kein Bild mehr: Karten zeigen eine Textkachel mit Format-Symbol und Kernsatz, Beiträge oben „Kurz gesagt“. Startseite mit neuem Aufmacher, Produktwelten, „Frisch erschienen“ (Karten und Zeilen), Formaten mit Erklärung, „So arbeiten wir“ und dem Inhalt der Startseite als Text unten. Welt-Seite mit hellem Kopf, Kategorien als Karten, Aufmacher mit weiteren Beiträgen, „Passende Produkte“ der Welt und dem Text der Welt unten. Kategorieseite mit Text oben, Beiträgen, „Passende Produkte“, Text unten und „Mehr aus …“. Archive und Suche mit derselben Liste und Seitenzahlen.
 - bid-core: Bilder nur noch für Produktwelten und Hauptkategorien. Unterkategorien bekommen kein Bild, Beiträge erben kein Kategoriebild mehr. Neues Feld „Kernsatz“ an Beiträgen, Kaufberatungen und Kollektionen (ohne Eintrag der erste Satz des Auszugs). Template-Tag `bid_core_kernsatz()`.
