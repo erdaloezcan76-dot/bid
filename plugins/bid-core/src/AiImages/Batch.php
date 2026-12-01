@@ -111,7 +111,7 @@ final class Batch {
 	/**
 	 * Stapel starten (ersetzt einen laufenden).
 	 *
-	 * @param list<string> $keys    Bildplätze.
+	 * @param string[]     $keys    Bildplätze.
 	 * @param string       $quality Qualität.
 	 * @param bool         $auto    Entwürfe ohne Prüfung freigeben.
 	 */
