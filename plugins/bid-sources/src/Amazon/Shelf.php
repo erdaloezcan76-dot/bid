@@ -380,14 +380,17 @@ final class Shelf {
 	/**
 	 * Listen im Reißverschluss mischen (erste aus jeder Liste, dann die zweiten …), ohne Doppelte.
 	 *
-	 * @param list<list<string>> $lists Listen.
-	 * @param int                $max   Höchstzahl.
+	 * @param string[][] $lists Listen.
+	 * @param int        $max   Höchstzahl.
 	 * @return list<string>
 	 */
 	public static function interleave( array $lists, int $max ): array {
 		$result = array();
 		$depth  = array() === $lists ? 0 : max( array_map( 'count', $lists ) );
-		for ( $i = 0; $i < $depth && count( $result ) < $max; $i++ ) {
+		for ( $i = 0; $i < $depth; $i++ ) {
+			if ( count( $result ) >= $max ) {
+				break;
+			}
 			foreach ( $lists as $list ) {
 				if ( isset( $list[ $i ] ) && ! isset( $result[ $list[ $i ] ] ) ) {
 					$result[ $list[ $i ] ] = $list[ $i ];

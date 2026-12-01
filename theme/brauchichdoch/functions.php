@@ -121,7 +121,7 @@ function brauchichdoch_icon( string $name, int $size = 18 ): string {
 		'check'      => 'M5 12l5 5 9-10',
 		'dot'        => 'M12 12h.01',
 	);
-	$path = $paths[ $name ] ?? $paths['dot'];
+	$path  = $paths[ $name ] ?? $paths['dot'];
 	return sprintf( '<svg class="bid-icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="%2$s"/></svg>', $size, esc_attr( $path ) );
 }
 
