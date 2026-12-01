@@ -28,7 +28,7 @@ final class Batch {
 	 * Hooks registrieren.
 	 */
 	public static function hooks(): void {
-		add_action( self::HOOK, array( self::class, 'tick' ) );
+		add_action( self::HOOK, array( self::class, 'run' ) );
 		add_action( 'wp_ajax_' . self::AJAX, array( self::class, 'ajax_step' ) );
 	}
 
@@ -111,9 +111,9 @@ final class Batch {
 	/**
 	 * Stapel starten (ersetzt einen laufenden).
 	 *
-	 * @param string[]     $keys    Bildplätze.
-	 * @param string       $quality Qualität.
-	 * @param bool         $auto    Entwürfe ohne Prüfung freigeben.
+	 * @param string[] $keys    Bildplätze.
+	 * @param string   $quality Qualität.
+	 * @param bool     $auto    Entwürfe ohne Prüfung freigeben.
 	 */
 	public static function start( array $keys, string $quality, bool $auto ): void {
 		self::save(
@@ -153,6 +153,13 @@ final class Batch {
 		if ( false === wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_single_event( time() + $delay, self::HOOK );
 		}
+	}
+
+	/**
+	 * Cron-Schritt.
+	 */
+	public static function run(): void {
+		self::tick();
 	}
 
 	/**

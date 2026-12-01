@@ -247,8 +247,8 @@ final class AdminPage {
 	/**
 	 * Status eines Bildplatzes für die Liste.
 	 *
-	 * @param Target       $target Ziel.
-	 * @param string[]     $queue  Warteschlange.
+	 * @param Target   $target Ziel.
+	 * @param string[] $queue  Warteschlange.
 	 * @return array{0: string, 1: string} Text und Farbe.
 	 */
 	private static function status( Target $target, array $queue ): array {
