@@ -42,6 +42,10 @@ Der Schlüssel gehört **nie** ins Repository, in eine E-Mail oder in den Chat.
 3. **„Entwurf erzeugen“**. Nach bis zu einer Minute erscheint das Bild. Passt es nicht: noch einmal klicken (höchstens fünf wartende Entwürfe).
 4. Entwurf ansehen, Alt-Text prüfen, **„Ausgewählten Entwurf freigeben“**. Die übrigen Entwürfe werden gelöscht.
 
+### Im Stapel
+
+Oben auf der Seite **„Bilder im Stapel erzeugen“**: Bereich wählen (alle, nur Welten, nur Hauptkategorien), Qualität wählen, dann **„Nächste 10“**, **„Nächste 20“** oder **„Alle offenen“**. Offen heißt: kein Bild, kein wartender Entwurf, Motiv hinterlegt. Der Stapel erzeugt ein Bild nach dem anderen, im Hintergrund über WP-Cron; läuft der auf dem Server nicht, geht es weiter, solange die Seite offen ist. Er hält beim Monatsbudget an und lässt sich jederzeit anhalten. Ohne Haken bei „ohne Prüfung freigeben“ landet jedes Bild als Entwurf und wartet in der Liste auf „Prüfen“.
+
 Abschalten: `define( 'BID_KI_BILDER', false );` in der wp-config.php.
 
 ## Technik

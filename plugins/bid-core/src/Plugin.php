@@ -11,6 +11,7 @@ namespace BrauchIchDoch\Core;
 
 use BrauchIchDoch\Core\Admin\Menu;
 use BrauchIchDoch\Core\AiImages\AdminPage as AiImagesAdmin;
+use BrauchIchDoch\Core\AiImages\Batch as AiImagesBatch;
 use BrauchIchDoch\Core\AiImages\Display as AiImagesDisplay;
 use BrauchIchDoch\Core\AiImages\Generator as AiImagesGenerator;
 use BrauchIchDoch\Core\AiImages\Images as AiImages;
@@ -46,6 +47,7 @@ final class Plugin {
 			AiImagesOptimizer::hooks();
 			AiImagesGenerator::hooks();
 			AiImagesDisplay::hooks();
+			AiImagesBatch::hooks();
 			if ( is_admin() ) {
 				AiImagesAdmin::hooks();
 			}

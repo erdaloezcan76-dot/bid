@@ -24,6 +24,8 @@ final class AdminPage {
 		foreach ( array( 'motif', 'generate', 'approve', 'discard' ) as $task ) {
 			add_action( 'admin_post_bid_ki_' . $task, array( self::class, 'handle_' . $task ) );
 		}
+		add_action( 'admin_post_bid_ki_batch_start', array( self::class, 'handle_batch_start' ) );
+		add_action( 'admin_post_bid_ki_batch_stop', array( self::class, 'handle_batch_stop' ) );
 	}
 
 	/**
@@ -107,7 +109,7 @@ final class AdminPage {
 	 */
 	public static function handle_generate(): void {
 		$target  = self::guard( 'generate' );
-		$quality = Generator::sanitize_quality( isset( $_POST['bid_quality'] ) ? sanitize_key( wp_unslash( $_POST['bid_quality'] ) ) : 'medium' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
+		$quality = Generator::sanitize_quality( isset( $_POST['bid_quality'] ) ? sanitize_key( wp_unslash( $_POST['bid_quality'] ) ) : 'medium' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard_batch() geprüft. // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard() geprüft.
 		$result  = Generator::generate( $target, $quality );
 		if ( is_wp_error( $result ) ) {
 			self::back( $target, $result->get_error_message(), true );
@@ -138,6 +140,70 @@ final class AdminPage {
 			wp_delete_attachment( $draft, true );
 		}
 		self::back( $target, __( 'Entwurf verworfen.', 'bid-core' ) );
+	}
+
+	/**
+	 * Rechte und Nonce für Stapel-Aktionen prüfen.
+	 *
+	 * @param string $task Aufgabe.
+	 */
+	private static function guard_batch( string $task ): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'bid-core' ), 403 );
+		}
+		check_admin_referer( 'bid_ki_' . $task );
+	}
+
+	/**
+	 * Zurück zur Liste mit Meldung.
+	 *
+	 * @param string $message Meldung.
+	 * @param bool   $error   Fehler.
+	 */
+	private static function back_to_list( string $message, bool $error = false ): never {
+		set_transient(
+			'bid_ki_msg_' . get_current_user_id(),
+			array(
+				'text'  => $message,
+				'error' => $error,
+			),
+			120
+		);
+		wp_safe_redirect( self::url() );
+		exit;
+	}
+
+	/**
+	 * Stapel starten: nächste 10, nächste 20 oder alle offenen Bildplätze.
+	 */
+	public static function handle_batch_start(): void {
+		self::guard_batch( 'batch_start' );
+		$scope   = isset( $_POST['bid_scope'] ) ? sanitize_key( wp_unslash( $_POST['bid_scope'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard_batch() geprüft.
+		$limit   = isset( $_POST['bid_limit'] ) ? absint( wp_unslash( $_POST['bid_limit'] ) ) : 10; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard_batch() geprüft.
+		$quality = Generator::sanitize_quality( isset( $_POST['bid_quality'] ) ? sanitize_key( wp_unslash( $_POST['bid_quality'] ) ) : 'medium' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard_batch() geprüft.
+		$auto    = ! empty( $_POST['bid_auto'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce in guard_batch() geprüft.
+		if ( null === Generator::key() ) {
+			self::back_to_list( __( 'Der OpenAI-Schlüssel fehlt in wp-config.php (BID_OPENAI_KEY).', 'bid-core' ), true );
+		}
+		$keys = Batch::select( Batch::rows(), $scope, in_array( $limit, array( 10, 20 ), true ) ? $limit : 0 );
+		if ( array() === $keys ) {
+			self::back_to_list( __( 'Es gibt keine offenen Bildplätze mit Motiv in diesem Bereich.', 'bid-core' ), true );
+		}
+		if ( ! Generator::within_budget( 1, $quality ) ) {
+			self::back_to_list( __( 'Das Monatsbudget für KI-Bilder ist erreicht.', 'bid-core' ), true );
+		}
+		Batch::start( $keys, $quality, $auto );
+		/* translators: %d: Anzahl Bilder. */
+		self::back_to_list( sprintf( _n( 'Stapel gestartet: %d Bild.', 'Stapel gestartet: %d Bilder.', count( $keys ), 'bid-core' ), count( $keys ) ) );
+	}
+
+	/**
+	 * Stapel anhalten.
+	 */
+	public static function handle_batch_stop(): void {
+		self::guard_batch( 'batch_stop' );
+		Batch::stop( 'user' );
+		self::back_to_list( __( 'Stapel angehalten. Fertige Bilder bleiben erhalten.', 'bid-core' ) );
 	}
 
 	/**
@@ -179,16 +245,119 @@ final class AdminPage {
 	}
 
 	/**
-	 * Liste aller Inhalte.
+	 * Status eines Bildplatzes für die Liste.
+	 *
+	 * @param Target       $target Ziel.
+	 * @param list<string> $queue  Warteschlange.
+	 * @return array{0: string, 1: string} Text und Farbe.
+	 */
+	private static function status( Target $target, array $queue ): array {
+		if ( array() !== Images::drafts( $target ) ) {
+			return array( __( 'Entwurf prüfen', 'bid-core' ), '#614200' );
+		}
+		if ( $target->image_id() > 0 ) {
+			return array( __( 'Freigegeben', 'bid-core' ), '#00450c' );
+		}
+		if ( in_array( $target->key(), $queue, true ) ) {
+			return array( __( 'In der Warteschlange', 'bid-core' ), '#0a4b78' );
+		}
+		if ( '' === Images::motif( $target ) ) {
+			return array( __( 'Motiv fehlt', 'bid-core' ), '#8a2424' );
+		}
+		return array( __( 'Offen', 'bid-core' ), '#50575e' );
+	}
+
+	/**
+	 * Kasten „Bilder im Stapel erzeugen“.
+	 */
+	private static function render_batch(): void {
+		$state = Batch::state();
+		$rows  = Batch::rows();
+		$open  = count( Batch::select( $rows, 'all', 0 ) );
+		$cost  = Generator::COST_CENT['medium'];
+		echo '<div class="card" style="max-width:none;padding:16px 20px;margin:16px 0">';
+		echo '<h2 style="margin-top:0">' . esc_html__( 'Bilder im Stapel erzeugen', 'bid-core' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Der Stapel erzeugt ein Bild nach dem anderen mit den hinterlegten Motiven und hält automatisch an, wenn das Monatsbudget erreicht ist. Er läuft im Hintergrund weiter. Führt der Server keine Hintergrundaufgaben aus, geht es weiter, solange diese Seite offen ist.', 'bid-core' ) . '</p>';
+		$status = Batch::status_text( $state );
+		if ( '' !== $status ) {
+			echo '<div class="notice notice-info inline" style="margin:12px 0"><p><span data-bid-batch-status>' . esc_html( $status ) . '</span>';
+			if ( Batch::running() ) {
+				echo ' ';
+				echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline">';
+				wp_nonce_field( 'bid_ki_batch_stop' );
+				echo '<input type="hidden" name="action" value="bid_ki_batch_stop" />';
+				submit_button( __( 'Anhalten', 'bid-core' ), 'link', 'submit', false );
+				echo '</form>';
+			}
+			echo '</p></div>';
+		}
+		if ( Batch::running() ) {
+			self::render_batch_script();
+			echo '</div>';
+			return;
+		}
+		if ( 0 === $open ) {
+			echo '<p><strong>' . esc_html__( 'Alle Bildplätze mit Motiv haben ein Bild oder einen Entwurf.', 'bid-core' ) . '</strong></p></div>';
+			return;
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'bid_ki_batch_start' );
+		echo '<input type="hidden" name="action" value="bid_ki_batch_start" />';
+		echo '<p style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">';
+		echo '<label>' . esc_html__( 'Bildplätze', 'bid-core' ) . ' <select name="bid_scope">';
+		foreach ( array(
+			'all'    => __( 'Produktwelten und Hauptkategorien', 'bid-core' ),
+			'worlds' => __( 'Nur Produktwelten', 'bid-core' ),
+			'terms'  => __( 'Nur Hauptkategorien', 'bid-core' ),
+		) as $value => $label ) {
+			/* translators: 1: Bereich, 2: Anzahl offen. */
+			echo '<option value="' . esc_attr( $value ) . '">' . esc_html( sprintf( __( '%1$s (%2$d offen)', 'bid-core' ), $label, count( Batch::select( $rows, $value, 0 ) ) ) ) . '</option>';
+		}
+		echo '</select></label>';
+		echo '<label>' . esc_html__( 'Qualität', 'bid-core' ) . ' <select name="bid_quality"><option value="medium">' . esc_html( sprintf( /* translators: %s: Betrag. */ __( 'Mittel, ca. %s je Bild', 'bid-core' ), self::euro( Generator::COST_CENT['medium'] ) ) ) . '</option><option value="high">' . esc_html( sprintf( /* translators: %s: Betrag. */ __( 'Hoch, ca. %s je Bild', 'bid-core' ), self::euro( Generator::COST_CENT['high'] ) ) ) . '</option></select></label>';
+		echo '<label><input type="checkbox" name="bid_auto" value="1" /> ' . esc_html__( 'Entwürfe ohne Prüfung direkt freigeben', 'bid-core' ) . '</label>';
+		echo '</p><p style="display:flex;flex-wrap:wrap;gap:8px">';
+		foreach ( array( 10, 20 ) as $limit ) {
+			if ( $open > $limit ) {
+				/* translators: 1: Anzahl, 2: Betrag. */
+				echo '<button type="submit" class="button" name="bid_limit" value="' . esc_attr( (string) $limit ) . '">' . esc_html( sprintf( __( 'Nächste %1$d erzeugen (ca. %2$s)', 'bid-core' ), $limit, self::euro( $limit * $cost ) ) ) . '</button>';
+			}
+		}
+		/* translators: 1: Anzahl, 2: Betrag. */
+		echo '<button type="submit" class="button button-primary" name="bid_limit" value="0">' . esc_html( sprintf( __( 'Alle %1$d offenen erzeugen (ca. %2$s)', 'bid-core' ), $open, self::euro( $open * $cost ) ) ) . '</button>';
+		echo '</p><p class="description">' . esc_html__( 'Die Beträge gelten für mittlere Qualität und alle Bereiche. Ohne Haken landet jedes Bild als Entwurf in der Liste und wartet auf deine Freigabe.', 'bid-core' ) . '</p></form></div>';
+	}
+
+	/**
+	 * Treibt den Stapel an, solange die Seite offen ist, und lädt sie neu, wenn er fertig ist.
+	 */
+	private static function render_batch_script(): void {
+		$config = array(
+			'url'    => admin_url( 'admin-ajax.php' ),
+			'nonce'  => wp_create_nonce( Batch::AJAX ),
+			'action' => Batch::AJAX,
+		);
+		$js     = '(function(c){var el=document.querySelector("[data-bid-batch-status]");function step(){var b=new FormData();b.append("action",c.action);b.append("_ajax_nonce",c.nonce);fetch(c.url,{method:"POST",body:b,credentials:"same-origin"}).then(function(r){return r.json();}).then(function(r){if(!r||!r.success){setTimeout(step,30000);return;}if(el){el.textContent=r.data.text;}if(r.data.more){setTimeout(step,3000);}else{location.reload();}}).catch(function(){setTimeout(step,30000);});}setTimeout(step,1500);})(' . wp_json_encode( $config ) . ');';
+		wp_print_inline_script_tag( $js );
+	}
+
+	/**
+	 * Liste aller Bildplätze.
 	 */
 	private static function render_list(): void {
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Bild', 'bid-core' ) . '</th><th>' . esc_html__( 'Inhalt', 'bid-core' ) . '</th><th>' . esc_html__( 'Motiv', 'bid-core' ) . '</th><th></th></tr></thead><tbody>';
+		self::render_batch();
+		$queue = Batch::state()['queue'];
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Bild', 'bid-core' ) . '</th><th>' . esc_html__( 'Ziel', 'bid-core' ) . '</th><th>' . esc_html__( 'Motiv', 'bid-core' ) . '</th><th>' . esc_html__( 'Status', 'bid-core' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( Images::targets() as $target ) {
-			$thumb = $target->image_id();
-			echo '<tr><td style="width:96px">' . ( $thumb > 0 ? wp_kses_post( wp_get_attachment_image( $thumb, array( 80, 54 ) ) ) : '<span style="color:#999">' . esc_html__( 'fehlt', 'bid-core' ) . '</span>' ) . '</td>';
+			$thumb  = $target->image_id();
+			$drafts = Images::drafts( $target );
+			$shown  = $thumb > 0 ? $thumb : ( $drafts[0] ?? 0 );
+			$status = self::status( $target, $queue );
+			echo '<tr><td style="width:96px">' . ( $shown > 0 ? wp_kses_post( wp_get_attachment_image( $shown, array( 80, 54 ) ) ) : '<span style="color:#999">' . esc_html__( 'fehlt', 'bid-core' ) . '</span>' ) . '</td>';
 			echo '<td><strong>' . esc_html( $target->title ) . '</strong><br /><span style="color:#666">' . esc_html( $target->label ) . '</span></td>';
 			echo '<td>' . esc_html( wp_trim_words( Images::motif( $target ), 14 ) ) . '</td>';
-			echo '<td><a class="button" href="' . esc_url( self::url( $target->key() ) ) . '">' . esc_html__( 'Bild bearbeiten', 'bid-core' ) . '</a></td></tr>';
+			echo '<td><span style="font-weight:600;color:' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span></td>';
+			echo '<td><a class="button" href="' . esc_url( self::url( $target->key() ) ) . '">' . esc_html( array() !== $drafts ? __( 'Prüfen', 'bid-core' ) : __( 'Bild bearbeiten', 'bid-core' ) ) . '</a></td></tr>';
 		}
 		echo '</tbody></table>';
 	}
@@ -202,7 +371,7 @@ final class AdminPage {
 		echo '<p><a href="' . esc_url( self::url() ) . '">← ' . esc_html__( 'Alle Bildplätze', 'bid-core' ) . '</a></p>';
 		echo '<h2>' . esc_html( $target->title ) . '</h2>';
 		if ( 'term' === $target->type ) {
-			echo '<p>' . esc_html__( 'Dieses Bild zeigen alle Artikel der Kategorie, die kein eigenes Bild haben.', 'bid-core' ) . '</p>';
+			echo '<p>' . esc_html__( 'Dieses Bild erscheint im Kopf der Kategorie und auf ihrer Karte in der Produktwelt.', 'bid-core' ) . '</p>';
 		}
 		$thumb = $target->image_id();
 		if ( $thumb > 0 ) {
