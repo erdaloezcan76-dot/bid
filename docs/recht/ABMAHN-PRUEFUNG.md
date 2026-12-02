@@ -43,7 +43,7 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 | Punkt | Stand | Umsetzung |
 |---|---|---|
 | Angaben nach § 5 DDG | ⚠️ | Nur Platzhalter. **E:** Name, ladungsfähige Anschrift, E-Mail liefern. |
-| Zweiter schneller Kontaktweg (Telefon oder Kontaktformular, Testnachricht) | ⚠️ | Platzhalter im Entwurf ergänzt. Es gibt noch kein Kontaktformular. **E:** Telefonnummer angeben oder ein Kontaktformular beauftragen (dann Testnachricht schicken). |
+| Zweiter schneller Kontaktweg (Telefon oder Kontaktformular, Testnachricht) | 🔧 ⚠️ | Nachtrag 02.12.2026: Kontaktformular `[bid_kontaktformular]` aus Tierstartklar übernommen und im Impressum-Entwurf eingebaut. Ohne JavaScript, ohne Fremddienst, keine Speicherung in der Datenbank, Spamschutz per verstecktem Feld, signiertem Zeitstempel und höchstens drei Nachrichten pro Stunde. Empfänger ist die Administrator-E-Mail (Einstellungen → Allgemein, Filter `bid_contact_inbox`). **E:** eine Testnachricht schicken und prüfen, ob sie ankommt. |
 | Fremde Telefonnummern trennen | ➖ | Keine fremden Nummern auf der Seite. |
 | Impressum und Datenschutz erreichbar | ⚠️ | Beide Seiten sind Entwürfe. Der Fuß zeigt sie automatisch, sobald sie veröffentlicht sind. Vor dem öffentlichen Start veröffentlichen. |
 
@@ -75,8 +75,8 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 
 ## Offen für E
 
-1. Impressumsdaten nach § 5 DDG und ein zweiter Kontaktweg (Telefon oder Kontaktformular).
+1. Impressumsdaten nach § 5 DDG. Das Kontaktformular ist eingebaut, eine Testnachricht steht noch aus.
 2. Bei Hostinger erfragen: Speichern die Zugriffsprotokolle volle Adressen mit Parametern, und wie lange?
 3. Datenschutzerklärung rechtlich prüfen lassen (inklusive Einwilligung ohne Server-Protokoll, ADR-0007 Nachtrag).
-4. Die vier Seitenentwürfe auf der Testseite sind vor dieser Änderung angelegt worden und behalten den alten Text („Sternchen“, alte Formulierung zur Klickzählung). Entweder die Texte aus `plugins/bid-core/data/pages.json` übernehmen oder die Entwürfe löschen und neu anlegen lassen.
+4. Die vier Seitenentwürfe auf der Testseite haben noch den alten Text. Nachtrag 02.12.2026: unter BrauchIchDoch → Startinhalte gibt es den Knopf „Seitenentwürfe aktualisieren“. Er ersetzt nur unveröffentlichte Entwürfe, die niemand von Hand bearbeitet hat.
 5. Nach dem Hochladen den Banner auf der Testseite von Hand durchklicken (abgemeldet, privates Fenster).

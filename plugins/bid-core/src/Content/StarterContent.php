@@ -21,8 +21,8 @@ use BrauchIchDoch\Core\AiImages\Target;
 final class StarterContent {
 
 	public const META = 'bid_starter';
+	public const SLUG = 'bid-starter';
 
-	private const SLUG   = 'bid-starter';
 	private const ACTION = 'bid_starter_run';
 
 	/**
@@ -190,6 +190,10 @@ final class StarterContent {
 		echo '</tbody></table><p>';
 		self::button( 'remove', '', __( 'Startinhalte entfernen', 'bid-core' ), 'secondary' );
 		echo '</p>';
+		/**
+		 * Weitere Abschnitte auf der Seite „Startinhalte“ (z. B. Seitenentwürfe aktualisieren).
+		 */
+		do_action( 'bid_core_starter_page' );
 		echo '</div>';
 	}
 
