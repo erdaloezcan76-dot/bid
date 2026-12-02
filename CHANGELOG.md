@@ -5,6 +5,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-core: Kontaktformular `[bid_kontaktformular]` als zweiter schneller Kontaktweg im Impressum (aus Tierstartklar übernommen). Ohne JavaScript und Fremddienst, Nachricht nur per E-Mail an die Administrator-Adresse, keine Speicherung in der Datenbank, Spamschutz und Begrenzung auf drei Nachrichten pro Stunde.
+- bid-core: Knopf „Seitenentwürfe aktualisieren“ unter BrauchIchDoch → Startinhalte. Bringt unveröffentlichte, unbearbeitete Entwürfe von Impressum, Datenschutz und Co. auf den neuen Stand; veröffentlichte oder von Hand geänderte Seiten bleiben unberührt. Theme 0.4.1: Stil für das Formular.
 - bid-core: KI-Bilder im Stapel. Unter BrauchIchDoch → KI-Bilder „Nächste 10“, „Nächste 20“ oder „Alle offenen erzeugen“, wahlweise nur Welten oder nur Hauptkategorien. Ein Bild nach dem anderen im Hintergrund (WP-Cron, sonst solange die Seite offen ist), Halt beim Monatsbudget, „Anhalten“ jederzeit. Auf Wunsch werden Entwürfe ohne Prüfung freigegeben. Die Liste zeigt je Bildplatz den Status (Offen, In der Warteschlange, Entwurf prüfen, Freigegeben).
 
 ### Geändert
