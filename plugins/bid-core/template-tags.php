@@ -63,3 +63,15 @@ if ( ! function_exists( 'bid_core_kernsatz' ) ) {
 		return \BrauchIchDoch\Core\Content\Kernsatz::for_post( $post_id, (string) get_the_excerpt( $post_id ) );
 	}
 }
+
+if ( ! function_exists( 'bid_core_related_posts' ) ) {
+	/**
+	 * Gepflegte verwandte Beiträge (Feld `bid_related`), nur veröffentlichte.
+	 *
+	 * @param int $post_id Beitrag.
+	 * @return list<WP_Post>
+	 */
+	function bid_core_related_posts( int $post_id ): array {
+		return \BrauchIchDoch\Core\Content\Links::related( $post_id );
+	}
+}

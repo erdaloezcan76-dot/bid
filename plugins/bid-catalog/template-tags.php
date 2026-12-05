@@ -121,6 +121,12 @@ if ( ! function_exists( 'bid_catalog_term_text' ) ) {
 	 */
 	function bid_catalog_term_text( int $term_id ): string {
 		$text = trim( (string) get_term_meta( $term_id, \BrauchIchDoch\Catalog\WorldFields::CATEGORY_TEXT, true ) );
-		return '' === $text ? '' : wp_kses_post( wpautop( $text ) );
+		/**
+		 * Text unten nach dem Bereinigen, z. B. für Links zwischen Beiträgen (bid-core).
+		 *
+		 * @param string $html    HTML.
+		 * @param int    $term_id Kategorie.
+		 */
+		return '' === $text ? '' : (string) apply_filters( 'bid_catalog_term_text', wp_kses_post( wpautop( $text ) ), $term_id );
 	}
 }
