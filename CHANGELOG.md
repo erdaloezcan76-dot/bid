@@ -8,11 +8,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: Eingabemaske „BrauchIchDoch → Impressum“ für Name, Anschrift, E-Mail, Telefon (optional), Umsatzsteuer-ID (optional) und Verantwortlichen nach § 18 Abs. 2 MStV (optional). Die Angaben liegen nur in der Datenbank (Option `bid_contact`, nicht in der REST-API). Fehlen Pflichtangaben, erscheint im Admin ein Hinweis. Technik aus Tierstartklar übernommen (`docs/recht/KONTAKTDATEN.md`).
 - bid-core: Kurzcode `[bid_kontakt feld="…"]`. Name, E-Mail und Telefon stehen nur rückwärts im Quelltext, werden per CSS lesbar angezeigt, sind nicht kopierbar und werden per Skript zum `mailto:`/`tel:`-Link mit Screenreader-Text. E-Mail-Adressen, die direkt im Text von Seiten und Beiträgen stehen, werden automatisch genauso geschützt.
 - Seitenentwürfe Impressum und Datenschutz: Anbieterangaben per Kurzcode statt Platzhalter.
-
-### Geändert
-- bid-core: Das Kontaktformular schickt Nachrichten an die E-Mail-Adresse aus der Impressum-Maske, ohne sie weiter an die Administrator-E-Mail.
-
-### Hinzugefügt
+- Theme 0.5.1: Fuß feiner gesetzt. Gelbe Kante oben, Werbehinweis kleiner und ruhiger, Sternchen vor dem Amazon-Hinweis hochgestellt, unterste Zeile mit „© Jahr Brauch ich doch!“ links und „Created with ♥ by Netvee“ (Link auf netvee.de) rechts.
+- bid-sources: Knopf „Leere Regale jetzt füllen“ unter BrauchIchDoch → Produkte (bis zu 12 Kategorien je Klick, zeigt gefüllt, ohne Erfolg und noch leer).
+- bid-catalog: Knopf „<Partner> in allen Welten freischalten“ unter BrauchIchDoch → Partner. Hakt den Partner in allen Produktwelten außer den intern vorbereiteten an und zeigt, in wie vielen er schon freigeschaltet ist. Abwählen weiter je Welt. bid-affiliate: neuer Hook `bid_affiliate_partners_page`.
 - bid-core: Starttexte oben und unten für alle sechs öffentlichen Produktwelten und ihre 36 Startkategorien (`data/page-texts.json`, Ton „Durchblick“, nach `docs/redaktion/TEXTREGELN.md`). Werden einmal automatisch in leere Felder gesetzt (Welt: Auszug und Inhalt, Kategorie: Beschreibung und „Text unten auf der Seite“). Knopf „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte bringt später unveränderte Texte auf den neuen Stand; von Hand geschriebene Texte bleiben unberührt.
 - bid-sources: Standard-Suchbegriffe für die Regale „Passende Produkte“ aller Startkategorien (`data/shelf-keywords.json`), einmal in Kategorien ohne Suchbegriffe eingetragen. Sobald der Amazon-Zugang in wp-config.php steht, werden leere Regale im Hintergrund gefüllt (12 Kategorien je Lauf), statt bis zum Tageslauf zu warten.
 - bid-sources: Wo ein Regal leer bleibt, sehen nur Administratoren auf der Kategorie- und Weltseite einen Hinweis, welche Schritte fehlen (Zugang, Partner an, Welt angehakt, Suchbegriffe).
@@ -32,6 +30,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: KI-Bilder im Stapel. Unter BrauchIchDoch → KI-Bilder „Nächste 10“, „Nächste 20“ oder „Alle offenen erzeugen“, wahlweise nur Welten oder nur Hauptkategorien. Ein Bild nach dem anderen im Hintergrund (WP-Cron, sonst solange die Seite offen ist), Halt beim Monatsbudget, „Anhalten“ jederzeit. Auf Wunsch werden Entwürfe ohne Prüfung freigegeben. Die Liste zeigt je Bildplatz den Status (Offen, In der Warteschlange, Entwurf prüfen, Freigegeben).
 
 ### Geändert
+- bid-core: Das Kontaktformular schickt Nachrichten an die E-Mail-Adresse aus der Impressum-Maske, ohne sie weiter an die Administrator-E-Mail.
 - Theme: Aufmacher-Kachel ohne Bild ist jetzt nur so hoch wie ihr Text (vorher 4:3-Fläche, die wie ein fehlendes Bild wirkte), und der Kernsatz steht nicht doppelt im Anriss.
 - Theme: Produktwelt-Kopf zeigt als Text oben den Auszug der Welt; die Kurzbeschreibung steht dann als Stichworte neben der Zahl der Kategorien.
 - Der Bereich „Kaufberatung“ heißt jetzt „Durchblick“ (Menü, Archiv, Admin, Prüfhinweise). Neue Adressen `/durchblick/` und `/durchblick/<name>/`, alte Adressen unter `/kaufberatung/` leiten dauerhaft weiter (bid-catalog `Seo\LegacyPaths`, Permalinks werden einmalig neu geschrieben). Interner Schlüssel `bid_guide` unverändert.

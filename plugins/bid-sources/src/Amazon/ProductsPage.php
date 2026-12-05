@@ -27,7 +27,7 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords' ) as $action ) {
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
 	}
@@ -324,11 +324,43 @@ final class ProductsPage {
 
 		echo '<h2 id="regale">' . esc_html__( '2. Regale je Kategorie', 'bid-sources' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Jede Kategorie kann ein Regal „Passende Produkte“ haben. Es erscheint auf der Kategorieseite und unter jedem Beitrag der Kategorie. Feste Produkte stehen vorn, danach die Treffer der automatischen Suche, die täglich neu läuft.', 'bid-sources' ) . '</p>';
+		self::render_fill();
 		if ( $term_id > 0 ) {
 			self::render_shelf( $term_id );
 		}
 		self::render_overview( $groups, $term_id );
 		echo '</div>';
+	}
+
+	/**
+	 * Knopf „Leere Regale jetzt füllen“.
+	 */
+	private static function render_fill(): void {
+		$empty = count( array_filter( DefaultKeywords::with_keywords(), static fn( int $id ): bool => array() === Shelf::asins( $id, 1 ) ) );
+		echo '<p>';
+		/* translators: %d: Anzahl leerer Regale. */
+		echo esc_html( sprintf( _n( '%d Regal mit Suchbegriffen ist noch leer.', '%d Regale mit Suchbegriffen sind noch leer.', $empty, 'bid-sources' ), $empty ) ) . ' ';
+		echo esc_html__( 'Ohne Klick füllen sie sich nach dem Eintragen des Zugangs von selbst im Hintergrund und danach jeden Tag neu.', 'bid-sources' ) . '</p>';
+		if ( $empty > 0 && Credentials::configured() ) {
+			echo self::form( 'fill' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+			/* translators: %d: Kategorien je Klick. */
+			submit_button( sprintf( __( 'Leere Regale jetzt füllen (bis zu %d je Klick)', 'bid-sources' ), DefaultKeywords::PER_RUN ), 'primary', 'submit', false );
+			echo '</form>';
+		}
+	}
+
+	/**
+	 * Knopf „Leere Regale jetzt füllen“ verarbeiten.
+	 */
+	public static function handle_fill(): void {
+		self::guard( 'fill' );
+		$stats = DefaultKeywords::fill_empty();
+		/* translators: 1: gefüllt, 2: ohne Erfolg, 3: noch offen. */
+		$message = sprintf( __( '%1$d Regale gefüllt, %2$d ohne Erfolg, %3$d noch leer (einfach noch einmal klicken).', 'bid-sources' ), $stats['filled'], $stats['failed'], $stats['left'] );
+		if ( '' !== $stats['message'] ) {
+			$message .= ' ' . $stats['message'];
+		}
+		self::back( $message, 0 === $stats['failed'], array() );
 	}
 
 	/**

@@ -13,6 +13,7 @@ use BrauchIchDoch\Catalog\Admin\CategoryFields;
 use BrauchIchDoch\Catalog\Admin\FormatFields;
 use BrauchIchDoch\Catalog\Admin\PublishCheckBox;
 use BrauchIchDoch\Catalog\Admin\WorldMetaBox;
+use BrauchIchDoch\Catalog\Admin\WorldPartnersBulk;
 use BrauchIchDoch\Catalog\Domain\Seeder;
 use BrauchIchDoch\Catalog\Seo\LegacyPaths;
 use BrauchIchDoch\Catalog\Seo\Visibility;
@@ -41,6 +42,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new PublishCheckBox() )->register();
 			( new WorldMetaBox() )->register();
+			( new WorldPartnersBulk() )->register();
 			( new FormatFields() )->register();
 			( new CategoryFields() )->register();
 			add_action( 'admin_init', array( self::class, 'seed_categories' ) );
