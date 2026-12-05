@@ -513,13 +513,13 @@ function brauchichdoch_headings( WP_Post $post ): array {
 	}
 	$seen = array();
 	$list = array();
-	foreach ( $matches as $match ) {
-		$text = trim( wp_strip_all_tags( $match[2] ) );
+	foreach ( $matches as $hit ) {
+		$text = trim( wp_strip_all_tags( $hit[2] ) );
 		if ( '' === $text ) {
 			continue;
 		}
 		$list[] = array(
-			'id'   => brauchichdoch_heading_id( $match[1], $text, $seen ),
+			'id'   => brauchichdoch_heading_id( $hit[1], $text, $seen ),
 			'text' => $text,
 		);
 	}
@@ -564,12 +564,12 @@ function brauchichdoch_heading_ids( string $content ): string {
 	}
 	return (string) preg_replace_callback(
 		'/<h2\b([^>]*)>(.*?)<\/h2>/is',
-		static function ( array $match ) use ( $ids ): string {
-			$text = trim( wp_strip_all_tags( $match[2] ) );
-			if ( ! isset( $ids[ $text ] ) || preg_match( '/\bid\s*=/i', $match[1] ) ) {
-				return $match[0];
+		static function ( array $hit ) use ( $ids ): string {
+			$text = trim( wp_strip_all_tags( $hit[2] ) );
+			if ( ! isset( $ids[ $text ] ) || preg_match( '/\bid\s*=/i', $hit[1] ) ) {
+				return $hit[0];
 			}
-			return '<h2' . $match[1] . ' id="' . esc_attr( $ids[ $text ] ) . '">' . $match[2] . '</h2>';
+			return '<h2' . $hit[1] . ' id="' . esc_attr( $ids[ $text ] ) . '">' . $hit[2] . '</h2>';
 		},
 		$content
 	);
