@@ -87,7 +87,8 @@ final class ConsentTest extends TestCase {
 			'https://example.org/datenschutz/'
 		);
 		$this->assertStringContainsString( ' hidden>', $html );
-		$this->assertStringNotContainsString( 'checked', $html );
+		$this->assertDoesNotMatchRegularExpression( '/data-bid-consent-choice="[a-z]+" checked/', $html );
+		$this->assertStringContainsString( 'data-bid-consent="accept">Alle akzeptieren', $html );
 		$this->assertStringContainsString( 'class="bid-consent__button" data-bid-consent="reject">Nur notwendige', $html );
 		$this->assertStringContainsString( 'class="bid-consent__button" data-bid-consent="accept">', $html );
 		$this->assertStringContainsString( 'https://example.org/datenschutz/', $html );
@@ -112,7 +113,7 @@ final class ConsentTest extends TestCase {
 		$html = Consent::banner_html(
 			array(
 				'media'      => array(
-					'label' => 'Produktbilder',
+					'label' => 'Externe Medien',
 					'text'  => '',
 				),
 				'statistics' => array(
@@ -125,6 +126,7 @@ final class ConsentTest extends TestCase {
 		$this->assertStringContainsString( 'data-bid-consent-choice="media"', $html );
 		$this->assertStringContainsString( 'data-bid-consent-choice="statistics"', $html );
 		$this->assertStringContainsString( 'data-bid-consent="save"', $html );
-		$this->assertStringNotContainsString( 'checked', $html );
+		$this->assertDoesNotMatchRegularExpression( '/data-bid-consent-choice="[a-z]+" checked/', $html );
+		$this->assertStringContainsString( 'Externe Medien und Statistik', $html );
 	}
 }

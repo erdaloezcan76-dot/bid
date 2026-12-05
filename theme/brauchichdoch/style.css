@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.6.3
+Version: 0.6.4
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -1065,6 +1065,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 /* Regal „Passende Produkte“ (bid-sources): nur Amazon, ohne Preis. */
 .bid-shelf-wrap { box-sizing: border-box; width: 100%; max-width: var(--bid-wrap); margin-inline: auto; padding: 16px var(--bid-gutter) 72px; }
 .bid-shelf { padding: 28px; border: 1px solid var(--bid-line); border-radius: 18px; background: var(--bid-surface); }
+.bid-shelf + .bid-shelf, .bid-shelf + .bid-shelf-hint { margin-top: 32px; }
 .bid-shelf__head { display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
 .bid-shelf__ad { align-self: flex-start; padding: 3px 9px; border: 1px solid var(--bid-line); border-radius: 999px; color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .bid-shelf__title { margin: 0; font: 700 clamp(24px, 2.6vw, 28px)/1.15 var(--bid-display); letter-spacing: -0.015em; }
