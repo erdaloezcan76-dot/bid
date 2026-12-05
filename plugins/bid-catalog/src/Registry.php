@@ -26,21 +26,21 @@ final class Registry {
 	public const CONTENT_TYPES = array( 'post', self::GUIDE, self::COLLECTION );
 
 	/**
-	 * Kaufberatung und Kollektion registrieren.
+	 * Durchblick (früher Kaufberatung) und Kollektion registrieren.
 	 */
 	private static function register_content_types(): void {
 		$types = array(
 			self::GUIDE      => array(
 				'labels'  => array(
-					'name'          => __( 'Kaufberatungen', 'bid-catalog' ),
-					'singular_name' => __( 'Kaufberatung', 'bid-catalog' ),
-					'add_new_item'  => __( 'Neue Kaufberatung hinzufügen', 'bid-catalog' ),
-					'edit_item'     => __( 'Kaufberatung bearbeiten', 'bid-catalog' ),
-					'all_items'     => __( 'Alle Kaufberatungen', 'bid-catalog' ),
-					'menu_name'     => __( 'Kaufberatung', 'bid-catalog' ),
+					'name'          => __( 'Durchblick', 'bid-catalog' ),
+					'singular_name' => __( 'Durchblick', 'bid-catalog' ),
+					'add_new_item'  => __( 'Neuen Durchblick hinzufügen', 'bid-catalog' ),
+					'edit_item'     => __( 'Durchblick bearbeiten', 'bid-catalog' ),
+					'all_items'     => __( 'Alle Durchblick-Seiten', 'bid-catalog' ),
+					'menu_name'     => __( 'Durchblick', 'bid-catalog' ),
 				),
-				'slug'    => 'kaufberatung',
-				'archive' => 'kaufberatung',
+				'slug'    => 'durchblick',
+				'archive' => 'durchblick',
 				'icon'    => 'dashicons-yes-alt',
 			),
 			self::COLLECTION => array(

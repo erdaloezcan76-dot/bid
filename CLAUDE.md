@@ -24,6 +24,7 @@
 - Projektsprache **Deutsch** (Doku, Commit-Body, Issues). Code-Bezeichner, Hooks und Commit-Titel **Englisch** (`type(scope): summary`).
 - Annahmen `[ANNAHME]`, offene Punkte `[OFFEN]`, Platzhalter `[PLATZHALTER]`.
 - Öffentliche Texte: frech, ehrlich, per „du“. Nie irreführend, keine unbelegten Superlative.
+- Zeigen statt verkaufen: kein „Kaufberatung“, „Kaufempfehlung“, „wir empfehlen“. Der Bereich heißt „Durchblick“. Regeln: `docs/redaktion/TEXTREGELN.md`.
 
 ## 3. Grundlage
 - Freigegebenes Gesamtkonzept (29.11.2026) und die Entscheidungen in `docs/decisions/`.

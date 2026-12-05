@@ -155,7 +155,7 @@ final class AdminPage {
 			} elseif ( 'formats' === $area['criterion'] ) {
 				echo '<input type="text" class="regular-text" name="' . esc_attr( $name . '[formats]' ) . '" value="' . esc_attr( implode( ',', $area['formats'] ) ) . '" /><br /><small>' . esc_html__( 'Schlüssel der Formate, mit Komma getrennt', 'bid-advisor' ) . '</small>';
 			} elseif ( 'types' === $area['criterion'] ) {
-				echo '<input type="text" class="regular-text" name="' . esc_attr( $name . '[types]' ) . '" value="' . esc_attr( implode( ',', $area['types'] ) ) . '" /><br /><small>' . esc_html__( 'Inhaltstypen, mit Komma getrennt (bid_guide = Kaufberatung, bid_collection = Kollektion, post = Beitrag)', 'bid-advisor' ) . '</small>';
+				echo '<input type="text" class="regular-text" name="' . esc_attr( $name . '[types]' ) . '" value="' . esc_attr( implode( ',', $area['types'] ) ) . '" /><br /><small>' . esc_html__( 'Inhaltstypen, mit Komma getrennt (bid_guide = Durchblick, bid_collection = Kollektion, post = Beitrag)', 'bid-advisor' ) . '</small>';
 			} elseif ( 'season' === $area['criterion'] ) {
 				echo '<textarea rows="4" class="large-text" name="' . esc_attr( $name . '[seasons]' ) . '">' . esc_textarea( self::seasons_to_text( $area['seasons'] ) ) . '</textarea><small>' . esc_html__( 'Je Zeile: Schlagwort | Überschrift | Monate (z. B. saison-winter | Jetzt im Winter | 12,1,2). Beiträge mit dem Schlagwort erscheinen in diesen Monaten.', 'bid-advisor' ) . '</small>';
 			} else {

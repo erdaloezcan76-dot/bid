@@ -14,6 +14,7 @@ use BrauchIchDoch\Catalog\Admin\FormatFields;
 use BrauchIchDoch\Catalog\Admin\PublishCheckBox;
 use BrauchIchDoch\Catalog\Admin\WorldMetaBox;
 use BrauchIchDoch\Catalog\Domain\Seeder;
+use BrauchIchDoch\Catalog\Seo\LegacyPaths;
 use BrauchIchDoch\Catalog\Seo\Visibility;
 
 /**
@@ -24,7 +25,7 @@ final class Plugin {
 	/**
 	 * Stand der Pfade; bei Änderung werden die Permalinks einmalig neu geschrieben.
 	 */
-	public const REWRITE_VERSION = '2';
+	public const REWRITE_VERSION = '3';
 
 	public const OPTION_REWRITE = 'bid_catalog_rewrite_version';
 
@@ -36,6 +37,7 @@ final class Plugin {
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		PublishCheckBox::register_guards();
 		Visibility::register();
+		LegacyPaths::register();
 		if ( is_admin() ) {
 			( new PublishCheckBox() )->register();
 			( new WorldMetaBox() )->register();

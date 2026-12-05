@@ -199,7 +199,7 @@ final class PublishCheckBox {
 		$settings = self::settings();
 		$labels   = array(
 			'post'           => __( 'Beitrag', 'bid-catalog' ),
-			'bid_guide'      => __( 'Kaufberatung', 'bid-catalog' ),
+			'bid_guide'      => __( 'Durchblick', 'bid-catalog' ),
 			'bid_collection' => __( 'Kollektion', 'bid-catalog' ),
 		);
 		echo '<div class="wrap"><h1>' . esc_html__( 'Veröffentlichungsprüfung', 'bid-catalog' ) . '</h1>';

@@ -24,3 +24,6 @@ Eigene Archive und Navigationspunkte, ohne dass das Abschalten eines Formats ein
 - Der Entdeckungsbereich „Kollektionen“ nutzt das neue Kriterium „Inhaltstypen“.
 - Navigationspunkte „Kaufberatung“ und „Kollektionen“ erscheinen erst, wenn dort etwas veröffentlicht ist.
 - Theme nutzt die allgemeinen Vorlagen `single.html` und `archive.html`.
+
+## Nachtrag 05.12.2026: „Kaufberatung“ heißt jetzt „Durchblick“
+Entscheidung des Inhabers (05.12.2026): Der Begriff „Kaufberatung“ klingt nach Verkauf und nach persönlicher Beratung. Der Bereich heißt öffentlich und im Admin **Durchblick**, Pfade `/durchblick/<name>/` und Archiv `/durchblick/`. Der interne Schlüssel `bid_guide` bleibt, damit keine Daten umgezogen werden müssen. Alte Adressen unter `/kaufberatung/` leiten per 301 weiter (`Seo\LegacyPaths`, Filter `bid_legacy_paths`). Die Permalinks werden einmalig neu geschrieben (`REWRITE_VERSION` 3). Schreibregel: `docs/redaktion/TEXTREGELN.md`, Abschnitt „Zeigen statt verkaufen“.

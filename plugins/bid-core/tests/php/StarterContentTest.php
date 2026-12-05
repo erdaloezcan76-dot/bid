@@ -96,7 +96,7 @@ final class StarterContentTest extends TestCase {
 		$this->assertGreaterThanOrEqual( 5, count( array_filter( $posts, static fn( array $post ): bool => 'mode' === $post['world'] ) ) );
 		$text = implode( ' ', array_column( $posts, 'content' ) );
 		$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|\[bid_|amazon\.|amzn\./i', $text );
-		$this->assertDoesNotMatchRegularExpression( '/Testsieger|Bestseller|meistverkauft|Nr\. 1|beliebteste|unschlagbar|garantiert/i', $text );
+		$this->assertDoesNotMatchRegularExpression( '/Testsieger|Bestseller|meistverkauft|Nr\. 1|beliebteste|unschlagbar|garantiert|Kaufberatung|Kaufempfehlung|wir empfehlen|unsere Empfehlung|jetzt kaufen/i', $text );
 		$this->assertSame( array( 'post', 'bid_guide', 'bid_collection' ), array_values( array_unique( array_column( $posts, 'type' ) ) ) );
 		foreach ( $posts as $post ) {
 			$this->assertNotContains( StarterContent::fingerprint( $post['content'] ), $post['previous'], $post['slug'] );

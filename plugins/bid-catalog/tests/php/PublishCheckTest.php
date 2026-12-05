@@ -94,6 +94,19 @@ final class PublishCheckTest extends TestCase {
 		$this->assertSame( array( 'claims' ), $this->codes( $tested ) );
 		$this->assertStringContainsString( 'getestet', $tested[0]['message'] );
 
+		$advice = PublishCheck::run(
+			array(
+				'type'         => 'post',
+				'content'      => '<p>Unsere Kaufempfehlung: jetzt kaufen.</p>',
+				'excerpt'      => 'Auszug',
+				'has_world'    => true,
+				'world_public' => true,
+			),
+			array( 'min_words' => array( 'post' => 0 ) )
+		);
+		$this->assertSame( array( 'claims' ), $this->codes( $advice ) );
+		$this->assertStringContainsString( 'Kaufempfehlung, jetzt kaufen', $advice[0]['message'] );
+
 		$hidden = PublishCheck::run(
 			array(
 				'type'      => 'post',

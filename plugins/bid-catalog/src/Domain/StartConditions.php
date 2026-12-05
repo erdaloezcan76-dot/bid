@@ -23,7 +23,7 @@ final class StartConditions {
 	 */
 	public static function labels(): array {
 		return array(
-			'min_pages'       => __( 'Kaufberatungen oder Situationsseiten', 'bid-catalog' ),
+			'min_pages'       => __( 'Durchblick- oder Situationsseiten', 'bid-catalog' ),
 			'min_collections' => __( 'Kollektionen', 'bid-catalog' ),
 			'min_knowledge'   => __( 'Wissensartikel', 'bid-catalog' ),
 			'min_partners'    => __( 'aktive Partner', 'bid-catalog' ),

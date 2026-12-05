@@ -49,7 +49,7 @@ final class PageSeederTest extends TestCase {
 		$all = implode( "\n", array_column( $this->pages(), 'content' ) );
 		$this->assertStringContainsString( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', $all );
 		$this->assertStringContainsString( 'Preise von Amazon zeigen wir nie', $all );
-		$this->assertDoesNotMatchRegularExpression( '/\bRedaktionsteam\b|\bunser Team\b|Testsieger|\bbeste[nrs]?\b/i', $all );
+		$this->assertDoesNotMatchRegularExpression( '/\bRedaktionsteam\b|\bunser Team\b|Testsieger|Kaufberatung|Kaufempfehlung|wir empfehlen|unsere Empfehlung|jetzt kaufen|\bbeste[nrs]?\b/i', $all );
 		$this->assertStringContainsString( '[PLATZHALTER', $all );
 	}
 }

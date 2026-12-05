@@ -5,7 +5,7 @@
  * Categories: text
  * Inserter: no
  *
- * Brotkrumen, Format, Titel, Anriss und Meta-Zeile eines Beitrags, einer Kaufberatung oder Kollektion.
+ * Brotkrumen, Format, Titel, Anriss und Meta-Zeile eines Beitrags, einer Durchblick-Seite oder Kollektion.
  *
  * @package BrauchIchDoch\Theme
  */

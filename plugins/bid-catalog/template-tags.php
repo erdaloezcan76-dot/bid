@@ -60,7 +60,7 @@ if ( ! function_exists( 'bid_catalog_world_for_item' ) ) {
 
 if ( ! function_exists( 'bid_catalog_content_types' ) ) {
 	/**
-	 * Redaktionelle Inhaltstypen (Beitrag, Kaufberatung, Kollektion).
+	 * Redaktionelle Inhaltstypen (Beitrag, Durchblick, Kollektion).
 	 *
 	 * @return string[]
 	 */

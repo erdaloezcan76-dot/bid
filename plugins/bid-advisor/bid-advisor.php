@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       BrauchIchDoch Berater
- * Description:       Brauch-ich-das-Check, freiwillige Personalisierung ohne Konto (nur im Browser gespeichert) und Empfehlungen.
+ * Plugin Name:       BrauchIchDoch Entdecken
+ * Description:       Brauch-ich-das-Check, freiwillige Personalisierung ohne Konto (nur im Browser gespeichert) und Vorschläge zum Entdecken.
  * Version:           0.1.0
  * Requires at least: 7.0
  * Requires PHP:      8.3

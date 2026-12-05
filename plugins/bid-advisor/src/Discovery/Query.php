@@ -271,7 +271,7 @@ final class Query {
 	/**
 	 * Name des ersten aktiven Formats eines Beitrags.
 	 *
-	 * Ohne Format zeigt die Karte den Inhaltstyp (Kaufberatung, Kollektion), bei Beiträgen nichts.
+	 * Ohne Format zeigt die Karte den Inhaltstyp (Durchblick, Kollektion), bei Beiträgen nichts.
 	 *
 	 * @param int    $post_id   Beitrag.
 	 * @param string $post_type Inhaltstyp.
