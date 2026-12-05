@@ -24,6 +24,7 @@ final class WorldMaintenance {
 
 	public const OPTION  = 'bid_catalog_world_maintenance';
 	public const VERSION = '1';
+	private const CAP    = 'bid_manage';
 
 	/**
 	 * Hooks registrieren.
@@ -51,7 +52,7 @@ final class WorldMaintenance {
 	 * Braucht die Welt einen neuen Autor?
 	 *
 	 * @param int  $author      Gespeicherter Autor.
-	 * @param bool $user_exists Gibt es den Nutzer?
+	 * @param bool $user_exists Ob es den Nutzer gibt.
 	 */
 	public static function needs_author( int $author, bool $user_exists ): bool {
 		return $author <= 0 || ! $user_exists;
@@ -61,7 +62,7 @@ final class WorldMaintenance {
 	 * Einmalig nachziehen (auch nach einem Datei-Update ohne Aktivierung).
 	 */
 	public static function maybe_run(): void {
-		if ( get_option( self::OPTION ) === self::VERSION || ! current_user_can( 'bid_manage' ) || ! current_user_can( 'edit_others_posts' ) ) {
+		if ( get_option( self::OPTION ) === self::VERSION || ! current_user_can( self::CAP ) || ! current_user_can( 'edit_others_posts' ) ) {
 			return;
 		}
 		$user = get_current_user_id();
@@ -69,7 +70,7 @@ final class WorldMaintenance {
 			array(
 				'post_type'   => Registry::WORLD,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
-				'numberposts' => 200,
+				'numberposts' => 100,
 				'fields'      => 'ids',
 			)
 		);

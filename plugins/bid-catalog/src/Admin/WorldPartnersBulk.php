@@ -68,7 +68,7 @@ final class WorldPartnersBulk {
 			array(
 				'post_type'   => Registry::WORLD,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
-				'numberposts' => 200,
+				'numberposts' => 100,
 				'fields'      => 'ids',
 			)
 		);
