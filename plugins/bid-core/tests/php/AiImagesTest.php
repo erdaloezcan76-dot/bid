@@ -181,4 +181,75 @@ final class AiImagesTest extends TestCase {
 		$this->assertSame( 0, Images::image_for_term( $child ) );
 		$this->assertSame( 0, Images::image_for_term( null ) );
 	}
+
+	/**
+	 * Nur Netzfehler, Ratenbegrenzung und Serverfehler gelten als vorübergehend.
+	 */
+	public function test_temporary_errors(): void {
+		$this->assertTrue( Generator::is_temporary( new \WP_Error( 'bid_ki_http', 'x' ) ) );
+		$this->assertTrue( Generator::is_temporary( new \WP_Error( 'bid_ki_api', 'x', array( 'status' => 429 ) ) ) );
+		$this->assertTrue( Generator::is_temporary( new \WP_Error( 'bid_ki_api', 'x', array( 'status' => 503 ) ) ) );
+		$this->assertFalse( Generator::is_temporary( new \WP_Error( 'bid_ki_api', 'x', array( 'status' => 400 ) ) ) );
+		$this->assertFalse( Generator::is_temporary( new \WP_Error( 'bid_ki_api', 'x' ) ) );
+		$this->assertFalse( Generator::is_temporary( new \WP_Error( 'bid_ki_motiv', 'x' ) ) );
+	}
+
+	/**
+	 * Sammelfreigabe: je Ziel mit Entwurf wird der neueste Entwurf zum Bild, Ziele ohne Entwurf bleiben unberührt.
+	 */
+	public function test_approve_all(): void {
+		$world              = new \WP_Post();
+		$world->ID          = 3;
+		$world->post_type   = 'bid_world';
+		$world->post_name   = 'auto-zubehoer';
+		$world->post_status = 'draft';
+		$top                = new \WP_Term();
+		$top->term_id       = 10;
+		$top->parent        = 0;
+		$top->name          = 'Wandern';
+		$top->slug          = 'wandern';
+		$drafts             = array(
+			'post:3'  => array( 41, 42 ),
+			'term:10' => array(),
+		);
+		$meta               = array(
+			41 => 'post:3',
+			42 => 'post:3',
+		);
+		$thumbs             = array();
+		Functions\when( 'get_posts' )->alias(
+			static function ( array $args ) use ( $world, &$drafts ): array {
+				if ( 'attachment' === $args['post_type'] ) {
+					return $drafts[ $args['meta_value'] ] ?? array();
+				}
+				return array( $world );
+			}
+		);
+		Functions\when( 'get_the_title' )->justReturn( 'Auto & Zubehör' );
+		Functions\when( 'get_post_type_object' )->justReturn( null );
+		Functions\when( 'taxonomy_exists' )->justReturn( true );
+		Functions\when( 'get_terms' )->justReturn( array( $top ) );
+		Functions\when( 'get_post_meta' )->alias( static fn( int $id, string $key ): string => Images::META_DRAFT_FOR === $key ? ( $meta[ $id ] ?? '' ) : '' );
+		Functions\when( 'delete_post_meta' )->alias(
+			static function ( int $id ) use ( &$meta, &$drafts ): bool {
+				unset( $meta[ $id ] );
+				$drafts['post:3'] = array_values( array_diff( $drafts['post:3'], array( $id ) ) );
+				return true;
+			}
+		);
+		Functions\when( 'update_post_meta' )->justReturn( true );
+		Functions\when( 'sanitize_text_field' )->returnArg();
+		Functions\when( 'wp_update_post' )->justReturn( 1 );
+		Functions\when( 'set_post_thumbnail' )->alias(
+			static function ( int $post, int $image ) use ( &$thumbs ): bool {
+				$thumbs[ $post ] = $image;
+				return true;
+			}
+		);
+		Functions\when( 'wp_delete_attachment' )->justReturn( true );
+
+		$this->assertSame( 1, Images::pending_count() );
+		$this->assertSame( 1, Images::approve_all() );
+		$this->assertSame( array( 3 => 42 ), $thumbs );
+	}
 }

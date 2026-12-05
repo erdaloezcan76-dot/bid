@@ -28,3 +28,38 @@ class WP_Term {
 	public string $slug     = '';
 	public string $taxonomy = 'bid_category';
 }
+
+/**
+ * Ersatz für WP_Error.
+ */
+class WP_Error {
+	/**
+	 * Fehler anlegen.
+	 *
+	 * @param string $code    Code.
+	 * @param string $message Meldung.
+	 * @param mixed  $data    Zusatzdaten.
+	 */
+	public function __construct( private string $code = '', private string $message = '', private mixed $data = '' ) {}
+
+	/**
+	 * Code.
+	 */
+	public function get_error_code(): string {
+		return $this->code;
+	}
+
+	/**
+	 * Meldung.
+	 */
+	public function get_error_message(): string {
+		return $this->message;
+	}
+
+	/**
+	 * Zusatzdaten.
+	 */
+	public function get_error_data(): mixed {
+		return $this->data;
+	}
+}

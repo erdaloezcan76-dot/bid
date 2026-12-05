@@ -35,7 +35,7 @@ final class Batch {
 	/**
 	 * Zustand des Stapels.
 	 *
-	 * @return array{queue: list<string>, quality: string, auto: bool, total: int, done: int, failed: int, last: string, stopped: string}
+	 * @return array{queue: list<string>, quality: string, auto: bool, total: int, done: int, failed: int, last: string, stopped: string, retried: list<string>}
 	 */
 	public static function state(): array {
 		$raw = get_option( self::OPTION, array() );
@@ -49,7 +49,31 @@ final class Batch {
 			'failed'  => max( 0, (int) ( $raw['failed'] ?? 0 ) ),
 			'last'    => (string) ( $raw['last'] ?? '' ),
 			'stopped' => (string) ( $raw['stopped'] ?? '' ),
+			'retried' => array_values( array_map( 'strval', (array) ( $raw['retried'] ?? array() ) ) ),
 		);
+	}
+
+	/**
+	 * Sperre setzen. `add_option()` legt nur an, wenn es die Option noch nicht gibt, und ist damit atomar:
+	 * Cron und offene Seite können nie gleichzeitig ein Bild anfragen (das löste Ratenbegrenzungen der API aus).
+	 * Eine Sperre älter als fünf Minuten gilt als verwaist und wird ersetzt.
+	 */
+	private static function lock(): bool {
+		if ( add_option( self::LOCK, time(), '', false ) ) {
+			return true;
+		}
+		if ( time() - (int) get_option( self::LOCK, 0 ) > 5 * MINUTE_IN_SECONDS ) {
+			delete_option( self::LOCK );
+			return add_option( self::LOCK, time(), '', false );
+		}
+		return false;
+	}
+
+	/**
+	 * Sperre lösen.
+	 */
+	private static function unlock(): void {
+		delete_option( self::LOCK );
 	}
 
 	/**
@@ -126,6 +150,7 @@ final class Batch {
 				'failed'  => 0,
 				'last'    => '',
 				'stopped' => '',
+				'retried' => array(),
 			)
 		);
 		self::schedule( 0 );
@@ -171,12 +196,11 @@ final class Batch {
 			return false;
 		}
 		// Sperre: nie zwei Bilder gleichzeitig (Cron und offene Seite).
-		if ( false !== get_transient( self::LOCK ) ) {
+		if ( ! self::lock() ) {
 			return true;
 		}
-		set_transient( self::LOCK, 1, 5 * MINUTE_IN_SECONDS );
 		if ( ! Generator::within_budget( 1, $state['quality'] ) ) {
-			delete_transient( self::LOCK );
+			self::unlock();
 			self::stop( 'budget' );
 			return false;
 		}
@@ -192,12 +216,16 @@ final class Batch {
 			if ( $state['auto'] ) {
 				Images::approve( $target, $result[0], $target->title );
 			}
+		} elseif ( is_wp_error( $result ) && Generator::is_temporary( $result ) && ! in_array( $key, $state['retried'], true ) ) {
+			// Vorübergehender Fehler: einmal hinten anstellen statt gleich als fehlgeschlagen zu zählen.
+			$state['queue'][]   = $key;
+			$state['retried'][] = $key;
 		} else {
 			++$state['failed'];
 			$state['last'] = null !== $target ? $target->title : $key;
 		}
 		self::save( $state );
-		delete_transient( self::LOCK );
+		self::unlock();
 		if ( is_wp_error( $result ) && 'bid_ki_budget' === $result->get_error_code() ) {
 			self::stop( 'budget' );
 			return false;
@@ -209,7 +237,7 @@ final class Batch {
 		if ( array() === $state['queue'] ) {
 			return false;
 		}
-		self::schedule( 5 );
+		self::schedule( in_array( $key, $state['queue'], true ) ? 30 : 5 );
 		return true;
 	}
 
@@ -239,7 +267,7 @@ final class Batch {
 	/**
 	 * Statuszeile des Stapels.
 	 *
-	 * @param array{queue: list<string>, quality: string, auto: bool, total: int, done: int, failed: int, last: string, stopped: string} $state Zustand.
+	 * @param array{queue: list<string>, quality: string, auto: bool, total: int, done: int, failed: int, last: string, stopped: string, retried?: list<string>} $state Zustand.
 	 */
 	public static function status_text( array $state ): string {
 		if ( 0 === $state['total'] ) {
@@ -249,7 +277,7 @@ final class Batch {
 		$text = sprintf( __( '%1$d von %2$d Bildern fertig.', 'bid-core' ), $state['done'], $state['total'] );
 		if ( $state['failed'] > 0 ) {
 			/* translators: %d: Anzahl. */
-			$text .= ' ' . sprintf( __( '%d fehlgeschlagen.', 'bid-core' ), $state['failed'] );
+			$text .= ' ' . sprintf( __( '%d fehlgeschlagen, Grund steht in der Liste.', 'bid-core' ), $state['failed'] );
 		}
 		if ( array() !== $state['queue'] ) {
 			return __( 'Stapel läuft:', 'bid-core' ) . ' ' . $text;

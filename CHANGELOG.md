@@ -5,6 +5,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-core: KI-Bilder „Alle Entwürfe freigeben“. Ein Knopf über der Liste gibt nach einer Sicherheitsabfrage alle wartenden Entwürfe auf einmal frei. Die KI-Kennzeichnung auf der Seite bleibt.
+- bid-core: Standard-Motive für die intern vorbereiteten Welten Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör und Freizeit & Reisen. Dort stand bisher „Motiv fehlt“.
+- bid-core: KI-Bilder zeigen den Grund eines Fehlschlags in der Liste („Fehlgeschlagen“ mit Meldung der Bild-API) und in der Detailansicht. Der Stapel versucht vorübergehende Fehler (Verbindung, Ratenbegrenzung, Serverfehler) einmal erneut, und eine atomare Sperre verhindert doppelte gleichzeitige Anfragen von Hintergrundaufgabe und offener Seite.
 - bid-core: Knopf „Startbeiträge aktualisieren“ unter BrauchIchDoch → Startinhalte. Bringt angelegte Startbeiträge auf den Stand der Datei (Titel, Auszug, Text), solange niemand sie von Hand bearbeitet hat (Vergleich über einen Fingerabdruck des sichtbaren Texts, frühere Fassungen stehen als `previous` in `starter-content.json`), und legt neue Startbeiträge in bereits veröffentlichten Welten an. Ergebnis als Hinweis: aktualisiert, neu, übersprungen.
 - Startinhalte: drei neue Beiträge im Format „Brauch ich wirklich nicht“ (Reiniger für jede Oberfläche, Pflegeroutine mit zehn Schritten, Ladegerät für jedes Gerät).
 - bid-core: Datenschutz-Härtungen (`Privacy\Hardening`, abschaltbar mit dem Filter `bid_privacy_hardening`). Kein Emoji-Skript mehr (es konnte Grafiken von einem fremden Server laden), Autorenseiten leiten zur Startseite, die Benutzerliste der REST-API ist ohne Anmeldung nicht mehr abrufbar.
