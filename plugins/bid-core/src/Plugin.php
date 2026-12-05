@@ -50,6 +50,7 @@ final class Plugin {
 		Generator::hooks();
 		ContactForm::hooks();
 		Content\Kernsatz::register();
+		Content\Links::register();
 		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {
 			AiImages::hooks();
 			AiImagesOptimizer::hooks();

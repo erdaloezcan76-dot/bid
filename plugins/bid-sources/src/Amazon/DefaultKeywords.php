@@ -84,7 +84,23 @@ final class DefaultKeywords {
 	 * @return array<mixed>
 	 */
 	public static function data(): array {
-		$file = self::file();
+		$data = self::json( self::file() );
+		// Suchbegriffe weiterer Startbeiträge, eine Datei je Welt: data/post-keywords/<welt>.json mit {"posts": {slug: Suchbegriffe}}.
+		$more = glob( dirname( self::file() ) . '/post-keywords/*.json' );
+		foreach ( is_array( $more ) ? $more : array() as $extra ) {
+			$rows          = self::json( $extra );
+			$data['posts'] = array_merge( (array) ( $data['posts'] ?? array() ), (array) ( $rows['posts'] ?? array() ) );
+		}
+		return $data;
+	}
+
+	/**
+	 * Eine JSON-Datei des Plugins lesen.
+	 *
+	 * @param string $file Pfad.
+	 * @return array<mixed>
+	 */
+	private static function json( string $file ): array {
 		$data = json_decode( is_readable( $file ) ? (string) file_get_contents( $file ) : '', true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Plugins.
 		return is_array( $data ) ? $data : array();
 	}
@@ -154,17 +170,30 @@ final class DefaultKeywords {
 		$done = get_option( self::OPTION_PST, array() );
 		$done = is_array( $done ) ? $done : array();
 		$left = array_diff_key( self::post_pairs( self::data() ), array_flip( array_map( 'strval', $done ) ) );
-		foreach ( $left as $slug => $keywords ) {
-			$post = get_page_by_path( $slug, OBJECT, Shelf::POST_TYPES );
-			if ( ! $post instanceof \WP_Post ) {
+		if ( array() === $left ) {
+			return;
+		}
+		$found = get_posts(
+			array(
+				'post_type'     => Shelf::POST_TYPES,
+				'post_status'   => 'any',
+				'post_name__in' => array_map( 'strval', array_keys( $left ) ),
+				'numberposts'   => count( $left ),
+			)
+		);
+		foreach ( $found as $post ) {
+			if ( ! $post instanceof \WP_Post || ! isset( $left[ $post->post_name ] ) ) {
 				continue;
 			}
 			if ( '' === Shelf::post_keywords( $post->ID ) ) {
-				PostShelf::set( $post->ID, $keywords );
+				PostShelf::set( $post->ID, $left[ $post->post_name ], false );
 			}
-			$done[] = $slug;
+			$done[] = $post->post_name;
 		}
 		update_option( self::OPTION_PST, array_values( array_unique( $done ) ), false );
+		if ( Credentials::configured() && ! wp_next_scheduled( self::HOOK_FIRST ) ) {
+			wp_schedule_single_event( time() + 60, self::HOOK_FIRST );
+		}
 	}
 
 	/**

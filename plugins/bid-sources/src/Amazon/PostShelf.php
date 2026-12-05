@@ -82,8 +82,9 @@ final class PostShelf {
 	 *
 	 * @param int    $post_id  Beitrag.
 	 * @param string $keywords Suchbegriffe (leer schaltet das eigene Regal aus).
+	 * @param bool   $now      Suche gleich einplanen (sonst übernimmt die Erstfüllung in Etappen).
 	 */
-	public static function set( int $post_id, string $keywords ): void {
+	public static function set( int $post_id, string $keywords, bool $now = true ): void {
 		delete_post_meta( $post_id, Shelf::POST_AUTO );
 		delete_post_meta( $post_id, Shelf::POST_FILLED );
 		delete_post_meta( $post_id, DefaultKeywords::META_TRIED );
@@ -92,7 +93,7 @@ final class PostShelf {
 			return;
 		}
 		update_post_meta( $post_id, Shelf::POST_KEYWORDS, $keywords );
-		if ( Credentials::configured() && ! wp_next_scheduled( self::HOOK, array( $post_id ) ) ) {
+		if ( $now && Credentials::configured() && ! wp_next_scheduled( self::HOOK, array( $post_id ) ) ) {
 			wp_schedule_single_event( time() + 20, self::HOOK, array( $post_id ) );
 		}
 	}
