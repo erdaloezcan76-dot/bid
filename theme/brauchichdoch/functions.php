@@ -59,20 +59,35 @@ add_action(
 
 /**
  * Favicon und App-Icons aus dem Theme, solange im Customizer kein Website-Icon gesetzt ist.
+ *
+ * Auch auf der Anmeldeseite, damit der Browser-Tab dort das Markenzeichen zeigt.
+ */
+function brauchichdoch_print_icon_tags(): void {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$base = get_theme_file_uri( 'assets/brand/' );
+	printf( '<link rel="icon" href="%s" sizes="32x32" />' . "\n", esc_url( $base . 'favicon.ico' ) );
+	printf( '<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url( $base . 'icon.svg' ) );
+	printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
+	printf( '<meta name="theme-color" content="%s" />' . "\n", esc_attr( '#FFD400' ) );
+}
+add_action( 'wp_head', 'brauchichdoch_print_icon_tags', 5 );
+add_action( 'login_head', 'brauchichdoch_print_icon_tags', 5 );
+
+/**
+ * Anfragen an /favicon.ico, die WordPress beantwortet (keine Datei im Web-Root),
+ * zeigen auf das Theme-Favicon statt auf das WordPress-Logo.
  */
 add_action(
-	'wp_head',
+	'do_faviconico',
 	static function (): void {
 		if ( has_site_icon() ) {
 			return;
 		}
-		$base = get_theme_file_uri( 'assets/brand/' );
-		printf( '<link rel="icon" href="%s" sizes="32x32" />' . "\n", esc_url( $base . 'favicon.ico' ) );
-		printf( '<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url( $base . 'icon.svg' ) );
-		printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
-		printf( '<meta name="theme-color" content="%s" />' . "\n", esc_attr( '#FFD400' ) );
-	},
-	5
+		wp_safe_redirect( get_theme_file_uri( 'assets/brand/favicon.ico' ) );
+		exit;
+	}
 );
 
 /**
