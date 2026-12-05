@@ -148,7 +148,7 @@ final class LiteSpeed {
 	 */
 	public static function force(): void {
 		foreach ( self::forced( self::external_allowed() ) as $key => $value ) {
-			do_action( 'litespeed_conf_force', $key, $value );
+			do_action( 'litespeed_conf_force', $key, $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 		}
 	}
 
@@ -162,7 +162,7 @@ final class LiteSpeed {
 		if ( (int) get_option( self::PROFILE_OPTION, 0 ) >= self::PROFILE_VERSION ) {
 			return;
 		}
-		do_action( 'litespeed_save_conf', self::profile() );
+		do_action( 'litespeed_save_conf', self::profile() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 		update_option( self::PROFILE_OPTION, self::PROFILE_VERSION, false );
 	}
 
@@ -172,7 +172,7 @@ final class LiteSpeed {
 	public static function request_rules(): void {
 		// Rückmeldung des Kontaktformulars (?kontakt=…) nie zwischenspeichern.
 		if ( isset( $_GET['kontakt'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Lesen, keine Aktion.
-			do_action( 'litespeed_control_set_nocache', 'bid contact form result' );
+			do_action( 'litespeed_control_set_nocache', 'bid contact form result' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 		}
 	}
 
@@ -180,8 +180,8 @@ final class LiteSpeed {
 	 * Seite zeigt Amazon-Daten: Etikett setzen und Laufzeit begrenzen.
 	 */
 	public static function tag_amazon(): void {
-		do_action( 'litespeed_tag_add', self::TAG_AMAZON );
-		do_action( 'litespeed_control_set_ttl', self::AMAZON_TTL, 'bid amazon data' );
+		do_action( 'litespeed_tag_add', self::TAG_AMAZON ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
+		do_action( 'litespeed_control_set_ttl', self::AMAZON_TTL, 'bid amazon data' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 	}
 
 	/**
@@ -192,7 +192,7 @@ final class LiteSpeed {
 			return;
 		}
 		self::$queued['amazon'] = true;
-		do_action( 'litespeed_purge', self::TAG_AMAZON );
+		do_action( 'litespeed_purge', self::TAG_AMAZON ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 	}
 
 	/**
@@ -203,7 +203,7 @@ final class LiteSpeed {
 			return;
 		}
 		self::$queued['all'] = true;
-		do_action( 'litespeed_purge_all', 'bid content changed' );
+		do_action( 'litespeed_purge_all', 'bid content changed' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 	}
 
 	/**
