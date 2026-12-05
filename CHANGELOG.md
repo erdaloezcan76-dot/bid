@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben
+- bid-sources: Regale in Beiträgen zeigen höchstens 6 Produkte (Textspalte, Layout im Theme).
+- bid-core: Der neue Cookie-Banner fragt alle Besucher einmal neu, damit auch frühere Entscheidungen auf „Alle akzeptieren“ umgestellt werden können.
+
 ### Hinzugefügt
 - bid-sources: Weitere Amazon-Regale auf Kategorie- und Weltseiten unter „Passende Produkte“: „Bei Amazon häufig gekauft“ (Verkaufsrang), „Neu bei Amazon“ (Amazon-Sortierung Neuheiten) und „Bei Amazon gut bewertet“ (Filter ab 4 Sternen, Sterne werden nicht angezeigt), je 4 Produkte, ohne Doppelte, ohne Preise. Stündliche Suche im Hintergrund, jede Kategorie einmal am Tag. Je Regal abschaltbar unter BrauchIchDoch → Produkte. Details: `docs/amazon/PRODUKTE.md`.
 - Theme 0.6.2: Abstand zwischen mehreren Regalen.
