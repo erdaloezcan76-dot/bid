@@ -46,7 +46,7 @@ Wunsch von E: alles nutzen, was die Creators API hergibt, und eine 10er-Box wie 
 
 | Box | Anfrage | Wo | Bedingung |
 |---|---|---|---|
-| Bei Amazon häufig gekauft: Top 10 | `sortBy: Featured`, bis zu 10 Produkte, geordnet nach `websiteSalesRank`, nummerierte Liste | Kategorie: ganz oben, mit Plätzen 1–10. Welt: ganz oben, abwechselnd aus den Top-Listen ihrer Kategorien, ohne Nummern (Ränge verschiedener Amazon-Kategorien sind nicht vergleichbar). Beitrag: nach dem eigenen Regal, Top-Liste der Kategorie | mindestens 3 Produkte mit Rang; Überschrift nennt die echte Zahl („Top 7“) |
+| Bei Amazon häufig gekauft: Top 10 | `sortBy: Featured`, bis zu 10 Produkte, geordnet nach `websiteSalesRank`, nummerierte Liste | Kategorie: ganz oben, mit Plätzen 1–10. Welt: ganz oben, abwechselnd aus den Top-Listen ihrer Kategorien, ebenfalls mit Plätzen 1–10 (Wunsch von E; der Hinweis sagt „je Kategorie nach dem Amazon-Verkaufsrang“). Beitrag: nach dem eigenen Regal, Top-Liste der Kategorie | mindestens 3 Produkte mit Rang; Überschrift nennt die echte Zahl („Top 7“) |
 | Neu bei Amazon | `sortBy: NewestArrivals` | Kategorie und Welt, unter „Passende Produkte“, 4 Produkte | Suchkategorie gesetzt (Amazon sortiert in „All“ nicht), mindestens 2 Produkte |
 | Bei Amazon gut bewertet | `sortBy: AvgCustomerReviews`, `minReviewsRating: 4` | Kategorie und Welt, 4 Produkte | Suchkategorie gesetzt, mindestens 2 Produkte; Sterne werden nie angezeigt |
 | Box mitten im Beitrag | „gut bewertet“, sonst „neu“ der Kategorie, 3 Produkte | vor der dritten Zwischenüberschrift (h2), wie die Box „beliebt“ bei Tierstartklar | mindestens 3 h2 und 3 Produkte; Option `bid_amazon_inline_box` |
