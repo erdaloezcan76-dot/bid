@@ -40,3 +40,16 @@ if ( ! function_exists( 'bid_sources_amazon_world_shelf' ) ) {
 		return \BrauchIchDoch\Sources\Amazon\Shelf::render_world( $world_id );
 	}
 }
+
+if ( ! function_exists( 'bid_sources_amazon_post_more' ) ) {
+	/**
+	 * Box unter dem Beitragstext: „Neu bei Amazon“ und „Bei Amazon gut bewertet“ der Kategorie, ohne Produkte,
+	 * die im Text oder in der Seitenleiste schon stehen. Leer ohne Freigabe oder Daten.
+	 *
+	 * @param int $post_id Beitrag.
+	 * @return string HTML, bereits escaped.
+	 */
+	function bid_sources_amazon_post_more( int $post_id ): string {
+		return \BrauchIchDoch\Sources\Amazon\InPost::more( $post_id );
+	}
+}

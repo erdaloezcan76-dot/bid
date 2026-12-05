@@ -578,6 +578,7 @@ final class Shelf {
 		$shown = array_slice( $ranked ?? $rows, 0, $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN );
 		if ( $post_id > 0 ) {
 			// Beitrag: erst die eigene Auswahl, dann die Top-Liste der Kategorie.
+			Extras::mark( array_merge( array_column( $shown, 'asin' ), array_column( $top, 'asin' ) ) );
 			$main = array() === $shown ? '' : self::html( $shown, $name, $images, null !== $ranked );
 			return $main . Extras::top_html( $top, $name, $images, true, '' === $main );
 		}
@@ -808,12 +809,55 @@ final class Shelf {
 	/**
 	 * Veröffentlichte Seite „Werbung und Partnerlinks“ oder leer.
 	 */
-	private static function ad_page_url(): string {
+	public static function ad_page_url(): string {
 		if ( ! function_exists( 'get_page_by_path' ) ) {
 			return '';
 		}
 		$page = get_page_by_path( 'werbung-und-partnerlinks' );
 		return $page instanceof \WP_Post && 'publish' === $page->post_status ? (string) get_permalink( $page ) : '';
+	}
+
+	/**
+	 * Produktbild direkt (mit Einwilligung) oder als Platzhalter von bid-core, sonst leere Fläche.
+	 *
+	 * @param array<string, mixed> $row    Zeile.
+	 * @param bool                 $images Bild direkt zeigen.
+	 * @param string               $css    CSS-Klasse des Rahmens.
+	 */
+	public static function media( array $row, bool $images, string $css ): string {
+		$title = (string) ( $row['title'] ?? '' );
+		$image = Parser::https_url( $row['image_url'] ?? '' );
+		$media = '<div class="' . esc_attr( $css ) . ' ' . esc_attr( $css ) . '--empty" aria-hidden="true"></div>';
+		if ( $images && '' !== $image ) {
+			return '<div class="' . esc_attr( $css ) . '"><img src="' . esc_url( $image ) . '" alt="" loading="lazy" /></div>';
+		}
+		if ( '' !== $image && function_exists( 'bid_core_external_image' ) ) {
+			// Ohne Einwilligung ein Platzhalter, den bid-core nach Einwilligung oder Klick füllt.
+			$holder = bid_core_external_image( $image, $title, 'Amazon' );
+			return '' === $holder ? $media : '<div class="' . esc_attr( $css ) . '">' . $holder . '</div>';
+		}
+		return $media;
+	}
+
+	/**
+	 * Gültige Zeilen (mit Amazon-Link) zu ASINs, ohne Dubletten.
+	 *
+	 * @param array<int, mixed> $asins ASINs.
+	 * @param string[]          $skip  Auszulassende ASINs.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function valid_rows( array $asins, array $skip = array() ): array {
+		$rows = array();
+		foreach ( self::asin_list( $asins ) as $asin ) {
+			if ( in_array( $asin, $skip, true ) ) {
+				continue;
+			}
+			$row = Store::get( $asin );
+			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
+				$rows[] = $row;
+			}
+		}
+		return self::unique_rows( $rows );
 	}
 
 	/**
@@ -827,16 +871,8 @@ final class Shelf {
 		$url   = Parser::https_url( $row['detail_url'] ?? '' );
 		$title = (string) ( $row['title'] ?? '' );
 		$brand = (string) ( $row['brand'] ?? '' );
-		$image = Parser::https_url( $row['image_url'] ?? '' );
 		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="amazon"', esc_url( $url ) );
-		$media = '<div class="bid-shelf__image bid-shelf__image--empty" aria-hidden="true"></div>';
-		if ( $images && '' !== $image ) {
-			$media = '<div class="bid-shelf__image"><img src="' . esc_url( $image ) . '" alt="" loading="lazy" /></div>';
-		} elseif ( '' !== $image && function_exists( 'bid_core_external_image' ) ) {
-			// Ohne Einwilligung ein Platzhalter, der das Bild erst nach Klick lädt (bid-core).
-			$holder = bid_core_external_image( $image, $title, 'Amazon' );
-			$media  = '' === $holder ? $media : '<div class="bid-shelf__image">' . $holder . '</div>';
-		}
+		$media = self::media( $row, $images, 'bid-shelf__image' );
 		$html  = '<li class="bid-shelf__item">' . ( $position > 0 ? '<span class="bid-shelf__rank" aria-hidden="true">' . esc_html( (string) $position ) . '</span>' : '' ) . $media;
 		$html .= '' !== $brand ? '<span class="bid-shelf__brand">' . esc_html( $brand ) . '</span>' : '';
 		$html .= '<a class="bid-shelf__name"' . $link . '>' . esc_html( $title ) . '</a>';
