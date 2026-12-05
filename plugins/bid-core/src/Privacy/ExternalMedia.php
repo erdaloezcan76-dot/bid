@@ -25,6 +25,16 @@ final class ExternalMedia {
 	public const CATEGORY  = 'media';
 
 	/**
+	 * Wurde schon ein Platzhalter ausgegeben, bevor das Skript angemeldet war?
+	 *
+	 * Block-Themes rendern die Vorlage vor `wp_head`, also vor `wp_enqueue_scripts`.
+	 * Ohne diese Merkhilfe würde das Skript dort nie geladen, und die Bilder blieben Platzhalter.
+	 *
+	 * @var bool
+	 */
+	private static bool $needed = false;
+
+	/**
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
@@ -63,6 +73,16 @@ final class ExternalMedia {
 				'in_footer' => true,
 			)
 		);
+		if ( self::$needed ) {
+			wp_enqueue_script( self::HANDLE );
+		}
+	}
+
+	/**
+	 * Ob ein Platzhalter das Skript braucht (für Tests).
+	 */
+	public static function needed(): bool {
+		return self::$needed;
 	}
 
 	/**
@@ -76,6 +96,7 @@ final class ExternalMedia {
 		if ( 1 !== preg_match( '#^https://[^\s"\'<>]+$#i', $url ) ) {
 			return '';
 		}
+		self::$needed = true;
 		if ( function_exists( 'wp_enqueue_script' ) && function_exists( 'did_action' ) && did_action( 'wp_enqueue_scripts' ) ) {
 			wp_enqueue_script( self::HANDLE );
 		}

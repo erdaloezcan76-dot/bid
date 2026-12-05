@@ -43,6 +43,8 @@ final class ExternalMediaTest extends TestCase {
 	 */
 	public function test_placeholder(): void {
 		$html = ExternalMedia::placeholder( 'https://m.media-amazon.com/images/I/x.jpg', 'Jacke "warm"', 'Amazon' );
+		// Merkt sich, dass das Skript gebraucht wird (Block-Themes rendern vor wp_enqueue_scripts).
+		$this->assertTrue( ExternalMedia::needed() );
 		$this->assertStringNotContainsString( '<img', $html );
 		$this->assertStringNotContainsString( 'src=', str_replace( 'data-bid-ext-src=', '', $html ) );
 		$this->assertStringContainsString( 'data-bid-ext-src="https://m.media-amazon.com/images/I/x.jpg"', $html );
