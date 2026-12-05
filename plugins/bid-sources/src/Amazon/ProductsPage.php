@@ -27,7 +27,7 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill' ) as $action ) {
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
 	}
@@ -364,25 +364,94 @@ final class ProductsPage {
 	}
 
 	/**
-	 * Hinweise zu Zugang und Freigabe.
+	 * Diagnose: Was fehlt, damit Regale erscheinen? Mit Knopf „Verbindung jetzt testen“.
 	 */
 	private static function render_status(): void {
+		$rows = array();
+
 		$missing = Credentials::missing();
-		if ( array() !== $missing ) {
-			echo '<div class="notice notice-warning inline"><p>';
-			/* translators: %s: Namen der fehlenden Konstanten. */
-			echo esc_html( sprintf( __( 'Amazon-Zugang fehlt noch: %s. Die Werte gehören in die wp-config.php, nie ins Admin oder ins Repository.', 'bid-sources' ), implode( ', ', $missing ) ) );
-			echo '</p></div>';
-		}
-		$enabled = false;
-		if ( function_exists( 'bid_affiliate_partners' ) ) {
-			foreach ( bid_affiliate_partners() as $partner ) {
-				$enabled = $enabled || ( 'amazon' === ( $partner['network'] ?? '' ) && ! empty( $partner['enabled'] ) );
+		$rows[]  = array(
+			array() === $missing,
+			__( 'Amazon-Zugang in wp-config.php', 'bid-sources' ),
+			array() === $missing
+				? __( 'erkannt (Werte werden nie angezeigt)', 'bid-sources' )
+				/* translators: %s: Namen der fehlenden Konstanten. */
+				: sprintf( __( 'fehlt: %s. Genaue Schreibweise prüfen, Zeilen über „That’s all, stop editing!“ einfügen.', 'bid-sources' ), implode( ', ', $missing ) ),
+		);
+
+		$partner = array();
+		foreach ( function_exists( 'bid_affiliate_partners' ) ? bid_affiliate_partners() : array() as $row ) {
+			if ( 'amazon' === ( $row['network'] ?? '' ) ) {
+				$partner = $row;
+				break;
 			}
 		}
-		if ( ! $enabled ) {
-			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Amazon ist unter „Partner“ noch ausgeschaltet. Regale und Produktboxen erscheinen auf der Website erst, wenn Amazon dort eingeschaltet und in der Produktwelt freigegeben ist.', 'bid-sources' ) . '</p></div>';
+		$on     = array() !== $partner && ! empty( $partner['enabled'] );
+		$rows[] = array( $on, __( 'Amazon unter BrauchIchDoch → Partner eingeschaltet', 'bid-sources' ), $on ? __( 'ja', 'bid-sources' ) : __( 'nein: dort auf „Einschalten“ klicken', 'bid-sources' ) );
+
+		$worlds = function_exists( 'bid_catalog_worlds' ) ? bid_catalog_worlds() : array();
+		$slug   = (string) ( $partner['slug'] ?? 'amazon' );
+		$with   = count( array_filter( $worlds, static fn( array $w ): bool => in_array( $slug, array_map( 'strval', (array) get_post_meta( (int) $w['id'], 'bid_partners', true ) ), true ) ) );
+		$rows[] = array(
+			count( $worlds ) > 0 && count( $worlds ) === $with,
+			__( 'Amazon in den Produktwelten freigeschaltet', 'bid-sources' ),
+			/* translators: 1: Welten mit Amazon, 2: veröffentlichte Welten. */
+			sprintf( __( 'in %1$d von %2$d veröffentlichten Welten (unter Partner: „Amazon in allen Welten freischalten“)', 'bid-sources' ), $with, count( $worlds ) ),
+		);
+
+		$keywords = DefaultKeywords::with_keywords();
+		$empty    = count( array_filter( $keywords, static fn( int $id ): bool => array() === Shelf::asins( $id, 1 ) ) );
+		$rows[]   = array(
+			count( $keywords ) > 0 && 0 === $empty,
+			__( 'Regale mit Produkten', 'bid-sources' ),
+			/* translators: 1: gefüllte Regale, 2: Regale mit Suchbegriffen. */
+			sprintf( __( '%1$d von %2$d Regalen gefüllt', 'bid-sources' ), count( $keywords ) - $empty, count( $keywords ) ),
+		);
+
+		$next   = wp_next_scheduled( Shelf::HOOK );
+		$cron   = defined( 'DISABLE_WP_CRON' ) && constant( 'DISABLE_WP_CRON' );
+		$rows[] = array(
+			false !== $next,
+			__( 'Automatische Suche im Hintergrund', 'bid-sources' ),
+			( false !== $next
+				/* translators: %s: Datum und Uhrzeit. */
+				? sprintf( __( 'nächster Tageslauf: %s', 'bid-sources' ), wp_date( 'd.m.Y H:i', (int) $next ) )
+				: __( 'nicht eingeplant', 'bid-sources' ) )
+				. ( $cron ? ' ' . __( '(WP-Cron ist abgeschaltet, läuft nur über einen Server-Cronjob)', 'bid-sources' ) : '' ),
+		);
+
+		$ok     = (string) get_option( Client::LAST_OK, '' );
+		$error  = get_option( Client::LAST_ERROR );
+		$error  = is_array( $error ) ? $error : array();
+		$failed = array() !== $error && ( '' === $ok || strtotime( (string) ( $error['time'] ?? '' ) ) > strtotime( $ok ) );
+		$text   = '' !== $ok
+			/* translators: %s: Datum und Uhrzeit. */
+			? sprintf( __( 'letzte erfolgreiche Antwort: %s', 'bid-sources' ), wp_date( 'd.m.Y H:i', (int) strtotime( $ok ) ) )
+			: __( 'noch keine erfolgreiche Antwort', 'bid-sources' );
+		if ( $failed ) {
+			/* translators: 1: Datum, 2: Schritt, 3: HTTP-Status, 4: Meldung. */
+			$text .= ' · ' . sprintf( __( 'letzter Fehler %1$s bei „%2$s“, Status %3$d: %4$s', 'bid-sources' ), wp_date( 'd.m.Y H:i', (int) strtotime( (string) ( $error['time'] ?? '' ) ) ), 'token' === ( $error['step'] ?? '' ) ? __( 'Anmeldung', 'bid-sources' ) : __( 'Abfrage', 'bid-sources' ), (int) ( $error['code'] ?? 0 ), (string) ( $error['message'] ?? '' ) );
 		}
+		$rows[] = array( '' !== $ok && ! $failed, __( 'Antwort von Amazon', 'bid-sources' ), $text );
+
+		echo '<h2>' . esc_html__( 'Stand der Amazon-Anbindung', 'bid-sources' ) . '</h2>';
+		echo '<table class="widefat striped" style="max-width:1000px"><tbody>';
+		foreach ( $rows as list( $good, $label, $detail ) ) {
+			echo '<tr><td style="width:28px;font-size:18px">' . ( $good ? '✅' : '❌' ) . '</td><td><strong>' . esc_html( $label ) . '</strong><br />' . esc_html( $detail ) . '</td></tr>';
+		}
+		echo '</tbody></table><p>';
+		echo self::form( 'test' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		submit_button( __( 'Verbindung jetzt testen', 'bid-sources' ), 'primary', 'submit', false );
+		echo ' <span class="description">' . esc_html__( 'Meldet sich bei Amazon an und sucht ein Produkt (eine Anfrage). Zeigt die Antwort von Amazon im Klartext.', 'bid-sources' ) . '</span></form></p>';
+	}
+
+	/**
+	 * Knopf „Verbindung jetzt testen“ verarbeiten.
+	 */
+	public static function handle_test(): void {
+		self::guard( 'test' );
+		$result = Client::test();
+		self::back( $result['message'], $result['ok'], array() );
 	}
 
 	/**
