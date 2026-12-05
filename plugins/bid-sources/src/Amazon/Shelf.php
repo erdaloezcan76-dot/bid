@@ -559,10 +559,10 @@ final class Shelf {
 		$ranked = self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
-		// In Beiträgen steht das Regal in der Textspalte mit 3 Produkten pro Reihe: dort 6, sonst 8.
-		$shown  = array_slice( $ranked ?? $rows, 0, $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN );
-		$name   = $term instanceof WP_Term ? $term->name : '';
-		$html   = self::html( $shown, $name, $images, null !== $ranked );
+		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
+		$shown = array_slice( $ranked ?? $rows, 0, $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN );
+		$name  = $term instanceof WP_Term ? $term->name : '';
+		$html  = self::html( $shown, $name, $images, null !== $ranked );
 		if ( 0 === $post_id && array() === $own ) {
 			$html .= Extras::render( array( $term_id ), $name, array_column( $shown, 'asin' ), null !== $ranked, $images );
 		}
