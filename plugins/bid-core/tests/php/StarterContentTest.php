@@ -49,12 +49,33 @@ final class StarterContentTest extends TestCase {
 	}
 
 	/**
+	 * Der Fingerabdruck hängt nur am sichtbaren Text.
+	 */
+	public function test_fingerprint(): void {
+		$a = StarterContent::fingerprint( StarterContent::blocks( array( 'h2:Titel', 'Ein „Text“ & mehr' ) ) );
+		$b = StarterContent::fingerprint( "<h2>Titel</h2>\n\n<p>Ein „Text“ &amp; mehr</p>" );
+		$this->assertSame( $a, $b );
+		$this->assertNotSame( $a, StarterContent::fingerprint( '<p>Titel Ein anderer Text</p>' ) );
+	}
+
+	/**
+	 * Nur unbearbeitete Beiträge werden ersetzt.
+	 */
+	public function test_refresh_action(): void {
+		$this->assertSame( 'current', StarterContent::refresh_action( 'neu', '', array(), 'neu' ) );
+		$this->assertSame( 'update', StarterContent::refresh_action( 'alt', 'alt', array(), 'neu' ) );
+		$this->assertSame( 'update', StarterContent::refresh_action( 'alt', '', array( 'alt' ), 'neu' ) );
+		$this->assertSame( 'skip', StarterContent::refresh_action( 'handarbeit', '', array( 'alt' ), 'neu' ) );
+		$this->assertSame( 'skip', StarterContent::refresh_action( 'handarbeit', 'alt', array( 'alt' ), 'neu' ) );
+	}
+
+	/**
 	 * Die Datei ist gültig: genug Inhalte, keine Produktdaten, keine Preise, keine unbelegten Superlative.
 	 */
 	public function test_data_file(): void {
 		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
 		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
-		$this->assertCount( 15, $posts );
+		$this->assertCount( 18, $posts );
 		$worlds = StarterContent::worlds( is_array( $data ) ? $data : array() );
 		$this->assertCount( 6, $worlds );
 		foreach ( $posts as $post ) {
@@ -77,5 +98,9 @@ final class StarterContentTest extends TestCase {
 		$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|\[bid_|amazon\.|amzn\./i', $text );
 		$this->assertDoesNotMatchRegularExpression( '/Testsieger|Bestseller|meistverkauft|Nr\. 1|beliebteste|unschlagbar|garantiert/i', $text );
 		$this->assertSame( array( 'post', 'bid_guide', 'bid_collection' ), array_values( array_unique( array_column( $posts, 'type' ) ) ) );
+		foreach ( $posts as $post ) {
+			$this->assertNotContains( StarterContent::fingerprint( $post['content'] ), $post['previous'], $post['slug'] );
+		}
+		$this->assertGreaterThanOrEqual( 3, count( array_filter( array_column( $posts, 'format' ), static fn( string $format ): bool => 'brauch-ich-wirklich-nicht' === $format ) ) );
 	}
 }
