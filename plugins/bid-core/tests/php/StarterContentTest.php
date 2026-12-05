@@ -109,4 +109,40 @@ final class StarterContentTest extends TestCase {
 		}
 		$this->assertGreaterThanOrEqual( 3, count( array_filter( array_column( $posts, 'format' ), static fn( string $format ): bool => 'brauch-ich-wirklich-nicht' === $format ) ) );
 	}
+	/**
+	 * Kategorie-Motive werden auch gefunden, wenn WordPress „&“ als „&amp;“ speichert oder nur der Slug bekannt ist.
+	 */
+	public function test_category_motif_with_ampersand(): void {
+		$data = array( 'category_motifs' => array( 'Taschen & Rucksäcke' => 'bags', 'Camping' => 'tent' ) );
+		$this->assertSame( 'bags', StarterContent::motif_for( $data, 'bid_category', 'Taschen & Rucksäcke' ) );
+		$this->assertSame( 'bags', StarterContent::motif_for( $data, 'bid_category', 'Taschen &amp; Rucksäcke' ) );
+		$this->assertSame( 'bags', StarterContent::motif_for( $data, 'bid_category', 'taschen & rucksäcke' ) );
+		$this->assertSame( 'tent', StarterContent::motif_for( $data, 'bid_category', 'camping' ) );
+		$this->assertSame( '', StarterContent::motif_for( $data, 'bid_category', '' ) );
+		$this->assertSame( '', StarterContent::motif_for( $data, 'bid_category', 'Socken' ) );
+	}
+
+	/**
+	 * Jede Startkategorie und jede Welt aus bid-catalog hat ein Standardmotiv.
+	 */
+	public function test_every_catalog_target_has_motif(): void {
+		$root    = dirname( __DIR__, 3 );
+		$data    = json_decode( (string) file_get_contents( $root . '/bid-core/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$cats    = json_decode( (string) file_get_contents( $root . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$worlds  = json_decode( (string) file_get_contents( $root . '/bid-catalog/data/worlds.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$missing = array();
+		foreach ( (array) ( $cats['worlds'] ?? array() ) as $world ) {
+			foreach ( (array) ( $world['categories'] ?? array() ) as $name ) {
+				if ( '' === StarterContent::motif_for( $data, 'bid_category', htmlspecialchars( (string) $name ) ) ) {
+					$missing[] = $name;
+				}
+			}
+		}
+		foreach ( (array) ( $worlds['worlds'] ?? $worlds ) as $world ) {
+			if ( is_array( $world ) && '' === StarterContent::motif_for( $data, 'bid_world', (string) ( $world['slug'] ?? '' ) ) ) {
+				$missing[] = $world['slug'] ?? '?';
+			}
+		}
+		$this->assertSame( array(), $missing );
+	}
 }

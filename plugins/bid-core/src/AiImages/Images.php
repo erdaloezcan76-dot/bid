@@ -239,7 +239,12 @@ final class Images {
 	 * @param Target $target Ziel.
 	 */
 	public static function error( Target $target ): string {
-		return $target->get_meta( self::META_ERROR );
+		$error = $target->get_meta( self::META_ERROR );
+		// Veralteter Fehler „kein Motiv“, obwohl inzwischen ein Motiv da ist: nicht mehr als Fehler zeigen.
+		if ( '' !== $error && __( 'Für dieses Ziel ist noch kein Motiv hinterlegt.', 'bid-core' ) === $error && '' !== self::motif( $target ) ) {
+			return '';
+		}
+		return $error;
 	}
 
 	/**

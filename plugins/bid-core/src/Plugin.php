@@ -56,6 +56,7 @@ final class Plugin {
 			AiImagesGenerator::hooks();
 			AiImagesDisplay::hooks();
 			AiImagesBatch::hooks();
+			( new StarterContent( dirname( __DIR__ ) . '/data/starter-content.json' ) )->register_motifs();
 			if ( is_admin() ) {
 				AiImagesAdmin::hooks();
 			}
