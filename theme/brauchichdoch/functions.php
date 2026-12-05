@@ -108,7 +108,9 @@ add_filter(
 			return $html;
 		}
 		$note = '<p class="bid-ad-note">' . esc_html__( 'Anzeige: Dieser Beitrag enthält Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' ) . '</p>';
-		return $note . $html;
+		// Hinweis in den Inhalts-Container setzen, nicht davor: Auf Beitragsseiten ist der Container eine Zelle im Raster aus Text und Seitenleiste.
+		$inside = preg_replace( '/^(\s*<[a-z][^>]*>)/i', '$1' . $note, $html, 1, $count );
+		return 1 === $count && is_string( $inside ) ? $inside : $note . $html;
 	}
 );
 

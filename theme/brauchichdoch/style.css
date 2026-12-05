@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.8.1
+Version: 0.8.2
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -985,6 +985,9 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-article-hero:not(:has(.bid-kernsatz)) { grid-template-columns: minmax(0, calc(var(--bid-read) + 80px)); padding-bottom: 32px; }
 .bid-article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
 .bid-article-layout:not(:has(.bid-article-aside)) { grid-template-columns: minmax(0, calc(var(--bid-read) + 80px)); }
+/* Feste Spalten: Text links, Leiste rechts, auch wenn vor dem Text noch etwas ausgegeben wird. */
+.bid-article-layout > :not(.bid-article-aside) { grid-column: 1; }
+.bid-article-layout > .bid-article-aside { grid-column: 2; grid-row: 1; }
 .bid-article-aside { display: flex; flex-direction: column; gap: 20px; align-self: stretch; padding-bottom: 56px; }
 .bid-article-aside__shelf { display: flex; flex-direction: column; gap: 20px; }
 .bid-article-aside .bid-shelf + .bid-shelf,
@@ -1021,6 +1024,8 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	.bid-kernsatz > .bid-kernsatz__sticker { position: relative; top: auto; right: auto; align-self: flex-end; width: 104px; margin: -8px -6px -8px 0; }
 	.bid-kernsatz__sticker strong { font-size: 24px; }
 	.bid-toc { display: none; }
+	.bid-article-layout > :not(.bid-article-aside),
+	.bid-article-layout > .bid-article-aside { grid-column: auto; grid-row: auto; }
 }
 .bid-article__body > p,
 .bid-article__body > ul,
