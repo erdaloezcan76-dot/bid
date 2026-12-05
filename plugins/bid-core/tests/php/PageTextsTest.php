@@ -100,4 +100,3 @@ final class PageTextsTest extends TestCase {
 		$this->assertSame( 'skip', PageTexts::action( '<p>Von Hand</p>', '', $next ) );
 	}
 }
-

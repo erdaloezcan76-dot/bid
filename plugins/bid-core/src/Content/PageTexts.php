@@ -162,10 +162,12 @@ final class PageTexts {
 				continue;
 			}
 			$seed = self::seed( get_post_meta( $world->ID, self::META, true ) );
+
 			$sets = array(
 				'top'    => array( 'post_excerpt', $world->post_excerpt, $row['top'] ),
 				'bottom' => array( 'post_content', $world->post_content, StarterContent::blocks( $row['bottom'] ) ),
 			);
+
 			$update = array();
 			foreach ( $sets as $key => list( $field, $current, $next ) ) {
 				if ( '' === $next ) {
@@ -217,8 +219,8 @@ final class PageTexts {
 	 * Zählen.
 	 *
 	 * @param array{update: int, current: int, skip: int, missing: int, skipped: string[]} $report Bericht.
-	 * @param string                                                                         $action Ergebnis.
-	 * @param string                                                                         $title  Name.
+	 * @param string                                                                       $action Ergebnis.
+	 * @param string                                                                       $title  Name.
 	 */
 	private static function tally( array &$report, string $action, string $title ): void {
 		if ( 'update' === $action ) {

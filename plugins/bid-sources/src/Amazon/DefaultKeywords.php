@@ -105,6 +105,7 @@ final class DefaultKeywords {
 		if ( ! taxonomy_exists( Shelf::TAXONOMY ) ) {
 			return array();
 		}
+
 		$ids = get_terms(
 			array(
 				'taxonomy'   => Shelf::TAXONOMY,
@@ -113,6 +114,7 @@ final class DefaultKeywords {
 				'meta_key'   => Shelf::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin und im Hintergrund.
 			)
 		);
+
 		$list = array();
 		foreach ( is_array( $ids ) ? $ids : array() as $id ) {
 			if ( '' === (string) get_term_meta( (int) $id, Shelf::META_FILLED, true ) && '' === (string) get_term_meta( (int) $id, self::META_TRIED, true ) ) {
