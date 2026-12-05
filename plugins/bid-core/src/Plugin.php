@@ -22,6 +22,7 @@ use BrauchIchDoch\Core\Environment\Indexing;
 use BrauchIchDoch\Core\Legal\Contact;
 use BrauchIchDoch\Core\Legal\ContactForm;
 use BrauchIchDoch\Core\Legal\Generator;
+use BrauchIchDoch\Core\Performance\LiteSpeed;
 use BrauchIchDoch\Core\Privacy\Consent;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
 use BrauchIchDoch\Core\Privacy\Hardening;
@@ -46,6 +47,7 @@ final class Plugin {
 		Consent::register();
 		ReferrerPolicy::register();
 		Hardening::register();
+		LiteSpeed::register();
 		Contact::hooks();
 		Generator::hooks();
 		ContactForm::hooks();

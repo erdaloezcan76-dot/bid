@@ -133,5 +133,12 @@ final class Target {
 		} else {
 			$this->set_meta( Images::TERM_IMAGE, (string) $attachment_id );
 		}
+		/**
+		 * Ein Bild wurde einem Beitrag oder einer Kategorie zugeordnet (z. B. für den Seiten-Cache).
+		 *
+		 * @param string $type `post` oder `term`.
+		 * @param int    $id   ID.
+		 */
+		do_action( 'bid_ai_image_set', $this->type, $this->id );
 	}
 }
