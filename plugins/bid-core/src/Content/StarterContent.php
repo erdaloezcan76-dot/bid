@@ -132,7 +132,7 @@ final class StarterContent {
 	 * Gültige Beiträge aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, category: string, format: string, tags: string[], content: string, previous: string[]}>
+	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, category: string, format: string, tags: string[], content: string, previous: string[]}>
 	 */
 	public static function posts( array $data ): array {
 		$posts = array();
@@ -152,6 +152,7 @@ final class StarterContent {
 				'type'     => $type,
 				'title'    => $title,
 				'excerpt'  => trim( (string) ( $row['excerpt'] ?? '' ) ),
+				'kernsatz' => Kernsatz::clean( (string) ( $row['kernsatz'] ?? '' ) ),
 				'category' => trim( (string) ( $row['category'] ?? '' ) ),
 				'format'   => (string) preg_replace( '/[^a-z0-9\-]/', '', (string) ( $row['format'] ?? '' ) ),
 				'tags'     => array_values( array_filter( array_map( 'strval', (array) ( $row['tags'] ?? array() ) ) ) ),
@@ -383,6 +384,9 @@ final class StarterContent {
 			}
 			update_post_meta( $id, self::META, '1' );
 			update_post_meta( $id, self::HASH, self::fingerprint( $post['content'] ) );
+			if ( '' !== $post['kernsatz'] ) {
+				update_post_meta( $id, Kernsatz::META, $post['kernsatz'] );
+			}
 			++$created;
 			$term = '' !== $post['category'] && taxonomy_exists( 'bid_category' ) ? get_term_by( 'name', $post['category'], 'bid_category' ) : false;
 			if ( $term instanceof \WP_Term ) {
@@ -419,6 +423,10 @@ final class StarterContent {
 			$existing = post_type_exists( $post['type'] ) ? get_page_by_path( $post['slug'], OBJECT, $post['type'] ) : null;
 			if ( ! $existing instanceof \WP_Post || '1' !== (string) get_post_meta( $existing->ID, self::META, true ) ) {
 				continue;
+			}
+			// Kernsatz nur in leere Felder, ein von Hand gepflegter bleibt.
+			if ( '' !== $post['kernsatz'] && '' === (string) get_post_meta( $existing->ID, Kernsatz::META, true ) ) {
+				update_post_meta( $existing->ID, Kernsatz::META, $post['kernsatz'] );
 			}
 			$next   = self::fingerprint( $post['content'] );
 			$action = self::refresh_action( self::fingerprint( $existing->post_content ), (string) get_post_meta( $existing->ID, self::HASH, true ), $post['previous'], $next );
