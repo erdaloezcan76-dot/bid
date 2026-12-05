@@ -5,10 +5,17 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
-- Theme 0.6.1: Markenfläche statt leerer Fläche. Kategorien und Welten ohne Bild zeigen rechts neben Titel und Text eine Fläche in der Farbe der Welt mit Punktraster, dem Namen groß gesetzt und einem gelben Sticker „Brauch ich ~~nicht~~ doch!“. Rein grafisch, keine Fotos (Bilder-Regel bleibt), für Screenreader ausgeblendet. Funktion `brauchichdoch_brand_panel()`.
-- Theme 0.6.1: Logo, Menüleiste, Lupe und Umschalter stehen auf einer Linie. Der Abstand, den WordPress Blöcken oben gibt, schob Menü und Werkzeuge im Kopf nach unten.
+- Theme 0.6.2: Markenfläche statt leerer Fläche. Kategorien und Welten ohne Bild zeigen rechts neben Titel und Text eine Fläche in der Farbe der Welt mit Punktraster, dem Namen groß gesetzt und einem gelben Sticker „Brauch ich ~~nicht~~ doch!“. Rein grafisch, keine Fotos (Bilder-Regel bleibt), für Screenreader ausgeblendet. Funktion `brauchichdoch_brand_panel()`.
+- Theme 0.6.2: Logo, Menüleiste, Lupe und Umschalter stehen auf einer Linie. Der Abstand, den WordPress Blöcken oben gibt, schob Menü und Werkzeuge im Kopf nach unten.
+
+### Geändert
+- bid-core: Produktbilder von Amazon und Partnern laden sofort, wenn der Besucher im Einwilligungs-Banner „Produktbilder“ erlaubt (neue Stufe `media`, vor „Statistik“). Der Banner erscheint damit beim ersten Besuch, jede Stufe ist einzeln wählbar (ohne Vorauswahl), dazu „Nur notwendige“, „Auswahl speichern“ und „Alle erlauben“. Kommt eine Stufe dazu, fragt der Banner alle neu. Ohne Erlaubnis bleibt der Platzhalter mit „Bild laden“ für einzelne Bilder; „Bilder immer laden“ entfällt und öffnet stattdessen den Banner. Alte „Bilder immer laden“-Einträge gelten weiter, bis der Besucher im Banner neu wählt. Kurzcode `[bid_bilder_einwilligung]` gibt nichts mehr aus.
+- Seitenentwurf Datenschutz: Abschnitt 5 beschreibt die Einwilligung über den Banner.
+- bid-sources: Hinter „Bei Amazon ansehen“ steht ein hochgestelltes Sternchen, unter jedem Regal der Hinweis „* Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Produktbilder und -angaben stammen von Amazon und können sich ändern. Die Reihenfolge ist keine Bewertung. Mehr zur Werbung“. Einzelne Produktboxen bekommen Sternchen und einen kurzen Hinweis.
+- Theme 0.6.1: Regale zeigen 4 Produkte pro Reihe (größere Bilder), 3 bis 960 px, 2 auf dem Handy.
 
 ### Behoben
+- bid-sources: Doppelte Produkte im Regal. Produkte mit gleicher ASIN oder gleichem Titel bei gleicher Marke (z. B. Farbvarianten mit identischem Namen) erscheinen nur einmal.
 - bid-catalog: Amazon (und jeder andere Partner) lässt sich jetzt in allen Produktwelten freischalten, auch in den fünf früher intern vorbereiteten (Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör, Freizeit & Reisen). Der Knopf unter BrauchIchDoch → Partner hat diese Welten bisher übersprungen, weil ihre Markierung „intern vorbereitet“ nach dem Veröffentlichen stehen blieb. Neu daneben: „<Partner> in allen Welten abschalten“. Einzeln geht es weiter je Welt im Kasten „Einstellungen der Produktwelt“.
 - bid-catalog: Die Markierung „intern vorbereitet“ fällt beim Veröffentlichen einer Welt automatisch weg (einmalig auch für schon veröffentlichte Welten). Welten, die ohne angemeldeten Nutzer angelegt wurden, bekommen beim nächsten Admin-Besuch den Administrator als Autor und erscheinen damit auch unter „Meine“. Neue Startwelten bekommen den anlegenden Nutzer als Autor.
 

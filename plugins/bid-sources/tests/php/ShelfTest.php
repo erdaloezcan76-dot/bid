@@ -266,4 +266,50 @@ final class ShelfTest extends TestCase {
 		}
 		$this->assertSame( array( 'a-b' => 'x' ), DefaultKeywords::post_pairs( array( 'posts' => array( 'A-B!' => 'x', 'c' => '' ) ) ) );
 	}
+
+	/**
+	 * Gleiche ASIN oder gleicher Titel bei gleicher Marke erscheint nur einmal.
+	 */
+	public function test_unique_rows(): void {
+		$rows = array(
+			array(
+				'asin'  => 'B000000001',
+				'title' => 'JACK & JONES JPSTMARCO JJDAVE 2PK MP NOOS',
+				'brand' => 'Jack & Jones',
+			),
+			array(
+				'asin'  => 'B000000002',
+				'title' => 'Jack & Jones  JPSTMARCO JJDAVE 2PK MP NOOS ',
+				'brand' => 'JACK & JONES',
+			),
+			array(
+				'asin'  => 'B000000001',
+				'title' => 'Anderer Titel',
+				'brand' => '',
+			),
+			array(
+				'asin'  => 'B000000003',
+				'title' => 'JACK & JONES JPSTMARCO JJDAVE 2PK MP NOOS',
+				'brand' => 'Andere Marke',
+			),
+		);
+		$this->assertSame( array( 'B000000001', 'B000000003' ), array_column( Shelf::unique_rows( $rows ), 'asin' ) );
+	}
+
+	/**
+	 * Hinweis unter dem Regal: Amazon-Satz wörtlich, Sternchen am Knopf, Link nur mit Adresse.
+	 */
+	public function test_disclosure(): void {
+		$html = Shelf::disclosure( 'https://example.org/werbung-und-partnerlinks/' );
+		$this->assertStringContainsString( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', $html );
+		$this->assertStringContainsString( 'Die Reihenfolge ist keine Bewertung.', $html );
+		$this->assertStringContainsString( 'Mehr zur Werbung', $html );
+		$this->assertStringNotContainsString( '<a', Shelf::disclosure( '' ) );
+		$row = array(
+			'asin'       => 'B000000001',
+			'title'      => 'Zelt',
+			'detail_url' => 'https://www.amazon.de/dp/B000000001',
+		);
+		$this->assertStringContainsString( 'Bei Amazon ansehen<sup class="bid-shelf__mark">*</sup>', Shelf::html( array( $row ), 'Camping' ) );
+	}
 }
