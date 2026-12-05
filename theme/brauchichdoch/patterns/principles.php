@@ -14,7 +14,7 @@ $bid_page = get_page_by_path( 'so-arbeiten-wir' );
 if ( ! $bid_page instanceof WP_Post || 'publish' !== $bid_page->post_status ) {
 	return;
 }
-$bid_text = has_excerpt( $bid_page ) ? get_the_excerpt( $bid_page ) : __( 'Wir verdienen Geld über Partnerlinks. Damit das nie auf Kosten der Beratung geht, gelten feste Regeln.', 'brauchichdoch' );
+$bid_text = has_excerpt( $bid_page ) ? get_the_excerpt( $bid_page ) : __( 'Wir verdienen Geld über Partnerlinks. Wir verkaufen selbst nichts. Damit Partnerlinks nie bestimmen, was wir schreiben, gelten feste Regeln.', 'brauchichdoch' );
 ?>
 <!-- wp:html -->
 <section class="bid-section bid-split" aria-labelledby="bid-principles-title">

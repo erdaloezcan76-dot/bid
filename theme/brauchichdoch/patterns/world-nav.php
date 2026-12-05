@@ -9,7 +9,7 @@
  */
 
 $bid_worlds = function_exists( 'bid_catalog_worlds' ) ? bid_catalog_worlds() : array();
-// Kaufberatung und Kollektionen erscheinen erst, wenn es dort veröffentlichte Inhalte gibt.
+// Durchblick und Kollektionen erscheinen erst, wenn es dort veröffentlichte Inhalte gibt.
 $bid_areas = array();
 foreach ( array( 'bid_guide', 'bid_collection' ) as $bid_type ) {
 	$bid_object = get_post_type_object( $bid_type );

@@ -34,9 +34,9 @@ $bid_quick = array_slice( $bid_quick, 0, 6 );
 <!-- wp:html -->
 <section class="bid-hero<?php echo null === $bid_lead ? ' bid-hero--solo' : ''; ?>">
 <div class="bid-hero__text">
-<p class="bid-eyebrow"><?php esc_html_e( 'Ehrliche Kaufberatung für den Alltag', 'brauchichdoch' ); ?></p>
-<h1 class="bid-hero__title"><?php echo wp_kses( __( 'Was sich wirklich lohnt. <span>Und was du dir sparen kannst.</span>', 'brauchichdoch' ), array( 'span' => array() ) ); ?></h1>
-<p class="bid-hero__lead"><?php esc_html_e( 'Wir ordnen Dinge ein, die den Alltag ein bisschen besser machen können, und sagen dir offen, wofür sie taugen und wofür nicht. Manchmal lautet die Antwort auch: Brauchst du nicht.', 'brauchichdoch' ); ?></p>
+<p class="bid-eyebrow"><?php esc_html_e( 'Kein Shop. Keine Kasse. Nur Durchblick.', 'brauchichdoch' ); ?></p>
+<h1 class="bid-hero__title"><?php echo wp_kses( __( 'Was cool ist, was du brauchst. <span>Und was eher nicht.</span>', 'brauchichdoch' ), array( 'span' => array() ) ); ?></h1>
+<p class="bid-hero__lead"><?php esc_html_e( 'Wir zeigen Dinge, die den Alltag ein bisschen besser machen können, und erklären, wofür sie taugen und wofür nicht. Entscheiden tust du. Und manchmal lautet die Antwort: Brauchst du nicht.', 'brauchichdoch' ); ?></p>
 <?php if ( array() !== $bid_quick ) : ?>
 <nav class="bid-hero__quick" aria-labelledby="bid-hero-quick"><p id="bid-hero-quick"><?php esc_html_e( 'Direkt zu:', 'brauchichdoch' ); ?></p><ul class="bid-chips">
 	<?php foreach ( $bid_quick as $bid_category ) : ?>

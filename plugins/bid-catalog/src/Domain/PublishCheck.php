@@ -52,6 +52,15 @@ final class PublishCheck {
 				'klinisch',
 				'zertifiziert',
 				'100 %',
+				'Kaufberatung',
+				'Kaufberatungen',
+				'Kaufempfehlung',
+				'Kaufempfehlungen',
+				'wir empfehlen',
+				'unsere Empfehlung',
+				'Empfehlung der Redaktion',
+				'jetzt kaufen',
+				'sofort zuschlagen',
 			),
 		);
 	}
@@ -120,7 +129,7 @@ final class PublishCheck {
 		$claims = array_values( array_filter( $settings['claims'], static fn( string $claim ): bool => self::contains_claim( $text, $claim ) ) );
 		if ( array() !== $claims ) {
 			/* translators: %s: gefundene Begriffe. */
-			$findings[] = self::finding( 'claims', 'warning', sprintf( __( 'Begriffe ohne Datenbeleg prüfen: %s. Solche Aussagen nur, wenn eine Quelle oder Messung sie belegt.', 'bid-catalog' ), implode( ', ', $claims ) ) );
+			$findings[] = self::finding( 'claims', 'warning', sprintf( __( 'Begriffe prüfen: %s. Aussagen wie „Testsieger“ oder „Bestseller“ nur, wenn eine Quelle oder Messung sie belegt. Kauf- und Empfehlungswörter wie „Kaufberatung“ oder „wir empfehlen“ locker umschreiben: Wir zeigen und erklären, entscheiden tut der Leser.', 'bid-catalog' ), implode( ', ', $claims ) ) );
 		}
 		return $findings;
 	}

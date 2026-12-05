@@ -1,6 +1,6 @@
 # BrauchIchDoch.de
 
-Freche, ehrliche Shopping-Marke mit zwei gleichwertigen Bereichen: **Entdecken** und **Kaufberatung**.
+Freche, ehrliche Shopping-Marke mit zwei gleichwertigen Bereichen: **Entdecken** und **Durchblick** (früher „Kaufberatung“, siehe `docs/redaktion/TEXTREGELN.md`). Wir verkaufen nichts, wir zeigen und erklären.
 Sechs gleichberechtigte Produktwelten, Amazon und weitere Partner streng getrennt, Amazon-Preise nie.
 
 ## Aufbau
@@ -11,7 +11,7 @@ Sechs gleichberechtigte Produktwelten, Amazon und weitere Partner streng getrenn
 | `plugins/bid-catalog` | Produktwelten, Formate, Inhaltstypen, Veröffentlichungsprüfung |
 | `plugins/bid-sources` | Datenquellen: Amazon Creators API und Partner-Feeds, getrennt gespeichert |
 | `plugins/bid-affiliate` | Partner, Linkregeln, Klickzählung, Vergütungssätze, Business Dashboard |
-| `plugins/bid-advisor` | Brauch-ich-das-Check, Personalisierung, Empfehlungen |
+| `plugins/bid-advisor` | Brauch-ich-das-Check, Personalisierung, Entdeckungsbereiche |
 | `theme/brauchichdoch` | Block-Theme in Richtung A (Schwarz, Weiß, Gelb), mobil zuerst |
 | `docs/` | Entscheidungen (ADR), Amazon-Regeln |
 

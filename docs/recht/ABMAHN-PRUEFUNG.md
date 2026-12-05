@@ -12,7 +12,7 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 |---|---|---|
 | Partnerlink im Fließtext trägt sichtbar „Anzeige“ direkt am Link | 🔧 | Vorher nur Sternchen und Hinweis am Seitenende. Jetzt setzt bid-affiliate hinter jeden Partnerlink im Inhalt `Anzeige` (`Domain\Disclosure`). Erkannt an `rel="sponsored"`, `data-bid-partner` oder an bekannten Partner-Domains (Amazon, amzn.to, Awin, ADCELL, CJ, TradeTracker, Tradedoubler; erweiterbar über den Filter `bid_affiliate_link_hosts`). Funktioniert auch mit einem Standard-Theme. |
 | Produktboxen, Banner, Vergleichsknöpfe mit „Anzeige“ | 🔧 | Amazon-Box und Partner-Box tragen oben „Anzeige“. Das Regal „Passende Produkte“ hatte es schon. Das Sternchen an den Knöpfen entfällt, weil es ohne „Anzeige“ nicht reicht und mit „Anzeige“ überflüssig ist. Banner gibt es nicht. |
-| Hinweis über Inhalten mit Partnerlinks | 🔧 | Galt nur für Beiträge, jetzt für alle Inhaltstypen (Kaufberatungen, Kollektionen, Seiten). |
+| Hinweis über Inhalten mit Partnerlinks | 🔧 | Galt nur für Beiträge, jetzt für alle Inhaltstypen (Durchblick, Kollektionen, Seiten). |
 | Tabellen: Erklärung direkt über der Tabelle | ➖ | Es gibt keine Vergleichstabellen mit Partnerlinks. Bei einer künftigen Tabelle gilt: Hinweis direkt darüber. |
 | Technisch `rel="sponsored"` | ✅ 🔧 | Alle Boxen und Regale hatten es. Neu: Partnerlinks im Fließtext bekommen es automatisch ergänzt, auch wenn es beim Einfügen vergessen wurde. |
 | Amazon-Pflichtsatz wörtlich | ✅ 🔧 | Im Fuß, sobald Amazon als Partner eingeschaltet ist (Theme-Muster `disclosure`). Neu: mit einem Standard-Theme setzt bid-affiliate den Hinweis selbst. Auf der Seite „Werbung und Partnerlinks“ steht er ebenfalls. |

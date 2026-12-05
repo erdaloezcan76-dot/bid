@@ -15,7 +15,7 @@ Phase 1 braucht Sitemaps ohne Seitenbegrenzung. Amazon-Daten dürfen nie in Site
 
 ## Entscheidung
 Option 2.
-- Enthalten: Seiten, Produktwelten, Beiträge, Kaufberatungen, Kollektionen, Weltkategorien, aktive Formate. Nur veröffentlichte Inhalte (WordPress-Standard), also nie unfertige Welten.
+- Enthalten: Seiten, Produktwelten, Beiträge, Durchblick-Seiten (früher Kaufberatungen), Kollektionen, Weltkategorien, aktive Formate. Nur veröffentlichte Inhalte (WordPress-Standard), also nie unfertige Welten.
 - Nicht enthalten: Autorenseiten, Schlagwörter, Anhänge, Inhalte mit noindex, dünne Seiten, abgeschaltete Formate.
 - noindex je Inhalt: von Hand im Kasten „Suchmaschinen“ oder automatisch, wenn der Text unter der Mindestlänge der Veröffentlichungsprüfung liegt (Merkmal `bid_thin`, beim Speichern berechnet).
 - Außerhalb der Produktion sind Sitemaps abgeschaltet (bid-core).
