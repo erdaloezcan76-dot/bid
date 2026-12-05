@@ -22,8 +22,39 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
-		wp_enqueue_style( 'brauchichdoch', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+		$version = (string) wp_get_theme()->get( 'Version' );
+		wp_enqueue_style( 'brauchichdoch', get_stylesheet_uri(), array(), $version );
+		wp_enqueue_script(
+			'brauchichdoch-header',
+			get_theme_file_uri( 'assets/js/header.js' ),
+			array(),
+			$version,
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
 	}
+);
+
+/**
+ * Farbschema vor dem ersten Zeichnen setzen, damit die Seite nicht hell aufblitzt.
+ *
+ * Liest nur die lokale Auswahl des Browsers (localStorage `bid_color_scheme`: light oder dark).
+ * Ohne Auswahl gilt „Automatisch“ nach der Geräteeinstellung. Kein Cookie, nichts geht an den Server.
+ */
+function brauchichdoch_color_scheme_script(): string {
+	return "(function(){var d=document.documentElement,c='auto';try{c=localStorage.getItem('bid_color_scheme')||'auto';}catch(e){}"
+		. "if(c!=='light'&&c!=='dark'){c='auto';}var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;"
+		. "d.setAttribute('data-bid-scheme',c);d.setAttribute('data-bid-theme',c==='auto'?(m?'dark':'light'):c);d.classList.add('bid-js');})();";
+}
+
+add_action(
+	'wp_head',
+	static function (): void {
+		wp_print_inline_script_tag( brauchichdoch_color_scheme_script() );
+	},
+	0
 );
 
 /**
@@ -120,6 +151,12 @@ function brauchichdoch_icon( string $name, int $size = 18 ): string {
 		'arrow'      => 'M5 12h14M13 6l6 6-6 6',
 		'check'      => 'M5 12l5 5 9-10',
 		'dot'        => 'M12 12h.01',
+		'sun'        => 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0',
+		'moon'       => 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+		'auto'       => 'M12 3a9 9 0 1 0 0 18zM3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0',
+		'menu'       => 'M4 7h16M4 12h16M4 17h16',
+		'close'      => 'M6 6l12 12M18 6L6 18',
+		'chevron'    => 'M6 9l6 6 6-6',
 	);
 	$path  = $paths[ $name ] ?? $paths['dot'];
 	return sprintf( '<svg class="bid-icon" width="%1$d" height="%1$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="%2$s"/></svg>', $size, esc_attr( $path ) );

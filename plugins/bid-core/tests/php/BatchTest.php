@@ -79,7 +79,7 @@ final class BatchTest extends TestCase {
 			'last'    => 'Oberteile',
 			'stopped' => '',
 		);
-		$this->assertSame( 'Stapel läuft: 1 von 3 Bildern fertig. 1 fehlgeschlagen.', Batch::status_text( $state ) );
+		$this->assertSame( 'Stapel läuft: 1 von 3 Bildern fertig. 1 fehlgeschlagen, Grund steht in der Liste.', Batch::status_text( $state ) );
 		$state['queue']   = array();
 		$state['stopped'] = 'budget';
 		$this->assertStringStartsWith( 'Stapel angehalten, das Monatsbudget ist erreicht.', Batch::status_text( $state ) );

@@ -26,6 +26,7 @@ final class AdminPage {
 		}
 		add_action( 'admin_post_bid_ki_batch_start', array( self::class, 'handle_batch_start' ) );
 		add_action( 'admin_post_bid_ki_batch_stop', array( self::class, 'handle_batch_stop' ) );
+		add_action( 'admin_post_bid_ki_approve_all', array( self::class, 'handle_approve_all' ) );
 	}
 
 	/**
@@ -207,6 +208,39 @@ final class AdminPage {
 	}
 
 	/**
+	 * Sammelfreigabe: alle wartenden Entwürfe auf einmal freigeben (Wunsch des Inhabers vom 05.12.2026).
+	 * Die Kennzeichnung „KI“ auf der Seite bleibt, sie hängt am Bild, nicht an der Prüfung.
+	 */
+	public static function handle_approve_all(): void {
+		self::guard_batch( 'approve_all' );
+		$count = Images::approve_all();
+		if ( 0 === $count ) {
+			self::back_to_list( __( 'Es gibt keine Entwürfe zum Freigeben.', 'bid-core' ), true );
+		}
+		/* translators: %d: Anzahl Bilder. */
+		self::back_to_list( sprintf( _n( '%d Bild freigegeben.', '%d Bilder freigegeben.', $count, 'bid-core' ), $count ) );
+	}
+
+	/**
+	 * Knopf „Alle freigeben“ mit Sicherheitsabfrage, nur wenn Entwürfe warten.
+	 */
+	private static function render_approve_all(): void {
+		$pending = Images::pending_count();
+		if ( 0 === $pending ) {
+			return;
+		}
+		/* translators: %d: Anzahl Entwürfe. */
+		$question = sprintf( _n( '%d Entwurf ohne weitere Prüfung freigeben? Das Bild erscheint danach auf der Seite (mit KI-Kennzeichnung).', '%d Entwürfe ohne weitere Prüfung freigeben? Die Bilder erscheinen danach auf der Seite (mit KI-Kennzeichnung).', $pending, 'bid-core' ), $pending );
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0 0 12px" onsubmit="return window.confirm(this.dataset.question);" data-question="' . esc_attr( $question ) . '">';
+		wp_nonce_field( 'bid_ki_approve_all' );
+		echo '<input type="hidden" name="action" value="bid_ki_approve_all" />';
+		/* translators: %d: Anzahl Entwürfe. */
+		submit_button( sprintf( _n( '%d Entwurf freigeben', 'Alle %d Entwürfe freigeben', $pending, 'bid-core' ), $pending ), 'primary', 'submit', false );
+		echo ' <span class="description">' . esc_html__( 'Gibt alle wartenden Entwürfe auf einmal frei. Einzelne Bilder lassen sich danach jederzeit über „Bild bearbeiten“ ersetzen.', 'bid-core' ) . '</span>';
+		echo '</form>';
+	}
+
+	/**
 	 * Formular öffnen.
 	 *
 	 * @param string $task   Aufgabe.
@@ -263,6 +297,9 @@ final class AdminPage {
 		}
 		if ( '' === Images::motif( $target ) ) {
 			return array( __( 'Motiv fehlt', 'bid-core' ), '#8a2424' );
+		}
+		if ( '' !== Images::error( $target ) ) {
+			return array( __( 'Fehlgeschlagen', 'bid-core' ), '#8a2424' );
 		}
 		return array( __( 'Offen', 'bid-core' ), '#50575e' );
 	}
@@ -346,6 +383,7 @@ final class AdminPage {
 	 */
 	private static function render_list(): void {
 		self::render_batch();
+		self::render_approve_all();
 		$queue = Batch::state()['queue'];
 		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Bild', 'bid-core' ) . '</th><th>' . esc_html__( 'Ziel', 'bid-core' ) . '</th><th>' . esc_html__( 'Motiv', 'bid-core' ) . '</th><th>' . esc_html__( 'Status', 'bid-core' ) . '</th><th></th></tr></thead><tbody>';
 		foreach ( Images::targets() as $target ) {
@@ -355,8 +393,14 @@ final class AdminPage {
 			$status = self::status( $target, $queue );
 			echo '<tr><td style="width:96px">' . ( $shown > 0 ? wp_kses_post( wp_get_attachment_image( $shown, array( 80, 54 ) ) ) : '<span style="color:#999">' . esc_html__( 'fehlt', 'bid-core' ) . '</span>' ) . '</td>';
 			echo '<td><strong>' . esc_html( $target->title ) . '</strong><br /><span style="color:#666">' . esc_html( $target->label ) . '</span></td>';
-			echo '<td>' . esc_html( wp_trim_words( Images::motif( $target ), 14 ) ) . '</td>';
-			echo '<td><span style="font-weight:600;color:' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span></td>';
+			$motif = Images::motif( $target );
+			echo '<td>' . ( '' !== $motif ? esc_html( wp_trim_words( $motif, 14 ) ) : '<span style="color:#666">' . esc_html__( 'Noch kein Motiv. Unter „Bild bearbeiten“ eintragen.', 'bid-core' ) . '</span>' ) . '</td>';
+			echo '<td><span style="font-weight:600;color:' . esc_attr( $status[1] ) . '">' . esc_html( $status[0] ) . '</span>';
+			$error = $thumb <= 0 && array() === $drafts ? Images::error( $target ) : '';
+			if ( '' !== $error ) {
+				echo '<br /><span style="color:#8a2424;font-size:12px">' . esc_html( $error ) . '</span>';
+			}
+			echo '</td>';
 			echo '<td><a class="button" href="' . esc_url( self::url( $target->key() ) ) . '">' . esc_html( array() !== $drafts ? __( 'Prüfen', 'bid-core' ) : __( 'Bild bearbeiten', 'bid-core' ) ) . '</a></td></tr>';
 		}
 		echo '</tbody></table>';
@@ -376,6 +420,11 @@ final class AdminPage {
 		$thumb = $target->image_id();
 		if ( $thumb > 0 ) {
 			echo '<p>' . esc_html__( 'Aktuelles Bild:', 'bid-core' ) . '</p>' . wp_kses_post( wp_get_attachment_image( $thumb, 'medium' ) );
+		}
+
+		$error = Images::error( $target );
+		if ( '' !== $error ) {
+			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Letzter Versuch fehlgeschlagen:', 'bid-core' ) . ' ' . esc_html( $error ) . '</p></div>';
 		}
 
 		echo '<h3>' . esc_html__( '1. Motiv (englisch)', 'bid-core' ) . '</h3>';

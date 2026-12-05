@@ -402,7 +402,7 @@ final class Shelf {
 			$world || '' !== self::keywords( $term_id ) || array() !== self::get_list( $term_id, self::META_PINNED ),
 			false
 		);
-		$html  = '<aside class="bid-shelf-hint" style="margin:32px auto;max-width:var(--wp--style--global--wide-size,1200px);padding:16px 20px;border:1px dashed #b9b3a8;border-radius:14px;background:#fff;font-size:14px;line-height:1.5">';
+		$html  = '<aside class="bid-shelf-hint" style="margin:32px auto;max-width:var(--wp--style--global--wide-size,1200px);padding:16px 20px;border:1px dashed var(--bid-line-strong,#b9b3a8);border-radius:14px;background:var(--wp--preset--color--paper,#fff);color:var(--wp--preset--color--ink,#111);font-size:14px;line-height:1.5">';
 		$html .= '<strong>' . esc_html__( 'Nur für dich sichtbar: Hier erscheinen „Passende Produkte“ von Amazon, sobald Folgendes erledigt ist:', 'bid-sources' ) . '</strong><ol style="margin:8px 0 0 20px;padding:0">';
 		foreach ( $steps as $step ) {
 			$html .= '<li>' . esc_html( $step ) . '</li>';
