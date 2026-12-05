@@ -81,6 +81,19 @@ final class PublishCheckTest extends TestCase {
 		$this->assertStringContainsString( 'Testsieger', $findings[3]['message'] );
 		$this->assertStringNotContainsString( 'Bestseller,', $findings[3]['message'] );
 
+		$tested = PublishCheck::run(
+			array(
+				'type'         => 'post',
+				'content'      => '<p>Von uns getestet und klinisch bewiesen.</p>',
+				'excerpt'      => 'Auszug',
+				'has_world'    => true,
+				'world_public' => true,
+			),
+			array( 'min_words' => array( 'post' => 0 ) )
+		);
+		$this->assertSame( array( 'claims' ), $this->codes( $tested ) );
+		$this->assertStringContainsString( 'getestet', $tested[0]['message'] );
+
 		$hidden = PublishCheck::run(
 			array(
 				'type'      => 'post',
