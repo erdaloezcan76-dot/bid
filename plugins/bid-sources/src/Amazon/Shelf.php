@@ -324,8 +324,11 @@ final class Shelf {
 		if ( $term_id <= 0 && $post_id > 0 ) {
 			$term_id = self::term_for_post( $post_id );
 		}
-		if ( $term_id <= 0 || ! self::enabled( $term_id, $post_id ) ) {
+		if ( $term_id <= 0 ) {
 			return '';
+		}
+		if ( ! self::enabled( $term_id, $post_id ) ) {
+			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
 		$rows = array();
 		foreach ( self::asins( $term_id ) as $asin ) {
@@ -338,12 +341,73 @@ final class Shelf {
 			}
 		}
 		if ( array() === $rows ) {
-			return '';
+			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
 		$term = get_term( $term_id, self::TAXONOMY );
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
 		return self::html( $rows, $term instanceof WP_Term ? $term->name : '', $images );
+	}
+
+	/**
+	 * Was fehlt, damit an dieser Stelle Amazon-Produkte erscheinen? Nur Namen von Schritten, nie Zugangswerte.
+	 *
+	 * @param bool                 $credentials Zugang in wp-config.php vorhanden.
+	 * @param array<string, mixed> $partner     Amazon-Partner (leer, wenn es keinen gibt oder bid-affiliate fehlt).
+	 * @param string[]|null        $world       In der Welt freigegebene Partner, null ohne Welt.
+	 * @param bool                 $keywords    Suchbegriffe oder feste Produkte vorhanden (bei Welten: true).
+	 * @param bool                 $products    Gültige Produkte im Speicher.
+	 * @return list<string>
+	 */
+	public static function missing_steps( bool $credentials, array $partner, ?array $world, bool $keywords, bool $products ): array {
+		$steps = array();
+		if ( ! $credentials ) {
+			$steps[] = __( 'Amazon-Zugang in wp-config.php eintragen (BID_AMAZON_CREDENTIAL_ID, BID_AMAZON_CREDENTIAL_SECRET, BID_AMAZON_PARTNER_TAG).', 'bid-sources' );
+		}
+		if ( array() === $partner || empty( $partner['enabled'] ) ) {
+			$steps[] = __( 'BrauchIchDoch → Partner: Amazon einschalten.', 'bid-sources' );
+		} elseif ( null !== $world && ! in_array( (string) ( $partner['slug'] ?? '' ), $world, true ) ) {
+			$steps[] = __( 'Produktwelt bearbeiten: unter „Einstellungen der Produktwelt“ bei „Partner in dieser Welt“ Amazon anhaken.', 'bid-sources' );
+		}
+		if ( ! $keywords ) {
+			$steps[] = __( 'BrauchIchDoch → Produkte → Regale je Kategorie: Suchbegriffe eintragen.', 'bid-sources' );
+		}
+		if ( array() === $steps && ! $products ) {
+			$steps[] = __( 'Noch keine Produkte geladen. Die erste Suche läuft kurz nach dem Eintragen des Zugangs im Hintergrund, sofort geht es unter BrauchIchDoch → Produkte mit „Speichern und jetzt suchen“.', 'bid-sources' );
+		}
+		return $steps;
+	}
+
+	/**
+	 * Hinweis an Stelle eines leeren Regals, nur für Administratoren sichtbar.
+	 *
+	 * @param int  $term_id Kategorie (bei Welten: ihre erste Kategorie).
+	 * @param bool $world   Regal einer Welt.
+	 */
+	public static function admin_hint( int $term_id, bool $world = false ): string {
+		if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) ) {
+			return '';
+		}
+		$partner = array();
+		foreach ( function_exists( 'bid_affiliate_partners' ) ? bid_affiliate_partners() : array() as $row ) {
+			if ( 'amazon' === ( $row['network'] ?? '' ) ) {
+				$partner = $row;
+				break;
+			}
+		}
+		$steps = self::missing_steps(
+			Credentials::configured(),
+			$partner,
+			function_exists( 'bid_catalog_world_partners_for_term' ) ? bid_catalog_world_partners_for_term( $term_id ) : null,
+			$world || '' !== self::keywords( $term_id ) || array() !== self::get_list( $term_id, self::META_PINNED ),
+			false
+		);
+		$html  = '<aside class="bid-shelf-hint" style="margin:32px auto;max-width:var(--wp--style--global--wide-size,1200px);padding:16px 20px;border:1px dashed var(--bid-line-strong,#b9b3a8);border-radius:14px;background:var(--wp--preset--color--paper,#fff);color:var(--wp--preset--color--ink,#111);font-size:14px;line-height:1.5">';
+		$html .= '<strong>' . esc_html__( 'Nur für dich sichtbar: Hier erscheinen „Passende Produkte“ von Amazon, sobald Folgendes erledigt ist:', 'bid-sources' ) . '</strong><ol style="margin:8px 0 0 20px;padding:0">';
+		foreach ( $steps as $step ) {
+			$html .= '<li>' . esc_html( $step ) . '</li>';
+		}
+		return $html . '</ol></aside>';
 	}
 
 	/**
@@ -353,8 +417,11 @@ final class Shelf {
 	 */
 	public static function render_world( int $world_id ): string {
 		$categories = function_exists( 'bid_catalog_categories' ) ? bid_catalog_categories( $world_id ) : array();
-		if ( array() === $categories || ! self::enabled( (int) $categories[0]['id'], $world_id ) ) {
+		if ( array() === $categories ) {
 			return '';
+		}
+		if ( ! self::enabled( (int) $categories[0]['id'], $world_id ) ) {
+			return self::admin_hint( (int) $categories[0]['id'], true );
 		}
 		$lists = array();
 		foreach ( $categories as $category ) {
@@ -371,7 +438,7 @@ final class Shelf {
 			}
 		}
 		if ( array() === $rows ) {
-			return '';
+			return self::admin_hint( (int) $categories[0]['id'], true );
 		}
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
 		return self::html( $rows, get_the_title( $world_id ), $images );

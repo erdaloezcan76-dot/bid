@@ -60,6 +60,7 @@ final class Plugin {
 			( new Menu() )->register();
 			( new PageSeeder( dirname( __DIR__ ) . '/data/pages.json' ) )->register();
 			( new StarterContent( dirname( __DIR__ ) . '/data/starter-content.json' ) )->register();
+			( new Content\PageTexts( dirname( __DIR__ ) . '/data/page-texts.json' ) )->register();
 		}
 
 		/**

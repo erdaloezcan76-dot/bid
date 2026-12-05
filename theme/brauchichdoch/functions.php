@@ -264,6 +264,20 @@ function brauchichdoch_world_image( int $world_id, string $size = 'large', bool 
 }
 
 /**
+ * Anriss ohne den Satz, der schon als Kernsatz in der Kachel steht.
+ *
+ * @param string $text     Anriss.
+ * @param string $sentence Kernsatz.
+ */
+function brauchichdoch_without_lead_sentence( string $text, string $sentence ): string {
+	$sentence = trim( $sentence );
+	if ( '' === $sentence || ! str_starts_with( $text, $sentence ) ) {
+		return $text;
+	}
+	return trim( substr( $text, strlen( $sentence ) ) );
+}
+
+/**
  * Aufmacher-Karte: Bild der Welt (falls vorhanden) oder Textkachel, dazu Titel, Anriss und Meta-Zeile. Ausgabe ist escaped.
  *
  * Beiträge selbst haben kein Bild (Entscheidung vom 01.12.2026). Das Bild gehört zur Welt.
@@ -275,13 +289,20 @@ function brauchichdoch_world_image( int $world_id, string $size = 'large', bool 
 function brauchichdoch_lead_card( WP_Post $post, string $eyebrow, bool $image = false ): string {
 	$world = function_exists( 'bid_catalog_world_of_post' ) ? bid_catalog_world_of_post( $post->ID ) : null;
 	$media = $image && is_array( $world ) ? brauchichdoch_world_image( (int) $world['id'], 'large', true ) : '';
-	$media = '' !== $media ? '<span class="bid-card__media bid-card__media--photo">' . wp_kses_post( $media ) . '</span>' : brauchichdoch_tile( $post, 'bid-card__media' );
+	$text  = trim( wp_strip_all_tags( get_the_excerpt( $post ) ) );
+	if ( '' === $media ) {
+		// Ohne Bild: kompakte Textkachel, und der Kernsatz steht nicht noch einmal im Anriss.
+		$text  = brauchichdoch_without_lead_sentence( $text, brauchichdoch_kernsatz( $post ) );
+		$media = brauchichdoch_tile( $post, 'bid-card__media bid-tile--lead' );
+	} else {
+		$media = '<span class="bid-card__media bid-card__media--photo">' . wp_kses_post( $media ) . '</span>';
+	}
 	$label = trim( $eyebrow . ( '' !== brauchichdoch_format( $post ) ? ' · ' . brauchichdoch_format( $post ) : '' ) );
 	return '<a class="bid-lead-card" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $media
 		. '<span class="bid-card__body">'
 		. '<span class="bid-eyebrow bid-eyebrow--ink">' . esc_html( $label ) . '</span>'
 		. '<strong class="bid-lead-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
-		. '<span class="bid-card__excerpt">' . esc_html( wp_trim_words( get_the_excerpt( $post ), 26 ) ) . '</span>'
+		. ( '' !== $text ? '<span class="bid-card__excerpt">' . esc_html( wp_trim_words( $text, 26 ) ) . '</span>' : '' )
 		. '<span class="bid-card__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
 		. '</span></a>';
 }

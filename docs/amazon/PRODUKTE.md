@@ -9,7 +9,9 @@
 2. **BrauchIchDoch → Partner**: Amazon einschalten.
 3. In der Produktwelt (z. B. Mode) Amazon als Partner anhaken.
 
-Ohne diese drei Schritte zeigt die Website keine Amazon-Produkte. Die Seite „Produkte“ sagt, was fehlt.
+Ohne diese drei Schritte zeigt die Website keine Amazon-Produkte. Die Seite „Produkte“ sagt, was fehlt, und angemeldete Administratoren sehen an Stelle eines leeren Regals auf der Website einen Hinweis mit den fehlenden Schritten.
+
+Suchbegriffe sind ab Werk eingetragen (`plugins/bid-sources/data/shelf-keywords.json`, einmal in Kategorien ohne Suchbegriffe). Sobald der Zugang steht, füllt ein Hintergrundlauf die leeren Regale (12 Kategorien je Lauf, dann der nächste). Sonst nichts zu tun.
 
 ## Ein Produkt in einen Beitrag holen
 
@@ -27,6 +29,8 @@ Jede Kategorie kann ein Regal haben. Es erscheint auf der Kategorieseite und unt
 - Shortcode für beliebige Stellen: `[bid_amazon_regal kategorie="slug"]`.
 
 Das Regal heißt bewusst „Passende Produkte“, nicht „Bestseller“: Begriffe wie „Bestseller“ oder „beliebt“ nur mit Datenbeleg (CLAUDE.md).
+
+**Bestseller:** Die Creators API hat keine fertige Bestsellerliste. `searchItems` sortiert nach Relevanz, „Featured“, Neuheiten oder Kundenbewertung, und je Produkt liefert sie den Amazon-Verkaufsrang in seiner Kategorie (`browseNodeInfo.websiteSalesRank`, wird schon abgefragt). [OFFEN] Ein Regal „Meistverkauft laut Amazon-Verkaufsrang“ ließe sich daraus bauen, mit Quelle und Stand im Regal; vorher prüfen, ob die Lizenzbedingungen diese Darstellung erlauben. Browse Nodes werden erst eingetragen, wenn ihre IDs nach der Freischaltung über die API geprüft sind.
 
 ## Technik
 

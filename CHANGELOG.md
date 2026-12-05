@@ -5,6 +5,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-core: Starttexte oben und unten für alle sechs öffentlichen Produktwelten und ihre 36 Startkategorien (`data/page-texts.json`, Ton „Durchblick“, nach `docs/redaktion/TEXTREGELN.md`). Werden einmal automatisch in leere Felder gesetzt (Welt: Auszug und Inhalt, Kategorie: Beschreibung und „Text unten auf der Seite“). Knopf „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte bringt später unveränderte Texte auf den neuen Stand; von Hand geschriebene Texte bleiben unberührt.
+- bid-sources: Standard-Suchbegriffe für die Regale „Passende Produkte“ aller Startkategorien (`data/shelf-keywords.json`), einmal in Kategorien ohne Suchbegriffe eingetragen. Sobald der Amazon-Zugang in wp-config.php steht, werden leere Regale im Hintergrund gefüllt (12 Kategorien je Lauf), statt bis zum Tageslauf zu warten.
+- bid-sources: Wo ein Regal leer bleibt, sehen nur Administratoren auf der Kategorie- und Weltseite einen Hinweis, welche Schritte fehlen (Zugang, Partner an, Welt angehakt, Suchbegriffe).
 - Theme 0.5.0: Kopfzeile in einer Reihe. Auf breiten Bildschirmen Logo, Menü, Lupe und Farbschema nebeneinander; Menüpunkte, die nicht passen, erscheinen unter „Mehr“. Bis 960 px Breite ein Menüknopf mit aufklappender Liste. Die Suche öffnet sich über die Lupe unter der Zeile. Bedienbar mit Tastatur (Escape schließt), mit `aria-expanded`. Ohne JavaScript bleibt das Menü eine Zeile zum Wischen und das Suchfeld sichtbar (ADR-0008).
 - Theme 0.5.0: Farbschema Hell, Dunkel oder Automatisch (Standard, folgt dem Gerät). Die Wahl speichert nur der Browser (`localStorage` `bid_color_scheme`), kein Cookie. Kein helles Aufblitzen beim Laden. Dunkles Schema in Schwarz, Weiß und Gelb mit eigenem Logo; Farben laufen jetzt über Variablen statt fester Werte.
 - Seitenentwurf Datenschutz: Abschnitt 3 nennt die gespeicherte Farbschema-Wahl.
@@ -21,6 +24,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: KI-Bilder im Stapel. Unter BrauchIchDoch → KI-Bilder „Nächste 10“, „Nächste 20“ oder „Alle offenen erzeugen“, wahlweise nur Welten oder nur Hauptkategorien. Ein Bild nach dem anderen im Hintergrund (WP-Cron, sonst solange die Seite offen ist), Halt beim Monatsbudget, „Anhalten“ jederzeit. Auf Wunsch werden Entwürfe ohne Prüfung freigegeben. Die Liste zeigt je Bildplatz den Status (Offen, In der Warteschlange, Entwurf prüfen, Freigegeben).
 
 ### Geändert
+- Theme: Aufmacher-Kachel ohne Bild ist jetzt nur so hoch wie ihr Text (vorher 4:3-Fläche, die wie ein fehlendes Bild wirkte), und der Kernsatz steht nicht doppelt im Anriss.
+- Theme: Produktwelt-Kopf zeigt als Text oben den Auszug der Welt; die Kurzbeschreibung steht dann als Stichworte neben der Zahl der Kategorien.
 - Der Bereich „Kaufberatung“ heißt jetzt „Durchblick“ (Menü, Archiv, Admin, Prüfhinweise). Neue Adressen `/durchblick/` und `/durchblick/<name>/`, alte Adressen unter `/kaufberatung/` leiten dauerhaft weiter (bid-catalog `Seo\LegacyPaths`, Permalinks werden einmalig neu geschrieben). Interner Schlüssel `bid_guide` unverändert.
 - Theme: Startseite ohne Verkaufston („Kein Shop. Keine Kasse. Nur Durchblick.“, „Was cool ist, was du brauchst. Und was eher nicht.“), Archiv „Durchblick“ mit neuem Einleitungstext, „So arbeiten wir“-Kurztext und Weltenabschnitt ohne „Beratung“ und „Ratgeber“.
 - Startinhalte: Wanderschuh-Beitrag heißt „Wanderschuhe: was wirklich zählt und was nicht“ (Slug bleibt), „So arbeiten wir“ sagt jetzt klar: kein Shop, wir verkaufen nichts.

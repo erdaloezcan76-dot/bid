@@ -16,11 +16,13 @@
 | Seite | Text oben | Text unten |
 |---|---|---|
 | Startseite | fest im Theme (Markenaussage) | Inhalt der statischen Startseite (Einstellungen → Lesen → Startseite), z. B. Einleitung und häufige Fragen als Block „Details“ |
-| Produktwelt | Feld „Kurzbeschreibung“ der Welt | Inhalt der Welt im Editor |
+| Produktwelt | Auszug der Welt (ohne Auszug: Feld „Kurzbeschreibung“) | Inhalt der Welt im Editor |
 | Kategorie | Beschreibung der Kategorie | Feld „Text unten auf der Seite“ der Kategorie |
 | Beitrag | Auszug | – (Kernsatz im Feld „Kernsatz“ rechts im Editor) |
 | „So arbeiten wir“ auf der Startseite | Auszug der Seite „So arbeiten wir“ | – |
 | Formate auf der Startseite | Beschreibung des Formats | – |
+
+Starttexte für alle sechs Welten und ihre Startkategorien liegen in `plugins/bid-core/data/page-texts.json`. Sie werden einmal automatisch in leere Felder gesetzt, danach per „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte (nur leere oder unveränderte Felder).
 
 ## Aufbau
 

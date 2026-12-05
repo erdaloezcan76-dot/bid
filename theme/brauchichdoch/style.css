@@ -584,6 +584,14 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	-webkit-line-clamp: 4;
 }
 .bid-lead-card .bid-tile__quote { font-size: 28px; }
+/* Aufmacher ohne Bild: Kachel so hoch wie ihr Text, keine leere Bildfläche. */
+.bid-lead-card .bid-tile--lead {
+	aspect-ratio: auto;
+	justify-content: flex-start;
+	gap: 14px;
+	padding: 24px 26px 28px;
+}
+.bid-lead-card .bid-tile--lead .bid-tile__quote { max-width: 100%; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.18; }
 
 /* Zeilen. */
 .bid-rows { margin: 0; padding: 0; list-style: none; }
