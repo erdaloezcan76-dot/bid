@@ -41,3 +41,16 @@
 }
 .bid-consent__button:hover { background: #000; color: #ffd400; }
 .bid-consent__button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+
+.bid-consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bid-consent__actions .bid-consent__button--ghost { grid-column: 1 / -1; }
+.bid-consent__button--ghost { background: transparent; color: inherit; border-color: currentcolor; }
+.bid-consent__button--ghost:hover { background: transparent; color: inherit; text-decoration: underline; }
+.bid-consent__details { margin-top: 14px; }
+.bid-consent__details[hidden] { display: none; }
+.bid-consent__details .bid-consent__button--ghost { width: 100%; }
+.bid-consent__links { display: flex; gap: 16px; margin: 12px 0 0; font-size: 14px; }
+.bid-consent__links a { color: inherit; }
+@media (max-width: 420px) {
+	.bid-consent__actions { grid-template-columns: 1fr; }
+}

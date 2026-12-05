@@ -1,5 +1,5 @@
 /**
- * Externe Produktbilder. Mit Einwilligung „Produktbilder“ (Stufe `media` im Banner, bid-consent)
+ * Externe Produktbilder. Mit Einwilligung „Externe Medien“ (Stufe `media` im Banner, bid-consent)
  * lädt das Skript alle Bilder sofort, sonst nur einzelne nach Klick auf „Bild laden“.
  * Ein alter Eintrag „Bilder immer laden“ (localStorage `bid_external_media`) gilt weiter,
  * bis der Besucher im Banner etwas anderes wählt.

@@ -61,11 +61,23 @@
 	};
 
 	let lastFocus = null;
+	const details = ( open ) => {
+		const box = banner ? banner.querySelector( '#bid-consent-details' ) : null;
+		const toggle = banner ? banner.querySelector( '[data-bid-consent-details]' ) : null;
+		if ( box ) {
+			box.hidden = ! open;
+		}
+		if ( toggle ) {
+			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		}
+	};
 	const show = ( focus ) => {
 		if ( ! banner ) {
 			return;
 		}
 		summary();
+		// Über „Cookie-Einstellungen“ geöffnet: gleich die einzelnen Stufen zeigen.
+		details( !! focus );
 		banner.hidden = false;
 		if ( focus ) {
 			lastFocus = document.activeElement;
@@ -102,6 +114,11 @@
 		if ( ! target ) {
 			return;
 		}
+		const toggle = target.closest( '[data-bid-consent-details]' );
+		if ( toggle ) {
+			details( toggle.getAttribute( 'aria-expanded' ) !== 'true' );
+			return;
+		}
 		const action = target.closest( '[data-bid-consent]' );
 		if ( action ) {
 			const mode = action.getAttribute( 'data-bid-consent' );
@@ -121,7 +138,7 @@
 			}
 			return;
 		}
-		const opener = target.closest( '[data-bid-consent-open], a[href$="#datenschutz-einstellungen"]' );
+		const opener = target.closest( '[data-bid-consent-open], a[href$="#datenschutz-einstellungen"], a[href$="#cookie-einstellungen"]' );
 		if ( opener ) {
 			event.preventDefault();
 			show( true );

@@ -27,7 +27,7 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test' ) as $action ) {
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
 	}
@@ -334,7 +334,42 @@ final class ProductsPage {
 			self::render_shelf( $term_id );
 		}
 		self::render_overview( $groups, $term_id );
+		self::render_extras();
 		echo '</div>';
+	}
+
+	/**
+	 * Weitere Regale an- und abschalten.
+	 */
+	private static function render_extras(): void {
+		$on = Extras::enabled();
+		echo '<h2 id="weitere-regale">' . esc_html__( '3. Weitere Regale unter dem Hauptregal', 'bid-sources' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Auf Kategorie- und Weltseiten erscheinen unter „Passende Produkte“ weitere Regale mit je 4 Produkten aus derselben Suche, aber anders sortiert. Ein Regal erscheint nur, wenn Amazon genug Produkte liefert, und nie doppelt mit dem Hauptregal. Gesucht wird stündlich im Hintergrund für bis zu 12 Kategorien, jede einmal am Tag. „Neu“ und „gut bewertet“ brauchen eine Amazon-Suchkategorie. Angebote, Preisgruppen und eine echte Bestsellerliste liefert die Schnittstelle nicht, und Amazon-Preise zeigen wir nie.', 'bid-sources' ) . '</p>';
+		echo self::form( 'extras' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		foreach ( Extras::kinds() as $kind => $conf ) {
+			printf(
+				'<p><label><input type="checkbox" name="bid_extras[]" value="%1$s" %2$s /> %3$s</label></p>',
+				esc_attr( $kind ),
+				checked( in_array( $kind, $on, true ), true, false ),
+				esc_html( $conf['label'] )
+			);
+		}
+		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
+		echo '</form>';
+	}
+
+	/**
+	 * Weitere Regale speichern.
+	 */
+	public static function handle_extras(): void {
+		self::guard( 'extras' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$raw = isset( $_POST['bid_extras'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_extras'] ) ) : array();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		update_option( Extras::OPTION, Extras::enabled_from( $raw ), false );
+		// Neu eingeschaltete Regale beim nächsten Lauf gleich füllen.
+		delete_metadata( 'term', 0, Extras::META_FILLED, '', true );
+		self::back( __( 'Weitere Regale gespeichert.', 'bid-sources' ), true, array() );
 	}
 
 	/**
