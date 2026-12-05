@@ -120,6 +120,13 @@ final class PartnersPage {
 		submit_button( __( 'Speichern', 'bid-affiliate' ), 'secondary', 'submit', false );
 		echo '</p></form>';
 
+		/**
+		 * Weitere Abschnitte auf der Partnerseite (z. B. Partner in allen Welten freischalten, bid-catalog).
+		 *
+		 * @param list<array<string, mixed>> $partners Partner als Arrays.
+		 */
+		do_action( 'bid_affiliate_partners_page', array_map( static fn( Partner $p ): array => $p->to_array(), $this->store->all() ) );
+
 		$this->render_rates();
 		echo '</div>';
 	}

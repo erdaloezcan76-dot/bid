@@ -5,6 +5,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-sources: Knopf „Leere Regale jetzt füllen“ unter BrauchIchDoch → Produkte (bis zu 12 Kategorien je Klick, zeigt gefüllt, ohne Erfolg und noch leer).
+- bid-catalog: Knopf „<Partner> in allen Welten freischalten“ unter BrauchIchDoch → Partner. Hakt den Partner in allen Produktwelten außer den intern vorbereiteten an und zeigt, in wie vielen er schon freigeschaltet ist. Abwählen weiter je Welt. bid-affiliate: neuer Hook `bid_affiliate_partners_page`.
 - bid-core: Starttexte oben und unten für alle sechs öffentlichen Produktwelten und ihre 36 Startkategorien (`data/page-texts.json`, Ton „Durchblick“, nach `docs/redaktion/TEXTREGELN.md`). Werden einmal automatisch in leere Felder gesetzt (Welt: Auszug und Inhalt, Kategorie: Beschreibung und „Text unten auf der Seite“). Knopf „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte bringt später unveränderte Texte auf den neuen Stand; von Hand geschriebene Texte bleiben unberührt.
 - bid-sources: Standard-Suchbegriffe für die Regale „Passende Produkte“ aller Startkategorien (`data/shelf-keywords.json`), einmal in Kategorien ohne Suchbegriffe eingetragen. Sobald der Amazon-Zugang in wp-config.php steht, werden leere Regale im Hintergrund gefüllt (12 Kategorien je Lauf), statt bis zum Tageslauf zu warten.
 - bid-sources: Wo ein Regal leer bleibt, sehen nur Administratoren auf der Kategorie- und Weltseite einen Hinweis, welche Schritte fehlen (Zugang, Partner an, Welt angehakt, Suchbegriffe).
