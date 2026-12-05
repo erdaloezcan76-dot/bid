@@ -27,6 +27,10 @@ final class Client {
 	public const LIMIT_OPTION    = 'bid_amazon_daily_limit';
 	public const DEFAULT_LIMIT   = 8640;
 
+	public const TOKEN_URL_CONSTANT = 'BID_AMAZON_TOKEN_URL';
+	public const LAST_ERROR         = 'bid_amazon_last_error';
+	public const LAST_OK            = 'bid_amazon_last_ok';
+
 	/**
 	 * Artikel zu bis zu zehn ASINs.
 	 *
@@ -112,11 +116,13 @@ final class Client {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
+			self::record_error( 'request', 0, $response->get_error_message() );
 			return self::result( false, __( 'Amazon ist nicht erreichbar.', 'bid-sources' ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 429 === $code ) {
 			set_transient( self::PAUSE_TRANSIENT, 1, 5 * MINUTE_IN_SECONDS );
+			self::record_error( 'request', 429, '' );
 			return self::result( false, __( 'Amazon drosselt gerade die Abfragen.', 'bid-sources' ) );
 		}
 		if ( 401 === $code || 403 === $code ) {
@@ -125,9 +131,13 @@ final class Client {
 		$json = json_decode( wp_remote_retrieve_body( $response ), true );
 		$json = is_array( $json ) ? $json : array();
 		if ( $code >= 300 && ! isset( $json['itemsResult'] ) && ! isset( $json['itemResults'] ) && ! isset( $json['searchResult'] ) ) {
+			$detail = self::api_message( $json );
+			self::record_error( 'request', $code, $detail );
 			/* translators: %d: HTTP-Statuscode. */
-			return self::result( false, sprintf( __( 'Amazon antwortet mit Fehler %d.', 'bid-sources' ), $code ) );
+			$message = sprintf( __( 'Amazon antwortet mit Fehler %d.', 'bid-sources' ), $code );
+			return self::result( false, '' !== $detail ? $message . ' ' . $detail : $message );
 		}
+		update_option( self::LAST_OK, gmdate( 'c' ), false );
 		return array(
 			'ok'      => true,
 			'items'   => Parser::items( $json ),
@@ -145,7 +155,7 @@ final class Client {
 			return $cached;
 		}
 		$response = wp_remote_post(
-			self::TOKEN_URL,
+			self::token_url(),
 			array(
 				'timeout' => 10,
 				'headers' => array( 'Content-Type' => 'application/json' ),
@@ -159,17 +169,122 @@ final class Client {
 				),
 			)
 		);
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		if ( is_wp_error( $response ) ) {
+			self::record_error( 'token', 0, $response->get_error_message() );
 			return '';
 		}
-		$json  = json_decode( wp_remote_retrieve_body( $response ), true );
-		$json  = is_array( $json ) ? $json : array();
+		$json = json_decode( wp_remote_retrieve_body( $response ), true );
+		$json = is_array( $json ) ? $json : array();
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $code ) {
+			self::record_error( 'token', $code, self::api_message( $json ) );
+			return '';
+		}
 		$token = is_string( $json['access_token'] ?? null ) ? $json['access_token'] : '';
 		if ( '' !== $token ) {
 			$ttl = is_numeric( $json['expires_in'] ?? null ) ? (int) $json['expires_in'] : HOUR_IN_SECONDS;
 			set_transient( self::TOKEN_TRANSIENT, $token, max( 60, $ttl - 120 ) );
 		}
 		return $token;
+	}
+
+	/**
+	 * Adresse für das Zugangstoken. Standard: Europa (Zugangsdaten Version 3.2, gilt für amazon.de).
+	 * Mit der Konstante `BID_AMAZON_TOKEN_URL` in wp-config.php änderbar, falls Amazon eine andere nennt.
+	 */
+	public static function token_url(): string {
+		$url = defined( self::TOKEN_URL_CONSTANT ) ? constant( self::TOKEN_URL_CONSTANT ) : '';
+		return is_string( $url ) && str_starts_with( $url, 'https://' ) ? $url : self::TOKEN_URL;
+	}
+
+	/**
+	 * Lesbare Fehlermeldung aus einer Antwort von Amazon (ohne Zugangsdaten, höchstens 300 Zeichen).
+	 *
+	 * @param array<mixed> $json Antwort.
+	 */
+	public static function api_message( array $json ): string {
+		$parts = array();
+		foreach ( array( 'error', 'error_description', 'code', 'message', 'Message', 'reason' ) as $key ) {
+			if ( isset( $json[ $key ] ) && is_scalar( $json[ $key ] ) ) {
+				$parts[] = (string) $json[ $key ];
+			}
+		}
+		$errors = $json['errors'] ?? ( $json['Errors'] ?? array() );
+		foreach ( is_array( $errors ) ? array_slice( $errors, 0, 2 ) : array() as $error ) {
+			if ( is_array( $error ) ) {
+				foreach ( array( 'code', 'Code', 'message', 'Message' ) as $key ) {
+					if ( isset( $error[ $key ] ) && is_scalar( $error[ $key ] ) ) {
+						$parts[] = (string) $error[ $key ];
+					}
+				}
+			}
+		}
+		$text = trim( (string) preg_replace( '/\s+/', ' ', strip_tags( implode( ' – ', array_unique( $parts ) ) ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- reine Funktion, ohne WordPress testbar.
+		return mb_substr( $text, 0, 300 );
+	}
+
+	/**
+	 * Letzten Fehler merken (für die Diagnose unter BrauchIchDoch → Produkte).
+	 *
+	 * @param string $step    token oder request.
+	 * @param int    $code    HTTP-Status, 0 ohne Antwort.
+	 * @param string $message Meldung von Amazon oder vom Server.
+	 */
+	private static function record_error( string $step, int $code, string $message ): void {
+		update_option(
+			self::LAST_ERROR,
+			array(
+				'time'    => gmdate( 'c' ),
+				'step'    => $step,
+				'code'    => $code,
+				'message' => mb_substr( sanitize_text_field( $message ), 0, 300 ),
+			),
+			false
+		);
+	}
+
+	/**
+	 * Verbindung jetzt testen: frisches Token und eine kleine Suche (zählt als eine Anfrage).
+	 *
+	 * @return array{ok: bool, step: string, message: string, count: int}
+	 */
+	public static function test(): array {
+		delete_transient( self::TOKEN_TRANSIENT );
+		delete_transient( self::PAUSE_TRANSIENT );
+		if ( ! Credentials::configured() ) {
+			return array(
+				'ok'      => false,
+				'step'    => 'config',
+				/* translators: %s: Namen der fehlenden Konstanten. */
+				'message' => sprintf( __( 'In wp-config.php fehlt: %s. Achte auf die genaue Schreibweise und darauf, dass die Zeilen über „That’s all, stop editing!“ stehen.', 'bid-sources' ), implode( ', ', Credentials::missing() ) ),
+				'count'   => 0,
+			);
+		}
+		if ( '' === self::token() ) {
+			$last = get_option( self::LAST_ERROR );
+			$last = is_array( $last ) ? $last : array();
+			return array(
+				'ok'      => false,
+				'step'    => 'token',
+				/* translators: 1: HTTP-Status, 2: Meldung von Amazon. */
+				'message' => sprintf( __( 'Amazon lehnt die Anmeldung ab (Status %1$d): %2$s', 'bid-sources' ), (int) ( $last['code'] ?? 0 ), (string) ( $last['message'] ?? '' ) ),
+				'count'   => 0,
+			);
+		}
+		$result = self::search_items(
+			array(
+				'keywords' => 'Socken',
+				'count'    => 1,
+			)
+		);
+		return array(
+			'ok'      => $result['ok'] && array() !== $result['items'],
+			'step'    => 'search',
+			'message' => $result['ok']
+				? ( array() !== $result['items'] ? __( 'Verbindung klappt: Amazon hat ein Produkt geliefert.', 'bid-sources' ) : __( 'Anmeldung klappt, aber die Suche lieferte kein Produkt.', 'bid-sources' ) )
+				: $result['message'],
+			'count'   => count( $result['items'] ),
+		);
 	}
 
 	/**
