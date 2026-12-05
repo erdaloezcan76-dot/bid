@@ -176,6 +176,7 @@ final class Extras {
 			update_term_meta( $term_id, self::META_PREFIX . $kind, array_slice( Shelf::asin_list( $asins ), 0, Request::MAX_ITEMS ) );
 		}
 		update_term_meta( $term_id, self::META_FILLED, gmdate( 'c' ) );
+		Shelf::changed();
 		return true;
 	}
 
