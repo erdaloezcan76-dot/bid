@@ -1,0 +1,510 @@
+<?php
+/**
+ * Anbieterangaben (Impressum) mit Eingabemaske und geschützter Ausgabe.
+ *
+ * @package BrauchIchDoch\Core
+ */
+
+declare(strict_types=1);
+
+namespace BrauchIchDoch\Core\Legal;
+
+use BrauchIchDoch\Core\Plugin;
+
+use const BrauchIchDoch\Core\PLUGIN_FILE;
+use const BrauchIchDoch\Core\VERSION;
+
+/**
+ * Technik aus Tierstartklar übernommen (`TierPortal\Core\Legal\Contact`), ohne Daten und Konfiguration.
+ *
+ * Die Angaben pflegt der Inhaber unter „BrauchIchDoch → Impressum“. Sie liegen nur in der
+ * Datenbank (Option `bid_contact`), nie im Repository, nie in der REST-API.
+ *
+ * Schutz von Name, E-Mail und Telefon gegen Adresssammler:
+ * - Im HTML steht der Wert nur rückwärts; CSS dreht ihn für die Anzeige wieder um.
+ *   Bots ohne Browser finden so keine E-Mail-Adresse und keine Telefonnummer.
+ * - Markieren und Kopieren ist abgeschaltet (`user-select: none`).
+ * - Ein kleines Skript macht daraus einen `mailto:`- bzw. `tel:`-Link mit lesbarem Text
+ *   für Screenreader. Ohne Skript bleibt der Wert für Menschen sichtbar.
+ *
+ * Kurzcode: `[bid_kontakt feld="name|email|telefon|strasse|ort|land|anschrift|ustid|mstv" vor="Telefon: "]`.
+ * `vor` erscheint nur, wenn das Feld einen Wert hat. E-Mail-Adressen, die direkt im Text von
+ * Seiten und Beiträgen stehen, werden automatisch genauso geschützt.
+ */
+final class Contact {
+
+	/**
+	 * Option mit den Angaben.
+	 */
+	public const OPTION = 'bid_contact';
+
+	/**
+	 * Admin-Seite (zugleich Gruppe der Einstellungen).
+	 */
+	public const PAGE = 'bid-impressum';
+
+	/**
+	 * Name des Kurzcodes.
+	 */
+	public const SHORTCODE = 'bid_kontakt';
+
+	/**
+	 * Geschützte Felder (rückwärts im Quelltext, nicht kopierbar).
+	 */
+	public const FIELDS = array( 'name', 'email', 'telefon', 'mstv_name' );
+
+	/**
+	 * Felder, die als normaler Text erscheinen.
+	 */
+	public const PLAIN_FIELDS = array( 'strasse', 'ort', 'land', 'ustid', 'mstv_anschrift' );
+
+	/**
+	 * Pflichtangaben fürs Impressum (Name, ladungsfähige Anschrift, E-Mail).
+	 */
+	public const REQUIRED = array( 'name', 'strasse', 'ort', 'email' );
+
+	/**
+	 * Hängt Kurzcode, Inhaltsfilter und Einstellungen ein.
+	 */
+	public static function hooks(): void {
+		add_action( 'init', array( self::class, 'register' ) );
+		add_filter( 'the_content', array( self::class, 'protect_content' ), 30 );
+		add_action( 'admin_init', array( self::class, 'register_settings' ), 20 );
+		add_action( 'admin_menu', array( self::class, 'add_menu' ), 20 );
+		add_action( 'admin_notices', array( self::class, 'admin_notice' ) );
+	}
+
+	/**
+	 * Kurzcode und Dateien registrieren.
+	 */
+	public static function register(): void {
+		add_shortcode( self::SHORTCODE, array( self::class, 'shortcode' ) );
+		wp_register_style( 'bid-kontakt', plugins_url( 'assets/kontakt.css', PLUGIN_FILE ), array(), VERSION );
+		wp_register_script(
+			'bid-kontakt',
+			plugins_url( 'assets/kontakt.js', PLUGIN_FILE ),
+			array(),
+			VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
+	/**
+	 * Menüpunkt „Impressum“ direkt unter „Übersicht“.
+	 */
+	public static function add_menu(): void {
+		add_submenu_page(
+			Plugin::ADMIN_SLUG,
+			__( 'Impressum und Anbieterangaben', 'bid-core' ),
+			__( 'Impressum', 'bid-core' ),
+			'manage_options',
+			self::PAGE,
+			array( self::class, 'render_page' ),
+			1
+		);
+	}
+
+	/**
+	 * Beschriftungen der Felder in der Eingabemaske.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function labels(): array {
+		return array(
+			'name'           => __( 'Vor- und Nachname (oder Firma mit Rechtsform)', 'bid-core' ),
+			'strasse'        => __( 'Straße und Hausnummer', 'bid-core' ),
+			'ort'            => __( 'PLZ und Ort', 'bid-core' ),
+			'land'           => __( 'Land (optional)', 'bid-core' ),
+			'email'          => __( 'E-Mail-Adresse', 'bid-core' ),
+			'telefon'        => __( 'Telefonnummer (optional)', 'bid-core' ),
+			'ustid'          => __( 'Umsatzsteuer-ID (optional)', 'bid-core' ),
+			'mstv_name'      => __( 'Verantwortlich nach § 18 Abs. 2 MStV (optional, sonst der Name oben)', 'bid-core' ),
+			'mstv_anschrift' => __( 'Anschrift der verantwortlichen Person (optional, sonst „Anschrift wie oben“)', 'bid-core' ),
+		);
+	}
+
+	/**
+	 * Kurze Beschriftung eines Felds (für Hinweise).
+	 *
+	 * @param string $key Schlüssel.
+	 */
+	public static function label( string $key ): string {
+		$short = array(
+			'name'    => __( 'Name', 'bid-core' ),
+			'strasse' => __( 'Straße und Hausnummer', 'bid-core' ),
+			'ort'     => __( 'PLZ und Ort', 'bid-core' ),
+			'email'   => __( 'E-Mail-Adresse', 'bid-core' ),
+		);
+		return $short[ $key ] ?? $key;
+	}
+
+	/**
+	 * Gespeicherte Angaben.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function data(): array {
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? $stored : array();
+		$data   = array();
+		foreach ( array_merge( self::FIELDS, self::PLAIN_FIELDS ) as $key ) {
+			$data[ $key ] = isset( $stored[ $key ] ) && is_scalar( $stored[ $key ] ) ? trim( (string) $stored[ $key ] ) : '';
+		}
+		return $data;
+	}
+
+	/**
+	 * Fehlende Pflichtangaben.
+	 *
+	 * @param array<string, string> $data Angaben.
+	 * @return list<string> Schlüssel der fehlenden Felder.
+	 */
+	public static function missing( array $data ): array {
+		$missing = array();
+		foreach ( self::REQUIRED as $key ) {
+			if ( '' === trim( (string) ( $data[ $key ] ?? '' ) ) ) {
+				$missing[] = $key;
+			}
+		}
+		return $missing;
+	}
+
+	/**
+	 * Gespeicherte E-Mail-Adresse fürs Impressum (leer, wenn keine gültige).
+	 */
+	public static function email(): string {
+		$mail = self::data()['email'];
+		return '' !== $mail && is_email( $mail ) ? $mail : '';
+	}
+
+	/**
+	 * Kehrt einen Text zeichengenau um (UTF-8-sicher).
+	 *
+	 * @param string $text Text.
+	 */
+	public static function reverse( string $text ): string {
+		return implode( '', array_reverse( mb_str_split( $text, 1, 'UTF-8' ) ) );
+	}
+
+	/**
+	 * Wert für den Quelltext: rückwärts, Klammern getauscht (die Rechts-nach-links-Anzeige spiegelt sie zurück).
+	 *
+	 * @param string $value Wert.
+	 */
+	public static function encode( string $value ): string {
+		return strtr( self::reverse( $value ), '()[]{}<>', ')(][}{><' );
+	}
+
+	/**
+	 * Geschützte Ausgabe eines Werts.
+	 *
+	 * @param string $type  name|email|telefon.
+	 * @param string $value Wert.
+	 */
+	public static function render( string $type, string $value ): string {
+		$value = trim( $value );
+		if ( '' === $value || ! in_array( $type, array( 'name', 'email', 'telefon' ), true ) ) {
+			return '';
+		}
+		if ( 'email' === $type && ! is_email( $value ) ) {
+			return '';
+		}
+		wp_enqueue_style( 'bid-kontakt' );
+		wp_enqueue_script( 'bid-kontakt' );
+		return sprintf(
+			'<span class="bid-geschuetzt" data-bid-typ="%1$s" translate="no"><span class="bid-geschuetzt__wert" style="unicode-bidi:bidi-override;direction:rtl">%2$s</span></span>',
+			esc_attr( $type ),
+			esc_html( self::encode( $value ) )
+		);
+	}
+
+	/**
+	 * Kurzcode `[bid_kontakt feld="email"]`.
+	 *
+	 * @param array<string, string>|string $atts Attribute.
+	 */
+	public static function shortcode( array|string $atts ): string {
+		$atts  = shortcode_atts(
+			array(
+				'feld' => 'email',
+				'vor'  => '',
+				'form' => 'zeilen',
+			),
+			is_array( $atts ) ? $atts : array(),
+			self::SHORTCODE
+		);
+		$field = sanitize_key( (string) $atts['feld'] );
+		$field = 'phone' === $field || 'telephone' === $field ? 'telefon' : $field;
+		$out   = self::field( $field, self::data(), 'zeile' === $atts['form'] );
+		// Beschriftung (`vor="Telefon: "`) nur, wenn das Feld einen Wert hat: keine leeren Zeilen.
+		return '' === $out ? '' : esc_html( (string) $atts['vor'] ) . $out;
+	}
+
+	/**
+	 * HTML für ein Feld.
+	 *
+	 * @param string                $field  Feld.
+	 * @param array<string, string> $data   Angaben.
+	 * @param bool                  $inline Anschrift in einer Zeile statt untereinander.
+	 */
+	public static function field( string $field, array $data, bool $inline = false ): string {
+		switch ( $field ) {
+			case 'name':
+			case 'email':
+			case 'telefon':
+				return self::render( $field, $data[ $field ] ?? '' );
+			case 'strasse':
+			case 'ort':
+			case 'land':
+				return esc_html( $data[ $field ] ?? '' );
+			case 'anschrift':
+				$lines = array_filter(
+					array( $data['strasse'] ?? '', $data['ort'] ?? '', $data['land'] ?? '' ),
+					static fn( string $line ): bool => '' !== trim( $line )
+				);
+				return implode( $inline ? ', ' : '<br />', array_map( 'esc_html', $lines ) );
+			case 'ustid':
+				if ( '' === ( $data['ustid'] ?? '' ) ) {
+					return '';
+				}
+				/* translators: %s: Umsatzsteuer-Identifikationsnummer. */
+				return esc_html( sprintf( __( 'Umsatzsteuer-Identifikationsnummer nach § 27a UStG: %s', 'bid-core' ), $data['ustid'] ) );
+			case 'mstv':
+				$name = '' !== ( $data['mstv_name'] ?? '' ) ? $data['mstv_name'] : ( $data['name'] ?? '' );
+				$html = self::render( 'name', $name );
+				if ( '' === $html ) {
+					return '';
+				}
+				$address = '' !== ( $data['mstv_anschrift'] ?? '' ) ? $data['mstv_anschrift'] : __( 'Anschrift wie oben', 'bid-core' );
+				return $html . ', ' . esc_html( $address );
+		}
+		return '';
+	}
+
+	/**
+	 * Schützt E-Mail-Adressen, die direkt im Inhalt stehen (auch als `mailto:`-Link).
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function protect_content( string $content ): string {
+		if ( ! str_contains( $content, '@' ) ) {
+			return $content;
+		}
+		return self::protect_emails( $content );
+	}
+
+	/**
+	 * Ersetzt E-Mail-Adressen und `mailto:`-Links durch die geschützte Ausgabe.
+	 * Adressen in Attributen (z. B. `value`) und in Skripten, Formularfeldern und Code bleiben unverändert.
+	 *
+	 * @param string $html HTML.
+	 */
+	public static function protect_emails( string $html ): string {
+		$html  = (string) preg_replace_callback(
+			'#<a\b[^>]*href=(["\'])mailto:([^"\'?]+)[^"\']*\1[^>]*>.*?</a>#is',
+			static fn( array $m ): string => self::render( 'email', rawurldecode( $m[2] ) ),
+			$html
+		);
+		$parts = preg_split( '/(<[^>]+>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( false === $parts ) {
+			return $html;
+		}
+		$skip = 0;
+		foreach ( $parts as $index => $part ) {
+			if ( str_starts_with( $part, '<' ) ) {
+				if ( preg_match( '#^<(script|style|textarea|code|pre)\b#i', $part ) ) {
+					++$skip;
+				} elseif ( preg_match( '#^</(script|style|textarea|code|pre)>#i', $part ) ) {
+					$skip = max( 0, $skip - 1 );
+				}
+				continue;
+			}
+			if ( 0 === $skip && str_contains( $part, '@' ) ) {
+				$parts[ $index ] = (string) preg_replace_callback(
+					'/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/',
+					static function ( array $m ): string {
+						$protected = self::render( 'email', $m[0] );
+						return '' !== $protected ? $protected : $m[0];
+					},
+					$part
+				);
+			}
+		}
+		return implode( '', $parts );
+	}
+
+	/**
+	 * Einstellungen und Felder der Eingabemaske.
+	 */
+	public static function register_settings(): void {
+		register_setting(
+			self::PAGE,
+			self::OPTION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( self::class, 'sanitize' ),
+				'default'           => array(),
+				'show_in_rest'      => false,
+			)
+		);
+		add_settings_section(
+			'bid_contact',
+			__( 'Angaben für Impressum und Datenschutzerklärung', 'bid-core' ),
+			static function (): void {
+				echo '<p>' . esc_html__( 'Diese Angaben erscheinen automatisch im Impressum und in der Datenschutzerklärung. Sie werden nur in der Datenbank dieser Website gespeichert. Name, E-Mail-Adresse und Telefonnummer sind für Besucher lesbar und anklickbar, stehen aber nicht im Klartext im Quelltext und lassen sich nicht markieren oder kopieren. Anschrift und Umsatzsteuer-ID erscheinen als normaler Text.', 'bid-core' ) . '</p>';
+				echo '<p>' . esc_html__( 'Pflicht sind Name, Straße, PLZ und Ort sowie E-Mail-Adresse. Als zweiter schneller Kontaktweg dient das Kontaktformular im Impressum; eine Telefonnummer ist deshalb freiwillig. Das Kontaktformular schickt Nachrichten an die E-Mail-Adresse von hier.', 'bid-core' ) . '</p>';
+			},
+			self::PAGE
+		);
+		foreach ( self::labels() as $key => $label ) {
+			add_settings_field(
+				'bid_contact_' . $key,
+				$label,
+				array( self::class, 'render_field' ),
+				self::PAGE,
+				'bid_contact',
+				array(
+					'key'       => $key,
+					'label_for' => 'bid-contact-' . $key,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Eingabefeld.
+	 *
+	 * @param array{key: string, label_for: string} $args Feldangaben.
+	 */
+	public static function render_field( array $args ): void {
+		$data     = self::data();
+		$required = in_array( $args['key'], self::REQUIRED, true ) ? ' required' : '';
+		printf(
+			'<input type="%1$s" class="regular-text" id="%2$s" name="%3$s[%4$s]" value="%5$s" autocomplete="off"%6$s />',
+			esc_attr( 'email' === $args['key'] ? 'email' : ( 'telefon' === $args['key'] ? 'tel' : 'text' ) ),
+			esc_attr( $args['label_for'] ),
+			esc_attr( self::OPTION ),
+			esc_attr( $args['key'] ),
+			esc_attr( $data[ $args['key'] ] ?? '' ),
+			$required // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fester Text.
+		);
+	}
+
+	/**
+	 * Bereinigt die Eingaben.
+	 *
+	 * @param mixed $input Rohwerte.
+	 * @return array<string, string>
+	 */
+	public static function sanitize( mixed $input ): array {
+		$input = is_array( $input ) ? $input : array();
+		$text  = static fn( string $key ): string => isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ? trim( sanitize_text_field( (string) $input[ $key ] ) ) : '';
+		$clean = array(
+			'name'           => $text( 'name' ),
+			'strasse'        => $text( 'strasse' ),
+			'ort'            => $text( 'ort' ),
+			'land'           => $text( 'land' ),
+			'email'          => isset( $input['email'] ) && is_scalar( $input['email'] ) ? sanitize_email( (string) $input['email'] ) : '',
+			'telefon'        => isset( $input['telefon'] ) && is_scalar( $input['telefon'] ) ? trim( (string) preg_replace( '/[^0-9+\/ ()\-]/', '', (string) $input['telefon'] ) ) : '',
+			'ustid'          => isset( $input['ustid'] ) && is_scalar( $input['ustid'] ) ? strtoupper( (string) preg_replace( '/[^A-Za-z0-9]/', '', (string) $input['ustid'] ) ) : '',
+			'mstv_name'      => $text( 'mstv_name' ),
+			'mstv_anschrift' => $text( 'mstv_anschrift' ),
+		);
+		if ( '' !== $clean['email'] && ! is_email( $clean['email'] ) ) {
+			$clean['email'] = '';
+		}
+		return $clean;
+	}
+
+	/**
+	 * Eingabemaske.
+	 */
+	public static function render_page(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		echo '<div class="wrap"><h1>' . esc_html( get_admin_page_title() ) . '</h1>';
+		// Rückmeldung nach dem Speichern; WordPress zeigt sie nur unter „Einstellungen“ von selbst.
+		settings_errors();
+		self::render_status();
+		echo '<form action="options.php" method="post" style="max-width:900px">';
+		settings_fields( self::PAGE );
+		do_settings_sections( self::PAGE );
+		submit_button( __( 'Angaben speichern', 'bid-core' ) );
+		echo '</form></div>';
+	}
+
+	/**
+	 * Übersicht: Was fehlt noch, und zeigen die Seiten die Angaben an (ohne die Werte zu wiederholen).
+	 */
+	public static function render_status(): void {
+		$missing = self::missing( self::data() );
+		if ( array() === $missing ) {
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Alle Pflichtangaben sind gespeichert.', 'bid-core' ) . '</p></div>';
+		} else {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Noch nicht gespeichert:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( array( self::class, 'label' ), $missing ) ) ) . '. ' . esc_html__( 'Nach dem Ausfüllen unten auf „Angaben speichern“ klicken.', 'bid-core' ) . '</p></div>';
+		}
+		$pages = array(
+			'impressum'   => __( 'Impressum', 'bid-core' ),
+			'datenschutz' => __( 'Datenschutzerklärung', 'bid-core' ),
+		);
+		foreach ( $pages as $slug => $title ) {
+			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			if ( ! $page instanceof \WP_Post ) {
+				continue;
+			}
+			$link = (string) get_permalink( $page );
+			if ( self::page_uses_shortcode( (string) $page->post_content ) ) {
+				printf(
+					'<p>%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a></p>',
+					/* translators: %s: Seitentitel. */
+					esc_html( sprintf( __( '%s übernimmt die Angaben automatisch.', 'bid-core' ), $title ) ),
+					esc_url( $link ),
+					esc_html__( 'Ansehen', 'bid-core' )
+				);
+			} else {
+				printf(
+					'<div class="notice notice-info inline"><p>%1$s</p></div>',
+					/* translators: 1: Seitentitel, 2: Kurzcode. */
+					esc_html( sprintf( __( '%1$s enthält die Angaben noch nicht. Unter „BrauchIchDoch → Startinhalte“ den Knopf „Seitenentwürfe aktualisieren“ drücken (gilt nur für unveränderte Entwürfe) oder in der Seite den Kurzcode %2$s einsetzen.', 'bid-core' ), $title, '[bid_kontakt feld="email"]' ) )
+				);
+			}
+		}
+	}
+
+	/**
+	 * Enthält der Seiteninhalt den Kurzcode?
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function page_uses_shortcode( string $content ): bool {
+		return str_contains( $content, '[' . self::SHORTCODE . ' ' ) || str_contains( $content, '[' . self::SHORTCODE . ']' );
+	}
+
+	/**
+	 * Hinweis im Admin-Bereich, solange Pflichtangaben fehlen.
+	 */
+	public static function admin_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && str_contains( (string) $screen->id, self::PAGE ) ) {
+			return;
+		}
+		$missing = self::missing( self::data() );
+		if ( array() === $missing ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+			esc_html__( 'Impressum unvollständig:', 'bid-core' ),
+			esc_html( implode( ', ', array_map( array( self::class, 'label' ), $missing ) ) ),
+			esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ),
+			esc_html__( 'Jetzt unter „BrauchIchDoch → Impressum“ eintragen', 'bid-core' )
+		);
+	}
+}

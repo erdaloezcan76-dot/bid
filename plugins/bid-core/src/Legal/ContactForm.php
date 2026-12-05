@@ -13,7 +13,7 @@ namespace BrauchIchDoch\Core\Legal;
  * Kurzcode `[bid_kontaktformular]` (aus Tierstartklar übernommen, ohne Konfiguration).
  *
  * Funktioniert ohne JavaScript und auf zwischengespeicherten Seiten. Die Nachricht geht
- * nur per E-Mail an das eigene Postfach (Filter `bid_contact_inbox`, sonst Administrator-E-Mail) und wird nicht in der
+ * nur per E-Mail an das eigene Postfach (Filter `bid_contact_inbox`, sonst Impressum-E-Mail, sonst Administrator-E-Mail) und wird nicht in der
  * Datenbank gespeichert. An Absender wird keine E-Mail verschickt (kein Missbrauch als
  * Spam-Schleuder). Spamschutz ohne Fremddienst: verstecktes Feld, signierter Zeitstempel,
  * höchstens drei Nachrichten je Stunde und Absender (nur gehasht), Linkzahl begrenzt.
@@ -253,10 +253,13 @@ final class ContactForm {
 	}
 
 	/**
-	 * Empfänger: Filter `bid_contact_inbox`, sonst die Administrator-E-Mail (Einstellungen → Allgemein).
+	 * Empfänger: Filter `bid_contact_inbox`, sonst die E-Mail-Adresse aus „BrauchIchDoch → Impressum“,
+	 * sonst die Administrator-E-Mail (Einstellungen → Allgemein).
 	 */
 	public static function inbox(): string {
-		$mail = sanitize_email( (string) apply_filters( 'bid_contact_inbox', (string) get_option( 'admin_email' ) ) );
+		$default = Contact::email();
+		$default = '' !== $default ? $default : (string) get_option( 'admin_email' );
+		$mail    = sanitize_email( (string) apply_filters( 'bid_contact_inbox', $default ) );
 		return is_email( $mail ) ? $mail : '';
 	}
 

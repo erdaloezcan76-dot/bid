@@ -19,6 +19,7 @@ use BrauchIchDoch\Core\AiImages\Optimizer as AiImagesOptimizer;
 use BrauchIchDoch\Core\Content\PageSeeder;
 use BrauchIchDoch\Core\Content\StarterContent;
 use BrauchIchDoch\Core\Environment\Indexing;
+use BrauchIchDoch\Core\Legal\Contact;
 use BrauchIchDoch\Core\Legal\ContactForm;
 use BrauchIchDoch\Core\Privacy\Consent;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
@@ -44,6 +45,7 @@ final class Plugin {
 		Consent::register();
 		ReferrerPolicy::register();
 		Hardening::register();
+		Contact::hooks();
 		ContactForm::hooks();
 		Content\Kernsatz::register();
 		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {

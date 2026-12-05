@@ -42,8 +42,8 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 
 | Punkt | Stand | Umsetzung |
 |---|---|---|
-| Angaben nach § 5 DDG | ⚠️ | Nur Platzhalter. **E:** Name, ladungsfähige Anschrift, E-Mail liefern. |
-| Zweiter schneller Kontaktweg (Telefon oder Kontaktformular, Testnachricht) | 🔧 ⚠️ | Nachtrag 02.12.2026: Kontaktformular `[bid_kontaktformular]` aus Tierstartklar übernommen und im Impressum-Entwurf eingebaut. Ohne JavaScript, ohne Fremddienst, keine Speicherung in der Datenbank, Spamschutz per verstecktem Feld, signiertem Zeitstempel und höchstens drei Nachrichten pro Stunde. Empfänger ist die Administrator-E-Mail (Einstellungen → Allgemein, Filter `bid_contact_inbox`). **E:** eine Testnachricht schicken und prüfen, ob sie ankommt. |
+| Angaben nach § 5 DDG | 🔧 ⚠️ | Nachtrag 05.12.2026: Eingabemaske „BrauchIchDoch → Impressum“ (Daten nur in der Datenbank, nie im Repository). Impressum und Datenschutz holen die Angaben per `[bid_kontakt]`, Name, E-Mail und Telefon sind gegen Adresssammler geschützt (siehe `docs/recht/KONTAKTDATEN.md`). **E:** Angaben selbst in der Maske eintragen, nicht im Chat. |
+| Zweiter schneller Kontaktweg (Telefon oder Kontaktformular, Testnachricht) | 🔧 ⚠️ | Nachtrag 02.12.2026: Kontaktformular `[bid_kontaktformular]` aus Tierstartklar übernommen und im Impressum-Entwurf eingebaut. Ohne JavaScript, ohne Fremddienst, keine Speicherung in der Datenbank, Spamschutz per verstecktem Feld, signiertem Zeitstempel und höchstens drei Nachrichten pro Stunde. Empfänger ist seit 05.12.2026 die E-Mail-Adresse aus der Impressum-Maske, ohne sie die Administrator-E-Mail (Filter `bid_contact_inbox`). **E:** eine Testnachricht schicken und prüfen, ob sie ankommt. |
 | Fremde Telefonnummern trennen | ➖ | Keine fremden Nummern auf der Seite. |
 | Impressum und Datenschutz erreichbar | ⚠️ | Beide Seiten sind Entwürfe. Der Fuß zeigt sie automatisch, sobald sie veröffentlicht sind. Vor dem öffentlichen Start veröffentlichen. |
 
@@ -75,7 +75,7 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 
 ## Offen für E
 
-1. Impressumsdaten nach § 5 DDG. Das Kontaktformular ist eingebaut, eine Testnachricht steht noch aus.
+1. Impressumsdaten nach § 5 DDG in der Maske „BrauchIchDoch → Impressum“ eintragen. Das Kontaktformular ist eingebaut, eine Testnachricht steht noch aus.
 2. Bei Hostinger erfragen: Speichern die Zugriffsprotokolle volle Adressen mit Parametern, und wie lange?
 3. Datenschutzerklärung rechtlich prüfen lassen (inklusive Einwilligung ohne Server-Protokoll, ADR-0007 Nachtrag).
 4. Die vier Seitenentwürfe auf der Testseite haben noch den alten Text. Nachtrag 02.12.2026: unter BrauchIchDoch → Startinhalte gibt es den Knopf „Seitenentwürfe aktualisieren“. Er ersetzt nur unveröffentlichte Entwürfe, die niemand von Hand bearbeitet hat.
