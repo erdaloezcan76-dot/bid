@@ -21,14 +21,11 @@ if ( function_exists( 'bid_affiliate_partners' ) ) {
 }
 $bid_disclosure = __( 'Mit „Anzeige“ gekennzeichnete Links und Boxen sind Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' );
 if ( $bid_amazon_active ) {
-	$bid_disclosure .= ' ' . __( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' );
+	// Sternchen als Fußnotenzeichen (Wunsch des Inhabers vom 05.12.2026); der Amazon-Wortlaut selbst bleibt unverändert.
+	$bid_disclosure .= ' *' . __( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' );
 }
 $bid_disclosure .= ' ' . __( 'Bilder mit dem Hinweis „KI“ sind mit künstlicher Intelligenz erstellt.', 'brauchichdoch' );
 ?>
 <!-- wp:paragraph {"className":"bid-disclosure"} -->
-<p class="bid-disclosure"><?php echo esc_html( $bid_disclosure ); ?>
-<?php if ( function_exists( 'bid_core_consent_active' ) && bid_core_consent_active() ) : ?>
-<button type="button" class="bid-disclosure__consent" data-bid-consent-open><?php esc_html_e( 'Datenschutz-Einstellungen', 'brauchichdoch' ); ?></button>
-<?php endif; ?>
-</p>
+<p class="bid-disclosure"><?php echo esc_html( $bid_disclosure ); ?></p>
 <!-- /wp:paragraph -->

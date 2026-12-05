@@ -5,6 +5,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- Theme 0.5.0: Kopfzeile in einer Reihe. Auf breiten Bildschirmen Logo, Menü, Lupe und Farbschema nebeneinander; Menüpunkte, die nicht passen, erscheinen unter „Mehr“. Bis 960 px Breite ein Menüknopf mit aufklappender Liste. Die Suche öffnet sich über die Lupe unter der Zeile. Bedienbar mit Tastatur (Escape schließt), mit `aria-expanded`. Ohne JavaScript bleibt das Menü eine Zeile zum Wischen und das Suchfeld sichtbar (ADR-0008).
+- Theme 0.5.0: Farbschema Hell, Dunkel oder Automatisch (Standard, folgt dem Gerät). Die Wahl speichert nur der Browser (`localStorage` `bid_color_scheme`), kein Cookie. Kein helles Aufblitzen beim Laden. Dunkles Schema in Schwarz, Weiß und Gelb mit eigenem Logo; Farben laufen jetzt über Variablen statt fester Werte.
+- Seitenentwurf Datenschutz: Abschnitt 3 nennt die gespeicherte Farbschema-Wahl.
+- Theme 0.5.0: Neuer Seitenfuß. Marke mit Kurztext, Spalten Welten, Entdecken (Durchblick, Kollektionen) und Rechtliches (Impressum, Datenschutz, Werbung und Partnerlinks, So arbeiten wir, Datenschutz-Einstellungen), darunter Werbehinweis und Copyright. Unveröffentlichte Rechtsseiten sehen nur angemeldete Redakteure, markiert als „Entwurf“. Im Amazon-Hinweis steht ein Sternchen vor „Als Amazon-Partner …“, der Wortlaut bleibt unverändert.
 - bid-core: KI-Bilder „Alle Entwürfe freigeben“. Ein Knopf über der Liste gibt nach einer Sicherheitsabfrage alle wartenden Entwürfe auf einmal frei. Die KI-Kennzeichnung auf der Seite bleibt.
 - bid-core: Standard-Motive für die intern vorbereiteten Welten Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör und Freizeit & Reisen. Dort stand bisher „Motiv fehlt“.
 - bid-core: KI-Bilder zeigen den Grund eines Fehlschlags in der Liste („Fehlgeschlagen“ mit Meldung der Bild-API) und in der Detailansicht. Der Stapel versucht vorübergehende Fehler (Verbindung, Ratenbegrenzung, Serverfehler) einmal erneut, und eine atomare Sperre verhindert doppelte gleichzeitige Anfragen von Hintergrundaufgabe und offener Seite.

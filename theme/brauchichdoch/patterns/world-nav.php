@@ -5,6 +5,9 @@
  * Categories: header
  * Inserter: no
  *
+ * Auf breiten Bildschirmen eine Zeile; was nicht hineinpasst, landet unter „Mehr“ (assets/js/header.js).
+ * Auf schmalen Bildschirmen öffnet der Menüknopf aus brauchichdoch/header-tools die Liste.
+ *
  * @package BrauchIchDoch\Theme
  */
 
@@ -26,12 +29,16 @@ if ( array() === $bid_worlds && array() === $bid_areas ) {
 }
 ?>
 <!-- wp:html -->
-<nav aria-label="<?php esc_attr_e( 'Produktwelten', 'brauchichdoch' ); ?>"><ul class="bid-world-nav" data-bid-world-list>
+<nav class="bid-nav" id="bid-nav" aria-label="<?php esc_attr_e( 'Hauptmenü', 'brauchichdoch' ); ?>" data-bid-nav><ul class="bid-world-nav" data-bid-world-list>
 <?php foreach ( $bid_worlds as $bid_world ) : ?>
 <li data-bid-world="<?php echo esc_attr( $bid_world['slug'] ); ?>"><a href="<?php echo esc_url( $bid_world['url'] ); ?>"><?php echo esc_html( $bid_world['title'] ); ?></a></li>
 <?php endforeach; ?>
 <?php foreach ( $bid_areas as $bid_area ) : ?>
 <li class="bid-world-nav__area"><a href="<?php echo esc_url( $bid_area['url'] ); ?>"><?php echo esc_html( $bid_area['label'] ); ?></a></li>
 <?php endforeach; ?>
-</ul></nav>
+</ul>
+<div class="bid-nav__more" data-bid-nav-more hidden>
+<button type="button" class="bid-nav__more-toggle" aria-expanded="false" aria-controls="bid-nav-more-list"><?php esc_html_e( 'Mehr', 'brauchichdoch' ); ?><?php echo brauchichdoch_icon( 'chevron', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Festes SVG. ?></button>
+<ul class="bid-nav__more-list" id="bid-nav-more-list" hidden></ul>
+</div></nav>
 <!-- /wp:html -->
