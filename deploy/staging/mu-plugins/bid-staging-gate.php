@@ -29,11 +29,13 @@ add_filter(
 add_action(
 	'template_redirect',
 	static function (): void {
-		// robots.txt bleibt erreichbar, damit Suchmaschinen das „Disallow: /“ lesen.
-		if ( is_robots() || is_user_logged_in() ) {
+		// robots.txt bleibt erreichbar, damit Suchmaschinen das „Disallow: /“ lesen; das Favicon für den Browser-Tab.
+		if ( is_robots() || is_favicon() || is_user_logged_in() ) {
 			return;
 		}
 		nocache_headers();
+		// LiteSpeed Cache: die Weiterleitung zur Anmeldung nie zwischenspeichern (ADR-0009).
+		do_action( 'litespeed_control_set_nocache', 'bid staging gate' );
 		wp_safe_redirect( wp_login_url( home_url( add_query_arg( array() ) ) ) );
 		exit;
 	},

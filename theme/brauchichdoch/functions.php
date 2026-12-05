@@ -59,20 +59,35 @@ add_action(
 
 /**
  * Favicon und App-Icons aus dem Theme, solange im Customizer kein Website-Icon gesetzt ist.
+ *
+ * Auch auf der Anmeldeseite, damit der Browser-Tab dort das Markenzeichen zeigt.
+ */
+function brauchichdoch_print_icon_tags(): void {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$base = get_theme_file_uri( 'assets/brand/' );
+	printf( '<link rel="icon" href="%s" sizes="32x32" />' . "\n", esc_url( $base . 'favicon.ico' ) );
+	printf( '<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url( $base . 'icon.svg' ) );
+	printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
+	printf( '<meta name="theme-color" content="%s" />' . "\n", esc_attr( '#FFD400' ) );
+}
+add_action( 'wp_head', 'brauchichdoch_print_icon_tags', 5 );
+add_action( 'login_head', 'brauchichdoch_print_icon_tags', 5 );
+
+/**
+ * Anfragen an /favicon.ico, die WordPress beantwortet (keine Datei im Web-Root),
+ * zeigen auf das Theme-Favicon statt auf das WordPress-Logo.
  */
 add_action(
-	'wp_head',
+	'do_faviconico',
 	static function (): void {
 		if ( has_site_icon() ) {
 			return;
 		}
-		$base = get_theme_file_uri( 'assets/brand/' );
-		printf( '<link rel="icon" href="%s" sizes="32x32" />' . "\n", esc_url( $base . 'favicon.ico' ) );
-		printf( '<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url( $base . 'icon.svg' ) );
-		printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
-		printf( '<meta name="theme-color" content="%s" />' . "\n", esc_attr( '#FFD400' ) );
-	},
-	5
+		wp_safe_redirect( get_theme_file_uri( 'assets/brand/favicon.ico' ) );
+		exit;
+	}
 );
 
 /**
@@ -240,11 +255,14 @@ function brauchichdoch_kernsatz( WP_Post $post ): string {
 function brauchichdoch_tile( WP_Post $post, string $extra = '' ): string {
 	$format = brauchichdoch_format_term( $post );
 	$world  = brauchichdoch_world_slug( $post );
-	$class  = trim( 'bid-tile ' . brauchichdoch_tint( $world ) . ' ' . $extra );
-	$label  = null !== $format
+	// Gestaltungsvariante 1–4 fest aus der Beitrags-ID: Lage von Symbol und gelbem Akzent wechseln, damit Kacheln nebeneinander nicht gleich aussehen.
+	$class = trim( 'bid-tile bid-tile--v' . ( 1 + $post->ID % 4 ) . ' ' . brauchichdoch_tint( $world ) . ' ' . $extra );
+	$deco  = '<span class="bid-tile__deco" aria-hidden="true"><span class="bid-tile__accent"></span>'
+		. brauchichdoch_icon( null !== $format ? brauchichdoch_format_icon( $format->slug ) : 'spark', 160 ) . '</span>';
+	$label = null !== $format
 		? '<span class="bid-tile__format">' . brauchichdoch_icon( brauchichdoch_format_icon( $format->slug ) ) . esc_html( $format->name ) . '</span>'
 		: '<span class="bid-tile__format"></span>';
-	return '<span class="' . esc_attr( $class ) . '">' . $label
+	return '<span class="' . esc_attr( $class ) . '">' . $deco . $label
 		/* translators: %s: Kernsatz des Beitrags. */
 		. '<span class="bid-tile__quote">' . esc_html( sprintf( __( '„%s“', 'brauchichdoch' ), brauchichdoch_kernsatz( $post ) ) ) . '</span></span>';
 }
@@ -463,4 +481,21 @@ function brauchichdoch_is_listable( WP_Post $post ): bool {
 	}
 	// Ohne Welt (null) frei; mit Welt nur, wenn sie veröffentlicht ist.
 	return null === bid_catalog_world_partners( $post->ID ) || null !== bid_catalog_world_of_post( $post->ID );
+}
+
+/**
+ * Markenfläche für Köpfe ohne Bild (Unterkategorien, Welten ohne Bild): Fläche in der Farbe der Welt,
+ * Punktraster, das Wort groß gesetzt und der gelbe „Brauch ich nicht doch!“-Sticker. Rein dekorativ (aria-hidden),
+ * keine Fotos, keine externen Ressourcen. Ausgabe ist escaped.
+ *
+ * @param string $word       Großes Wort (Name der Kategorie oder Welt).
+ * @param string $world_slug Slug der Welt für die Flächenfarbe, leer für neutral.
+ */
+function brauchichdoch_brand_panel( string $word, string $world_slug = '' ): string {
+	return '<div class="bid-head__brand ' . esc_attr( brauchichdoch_tint( $world_slug ) ) . '" aria-hidden="true">'
+		. '<span class="bid-head__sticker"><span>' . esc_html__( 'Brauch ich', 'brauchichdoch' ) . '</span>'
+		. '<s>' . esc_html__( 'nicht', 'brauchichdoch' ) . '</s>'
+		. '<strong>' . esc_html__( 'doch!', 'brauchichdoch' ) . '</strong></span>'
+		. '<span class="bid-head__word">' . esc_html( $word ) . '</span>'
+		. '</div>';
 }

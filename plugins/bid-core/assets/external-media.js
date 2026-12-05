@@ -1,29 +1,29 @@
 /**
- * Externe Bilder erst nach Klick. „Immer laden“ wird nur im Browser gespeichert (localStorage).
+ * Externe Produktbilder. Mit Einwilligung „Externe Medien“ (Stufe `media` im Banner, bid-consent)
+ * lädt das Skript alle Bilder sofort, sonst nur einzelne nach Klick auf „Bild laden“.
+ * Ein alter Eintrag „Bilder immer laden“ (localStorage `bid_external_media`) gilt weiter,
+ * bis der Besucher im Banner etwas anderes wählt.
  */
 ( function () {
 	'use strict';
 
-	const key = 'bid_external_media';
+	const legacyKey = 'bid_external_media';
 
-	const allowed = () => {
+	const legacy = () => {
 		try {
-			return window.localStorage.getItem( key ) === '1';
+			return window.localStorage.getItem( legacyKey ) === '1';
 		} catch ( e ) {
 			return false;
 		}
 	};
-	const remember = ( value ) => {
+	const dropLegacy = () => {
 		try {
-			if ( value ) {
-				window.localStorage.setItem( key, '1' );
-			} else {
-				window.localStorage.removeItem( key );
-			}
+			window.localStorage.removeItem( legacyKey );
 		} catch ( e ) {
-			// Speicher nicht verfügbar: Einwilligung gilt nur für diesen Seitenaufruf.
+			// Speicher nicht verfügbar: nichts zu löschen.
 		}
 	};
+	const allowed = () => ( window.bidConsent && window.bidConsent.granted( 'media' ) ) || legacy();
 
 	const load = ( holder ) => {
 		const src = holder.getAttribute( 'data-bid-ext-src' );
@@ -53,26 +53,20 @@
 		const holder = target.closest( '.bid-ext-media' );
 		if ( holder && target.closest( '[data-bid-ext-load]' ) ) {
 			load( holder );
-		} else if ( target.closest( '[data-bid-ext-always]' ) ) {
-			remember( true );
+		}
+	} );
+
+	document.addEventListener( 'bid:consent', ( event ) => {
+		const categories = event.detail && Array.isArray( event.detail.categories ) ? event.detail.categories : [];
+		if ( categories.includes( 'media' ) ) {
 			loadAll();
-		} else if ( target.closest( '[data-bid-ext-revoke]' ) ) {
-			remember( false );
-			window.location.reload();
+		} else {
+			// Neue Wahl im Banner ersetzt das alte „Bilder immer laden“.
+			dropLegacy();
 		}
 	} );
 
 	if ( allowed() ) {
 		loadAll();
-		document.querySelectorAll( '[data-bid-ext-settings]' ).forEach( ( box ) => {
-			const state = box.querySelector( '[data-bid-ext-state]' );
-			const revoke = box.querySelector( '[data-bid-ext-revoke]' );
-			if ( state ) {
-				state.textContent = 'Externe Produktbilder werden automatisch geladen.';
-			}
-			if ( revoke ) {
-				revoke.hidden = false;
-			}
-		} );
 	}
 } )();

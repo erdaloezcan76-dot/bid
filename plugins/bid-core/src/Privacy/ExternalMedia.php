@@ -13,21 +13,40 @@ use const BrauchIchDoch\Core\PLUGIN_FILE;
 use const BrauchIchDoch\Core\VERSION;
 
 /**
- * Statt eines externen Bildes steht ein Platzhalter mit Knopf. Erst der Klick lädt das Bild
- * vom fremden Server. „Immer laden“ merkt sich der Browser lokal (localStorage), der Server
- * erfährt davon nichts, und die Seite bleibt zwischenspeicherbar.
+ * Statt eines externen Bildes steht zunächst ein Platzhalter. Hat der Besucher im Einwilligungs-Banner
+ * „Externe Medien“ erlaubt (Stufe `media`, wie bei Tierstartklar und Kauf bei Jack), lädt das Skript alle Bilder sofort. Ohne Einwilligung lädt
+ * ein Klick auf „Bild laden“ nur dieses eine Bild. Die Wahl speichert nur der Browser (localStorage),
+ * der Server erfährt davon nichts, und die Seite bleibt zwischenspeicherbar.
  */
 final class ExternalMedia {
 
 	public const HANDLE    = 'bid-external-media';
 	public const SHORTCODE = 'bid_bilder_einwilligung';
+	public const CATEGORY  = 'media';
 
 	/**
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'register_assets' ) );
+		add_filter( 'bid_consent_categories', array( self::class, 'consent_category' ), 5 );
 		add_shortcode( self::SHORTCODE, array( self::class, 'settings_html' ) );
+	}
+
+	/**
+	 * Stufe „Externe Medien“ (Amazon-Produktbilder) im Einwilligungs-Banner (vor „Statistik“).
+	 *
+	 * @param mixed $categories Bisher angemeldete Stufen.
+	 * @return array<mixed>
+	 */
+	public static function consent_category( mixed $categories ): array {
+		$categories = is_array( $categories ) ? $categories : array();
+		return array(
+			self::CATEGORY => array(
+				'label' => __( 'Externe Medien', 'bid-core' ),
+				'text'  => __( 'Produktbilder von Amazon und anderen Partnern, direkt von deren Servern geladen. Dabei geht deine IP-Adresse dorthin. Ohne Einwilligung siehst du einen Platzhalter.', 'bid-core' ),
+			),
+		) + $categories;
 	}
 
 	/**
@@ -37,7 +56,7 @@ final class ExternalMedia {
 		wp_register_script(
 			self::HANDLE,
 			plugins_url( 'assets/external-media.js', PLUGIN_FILE ),
-			array(),
+			Consent::active() ? array( Consent::HANDLE ) : array(),
 			VERSION . '.' . (string) filemtime( dirname( PLUGIN_FILE ) . '/assets/external-media.js' ),
 			array(
 				'strategy'  => 'defer',
@@ -65,20 +84,20 @@ final class ExternalMedia {
 		/* translators: %s: Anbieter. */
 		$note = sprintf( __( 'Beim Laden geht deine IP-Adresse an %s.', 'bid-core' ), $provider );
 		return sprintf(
-			'<span class="bid-ext-media" data-bid-ext-src="%1$s" data-bid-ext-alt="%2$s"><button type="button" class="bid-ext-media__load" data-bid-ext-load>%3$s</button><button type="button" class="bid-ext-media__always" data-bid-ext-always>%4$s</button><small class="bid-ext-media__note">%5$s</small></span>',
+			'<span class="bid-ext-media" data-bid-ext-src="%1$s" data-bid-ext-alt="%2$s"><button type="button" class="bid-ext-media__load" data-bid-ext-load>%3$s</button><button type="button" class="bid-ext-media__always" data-bid-consent-open>%4$s</button><small class="bid-ext-media__note">%5$s</small></span>',
 			esc_url( $url ),
 			esc_attr( $alt ),
 			esc_html( $load ),
-			esc_html__( 'Bilder immer laden', 'bid-core' ),
+			esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-core' ),
 			esc_html( $note )
 		);
 	}
 
 	/**
-	 * Einstellung für die Datenschutzseite: Stand anzeigen und widerrufen.
+	 * Früher eigene Einstellung „Bilder immer laden“. Heute regelt das der Einwilligungs-Banner
+	 * (`[bid_einwilligung]`), der Kurzcode bleibt für bestehende Seiten und gibt nichts mehr aus.
 	 */
 	public static function settings_html(): string {
-		wp_enqueue_script( self::HANDLE );
-		return '<p class="bid-ext-settings" data-bid-ext-settings><span data-bid-ext-state>' . esc_html__( 'Externe Produktbilder werden erst nach deinem Klick geladen.', 'bid-core' ) . '</span> <button type="button" data-bid-ext-revoke hidden>' . esc_html__( 'Nicht mehr automatisch laden', 'bid-core' ) . '</button></p>';
+		return '';
 	}
 }

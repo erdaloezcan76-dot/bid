@@ -22,8 +22,9 @@ Stand 05.12.2026. Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er a
 2. mu-plugins `bid-staging-gate.php` und `bid-setup.php` entfernen.
 3. `wp-config.php`: `WP_ENVIRONMENT_TYPE` ist `production` (oder nicht gesetzt).
 4. Einstellungen → Lesen: „Suchmaschinen davon abhalten …“ **aus** (`blog_public` = 1; `bid-setup.php` hatte es auf 0 gesetzt).
-5. Prüfen: `/robots.txt` sperrt nicht mehr alles, `/wp-sitemap.xml` erreichbar, Quelltext der Startseite ohne `noindex`.
-6. Google Search Console und Bing Webmaster Tools: Domain bestätigen, Sitemap einreichen (kostenlos).
+5. LiteSpeed Cache → Werkzeuge → „Alles leeren“ (sonst können Weiterleitungen oder die Wartungsseite aus der Testzeit im Cache liegen, ADR-0009). Danach im Privatfenster prüfen: Antwortkopf `x-litespeed-cache: miss`, beim zweiten Aufruf `hit`.
+6. Prüfen: `/robots.txt` sperrt nicht mehr alles, `/wp-sitemap.xml` erreichbar, Quelltext der Startseite ohne `noindex`.
+7. Google Search Console und Bing Webmaster Tools: Domain bestätigen, Sitemap einreichen (kostenlos).
 
 ## C. Erste Woche danach
 

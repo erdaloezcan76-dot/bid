@@ -12,6 +12,7 @@ namespace BrauchIchDoch\Catalog;
 use BrauchIchDoch\Catalog\Admin\CategoryFields;
 use BrauchIchDoch\Catalog\Admin\FormatFields;
 use BrauchIchDoch\Catalog\Admin\PublishCheckBox;
+use BrauchIchDoch\Catalog\Admin\WorldMaintenance;
 use BrauchIchDoch\Catalog\Admin\WorldMetaBox;
 use BrauchIchDoch\Catalog\Admin\WorldPartnersBulk;
 use BrauchIchDoch\Catalog\Domain\Seeder;
@@ -39,6 +40,7 @@ final class Plugin {
 		PublishCheckBox::register_guards();
 		Visibility::register();
 		LegacyPaths::register();
+		( new WorldMaintenance() )->register();
 		if ( is_admin() ) {
 			( new PublishCheckBox() )->register();
 			( new WorldMetaBox() )->register();

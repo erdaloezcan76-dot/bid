@@ -36,7 +36,7 @@ Legende: ✅ erfüllt · 🔧 in diesem PR behoben · ⚠️ offen · ➖ trifft
 | „Nur notwendige“ und Widerruf stoppen sofort | 🔧 | Die Einwilligung wird vor jedem Klick neu geprüft. Bei Widerruf lädt die Seite neu. Laufende Übertragungen gibt es nicht (ein Klick ist ein einzelner `sendBeacon`). |
 | Test mit frischem Browser in vier Zuständen | 🔧 | Am 29.11.2026 automatisiert (Chromium, Playwright) mit den echten Skripten geprüft: vor Zustimmung Banner sichtbar, 0 Übertragungen; nach Ablehnung 0; nach Zustimmung 1 je Klick; nach Widerruf 0; veraltete Version fragt neu. **Auf der Testseite nach dem Hochladen einmal von Hand wiederholen.** |
 | Keine zweite versteckte Abmeldung nötig | ✅ | Ein Schalter für alles. Widerruf über „Datenschutz-Einstellungen“ im Fuß und `[bid_einwilligung]` auf der Datenschutzseite. |
-| Externe Produktbilder | ✅ | Erst nach Klick („Bild laden“) oder nach „Bilder immer laden“, widerrufbar auf der Datenschutzseite. Das bleibt bewusst getrennt vom Statistik-Banner. |
+| Externe Produktbilder | ✅ | Erst nach Einwilligung im Banner (Stufe „Produktbilder“, einzeln wählbar, ohne Vorauswahl, „Nur notwendige“ gleichwertig) oder einzeln per Klick („Bild laden“). Widerruf auf der Datenschutzseite und über „Datenschutz-Einstellungen“ im Fuß. Entscheidung von E am 05.12.2026: Bilder nach Einwilligung sofort laden. |
 
 ## 4. Impressum
 

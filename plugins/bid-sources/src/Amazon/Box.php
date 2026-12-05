@@ -44,6 +44,7 @@ final class Box {
 		}
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
+		do_action( 'bid_amazon_rendered' );
 		return self::html( $row, $images );
 	}
 
@@ -103,7 +104,8 @@ final class Box {
 			}
 			$html .= '</ul>';
 		}
-		$html .= '<a class="bid-amazon-box__button"' . $link . '>' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '</a>';
+		$html .= '<a class="bid-amazon-box__button"' . $link . '>' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-amazon-box__mark" aria-hidden="true">*</sup></a>';
+		$html .= '<p class="bid-amazon-box__disclosure"><span aria-hidden="true">* </span>' . esc_html__( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'bid-sources' ) . ' ' . esc_html__( 'Produktbilder und -angaben stammen von Amazon und können sich ändern.', 'bid-sources' ) . '</p>';
 		$html .= '</div>';
 		return $html;
 	}
