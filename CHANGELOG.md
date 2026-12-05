@@ -6,6 +6,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ### Hinzugefügt
 - Theme 0.6.1: Markenfläche statt leerer Fläche. Kategorien und Welten ohne Bild zeigen rechts neben Titel und Text eine Fläche in der Farbe der Welt mit Punktraster, dem Namen groß gesetzt und einem gelben Sticker „Brauch ich ~~nicht~~ doch!“. Rein grafisch, keine Fotos (Bilder-Regel bleibt), für Screenreader ausgeblendet. Funktion `brauchichdoch_brand_panel()`.
+- Theme 0.6.1: Logo, Menüleiste, Lupe und Umschalter stehen auf einer Linie. Der Abstand, den WordPress Blöcken oben gibt, schob Menü und Werkzeuge im Kopf nach unten.
 
 ### Behoben
 - bid-catalog: Amazon (und jeder andere Partner) lässt sich jetzt in allen Produktwelten freischalten, auch in den fünf früher intern vorbereiteten (Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör, Freizeit & Reisen). Der Knopf unter BrauchIchDoch → Partner hat diese Welten bisher übersprungen, weil ihre Markierung „intern vorbereitet“ nach dem Veröffentlichen stehen blieb. Neu daneben: „<Partner> in allen Welten abschalten“. Einzeln geht es weiter je Welt im Kasten „Einstellungen der Produktwelt“.
