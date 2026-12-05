@@ -11,22 +11,25 @@
  * Ersatz für WP_Post.
  */
 class WP_Post {
-	public int $ID             = 0;
-	public string $post_type   = 'post';
-	public string $post_status = 'publish';
-	public string $post_name   = '';
-	public string $post_title  = '';
+	public int $ID              = 0;
+	public string $post_type    = 'post';
+	public string $post_status  = 'publish';
+	public string $post_name    = '';
+	public string $post_title   = '';
+	public string $post_content = '';
+	public string $post_excerpt = '';
 }
 
 /**
  * Ersatz für WP_Term.
  */
 class WP_Term {
-	public int $term_id     = 0;
-	public int $parent      = 0;
-	public string $name     = '';
-	public string $slug     = '';
-	public string $taxonomy = 'bid_category';
+	public int $term_id        = 0;
+	public int $parent         = 0;
+	public string $name        = '';
+	public string $slug        = '';
+	public string $taxonomy    = 'bid_category';
+	public string $description = '';
 }
 
 /**

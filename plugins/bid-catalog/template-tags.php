@@ -130,3 +130,15 @@ if ( ! function_exists( 'bid_catalog_term_text' ) ) {
 		return '' === $text ? '' : (string) apply_filters( 'bid_catalog_term_text', wp_kses_post( wpautop( $text ) ), $term_id );
 	}
 }
+
+if ( ! function_exists( 'bid_catalog_breadcrumbs' ) ) {
+	/**
+	 * Brotkrumen der aktuellen Seite (dieselben wie im Schema.org-BreadcrumbList), letzter Eintrag = aktuelle Seite.
+	 *
+	 * @return list<array{name: string, url: string}>
+	 */
+	function bid_catalog_breadcrumbs(): array {
+		$crumbs = \BrauchIchDoch\Catalog\Seo\Context::current()['crumbs'] ?? array();
+		return is_array( $crumbs ) ? array_values( $crumbs ) : array();
+	}
+}

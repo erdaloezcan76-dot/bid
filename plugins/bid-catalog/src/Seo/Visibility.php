@@ -65,6 +65,7 @@ final class Visibility {
 		add_filter( 'wp_sitemaps_taxonomies', array( self::class, 'filter_taxonomies' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'filter_posts_query' ) );
 		add_filter( 'wp_sitemaps_taxonomies_query_args', array( self::class, 'filter_terms_query' ), 10, 2 );
+		add_filter( 'wp_sitemaps_posts_entry', array( self::class, 'filter_posts_entry' ), 10, 2 );
 		add_filter( 'wp_robots', array( self::class, 'filter_robots' ) );
 		add_action( 'save_post', array( self::class, 'mark_thin' ), 20, 2 );
 		add_action( 'init', array( self::class, 'register_meta' ) );
@@ -148,10 +149,27 @@ final class Visibility {
 	 * @return array<string, mixed>
 	 */
 	public static function filter_terms_query( array $args, string $taxonomy ): array {
+		$conditions = array( self::not_set( Context::TERM_NOINDEX ) );
 		if ( Registry::FORMAT === $taxonomy ) {
-			$args['meta_query'] = array( self::not_set( WorldFields::FORMAT_ACTIVE, '0' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- wenige Formate.
+			$conditions[] = self::not_set( WorldFields::FORMAT_ACTIVE, '0' );
 		}
+		$args['meta_query'] = array_merge( array( 'relation' => 'AND' ), $conditions ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- wenige Begriffe, Sitemap wird selten abgerufen.
 		return $args;
+	}
+
+	/**
+	 * Änderungsdatum (lastmod) je Eintrag, damit Suchmaschinen geänderte Seiten schneller finden.
+	 *
+	 * @param array<string, string> $entry Eintrag.
+	 * @param \WP_Post              $post  Inhalt.
+	 * @return array<string, string>
+	 */
+	public static function filter_posts_entry( array $entry, \WP_Post $post ): array {
+		$modified = get_post_datetime( $post, 'modified', 'gmt' );
+		if ( false !== $modified ) {
+			$entry['lastmod'] = $modified->format( DATE_ATOM );
+		}
+		return $entry;
 	}
 
 	/**

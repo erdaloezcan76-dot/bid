@@ -14,6 +14,7 @@ Stand 05.12.2026. Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er a
 - [ ] Nur Welten veröffentlicht, die wirklich Inhalt haben. Leere Kategorien und Formate ohne Beiträge (z. B. „Brauch ich wirklich nicht“) nicht im Menü und nicht verlinkt, oder mit Inhalt füllen. Die Startseite verspricht diesen Bereich.
 - [ ] Amazon: Partner erst einschalten, wenn der Zugang in `wp-config.php` steht und Produkte erscheinen. Pflichtsatz im Fuß sichtbar. Ohne Amazon: kein leeres Regal, kein Pflichtsatz nötig.
 - [ ] Einwilligungsbanner im privaten Fenster von Hand durchgeklickt (vier Zustände wie in `docs/recht/ABMAHN-PRUEFUNG.md`).
+- [ ] SEO (ADR-0011): BrauchIchDoch → SEO prüfen (Titel und Beschreibung der Startseite, Profile in sozialen Netzwerken). Eine Welt, eine Kategorie und einen Beitrag im Quelltext ansehen: `<title>`, `description`, `canonical`, `og:image`, `application/ld+json`. Vorschaubild einmal im Browser öffnen.
 - [ ] Freigabe von **E** für den Start.
 
 ## B. Umschalten (nur nach Freigabe von E)
@@ -28,6 +29,7 @@ Stand 05.12.2026. Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er a
 
 ## C. Erste Woche danach
 
-- Search Console: Abdeckung und Fehler ansehen, wichtige Seiten zur Indexierung anfordern.
+- Search Console: Abdeckung und Fehler ansehen, wichtige Seiten zur Indexierung anfordern. Unter „Verbesserungen“ Brotkrumen und strukturierte Daten auf Fehler prüfen; einzelne Seiten mit dem Test für Rich-Suchergebnisse (search.google.com/test/rich-results) und dem Schema-Validator (validator.schema.org) prüfen.
+- Teilen testen: eine Beitragsadresse in WhatsApp oder LinkedIn einfügen (LinkedIn Post Inspector zeigt das Vorschaubild).
 - PageSpeed Insights für Startseite, eine Welt, einen Beitrag (mobil).
 - Fremdblick: eine Person ohne Vorwissen fünf Minuten durch die Seite klicken lassen und notieren, wo sie hängen bleibt.
