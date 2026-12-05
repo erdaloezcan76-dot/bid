@@ -190,7 +190,7 @@ final class ShelfTest extends TestCase {
 	 * „Bei Amazon häufig gekauft“ nur ohne feste Produkte und mit mindestens drei Rängen.
 	 */
 	public function test_ranked(): void {
-		$rows = array(
+		$rows   = array(
 			array(
 				'asin'       => 'A1',
 				'sales_rank' => '300',

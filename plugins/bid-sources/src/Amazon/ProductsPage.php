@@ -183,7 +183,8 @@ final class ProductsPage {
 		$args = array( 'term' => $term_id );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
 		update_term_meta( $term_id, Shelf::META_INDEX, Shelf::clean_index( sanitize_text_field( wp_unslash( $_POST['bid_index'] ?? 'All' ) ) ) );
-		update_term_meta( $term_id, Shelf::META_ORDER, Shelf::ORDER_MATCH === sanitize_key( wp_unslash( $_POST['bid_order'] ?? '' ) ) ? Shelf::ORDER_MATCH : Shelf::ORDER_RANK );
+		$order = sanitize_key( wp_unslash( $_POST['bid_order'] ?? '' ) );
+		update_term_meta( $term_id, Shelf::META_ORDER, in_array( $order, array( Shelf::ORDER_MATCH ), true ) ? Shelf::ORDER_MATCH : Shelf::ORDER_RANK );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( '' === $keywords ) {
 			delete_term_meta( $term_id, Shelf::META_KEYWORDS );

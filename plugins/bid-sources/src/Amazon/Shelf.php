@@ -424,7 +424,7 @@ final class Shelf {
 			array(
 				'post_type'   => self::POST_TYPES,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
-				'numberposts' => 500,
+				'numberposts' => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_numberposts -- nur IDs, im Admin und im Tageslauf.
 				'fields'      => 'ids',
 				'meta_key'    => self::POST_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin und im Hintergrund.
 			)

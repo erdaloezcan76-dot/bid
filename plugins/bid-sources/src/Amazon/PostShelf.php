@@ -71,7 +71,7 @@ final class PostShelf {
 			return;
 		}
 		$keywords = Shelf::clean_keywords( sanitize_text_field( wp_unslash( $_POST['bid_amazon_post_keywords'] ?? '' ) ) );
-		if ( $keywords === Shelf::post_keywords( $post_id ) ) {
+		if ( Shelf::post_keywords( $post_id ) === $keywords ) {
 			return;
 		}
 		self::set( $post_id, $keywords );
