@@ -550,6 +550,7 @@ final class Shelf {
 				$rows[] = $row;
 			}
 		}
+		$rows = self::unique_rows( $rows );
 		if ( array() === $rows ) {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
@@ -642,7 +643,7 @@ final class Shelf {
 		foreach ( self::interleave( $lists, self::MAX_STORED ) as $asin ) {
 			$row = Store::get( $asin );
 			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
-				$rows[] = $row;
+				$rows = self::unique_rows( array_merge( $rows, array( $row ) ) );
 			}
 			if ( count( $rows ) >= self::MAX_SHOWN ) {
 				break;
@@ -653,6 +654,31 @@ final class Shelf {
 		}
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
 		return self::html( $rows, get_the_title( $world_id ), $images );
+	}
+
+	/**
+	 * Doppelte Produkte entfernen: gleiche ASIN oder gleicher Titel bei gleicher Marke (z. B. Farbvarianten
+	 * mit identischem Namen). Die erste Fundstelle bleibt.
+	 *
+	 * @param list<array<string, mixed>> $rows Zeilen.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function unique_rows( array $rows ): array {
+		$seen   = array();
+		$result = array();
+		foreach ( $rows as $row ) {
+			$title = mb_strtolower( trim( (string) preg_replace( '/[^\p{L}\p{N}]+/u', ' ', (string) ( $row['title'] ?? '' ) ) ) );
+			$keys  = array( 'a:' . (string) ( $row['asin'] ?? '' ) );
+			if ( '' !== $title ) {
+				$keys[] = 't:' . mb_strtolower( trim( (string) ( $row['brand'] ?? '' ) ) ) . '|' . $title;
+			}
+			if ( array() !== array_intersect( $keys, $seen ) ) {
+				continue;
+			}
+			$seen     = array_merge( $seen, $keys );
+			$result[] = $row;
+		}
+		return $result;
 	}
 
 	/**
@@ -705,13 +731,39 @@ final class Shelf {
 		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
 		if ( ! $images && function_exists( 'bid_core_external_image' ) ) {
 			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
-				. ' <button type="button" class="bid-shelf__load" data-bid-ext-always>' . esc_html__( 'Bilder immer laden', 'bid-sources' ) . '</button></p>';
+				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Produktbilder erlauben', 'bid-sources' ) . '</button></p>';
 		}
 		$html .= '</div><ul class="bid-shelf__list">';
 		foreach ( $rows as $row ) {
 			$html .= self::item( $row, $images );
 		}
-		return $html . '</ul></section>';
+		return $html . '</ul>' . self::disclosure( self::ad_page_url() ) . '</section>';
+	}
+
+	/**
+	 * Hinweis unter jedem Regal, mit Sternchen wie am Knopf „Bei Amazon ansehen*“.
+	 *
+	 * @param string $more Adresse der Seite „Werbung und Partnerlinks“ oder leer.
+	 */
+	public static function disclosure( string $more ): string {
+		$html  = '<p class="bid-shelf__disclosure"><span aria-hidden="true">* </span>';
+		$html .= esc_html__( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'bid-sources' ) . ' ';
+		$html .= esc_html__( 'Produktbilder und -angaben stammen von Amazon und können sich ändern. Die Reihenfolge ist keine Bewertung.', 'bid-sources' );
+		if ( '' !== $more ) {
+			$html .= ' <a href="' . esc_url( $more ) . '">' . esc_html__( 'Mehr zur Werbung', 'bid-sources' ) . '</a>';
+		}
+		return $html . '</p>';
+	}
+
+	/**
+	 * Veröffentlichte Seite „Werbung und Partnerlinks“ oder leer.
+	 */
+	private static function ad_page_url(): string {
+		if ( ! function_exists( 'get_page_by_path' ) ) {
+			return '';
+		}
+		$page = get_page_by_path( 'werbung-und-partnerlinks' );
+		return $page instanceof \WP_Post && 'publish' === $page->post_status ? (string) get_permalink( $page ) : '';
 	}
 
 	/**
@@ -737,7 +789,7 @@ final class Shelf {
 		$html  = '<li class="bid-shelf__item">' . $media;
 		$html .= '' !== $brand ? '<span class="bid-shelf__brand">' . esc_html( $brand ) . '</span>' : '';
 		$html .= '<a class="bid-shelf__name"' . $link . '>' . esc_html( $title ) . '</a>';
-		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '</a>';
+		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-shelf__mark">*</sup></a>';
 		return $html . '</li>';
 	}
 }

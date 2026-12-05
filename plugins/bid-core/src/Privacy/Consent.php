@@ -1,6 +1,6 @@
 <?php
 /**
- * Einwilligungs-Banner für Statistik.
+ * Einwilligungs-Banner (Produktbilder, Statistik).
  *
  * @package BrauchIchDoch\Core
  */
@@ -14,11 +14,12 @@ use const BrauchIchDoch\Core\VERSION;
 
 /**
  * Kleiner Banner, der nur erscheint, wenn ein Plugin eine einwilligungspflichtige Stufe anmeldet
- * (Filter `bid_consent_categories`, z. B. „Statistik“ aus bid-affiliate).
+ * (Filter `bid_consent_categories`, z. B. „Produktbilder“ aus bid-core, „Statistik“ aus bid-affiliate).
  *
  * Die Auswahl speichert nur der Browser (localStorage `bid_consent`), der Server erfährt sie nicht,
  * und die Seite bleibt zwischenspeicherbar. Skripte fragen vor jeder Übertragung
- * `window.bidConsent.granted( 'statistics' )`. „Nur notwendige“ ist gleichwertig zu „Erlauben“.
+ * `window.bidConsent.granted( 'statistics' )`. „Nur notwendige“ ist gleichwertig zu „Alle erlauben“,
+ * jede Stufe lässt sich auch einzeln wählen. Kommt eine Stufe dazu, fragt der Banner alle neu.
  * Widerruf über `[bid_einwilligung]` (Datenschutzseite) oder jedes Element mit `data-bid-consent-open`.
  */
 final class Consent {
@@ -86,6 +87,17 @@ final class Consent {
 	}
 
 	/**
+	 * Version, die der Browser speichert: Textversion plus Stufen. Eine neue Stufe fragt alle Besucher neu.
+	 *
+	 * @param string   $version Textversion.
+	 * @param string[] $keys    Angemeldete Stufen.
+	 */
+	public static function storage_version( string $version, array $keys ): string {
+		sort( $keys );
+		return $version . '.' . substr( md5( implode( ',', $keys ) ), 0, 8 );
+	}
+
+	/**
 	 * Skript und Stil laden, nur wenn eine Stufe angemeldet ist.
 	 */
 	public static function enqueue(): void {
@@ -109,7 +121,8 @@ final class Consent {
 			'window.bidConsentConfig = ' . wp_json_encode(
 				array(
 					'key'        => self::STORAGE,
-					'version'    => self::version(),
+					'version'    => self::storage_version( self::version(), array_keys( self::categories() ) ),
+					'labels'     => array_map( static fn( array $row ): string => $row['label'], self::categories() ),
 					'categories' => array_keys( self::categories() ),
 				)
 			) . ';',
@@ -144,20 +157,21 @@ final class Consent {
 	 */
 	public static function banner_html( array $categories, string $privacy ): string {
 		$html  = '<div class="bid-consent" id="bid-consent" role="dialog" aria-modal="false" aria-labelledby="bid-consent-title" hidden>';
-		$html .= '<p class="bid-consent__title" id="bid-consent-title" tabindex="-1">' . esc_html__( 'Kurz zur Statistik', 'bid-core' ) . '</p>';
+		$html .= '<p class="bid-consent__title" id="bid-consent-title" tabindex="-1">' . esc_html__( 'Kurz gefragt', 'bid-core' ) . '</p>';
 		$html .= '<p class="bid-consent__text">' . esc_html__( 'Notwendig ist nur, was die Seite zum Laufen braucht. Alles andere startet erst, wenn du es erlaubst, und lässt sich jederzeit wieder abschalten.', 'bid-core' );
 		if ( '' !== $privacy ) {
 			$html .= ' <a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Mehr im Datenschutz', 'bid-core' ) . '</a>';
 		}
 		$html .= '</p><ul class="bid-consent__list">';
 		foreach ( $categories as $key => $row ) {
-			$html .= '<li><strong>' . esc_html( $row['label'] ) . '</strong>';
+			$html .= '<li><label class="bid-consent__choice"><input type="checkbox" data-bid-consent-choice="' . esc_attr( $key ) . '" /> <strong>' . esc_html( $row['label'] ) . '</strong></label>';
 			$html .= '' !== $row['text'] ? ': ' . esc_html( $row['text'] ) : '';
 			$html .= ' <span class="bid-consent__state" data-bid-consent-state="' . esc_attr( $key ) . '"></span></li>';
 		}
 		$html .= '</ul><div class="bid-consent__actions">';
 		$html .= '<button type="button" class="bid-consent__button" data-bid-consent="reject">' . esc_html__( 'Nur notwendige', 'bid-core' ) . '</button>';
-		$html .= '<button type="button" class="bid-consent__button" data-bid-consent="accept">' . esc_html__( 'Statistik erlauben', 'bid-core' ) . '</button>';
+		$html .= '<button type="button" class="bid-consent__button" data-bid-consent="save">' . esc_html__( 'Auswahl speichern', 'bid-core' ) . '</button>';
+		$html .= '<button type="button" class="bid-consent__button" data-bid-consent="accept">' . esc_html__( 'Alle erlauben', 'bid-core' ) . '</button>';
 		$html .= '</div></div>';
 		return $html;
 	}
@@ -169,6 +183,6 @@ final class Consent {
 		if ( ! self::active() ) {
 			return '<p class="bid-consent-settings">' . esc_html__( 'Zurzeit läuft auf dieser Seite nichts, wofür eine Einwilligung nötig wäre.', 'bid-core' ) . '</p>';
 		}
-		return '<p class="bid-consent-settings" data-bid-consent-settings><span data-bid-consent-summary>' . esc_html__( 'Statistik ist aus, solange du sie nicht erlaubst.', 'bid-core' ) . '</span> <button type="button" data-bid-consent-open>' . esc_html__( 'Auswahl ändern', 'bid-core' ) . '</button></p>';
+		return '<p class="bid-consent-settings" data-bid-consent-settings><span data-bid-consent-summary>' . esc_html__( 'Erlaubt ist nur das Notwendige, bis du mehr erlaubst.', 'bid-core' ) . '</span> <button type="button" data-bid-consent-open>' . esc_html__( 'Auswahl ändern', 'bid-core' ) . '</button></p>';
 	}
 }

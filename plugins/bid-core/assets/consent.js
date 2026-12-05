@@ -1,5 +1,5 @@
 /**
- * Einwilligung für Statistik. Speichert die Auswahl nur im Browser (localStorage).
+ * Einwilligung (z. B. Produktbilder, Statistik). Speichert die Auswahl nur im Browser (localStorage).
  *
  * window.bidConsent.granted( 'statistics' ) liefert erst nach „Erlauben“ true. Andere Skripte
  * fragen das vor jeder Übertragung ab, damit Ablehnung und Widerruf sofort wirken.
@@ -11,6 +11,7 @@
 	const config = window.bidConsentConfig || {};
 	const key = config.key || 'bid_consent';
 	const known = Array.isArray( config.categories ) ? config.categories : [];
+	const labels = config.labels && typeof config.labels === 'object' ? config.labels : {};
 	const banner = document.getElementById( 'bid-consent' );
 	let state = null;
 
@@ -45,10 +46,14 @@
 	} );
 
 	const summary = () => {
+		const on = known.filter( ( c ) => granted( c ) ).map( ( c ) => labels[ c ] || c );
 		document.querySelectorAll( '[data-bid-consent-summary]' ).forEach( ( el ) => {
-			el.textContent = granted( 'statistics' )
-				? 'Statistik ist erlaubt.'
-				: 'Statistik ist aus, solange du sie nicht erlaubst.';
+			el.textContent = on.length
+				? 'Erlaubt: ' + on.join( ', ' ) + '.'
+				: 'Erlaubt ist nur das Notwendige, bis du mehr erlaubst.';
+		} );
+		document.querySelectorAll( '[data-bid-consent-choice]' ).forEach( ( box ) => {
+			box.checked = granted( box.getAttribute( 'data-bid-consent-choice' ) );
 		} );
 		document.querySelectorAll( '[data-bid-consent-state]' ).forEach( ( el ) => {
 			el.textContent = state ? ( granted( el.getAttribute( 'data-bid-consent-state' ) ) ? '(erlaubt)' : '(aus)' ) : '';
@@ -99,7 +104,21 @@
 		}
 		const action = target.closest( '[data-bid-consent]' );
 		if ( action ) {
-			choose( action.getAttribute( 'data-bid-consent' ) === 'accept' ? known.slice() : [] );
+			const mode = action.getAttribute( 'data-bid-consent' );
+			if ( mode === 'accept' ) {
+				choose( known.slice() );
+			} else if ( mode === 'save' ) {
+				const picked = [];
+				document.querySelectorAll( '[data-bid-consent-choice]' ).forEach( ( box ) => {
+					const c = box.getAttribute( 'data-bid-consent-choice' );
+					if ( box.checked && known.includes( c ) && ! picked.includes( c ) ) {
+						picked.push( c );
+					}
+				} );
+				choose( picked );
+			} else {
+				choose( [] );
+			}
 			return;
 		}
 		const opener = target.closest( '[data-bid-consent-open], a[href$="#datenschutz-einstellungen"]' );
