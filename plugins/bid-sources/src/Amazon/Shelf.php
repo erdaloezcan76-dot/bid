@@ -730,23 +730,23 @@ final class Shelf {
 	/**
 	 * HTML des Regals.
 	 *
-	 * @param list<array<string, mixed>>                                                    $rows   Gültige Zeilen aus dem Speicher.
-	 * @param string                                                                        $name   Name der Kategorie.
-	 * @param bool                                                                          $images Bilder direkt zeigen.
-	 * @param bool                                                                          $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
+	 * @param list<array<string, mixed>>                                                       $rows   Gültige Zeilen aus dem Speicher.
+	 * @param string                                                                           $name   Name der Kategorie.
+	 * @param bool                                                                             $images Bilder direkt zeigen.
+	 * @param bool                                                                             $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
 	 * @param array{title?: string, note?: string, key?: string, layout?: string, hint?: bool} $extra  Weiteres Regal: Überschrift, Hinweis, Schlüssel, Darstellung (top, top-plain, compact), Bildhinweis.
 	 */
 	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false, array $extra = array() ): string {
-		$key   = (string) preg_replace( '/[^a-z0-9-]/', '', (string) ( $extra['key'] ?? '' ) );
-		$id    = 'bid-shelf-title' . ( '' !== $key ? '-' . $key : '' );
-		$title = (string) ( $extra['title'] ?? '' );
+		$key    = (string) preg_replace( '/[^a-z0-9-]/', '', (string) ( $extra['key'] ?? '' ) );
+		$id     = 'bid-shelf-title' . ( '' !== $key ? '-' . $key : '' );
+		$title  = (string) ( $extra['title'] ?? '' );
 		$title  = '' !== $title ? $title : ( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) );
 		$layout = in_array( $extra['layout'] ?? '', array( 'top', 'top-plain', 'compact' ), true ) ? (string) $extra['layout'] : '';
 		$hint   = isset( $extra['hint'] ) ? (bool) $extra['hint'] : '' === $key;
 		$html   = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . ( '' !== $key ? ' bid-shelf--extra bid-shelf--' . esc_attr( $key ) : '' ) . ( '' !== $layout ? ' bid-shelf--' . esc_attr( $layout ) : '' ) . '" data-bid-source="amazon" aria-labelledby="' . esc_attr( $id ) . '">';
-		$html .= '<div class="bid-shelf__head">';
-		$html .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
-		$html .= '<h2 class="bid-shelf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
+		$html  .= '<div class="bid-shelf__head">';
+		$html  .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
+		$html  .= '<h2 class="bid-shelf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
 		if ( $ranked ) {
 			$note = '' !== $name
 				/* translators: %s: Name der Kategorie. */

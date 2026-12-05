@@ -319,7 +319,7 @@ final class Extras {
 			usort( $rows, static fn( array $a, array $b ): int => (int) $a['sales_rank'] <=> (int) $b['sales_rank'] );
 			return count( $rows ) >= Shelf::MIN_RANKED ? array_slice( $rows, 0, self::TOP ) : array();
 		}
-		return count( $rows ) >= 2 ? array_slice( $rows, 0, self::SHOWN ) : array();
+		return count( $rows ) >= 2 ? $rows : array();
 	}
 
 	/**
