@@ -10,6 +10,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Testumgebung: Der Zugangsschutz sagt LiteSpeed Cache ausdrücklich, dass die Weiterleitung zur Anmeldung nicht zwischengespeichert wird.
 
 ### Behoben
+- Theme 0.8.2: Beitragsseiten mit Partnerlinks waren zerschossen (Text rechts schmal, Seitenleiste links). Der Hinweis „Anzeige: Dieser Beitrag enthält Partnerlinks“ stand vor dem Inhalts-Container und wurde zur eigenen Rasterzelle. Er steht jetzt im Container; Text und Leiste haben feste Spalten.
 - bid-core: Amazon-Produktbilder luden nie, auch nicht nach „Alle akzeptieren“ oder Klick auf „Bild laden“. Ursache: Das Block-Theme rendert die Seite vor `wp_enqueue_scripts`, darum wurde das Bild-Skript nie eingebunden. Jetzt merkt sich der Platzhalter, dass das Skript gebraucht wird.
 - bid-sources: Regale in Beiträgen zeigen höchstens 6 Produkte (Textspalte, Layout im Theme).
 - bid-core: Der neue Cookie-Banner fragt alle Besucher einmal neu, damit auch frühere Entscheidungen auf „Alle akzeptieren“ umgestellt werden können.
