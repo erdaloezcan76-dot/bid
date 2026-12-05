@@ -21,11 +21,14 @@
 .bid-consent__title:focus { outline: none; }
 .bid-consent__text,
 .bid-consent__list { margin: 0 0 12px; }
-.bid-consent__list { padding-left: 1.1rem; }
+.bid-consent__list { padding-left: 0; list-style: none; }
+.bid-consent__list li { margin: 0 0 6px; }
+.bid-consent__choice { cursor: pointer; }
+.bid-consent__choice input { width: 18px; height: 18px; margin: 0 4px 0 0; vertical-align: -3px; accent-color: #111; }
 .bid-consent__text a { color: inherit; }
 .bid-consent__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .bid-consent__button {
-	flex: 1 1 180px;
+	flex: 1 1 150px;
 	min-height: 44px;
 	padding: 10px 16px;
 	border: 1.5px solid #111;

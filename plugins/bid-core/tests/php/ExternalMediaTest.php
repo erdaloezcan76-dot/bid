@@ -50,4 +50,13 @@ final class ExternalMediaTest extends TestCase {
 		$this->assertSame( '', ExternalMedia::placeholder( 'http://unsicher.example/x.jpg', '', 'Shop' ) );
 		$this->assertSame( '', ExternalMedia::placeholder( 'https://x.example/a"b.jpg', '', 'Shop' ) );
 	}
+
+	/**
+	 * Stufe „Produktbilder“ steht vor den übrigen, ohne sie zu überschreiben.
+	 */
+	public function test_consent_category(): void {
+		$list = ExternalMedia::consent_category( array( 'statistics' => array( 'label' => 'Statistik' ) ) );
+		$this->assertSame( array( 'media', 'statistics' ), array_keys( $list ) );
+		$this->assertSame( array( 'media' ), array_keys( ExternalMedia::consent_category( null ) ) );
+	}
 }

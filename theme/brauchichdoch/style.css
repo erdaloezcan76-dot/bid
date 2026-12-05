@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.6.0
+Version: 0.6.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -963,7 +963,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-shelf__note, .bid-shelf__consent { margin: 0; color: var(--bid-muted); font-size: 15px; }
 .bid-shelf__consent { font-size: 13px; }
 .bid-shelf__load { padding: 0; border: 0; background: none; color: var(--bid-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
-.bid-shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+.bid-shelf__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; }
 .bid-shelf__item { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--bid-line); border-radius: 14px; background: var(--bid-surface); }
 .bid-shelf__image { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #fff; }
 .bid-shelf__image--empty { background: var(--wp--preset--color--mist); }
@@ -977,6 +977,14 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-shelf__name:hover { text-decoration: underline; }
 .bid-shelf__button { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-on-signal); font-size: 14px; font-weight: 600; text-decoration: none; }
 .bid-shelf__button:hover { background: var(--bid-ink); color: var(--bid-on-ink); }
+.bid-shelf__mark, .bid-amazon-box__mark { margin-left: 1px; font-size: 0.7em; line-height: 0; vertical-align: super; }
+.bid-shelf__disclosure { margin: 24px 0 0; padding-top: 14px; border-top: 1px solid var(--bid-line); color: var(--bid-muted); font-size: 13px; line-height: 1.5; }
+.bid-shelf__disclosure a { color: var(--bid-ink); }
+.bid-amazon-box__disclosure { margin: 10px 0 0; color: var(--bid-muted); font-size: 12px; line-height: 1.45; }
+.bid-consent__choice input { accent-color: var(--bid-ink); }
+@media (max-width: 960px) {
+	.bid-shelf__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
 @media (max-width: 600px) {
 	.bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.bid-shelf__item { padding: 10px; }
