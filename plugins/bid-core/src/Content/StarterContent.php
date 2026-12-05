@@ -21,9 +21,11 @@ use BrauchIchDoch\Core\AiImages\Target;
 final class StarterContent {
 
 	public const META = 'bid_starter';
+	public const HASH = 'bid_starter_hash';
 	public const SLUG = 'bid-starter';
 
 	private const ACTION = 'bid_starter_run';
+	private const REPORT = 'bid_starter_refresh_report';
 
 	/**
 	 * Konstruktor.
@@ -94,7 +96,7 @@ final class StarterContent {
 	 * Gültige Beiträge aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, category: string, format: string, tags: string[], content: string}>
+	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, category: string, format: string, tags: string[], content: string, previous: string[]}>
 	 */
 	public static function posts( array $data ): array {
 		$posts = array();
@@ -118,6 +120,7 @@ final class StarterContent {
 				'format'   => (string) preg_replace( '/[^a-z0-9\-]/', '', (string) ( $row['format'] ?? '' ) ),
 				'tags'     => array_values( array_filter( array_map( 'strval', (array) ( $row['tags'] ?? array() ) ) ) ),
 				'content'  => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ),
+				'previous' => array_values( array_filter( array_map( 'strval', (array) ( $row['previous'] ?? array() ) ), static fn( string $hash ): bool => 1 === preg_match( '/^[a-f0-9]{32}$/', $hash ) ) ),
 			);
 		}
 		return $posts;
@@ -155,6 +158,37 @@ final class StarterContent {
 	}
 
 	/**
+	 * Fingerabdruck eines Inhalts: nur der sichtbare Text, unabhängig von Markup und Leerraum.
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function fingerprint( string $content ): string {
+		$text = html_entity_decode( strip_tags( $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- reine Funktion, auch ohne WordPress testbar.
+		return md5( trim( (string) preg_replace( '/\s+/u', ' ', $text ) ) );
+	}
+
+	/**
+	 * Was soll mit einem vorhandenen Startbeitrag passieren?
+	 *
+	 * „current“: schon auf dem neuen Stand. „update“: unverändert seit dem Anlegen, darf ersetzt werden.
+	 * „skip“: von Hand bearbeitet, bleibt unberührt.
+	 *
+	 * @param string   $current  Fingerabdruck des Inhalts auf der Website.
+	 * @param string   $stored   Gemerkter Fingerabdruck beim Anlegen oder letzten Aktualisieren (oder leer).
+	 * @param string[] $previous Fingerabdrücke früherer Fassungen aus der Datei.
+	 * @param string   $next     Fingerabdruck der neuen Fassung.
+	 */
+	public static function refresh_action( string $current, string $stored, array $previous, string $next ): string {
+		if ( hash_equals( $next, $current ) ) {
+			return 'current';
+		}
+		if ( ( '' !== $stored && hash_equals( $stored, $current ) ) || in_array( $current, $previous, true ) ) {
+			return 'update';
+		}
+		return 'skip';
+	}
+
+	/**
 	 * Untermenü.
 	 */
 	public function menu(): void {
@@ -187,7 +221,22 @@ final class StarterContent {
 			self::button( 'create', $slug, __( 'Anlegen', 'bid-core' ), 'primary' );
 			echo '</td></tr>';
 		}
-		echo '</tbody></table><p>';
+		echo '</tbody></table>';
+		echo '<h2>' . esc_html__( 'Startbeiträge aktualisieren', 'bid-core' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Bringt Startbeiträge auf den Stand der Datei (Titel, Auszug, Text) und legt neue Startbeiträge in bereits veröffentlichten Welten an. Beiträge, die jemand von Hand bearbeitet hat, bleiben unberührt.', 'bid-core' ) . '</p>';
+		$report = get_transient( self::REPORT );
+		if ( is_array( $report ) ) {
+			delete_transient( self::REPORT );
+			/* translators: 1: aktualisiert, 2: neu angelegt, 3: übersprungen, 4: schon aktuell. */
+			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( '%1$d aktualisiert, %2$d neu angelegt, %3$d übersprungen (von Hand bearbeitet), %4$d waren schon aktuell.', 'bid-core' ), (int) ( $report['update'] ?? 0 ), (int) ( $report['new'] ?? 0 ), (int) ( $report['skip'] ?? 0 ), (int) ( $report['current'] ?? 0 ) ) ) . '</p>';
+			if ( ! empty( $report['skipped'] ) && is_array( $report['skipped'] ) ) {
+				echo '<p>' . esc_html__( 'Übersprungen:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( 'strval', $report['skipped'] ) ) ) . '</p>';
+			}
+			echo '</div>';
+		}
+		echo '<p>';
+		self::button( 'refresh', '', __( 'Startbeiträge aktualisieren', 'bid-core' ), 'secondary' );
+		echo '</p><p>';
 		self::button( 'remove', '', __( 'Startinhalte entfernen', 'bid-core' ), 'secondary' );
 		echo '</p>';
 		/**
@@ -245,6 +294,8 @@ final class StarterContent {
 		$world = isset( $_POST['bid_world'] ) ? sanitize_title( wp_unslash( $_POST['bid_world'] ) ) : '';
 		if ( 'create' === $task && '' !== $world ) {
 			$this->create( $world );
+		} elseif ( 'refresh' === $task ) {
+			set_transient( self::REPORT, $this->refresh(), 10 * MINUTE_IN_SECONDS );
 		} elseif ( 'remove' === $task ) {
 			foreach ( self::starter_ids() as $id ) {
 				wp_delete_post( $id, true );
@@ -258,11 +309,13 @@ final class StarterContent {
 	 * Eine Welt veröffentlichen und nur ihre Beiträge anlegen; vorhandene werden übersprungen.
 	 *
 	 * @param string $slug Welt-Slug aus der Datei.
+	 * @return int Anzahl neu angelegter Beiträge.
 	 */
-	private function create( string $slug ): void {
-		$data = $this->read();
+	private function create( string $slug ): int {
+		$data    = $this->read();
+		$created = 0;
 		if ( ! in_array( $slug, self::worlds( $data ), true ) ) {
-			return;
+			return 0;
 		}
 		$world = get_page_by_path( $slug, OBJECT, 'bid_world' );
 		if ( $world instanceof \WP_Post && 'publish' !== $world->post_status ) {
@@ -293,6 +346,8 @@ final class StarterContent {
 				continue;
 			}
 			update_post_meta( $id, self::META, '1' );
+			update_post_meta( $id, self::HASH, self::fingerprint( $post['content'] ) );
+			++$created;
 			$term = '' !== $post['category'] && taxonomy_exists( 'bid_category' ) ? get_term_by( 'name', $post['category'], 'bid_category' ) : false;
 			if ( $term instanceof \WP_Term ) {
 				wp_set_object_terms( $id, array( $term->term_id ), 'bid_category' );
@@ -306,5 +361,62 @@ final class StarterContent {
 			// Kategorien setzen nach dem Einfügen: Merkmal „dünn“ und Entdecken-Zwischenspeicher neu berechnen.
 			wp_update_post( array( 'ID' => $id ) );
 		}
+		return $created;
+	}
+
+	/**
+	 * Vorhandene, unbearbeitete Startbeiträge auf den Stand der Datei bringen und in veröffentlichten
+	 * Welten fehlende Startbeiträge anlegen.
+	 *
+	 * @return array{update: int, new: int, skip: int, current: int, skipped: string[]}
+	 */
+	private function refresh(): array {
+		$data   = $this->read();
+		$report = array(
+			'update'  => 0,
+			'new'     => 0,
+			'skip'    => 0,
+			'current' => 0,
+			'skipped' => array(),
+		);
+		foreach ( self::posts( $data ) as $post ) {
+			$existing = post_type_exists( $post['type'] ) ? get_page_by_path( $post['slug'], OBJECT, $post['type'] ) : null;
+			if ( ! $existing instanceof \WP_Post || '1' !== (string) get_post_meta( $existing->ID, self::META, true ) ) {
+				continue;
+			}
+			$next   = self::fingerprint( $post['content'] );
+			$action = self::refresh_action( self::fingerprint( $existing->post_content ), (string) get_post_meta( $existing->ID, self::HASH, true ), $post['previous'], $next );
+			if ( 'update' === $action ) {
+				$result = wp_update_post(
+					array(
+						'ID'           => $existing->ID,
+						'post_title'   => $post['title'],
+						'post_excerpt' => $post['excerpt'],
+						'post_content' => $post['content'],
+					),
+					true
+				);
+				if ( is_wp_error( $result ) ) {
+					$action = 'skip';
+				} else {
+					update_post_meta( $existing->ID, self::HASH, $next );
+				}
+			}
+			if ( 'update' === $action ) {
+				++$report['update'];
+			} elseif ( 'current' === $action ) {
+				++$report['current'];
+			} else {
+				++$report['skip'];
+				$report['skipped'][] = $existing->post_title;
+			}
+		}
+		foreach ( self::worlds( $data ) as $slug ) {
+			$world = get_page_by_path( $slug, OBJECT, 'bid_world' );
+			if ( $world instanceof \WP_Post && 'publish' === $world->post_status ) {
+				$report['new'] += $this->create( $slug );
+			}
+		}
+		return $report;
 	}
 }

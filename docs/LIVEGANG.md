@@ -6,10 +6,11 @@ Stand 05.12.2026. Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er a
 
 - [ ] **E:** Impressum vollständig (Name, ladungsfähige Anschrift, E-Mail; bei redaktionellen Inhalten Verantwortlicher nach § 18 Abs. 2 MStV; ggf. USt-ID). Kein `[PLATZHALTER` mehr.
 - [ ] **E:** Testnachricht über das Kontaktformular, Eingang geprüft.
-- [ ] Datenschutzerklärung vollständig statt Stichpunktliste: Verantwortlicher, Zwecke und Rechtsgrundlagen je Verarbeitung, Hostinger als Auftragsverarbeiter, Speicherdauer der Server-Protokolle (**E** fragt bei Hostinger), Kontaktformular, Einwilligungsbanner, Partnerlinks und Bilder von Amazon/Partnern, Rechte der Betroffenen, Beschwerderecht. **E:** rechtlich prüfen lassen.
+- [ ] Datenschutzerklärung: vollständiger Entwurf liegt vor (seit 05.12.2026). **E:** Platzhalter füllen (Anschrift, Hoster-Vertrag, Protokolldauer bei Hostinger erfragen, E-Mail-Anbieter, Aufsichtsbehörde) und rechtlich prüfen lassen.
 - [ ] Seite „So arbeiten wir“: Platzhalter „Wer hier schreibt“ füllen (**E**, keine erfundenen Personen).
 - [ ] Alle vier Pflichtseiten veröffentlicht (Impressum, Datenschutz, Werbung und Partnerlinks, So arbeiten wir); Fuß zeigt sie.
-- [ ] Bereits angelegte Startbeiträge nach `docs/redaktion/TEXTREGELN.md` korrigiert (Stirnlampe, Kollektion „Dunkle Jahreszeit“, Merinosocken, Jeans, Schuhe imprägnieren). Die Änderungen in `starter-content.json` wirken nur bei neu angelegten Inhalten.
+- [ ] Startbeiträge auf den neuen Stand gebracht: BrauchIchDoch → Startinhalte → „Startbeiträge aktualisieren“. Von Hand bearbeitete Beiträge werden übersprungen und im Hinweis genannt, diese einzeln mit `starter-content.json` abgleichen.
+- [ ] Seitenentwürfe aktualisiert (Knopf „Seitenentwürfe aktualisieren“ auf derselben Seite), damit der neue Datenschutz-Entwurf ankommt.
 - [ ] Nur Welten veröffentlicht, die wirklich Inhalt haben. Leere Kategorien und Formate ohne Beiträge (z. B. „Brauch ich wirklich nicht“) nicht im Menü und nicht verlinkt, oder mit Inhalt füllen. Die Startseite verspricht diesen Bereich.
 - [ ] Amazon: Partner erst einschalten, wenn der Zugang in `wp-config.php` steht und Produkte erscheinen. Pflichtsatz im Fuß sichtbar. Ohne Amazon: kein leeres Regal, kein Pflichtsatz nötig.
 - [ ] Einwilligungsbanner im privaten Fenster von Hand durchgeklickt (vier Zustände wie in `docs/recht/ABMAHN-PRUEFUNG.md`).
