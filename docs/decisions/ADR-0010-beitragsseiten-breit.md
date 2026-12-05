@@ -1,4 +1,4 @@
-# ADR-0009: Beitragsseiten in voller Breite mit Seitenleiste
+# ADR-0010: Beitragsseiten in voller Breite mit Seitenleiste
 
 - Status: angenommen
 - Datum: 2026-12-05
