@@ -479,3 +479,20 @@ function brauchichdoch_is_listable( WP_Post $post ): bool {
 	// Ohne Welt (null) frei; mit Welt nur, wenn sie veröffentlicht ist.
 	return null === bid_catalog_world_partners( $post->ID ) || null !== bid_catalog_world_of_post( $post->ID );
 }
+
+/**
+ * Markenfläche für Köpfe ohne Bild (Unterkategorien, Welten ohne Bild): Fläche in der Farbe der Welt,
+ * Punktraster, das Wort groß gesetzt und der gelbe „Brauch ich nicht doch!“-Sticker. Rein dekorativ (aria-hidden),
+ * keine Fotos, keine externen Ressourcen. Ausgabe ist escaped.
+ *
+ * @param string $word       Großes Wort (Name der Kategorie oder Welt).
+ * @param string $world_slug Slug der Welt für die Flächenfarbe, leer für neutral.
+ */
+function brauchichdoch_brand_panel( string $word, string $world_slug = '' ): string {
+	return '<div class="bid-head__brand ' . esc_attr( brauchichdoch_tint( $world_slug ) ) . '" aria-hidden="true">'
+		. '<span class="bid-head__sticker"><span>' . esc_html__( 'Brauch ich', 'brauchichdoch' ) . '</span>'
+		. '<s>' . esc_html__( 'nicht', 'brauchichdoch' ) . '</s>'
+		. '<strong>' . esc_html__( 'doch!', 'brauchichdoch' ) . '</strong></span>'
+		. '<span class="bid-head__word">' . esc_html( $word ) . '</span>'
+		. '</div>';
+}

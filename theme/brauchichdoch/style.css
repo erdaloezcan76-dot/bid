@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.6.0
+Version: 0.6.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -777,6 +777,70 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-head__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bid-head__media .bid-ki { height: 100%; }
 .bid-head .bid-search { max-width: 480px; }
+
+/* Markenfläche statt Bild: Weltfarbe, Punktraster, großes Wort, gelber Sticker. */
+.bid-head__brand {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	padding: clamp(20px, 3vw, 36px);
+	box-sizing: border-box;
+	border-radius: 18px;
+	background-image: radial-gradient(color-mix(in srgb, var(--bid-ink) 14%, transparent) 1.2px, transparent 1.4px);
+	background-size: 18px 18px;
+	isolation: isolate;
+}
+.bid-head__brand::after {
+	position: absolute;
+	right: -12%;
+	bottom: -38%;
+	z-index: -1;
+	width: 70%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--bid-signal) 35%, transparent);
+	filter: blur(2px);
+	content: "";
+}
+.bid-head__word {
+	display: -webkit-box;
+	overflow: hidden;
+	max-width: 85%;
+	color: var(--bid-ink);
+	font: 800 clamp(40px, 5.4vw, 76px)/0.95 var(--bid-display);
+	letter-spacing: -0.035em;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+.bid-head__sticker {
+	position: absolute;
+	top: clamp(18px, 3vw, 32px);
+	right: clamp(18px, 3vw, 32px);
+	display: grid;
+	place-content: center;
+	width: clamp(112px, 12vw, 148px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--bid-signal);
+	box-shadow: 0 10px 24px rgb(0 0 0 / 0.14);
+	color: var(--bid-on-signal);
+	font-family: var(--bid-display);
+	line-height: 1;
+	text-align: center;
+	transform: rotate(-10deg);
+}
+.bid-head__sticker span { font-size: clamp(13px, 1.2vw, 15px); font-weight: 700; }
+.bid-head__sticker s { margin: 3px 0 2px; font-size: clamp(12px, 1.1vw, 14px); font-weight: 600; opacity: 0.7; text-decoration-thickness: 2px; }
+.bid-head__sticker strong { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
+@media (max-width: 860px) {
+	.bid-head__brand { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 520px) {
+	.bid-head__brand { aspect-ratio: 4 / 3; }
+}
 .bid-main > .bid-section:first-child { padding-top: 56px; }
 .bid-band + .bid-section,
 .bid-head + .bid-section { padding-top: 56px; }

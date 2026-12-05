@@ -6,7 +6,7 @@
  * Inserter: no
  *
  * Brotkrumen mit Produktwelt, Titel, Beschreibung (Text oben, im Admin pflegbar), Unterkategorien und Bild.
- * Ein Bild haben nur Hauptkategorien (bid-core), Unterkategorien sind einspaltig.
+ * Ein Bild haben nur Hauptkategorien (bid-core). Ohne Bild steht rechts die Markenfläche (brauchichdoch_brand_panel).
  *
  * @package BrauchIchDoch\Theme
  */
@@ -28,7 +28,7 @@ $bid_parent   = $bid_term->parent > 0 ? get_term( $bid_term->parent, $bid_term->
 $bid_world    = brauchichdoch_world_of_term( $bid_term );
 ?>
 <!-- wp:html -->
-<section class="bid-head<?php echo '' === $bid_image ? ' bid-head--solo' : ''; ?>">
+<section class="bid-head">
 <div class="bid-head__text">
 <nav class="bid-crumbs" aria-label="<?php esc_attr_e( 'Brotkrumen', 'brauchichdoch' ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Start', 'brauchichdoch' ); ?></a>
 <?php echo null !== $bid_world ? ' / <a href="' . esc_url( (string) $bid_world['url'] ) . '">' . esc_html( (string) $bid_world['title'] ) . '</a>' : ''; ?>
@@ -54,6 +54,8 @@ if ( $bid_parent instanceof WP_Term ) {
 </div>
 <?php if ( '' !== $bid_image ) : ?>
 <div class="bid-head__media"><?php echo wp_kses_post( $bid_image ); ?></div>
+<?php else : ?>
+<?php echo brauchichdoch_brand_panel( $bid_term->name, null !== $bid_world ? (string) $bid_world['slug'] : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Funktion escapt selbst. ?>
 <?php endif; ?>
 </section>
 <!-- /wp:html -->
