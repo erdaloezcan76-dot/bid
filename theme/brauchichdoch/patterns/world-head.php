@@ -41,7 +41,7 @@ $bid_image    = brauchichdoch_world_image( $bid_world_id, 'large', true );
 <?php if ( '' !== $bid_image ) : ?>
 <div class="bid-head__media"><?php echo wp_kses_post( $bid_image ); ?></div>
 <?php else : ?>
-<?php echo brauchichdoch_brand_panel( get_the_title( $bid_world_id ), (string) get_post_field( 'post_name', $bid_world_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Funktion escapt selbst. ?>
+	<?php echo brauchichdoch_brand_panel( get_the_title( $bid_world_id ), (string) get_post_field( 'post_name', $bid_world_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Funktion escapt selbst. ?>
 <?php endif; ?>
 </section>
 <!-- /wp:html -->

@@ -55,7 +55,7 @@ if ( $bid_parent instanceof WP_Term ) {
 <?php if ( '' !== $bid_image ) : ?>
 <div class="bid-head__media"><?php echo wp_kses_post( $bid_image ); ?></div>
 <?php else : ?>
-<?php echo brauchichdoch_brand_panel( $bid_term->name, null !== $bid_world ? (string) $bid_world['slug'] : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Funktion escapt selbst. ?>
+	<?php echo brauchichdoch_brand_panel( $bid_term->name, null !== $bid_world ? (string) $bid_world['slug'] : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Funktion escapt selbst. ?>
 <?php endif; ?>
 </section>
 <!-- /wp:html -->
