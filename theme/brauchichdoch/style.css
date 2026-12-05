@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.4.1
+Version: 0.5.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -22,7 +22,86 @@ Text Domain: brauchichdoch
 	--bid-muted: var(--wp--preset--color--muted);
 	--bid-signal: var(--wp--preset--color--signal);
 	--bid-display: var(--wp--preset--font-family--display);
+	/* Flächen und Textstufen; das dunkle Schema überschreibt sie unten. */
+	--bid-surface: var(--wp--preset--color--paper);
+	--bid-on-ink: var(--wp--preset--color--paper);
+	--bid-on-signal: #121212;
+	--bid-text-1: #24231f;
+	--bid-text-2: #3d3b37;
+	--bid-text-3: #8a867e;
+	--bid-line-strong: #d9d4ca;
+	--bid-line-hover: #b9b3a8;
+	--bid-button-hover-bg: #000;
+	--bid-button-hover-fg: var(--wp--preset--color--signal);
+	--bid-footer-bg: #121212;
+	--bid-error-soft: #fde8e6;
+	--bid-tint-1: #eae3da;
+	--bid-tint-2: #e3e8de;
+	--bid-tint-3: #dee6ea;
+	--bid-tint-4: #efe2df;
+	--bid-tint-5: #e8e2ec;
+	--bid-tint-6: #f1ead2;
+	color-scheme: light;
 }
+
+/*
+ * Dunkles Schema. data-bid-theme setzt das Skript im <head> (Auswahl oder Gerät).
+ * Ohne JavaScript gilt die Geräteeinstellung über die Media Query. Beide Blöcke gleich halten.
+ */
+html[data-bid-theme="dark"] {
+	--wp--preset--color--ink: #f2f0ea;
+	--wp--preset--color--paper: #1c1b19;
+	--wp--preset--color--ground: #121212;
+	--wp--preset--color--signal-soft: #3a3312;
+	--wp--preset--color--line: #2f2d29;
+	--wp--preset--color--mist: #262420;
+	--wp--preset--color--muted: #aaa69d;
+	--bid-text-1: #e6e3dc;
+	--bid-text-2: #cfcbc2;
+	--bid-text-3: #959189;
+	--bid-line-strong: #46433d;
+	--bid-line-hover: #66625a;
+	--bid-button-hover-bg: #fff;
+	--bid-button-hover-fg: #121212;
+	--bid-footer-bg: #0a0a0a;
+	--bid-error-soft: #3d1f1b;
+	--bid-tint-1: #2c2721;
+	--bid-tint-2: #242a21;
+	--bid-tint-3: #20292d;
+	--bid-tint-4: #2f2421;
+	--bid-tint-5: #2a242f;
+	--bid-tint-6: #2f2a17;
+	color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+	html:not([data-bid-theme]) {
+		--wp--preset--color--ink: #f2f0ea;
+		--wp--preset--color--paper: #1c1b19;
+		--wp--preset--color--ground: #121212;
+		--wp--preset--color--signal-soft: #3a3312;
+		--wp--preset--color--line: #2f2d29;
+		--wp--preset--color--mist: #262420;
+		--wp--preset--color--muted: #aaa69d;
+		--bid-text-1: #e6e3dc;
+		--bid-text-2: #cfcbc2;
+		--bid-text-3: #959189;
+		--bid-line-strong: #46433d;
+		--bid-line-hover: #66625a;
+		--bid-button-hover-bg: #fff;
+		--bid-button-hover-fg: #121212;
+		--bid-footer-bg: #0a0a0a;
+		--bid-error-soft: #3d1f1b;
+		--bid-tint-1: #2c2721;
+		--bid-tint-2: #242a21;
+		--bid-tint-3: #20292d;
+		--bid-tint-4: #2f2421;
+		--bid-tint-5: #2a242f;
+		--bid-tint-6: #2f2a17;
+		color-scheme: dark;
+}
+}
+html[data-bid-theme="dark"] .bid-footer,
+html[data-bid-theme="dark"] .bid-related { border-top: 1px solid var(--bid-line); }
 
 body { -webkit-font-smoothing: antialiased; }
 :where(.wp-site-blocks) > * { margin-block-start: 0; }
@@ -69,7 +148,7 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 	padding: 5px 11px;
 	border-radius: 999px;
 	background: var(--bid-signal);
-	color: var(--bid-ink);
+	color: var(--bid-on-signal);
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1.2;
@@ -83,98 +162,287 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 	border: 1.5px solid var(--bid-ink);
 	border-radius: 999px;
 	background: var(--bid-ink);
-	color: #fff;
+	color: var(--bid-on-ink);
 	font-weight: 600;
 	text-decoration: none;
 }
-.bid-button:hover { background: #000; color: var(--bid-signal); }
+.bid-button:hover { background: var(--bid-button-hover-bg); color: var(--bid-button-hover-fg); }
 .bid-button--ghost { background: transparent; color: var(--bid-ink); }
-.bid-button--ghost:hover { background: var(--bid-signal); color: var(--bid-ink); }
+.bid-button--ghost:hover { border-color: var(--bid-signal); background: var(--bid-signal); color: var(--bid-on-signal); }
 
-/* Kopf. */
-.bid-header { border-bottom: 1px solid var(--bid-line); background: #fff; }
+/* Kopf: Logo, Menü und Werkzeuge in einer Zeile. */
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.bid-header { position: relative; z-index: 20; border-bottom: 1px solid var(--bid-line); background: var(--bid-surface); }
 .bid-header__bar {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
-	gap: 12px 32px;
+	gap: 28px;
 	min-height: 68px;
 	padding-block: 10px;
 }
-.bid-brand { display: inline-flex; align-items: center; line-height: 0; }
-.bid-brand__logo { width: auto; height: 30px; }
-.bid-header nav { flex: 1 1 auto; }
+.bid-brand { display: inline-flex; flex: none; align-items: center; line-height: 0; }
+.bid-brand__logo { width: auto; height: 28px; }
+.bid-brand__logo--dark { display: none; }
+html[data-bid-theme="dark"] .bid-brand__logo--light { display: none; }
+html[data-bid-theme="dark"] .bid-brand__logo--dark { display: block; }
+@media (prefers-color-scheme: dark) {
+	html:not([data-bid-theme]) .bid-brand__logo--light { display: none; }
+	html:not([data-bid-theme]) .bid-brand__logo--dark { display: block; }
+}
+
+.bid-nav { display: flex; flex: 1 1 0; align-items: center; gap: 14px; min-width: 0; }
 .bid-world-nav {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0 24px;
-	margin: 0;
-	padding: 0;
+	flex: 0 1 auto;
+	flex-wrap: nowrap;
+	gap: 0 22px;
+	min-width: 0;
+	margin: 0 -4px;
+	padding: 0 4px;
+	overflow: hidden;
 	list-style: none;
+	white-space: nowrap;
 }
-.bid-world-nav a {
+.bid-world-nav a,
+.bid-nav__more-list a {
 	display: inline-block;
 	padding: 10px 0;
-	color: #3d3b37;
+	color: var(--bid-text-2);
 	font-size: 14px;
 	font-weight: 500;
 	text-decoration: none;
 }
-.bid-world-nav a:hover { color: var(--bid-ink); }
+.bid-world-nav a:focus-visible { outline-offset: -2px; }
+.bid-world-nav a:hover,
+.bid-nav__more-list a:hover { color: var(--bid-ink); }
 .bid-world-nav a[aria-current="page"] { color: var(--bid-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--bid-signal); }
 .bid-world-nav__area a { font-weight: 600; }
-.bid-search { margin: 0; }
-.bid-search .wp-block-search__inside-wrapper {
+
+.bid-nav__more { position: relative; flex: none; }
+.bid-nav__more-toggle {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 10px 8px;
+	border: 0;
+	background: none;
+	color: var(--bid-ink);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.bid-nav__more-toggle .bid-icon { transition: transform 0.15s; }
+.bid-nav__more-toggle[aria-expanded="true"] .bid-icon { transform: rotate(180deg); }
+
+/* Aufklappfelder (Mehr, Farbschema). */
+.bid-nav__more-list,
+.bid-scheme__menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	z-index: 30;
+	min-width: 220px;
+	margin: 0;
+	padding: 8px;
+	box-sizing: border-box;
+	border: 1px solid var(--bid-line);
+	border-radius: 14px;
+	background: var(--bid-surface);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+	list-style: none;
+}
+.bid-nav__more-list { right: 0; }
+.bid-nav__more-list a { display: block; padding: 9px 12px; border-radius: 8px; }
+.bid-nav__more-list a:hover { background: var(--wp--preset--color--mist); }
+.bid-nav__more-list[hidden],
+.bid-scheme__menu[hidden] { display: none; }
+
+.bid-header__tools { display: flex; flex: none; gap: 4px; align-items: center; margin-inline-start: auto; }
+.bid-tool {
+	display: inline-grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: none;
+	color: var(--bid-ink);
+	cursor: pointer;
+}
+.bid-tool:hover,
+.bid-tool[aria-expanded="true"] { border-color: var(--bid-line-strong); background: var(--wp--preset--color--mist); }
+.bid-tool[hidden],
+.bid-scheme[hidden] { display: none; }
+
+.bid-scheme { position: relative; }
+.bid-scheme__menu { right: 0; display: grid; gap: 2px; min-width: 180px; }
+.bid-scheme__icon { display: none; line-height: 0; }
+html[data-bid-scheme="light"] .bid-scheme__icon--light,
+html[data-bid-scheme="dark"] .bid-scheme__icon--dark,
+html[data-bid-scheme="auto"] .bid-scheme__icon--auto { display: block; }
+.bid-scheme__option {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 9px 12px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--bid-ink);
+	font: inherit;
+	font-size: 14px;
+	text-align: start;
+	cursor: pointer;
+}
+.bid-scheme__option:hover { background: var(--wp--preset--color--mist); }
+.bid-scheme__option[aria-pressed="true"] { background: var(--bid-signal); color: var(--bid-on-signal); font-weight: 600; }
+
+/* Suche: ohne JavaScript ein Feld in der Zeile, mit JavaScript ein Feld unter der Zeile. */
+.bid-header__search { flex: 0 1 240px; margin: 0; }
+.bid-header__search-inner {
+	display: flex;
+	gap: 6px;
 	align-items: center;
 	height: 40px;
 	padding: 0 5px 0 14px;
-	border: 1px solid #d9d4ca;
+	box-sizing: border-box;
+	border: 1px solid var(--bid-line-strong);
 	border-radius: 999px;
 	background: var(--bid-ground);
 }
-.bid-search .wp-block-search__input {
-	width: 170px;
+.bid-header__search input {
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 0;
+	padding: 0;
 	border: 0;
 	background: transparent;
-	font-size: 14px;
+	color: var(--bid-ink);
+	font: inherit;
+	font-size: 15px;
 }
+.bid-header__search input:focus { outline: 0; }
+.bid-header__search-inner:focus-within { outline: 3px solid var(--bid-ink); outline-offset: 2px; }
+.bid-header__search-submit {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bid-signal);
+	color: var(--bid-on-signal);
+	cursor: pointer;
+}
+.bid-js .bid-header__search {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	display: none;
+	padding: 14px var(--bid-gutter);
+	border-bottom: 1px solid var(--bid-line);
+	background: var(--bid-surface);
+	box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
+}
+.bid-js .bid-header.is-search-open .bid-header__search { display: block; }
+.bid-js .bid-header__search-inner { max-width: 640px; height: 48px; margin-inline: auto; }
+.bid-header__search-close { flex: none; width: 34px; height: 34px; }
+
+/* Suchblock (Suchseite). */
+.bid-search { margin: 0; }
+.bid-search .wp-block-search__inside-wrapper {
+	align-items: center;
+	height: 44px;
+	padding: 0 5px 0 14px;
+	border: 1px solid var(--bid-line-strong);
+	border-radius: 999px;
+	background: var(--bid-surface);
+}
+.bid-search .wp-block-search__input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--bid-ink); font-size: 15px; }
 .bid-search .wp-block-search__input:focus { outline: 0; }
+.bid-search .wp-block-search__inside-wrapper:focus-within { outline: 3px solid var(--bid-ink); outline-offset: 2px; }
 .bid-search .wp-block-search__button {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 30px;
-	height: 30px;
+	width: 34px;
+	height: 34px;
 	margin: 0;
 	padding: 0;
+	border: 0;
 	border-radius: 999px;
 	background: var(--bid-signal);
-	color: var(--bid-ink);
+	color: var(--bid-on-signal);
 }
 .bid-search .wp-block-search__button svg { width: 16px; height: 16px; fill: currentcolor; }
+
+/* Schmale Bildschirme: Menüknopf, Liste klappt unter dem Kopf auf. */
+.bid-menu-toggle__close { display: none; line-height: 0; }
+.bid-menu-toggle__open { line-height: 0; }
+.bid-menu-toggle[aria-expanded="true"] .bid-menu-toggle__open { display: none; }
+.bid-menu-toggle[aria-expanded="true"] .bid-menu-toggle__close { display: block; }
+@media (min-width: 961px) {
+	.bid-menu-toggle { display: none !important; }
+}
 @media (max-width: 960px) {
-	.bid-header nav { order: 3; flex-basis: 100%; overflow-x: auto; }
-	.bid-world-nav { flex-wrap: nowrap; white-space: nowrap; }
-	.bid-search { margin-inline-start: auto; }
+	.bid-header__bar { gap: 12px; min-height: 60px; }
+	.bid-brand__logo { height: 24px; }
+	.bid-nav__more { display: none; }
+	html:not(.bid-js) .bid-header__bar { flex-wrap: wrap; }
+	html:not(.bid-js) .bid-nav { order: 3; flex-basis: 100%; overflow-x: auto; }
+	.bid-js .bid-nav {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		display: none;
+		max-height: calc(100vh - 60px);
+		padding: 8px var(--bid-gutter) 20px;
+		overflow-y: auto;
+		box-sizing: border-box;
+		border-bottom: 1px solid var(--bid-line);
+		background: var(--bid-surface);
+		box-shadow: 0 16px 32px rgb(0 0 0 / 0.12);
+	}
+	.bid-js .bid-header.is-menu-open .bid-nav { display: block; }
+	.bid-js .bid-world-nav { flex-direction: column; margin: 0; padding: 0; overflow: visible; white-space: normal; }
+	.bid-js .bid-world-nav li + li { border-top: 1px solid var(--bid-line); }
+	.bid-js .bid-world-nav a { display: block; padding: 14px 0; color: var(--bid-ink); font-size: 17px; }
 }
 @media (max-width: 520px) {
-	.bid-header__bar { column-gap: 12px; }
-	.bid-brand__logo { height: 22px; }
-	.bid-search { flex: 1 1 120px; min-width: 0; }
-	.bid-search .wp-block-search__input { width: 100%; min-width: 0; }
+	.bid-brand__logo { height: 20px; }
+	html:not(.bid-js) .bid-header__search { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.bid-nav__more-toggle .bid-icon { transition: none; }
 }
 
 /* Flächenfarben der Welten (Textkacheln, Bildflächen ohne Bild). */
 .bid-tint-0 { background: var(--wp--preset--color--mist); }
-.bid-tint-1 { background: #eae3da; }
-.bid-tint-2 { background: #e3e8de; }
-.bid-tint-3 { background: #dee6ea; }
-.bid-tint-4 { background: #efe2df; }
-.bid-tint-5 { background: #e8e2ec; }
-.bid-tint-6 { background: #f1ead2; }
+.bid-tint-1 { background: var(--bid-tint-1); }
+.bid-tint-2 { background: var(--bid-tint-2); }
+.bid-tint-3 { background: var(--bid-tint-3); }
+.bid-tint-4 { background: var(--bid-tint-4); }
+.bid-tint-5 { background: var(--bid-tint-5); }
+.bid-tint-6 { background: var(--bid-tint-6); }
 
 /* Abschnitte: helle Bänder statt dicker Linien. */
-.bid-band { border-block: 1px solid var(--bid-line); background: #fff; }
+.bid-band { border-block: 1px solid var(--bid-line); background: var(--bid-surface); }
 .bid-band .bid-section { padding-block: 72px; }
 .bid-band + .bid-band { border-top: 0; }
 .bid-band--last { border-bottom: 0; }
@@ -187,7 +455,7 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 .bid-split--lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .bid-section__titles { display: flex; flex-direction: column; gap: 10px; }
 .bid-section__titles h2 { margin: 0; font: 700 clamp(26px, 2.6vw, 30px)/1.15 var(--bid-display); letter-spacing: -0.015em; }
-.bid-section__lead { max-width: 440px; margin: 0; color: #3d3b37; font-size: 15px; line-height: 1.6; }
+.bid-section__lead { max-width: 440px; margin: 0; color: var(--bid-text-2); font-size: 15px; line-height: 1.6; }
 .bid-section__link { color: var(--bid-ink); font-size: 15px; font-weight: 600; }
 @media (max-width: 860px) {
 	.bid-split,
@@ -206,8 +474,8 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 .bid-hero--solo { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: 0; }
 .bid-hero__text { display: flex; flex-direction: column; gap: 22px; }
 .bid-hero__title { margin: 0; font: 700 clamp(36px, 4.6vw, 54px)/1.05 var(--bid-display); letter-spacing: -0.025em; }
-.bid-hero__title span { color: #8a867e; }
-.bid-hero__lead { max-width: 640px; margin: 0; color: #3d3b37; font-size: 18px; line-height: 1.6; }
+.bid-hero__title span { color: var(--bid-text-3); }
+.bid-hero__lead { max-width: 640px; margin: 0; color: var(--bid-text-2); font-size: 18px; line-height: 1.6; }
 .bid-hero__quick { display: flex; flex-direction: column; gap: 10px; }
 .bid-hero__quick > p { margin: 0; color: var(--bid-muted); font-size: 14px; }
 @media (max-width: 860px) {
@@ -229,9 +497,9 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 	align-items: center;
 	min-height: 36px;
 	padding: 0 14px;
-	border: 1px solid #d9d4ca;
+	border: 1px solid var(--bid-line-strong);
 	border-radius: 999px;
-	background: #fff;
+	background: var(--bid-surface);
 	color: var(--bid-ink);
 	font: 500 14px/1 var(--wp--preset--font-family--body);
 	text-decoration: none;
@@ -239,7 +507,7 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 }
 .bid-chip-link:hover,
 .bid-chip:hover { border-color: var(--bid-ink); }
-.bid-chip[aria-pressed="true"] { border-color: var(--bid-ink); background: var(--bid-ink); color: #fff; }
+.bid-chip[aria-pressed="true"] { border-color: var(--bid-ink); background: var(--bid-ink); color: var(--bid-on-ink); }
 
 /* Karten: weiße Fläche, dünner Rand, oben Bild oder Textkachel. */
 ul.bid-card-grid,
@@ -260,12 +528,12 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	overflow: hidden;
 	border: 1px solid var(--bid-line);
 	border-radius: 14px;
-	background: #fff;
+	background: var(--bid-surface);
 	color: var(--bid-ink);
 	text-decoration: none;
 }
 .bid-card > a:hover,
-.bid-lead-card:hover { border-color: #b9b3a8; }
+.bid-lead-card:hover { border-color: var(--bid-line-hover); }
 .bid-card__media {
 	position: relative;
 	display: block;
@@ -286,7 +554,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-card--world .bid-card__title { font-size: 21px; }
 .bid-card > a:hover .bid-card__title,
 .bid-lead-card:hover .bid-lead-card__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.bid-card__excerpt { margin: 0; color: #3d3b37; font-size: 14px; line-height: 1.55; }
+.bid-card__excerpt { margin: 0; color: var(--bid-text-2); font-size: 14px; line-height: 1.55; }
 .bid-card__meta { color: var(--bid-muted); font-size: 13px; }
 .bid-lead-card .bid-card__media { aspect-ratio: 4 / 3; }
 .bid-lead-card .bid-card__body { gap: 10px; padding: 22px 24px 24px; }
@@ -303,7 +571,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	gap: 16px;
 	padding: 18px 20px;
 }
-.bid-tile__format { display: flex; align-items: center; gap: 8px; min-height: 18px; color: #3d3b37; font-size: 12px; font-weight: 600; line-height: 1; }
+.bid-tile__format { display: flex; align-items: center; gap: 8px; min-height: 18px; color: var(--bid-text-2); font-size: 12px; font-weight: 600; line-height: 1; }
 .bid-tile__format svg { flex: none; }
 .bid-tile__quote {
 	display: -webkit-box;
@@ -354,11 +622,11 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	padding: 18px;
 	border: 1px solid var(--bid-line);
 	border-radius: 14px;
-	background: #fff;
+	background: var(--bid-surface);
 	color: var(--bid-ink);
 	text-decoration: none;
 }
-.bid-format:hover { border-color: #b9b3a8; }
+.bid-format:hover { border-color: var(--bid-line-hover); }
 .bid-format__icon { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--wp--preset--color--signal-soft); }
 .bid-format__text { display: flex; flex-direction: column; gap: 4px; }
 .bid-format__text strong { font-size: 16px; font-weight: 600; }
@@ -366,7 +634,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 
 /* So arbeiten wir. */
 .bid-principles { display: flex; flex-direction: column; gap: 14px; }
-.bid-principles p { margin: 0; color: #3d3b37; font-size: 16px; line-height: 1.6; }
+.bid-principles p { margin: 0; color: var(--bid-text-2); font-size: 16px; line-height: 1.6; }
 
 /* Text oben und unten (aus dem Admin), z. B. Einleitung, Begriffe, Fragen. */
 .bid-text > * { max-width: 880px; }
@@ -374,7 +642,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-text > :first-child { margin-top: 0; }
 .bid-text > :last-child { margin-bottom: 0; }
 .bid-text p,
-.bid-text li { color: #24231f; font-size: 17px; line-height: 1.7; }
+.bid-text li { color: var(--bid-text-1); font-size: 17px; line-height: 1.7; }
 .bid-text h2 { margin: 40px 0 14px; font: 700 clamp(24px, 2.4vw, 28px)/1.2 var(--bid-display); letter-spacing: -0.01em; }
 .bid-text h3 { margin: 28px 0 10px; font-size: 19px; }
 .bid-text details { padding: 18px 0; border-top: 1px solid var(--bid-line); }
@@ -411,7 +679,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	padding: 32px;
 	border: 1px solid var(--bid-line);
 	border-radius: 18px;
-	background: #fff;
+	background: var(--bid-surface);
 }
 .bid-interests h2 { flex: 1 1 100%; margin: 0; font-size: 24px; }
 .bid-interests > p { margin: 0; color: var(--bid-muted); font-size: 15px; }
@@ -443,10 +711,10 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-head__text { display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
 .bid-head__title,
 .bid-head h1 { margin: 0; font: 700 clamp(36px, 4.2vw, 50px)/1.05 var(--bid-display); letter-spacing: -0.025em; overflow-wrap: break-word; }
-.bid-head__lead { margin: 0; color: #3d3b37; font-size: 18px; line-height: 1.6; }
+.bid-head__lead { margin: 0; color: var(--bid-text-2); font-size: 18px; line-height: 1.6; }
 .bid-head__lead p { margin: 0 0 12px; }
 .bid-head__lead p:last-child { margin-bottom: 0; }
-.bid-head__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; color: #3d3b37; font-size: 14px; }
+.bid-head__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; color: var(--bid-text-2); font-size: 14px; }
 .bid-head__facts span { display: inline-flex; align-items: center; gap: 8px; }
 .bid-head__media { overflow: hidden; aspect-ratio: 16 / 10; border-radius: 18px; background: var(--wp--preset--color--mist); }
 .bid-head__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -459,8 +727,8 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-empty { margin: 0; color: var(--bid-muted); font-size: 17px; }
 .bid-pagination { margin-top: 32px; }
 .bid-pagination .nav-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.bid-pagination .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--bid-line); border-radius: 999px; background: #fff; color: var(--bid-ink); text-decoration: none; }
-.bid-pagination .page-numbers.current { border-color: var(--bid-ink); background: var(--bid-ink); color: #fff; }
+.bid-pagination .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--bid-line); border-radius: 999px; background: var(--bid-surface); color: var(--bid-ink); text-decoration: none; }
+.bid-pagination .page-numbers.current { border-color: var(--bid-ink); background: var(--bid-ink); color: var(--bid-on-ink); }
 .bid-more { display: flex; flex-direction: column; gap: 14px; }
 @media (max-width: 860px) {
 	.bid-head { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 32px 40px; }
@@ -482,7 +750,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 }
 .bid-article-head .bid-pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; background: var(--wp--preset--color--signal-soft); font-size: 13px; }
 .bid-article-head__title { margin: 0; font: 700 clamp(32px, 4.2vw, 46px)/1.07 var(--bid-display); letter-spacing: -0.025em; overflow-wrap: break-word; hyphens: manual; }
-.bid-article-head__lead { margin: 0; color: #3d3b37; font-size: 20px; line-height: 1.5; }
+.bid-article-head__lead { margin: 0; color: var(--bid-text-2); font-size: 20px; line-height: 1.5; }
 .bid-article-head__meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -505,7 +773,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	padding: 32px 36px;
 	border-radius: 18px;
 }
-.bid-kernsatz .bid-eyebrow { color: #3d3b37; }
+.bid-kernsatz .bid-eyebrow { color: var(--bid-text-2); }
 .bid-kernsatz__quote { margin: 0; font: 600 clamp(22px, 2.6vw, 28px)/1.2 var(--bid-display); letter-spacing: -0.01em; }
 @media (max-width: 760px) { .bid-kernsatz { margin-inline: var(--bid-gutter); padding: 24px; } }
 .bid-article__body { padding: 28px var(--bid-gutter) 56px; }
@@ -520,7 +788,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	background: var(--wp--preset--color--signal-soft);
 	font-size: 14px;
 }
-.bid-related { padding: 56px 0 72px; border-top: 1px solid var(--bid-line); background: #fff; }
+.bid-related { padding: 56px 0 72px; border-top: 1px solid var(--bid-line); background: var(--bid-surface); }
 .bid-related__inner { max-width: 768px; }
 .bid-related .bid-eyebrow { margin-bottom: 8px; }
 
@@ -533,14 +801,14 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	padding: 3px 8px;
 	border-radius: 6px;
 	background: var(--bid-ink);
-	color: #fff;
+	color: var(--bid-on-ink);
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1.3;
 }
 
 /* Fuß. */
-.bid-footer { padding: 64px 0 40px; background: var(--bid-ink); color: #fff; }
+.bid-footer { padding: 64px 0 40px; background: var(--bid-footer-bg); color: #fff; }
 .bid-footer__cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 64px; }
 .bid-footer__brand { flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; }
 .bid-footer__brand p { max-width: 320px; margin: 0; color: #cfcbc2; font-size: 15px; }
@@ -580,13 +848,13 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-meta { gap: 6px 18px; color: var(--bid-muted); font-size: 14px; }
 .bid-meta a { color: inherit; }
 .bid-lead { font-size: 21px; line-height: 1.5; }
-.bid-format-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--bid-signal); font-size: 13px; font-weight: 600; }
+.bid-format-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-on-signal); font-size: 13px; font-weight: 600; }
 .bid-format-badge a { color: inherit; text-decoration: none; }
 .bid-strike { text-decoration: line-through; text-decoration-color: var(--bid-signal); text-decoration-thickness: 4px; }
 
 /* Regal „Passende Produkte“ (bid-sources): nur Amazon, ohne Preis. */
 .bid-shelf-wrap { box-sizing: border-box; width: 100%; max-width: var(--bid-wrap); margin-inline: auto; padding: 16px var(--bid-gutter) 72px; }
-.bid-shelf { padding: 28px; border: 1px solid var(--bid-line); border-radius: 18px; background: #fff; }
+.bid-shelf { padding: 28px; border: 1px solid var(--bid-line); border-radius: 18px; background: var(--bid-surface); }
 .bid-shelf__head { display: flex; flex-direction: column; gap: 8px; max-width: 720px; }
 .bid-shelf__ad { align-self: flex-start; padding: 3px 9px; border: 1px solid var(--bid-line); border-radius: 999px; color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .bid-shelf__title { margin: 0; font: 700 clamp(24px, 2.6vw, 28px)/1.15 var(--bid-display); letter-spacing: -0.015em; }
@@ -594,19 +862,19 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-shelf__consent { font-size: 13px; }
 .bid-shelf__load { padding: 0; border: 0; background: none; color: var(--bid-ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
 .bid-shelf__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; }
-.bid-shelf__item { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--bid-line); border-radius: 14px; background: #fff; }
+.bid-shelf__item { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--bid-line); border-radius: 14px; background: var(--bid-surface); }
 .bid-shelf__image { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: #fff; }
 .bid-shelf__image--empty { background: var(--wp--preset--color--mist); }
 .bid-shelf__image img { width: 100%; height: 100%; object-fit: contain; }
 .bid-shelf__image .bid-ext-media { display: grid; place-items: center; width: 100%; height: 100%; background: var(--wp--preset--color--mist); }
 .bid-shelf__image .bid-ext-media.is-loaded { background: #fff; }
 .bid-shelf__image .bid-ext-media__always, .bid-shelf__image .bid-ext-media__note { display: none; }
-.bid-shelf__image .bid-ext-media__load { padding: 6px 12px; border: 1px solid #d9d4ca; border-radius: 999px; background: #fff; color: var(--bid-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+.bid-shelf__image .bid-ext-media__load { padding: 6px 12px; border: 1px solid var(--bid-line-strong); border-radius: 999px; background: var(--bid-surface); color: var(--bid-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
 .bid-shelf__brand { color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .bid-shelf__name { display: -webkit-box; overflow: hidden; color: var(--bid-ink); font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .bid-shelf__name:hover { text-decoration: underline; }
-.bid-shelf__button { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
-.bid-shelf__button:hover { background: var(--bid-ink); color: #fff; }
+.bid-shelf__button { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-on-signal); font-size: 14px; font-weight: 600; text-decoration: none; }
+.bid-shelf__button:hover { background: var(--bid-ink); color: var(--bid-on-ink); }
 @media (max-width: 600px) {
 	.bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.bid-shelf__item { padding: 10px; }
@@ -632,7 +900,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-amazon-box__button {
 	justify-self: start;
 	background: var(--wp--preset--color--signal, #ffd400);
-	color: var(--wp--preset--color--ink, #111);
+	color: var(--bid-on-signal);
 	font-weight: 600;
 	padding: 0.55rem 1rem;
 	border-radius: 999px;
@@ -667,7 +935,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	gap: 6px;
 	min-height: 120px;
 	padding: 12px;
-	border: 1px dashed #b9b3a8;
+	border: 1px dashed var(--bid-line-hover);
 	border-radius: 10px;
 	font-size: 13px;
 }
@@ -690,7 +958,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	border: 0;
 	border-radius: 999px;
 	background: var(--wp--preset--color--signal);
-	color: var(--wp--preset--color--ink);
+	color: var(--bid-on-signal);
 	font-weight: 600;
 	cursor: pointer;
 }
@@ -715,7 +983,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-kontaktformular__form p.bid-kontaktformular__hinweis { display: block; color: var(--bid-muted); font-size: 14px; }
 .bid-kontaktformular input[type="text"],
 .bid-kontaktformular input[type="email"],
-.bid-kontaktformular textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1.5px solid var(--bid-ink); border-radius: 10px; background: #fff; color: var(--bid-ink); font: inherit; }
+.bid-kontaktformular textarea { box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1.5px solid var(--bid-ink); border-radius: 10px; background: var(--bid-surface); color: var(--bid-ink); font: inherit; }
 .bid-kontaktformular__meldung { padding: 12px 16px; border-radius: 12px; background: var(--wp--preset--color--signal-soft, #fff6c2); }
-.bid-kontaktformular__meldung.is-fehler { background: #fde8e6; }
+.bid-kontaktformular__meldung.is-fehler { background: var(--bid-error-soft); }
 .bid-kontaktformular__meldung ul { margin: 0; padding-left: 1.1rem; }

@@ -5,6 +5,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- Theme 0.5.0: Kopfzeile in einer Reihe. Auf breiten Bildschirmen Logo, Menü, Lupe und Farbschema nebeneinander; Menüpunkte, die nicht passen, erscheinen unter „Mehr“. Bis 960 px Breite ein Menüknopf mit aufklappender Liste. Die Suche öffnet sich über die Lupe unter der Zeile. Bedienbar mit Tastatur (Escape schließt), mit `aria-expanded`. Ohne JavaScript bleibt das Menü eine Zeile zum Wischen und das Suchfeld sichtbar (ADR-0008).
+- Theme 0.5.0: Farbschema Hell, Dunkel oder Automatisch (Standard, folgt dem Gerät). Die Wahl speichert nur der Browser (`localStorage` `bid_color_scheme`), kein Cookie. Kein helles Aufblitzen beim Laden. Dunkles Schema in Schwarz, Weiß und Gelb mit eigenem Logo; Farben laufen jetzt über Variablen statt fester Werte.
+- Seitenentwurf Datenschutz: Abschnitt 3 nennt die gespeicherte Farbschema-Wahl.
 - bid-core: Knopf „Startbeiträge aktualisieren“ unter BrauchIchDoch → Startinhalte. Bringt angelegte Startbeiträge auf den Stand der Datei (Titel, Auszug, Text), solange niemand sie von Hand bearbeitet hat (Vergleich über einen Fingerabdruck des sichtbaren Texts, frühere Fassungen stehen als `previous` in `starter-content.json`), und legt neue Startbeiträge in bereits veröffentlichten Welten an. Ergebnis als Hinweis: aktualisiert, neu, übersprungen.
 - Startinhalte: drei neue Beiträge im Format „Brauch ich wirklich nicht“ (Reiniger für jede Oberfläche, Pflegeroutine mit zehn Schritten, Ladegerät für jedes Gerät).
 - bid-core: Datenschutz-Härtungen (`Privacy\Hardening`, abschaltbar mit dem Filter `bid_privacy_hardening`). Kein Emoji-Skript mehr (es konnte Grafiken von einem fremden Server laden), Autorenseiten leiten zur Startseite, die Benutzerliste der REST-API ist ohne Anmeldung nicht mehr abrufbar.
