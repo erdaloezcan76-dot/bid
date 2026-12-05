@@ -206,4 +206,33 @@ final class ContactTest extends TestCase {
 		$this->assertStringContainsString( '[bid_kontakt feld="mstv"]', $pages['impressum'] );
 		$this->assertStringNotContainsString( 'Angaben nach § 5 DDG ergänzt der Inhaber', $pages['impressum'] );
 	}
+
+	/**
+	 * Knopf „Angaben einsetzen“: alte Platzhalter werden ersetzt, eigener Text bleibt, nichts doppelt.
+	 */
+	public function test_insert_into(): void {
+		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/pages.json' ), true );
+		$pages = array_column( $data['pages'], 'content', 'slug' );
+
+		$old_imprint = Contact::OLD_PLACEHOLDERS['impressum']['anbieter'] . "\n\n<!-- wp:paragraph -->\n<p>Eigener Text.</p>\n<!-- /wp:paragraph -->\n\n" . Contact::OLD_PLACEHOLDERS['impressum']['mstv'];
+		$new         = Contact::insert_into( 'impressum', $old_imprint );
+		$this->assertStringNotContainsString( 'PLATZHALTER', $new );
+		$this->assertStringContainsString( 'Eigener Text.', $new );
+		$this->assertStringContainsString( '[bid_kontakt feld="email"]', $new );
+		$this->assertStringContainsString( '[bid_kontakt feld="mstv"]', $new );
+		$this->assertStringContainsString( Contact::imprint_block(), $pages['impressum'] );
+
+		$free = Contact::insert_into( 'impressum', '<p>Hallo</p>' );
+		$this->assertStringStartsWith( '<!-- wp:heading -->', $free );
+		$this->assertStringContainsString( '<p>Hallo</p>', $free );
+		$this->assertSame( $free, Contact::insert_into( 'impressum', $free ) );
+
+		$privacy = Contact::insert_into( 'datenschutz', '<!-- wp:paragraph -->' . "\n" . Contact::OLD_PLACEHOLDERS['datenschutz']['anbieter'] . "\n" . '<!-- /wp:paragraph -->' );
+		$this->assertStringContainsString( '[bid_kontakt feld="anschrift" form="zeile"]', $privacy );
+		$this->assertStringNotContainsString( 'PLATZHALTER', $privacy );
+
+		$heading = Contact::insert_into( 'datenschutz', "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">1. Verantwortlich</h2>\n<!-- /wp:heading -->\n\n<p>Rest</p>" );
+		$this->assertMatchesRegularExpression( '#Verantwortlich</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>\[bid_kontakt feld="name"\]#', $heading );
+		$this->assertStringEndsWith( '<p>Rest</p>', $heading );
+	}
 }

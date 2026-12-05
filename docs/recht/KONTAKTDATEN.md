@@ -13,7 +13,7 @@ WordPress-Admin → **BrauchIchDoch → Impressum**. Felder:
 | PLZ und Ort | ja | normaler Text |
 | Land | nein | normaler Text |
 | E-Mail-Adresse | ja | geschützt, klickbar (`mailto:`) |
-| Telefonnummer | nein (zweiter Kontaktweg ist das Kontaktformular) | geschützt, klickbar (`tel:`) |
+| Telefonnummer | empfohlen (kein Kontaktformular, also zweiter schneller Kontaktweg) | geschützt, klickbar (`tel:`) |
 | Umsatzsteuer-ID | nein | normaler Text, nur mit Wert |
 | Verantwortlich nach § 18 Abs. 2 MStV | nein, sonst Name oben | geschützt |
 | Anschrift der verantwortlichen Person | nein, sonst „Anschrift wie oben“ | normaler Text |
@@ -28,7 +28,24 @@ Die Angaben liegen nur in der Datenbank (Option `bid_contact`), nie im Repositor
 - `anschrift` gibt Straße, Ort und Land untereinander aus, mit `form="zeile"` durch Komma getrennt.
 - `mstv` gibt die verantwortliche Person mit Anschrift oder „Anschrift wie oben“ aus.
 
-Die Seitenvorlagen in `plugins/bid-core/data/pages.json` nutzen den Kurzcode. Unveränderte Entwürfe bringt „BrauchIchDoch → Startinhalte → Seitenentwürfe aktualisieren“ auf den neuen Stand. Bearbeitete Seiten bleiben unberührt; dort den Kurzcode von Hand einsetzen.
+Die Seitenvorlagen in `plugins/bid-core/data/pages.json` nutzen den Kurzcode. Unveränderte Entwürfe bringt „BrauchIchDoch → Startinhalte → Seitenentwürfe aktualisieren“ auf den neuen Stand. Bearbeitete Seiten bleiben dabei unberührt. Für sie gibt es in der Maske den Knopf „Angaben in Impressum und Datenschutz einsetzen“: Er ersetzt die alten Platzhalter durch die Kurzcodes oder setzt den Anbieterblock an den Anfang (Impressum) bzw. hinter die Überschrift „Verantwortlich“ (Datenschutz). Der übrige Text bleibt, die alte Fassung liegt in den Revisionen.
+
+## Kein Kontaktformular
+
+Entscheidung E (05.12.2026): Das Impressum bekommt kein Kontaktformular. Vorlage, Knopf „Angaben einsetzen“ und Generator nehmen `[bid_kontaktformular]` heraus. [OFFEN] Ohne Formular fehlt ein zweiter schneller Kontaktweg neben der E-Mail, wenn keine Telefonnummer eingetragen ist; die Maske weist darauf hin.
+
+## Rechtstexte-Generator
+
+WordPress-Admin → **BrauchIchDoch → Rechtstexte** (`plugins/bid-core/src/Legal/Generator.php`).
+
+1. Prompt kopieren. Er enthält Regeln (nur Kurzcodes für persönliche Angaben, nichts erfinden, `[OFFEN: …]` markieren, du-Ansprache, Blockmarkup), Fakten zur Website und die bisherigen Texte von Impressum und Datenschutz.
+2. In eine KI nach Wahl einfügen. Es wird nichts automatisch an eine KI geschickt.
+3. Die JSON-Antwort `{"impressum": "…", "datenschutz": "…", "offen": […]}` einfügen. Beide Seiten werden ersetzt, ihr Status bleibt, die alte Fassung liegt in den Revisionen.
+
+Schutz der persönlichen Daten:
+- Vor dem Einbau in den Prompt werden alle Werte aus der Impressum-Maske durch ihre Kurzcodes ersetzt, übrige E-Mail-Adressen durch `[E-MAIL ENTFERNT]` und Telefonnummern durch `[TELEFON ENTFERNT]`.
+- Beim Einfügen werden echte Werte aus der Maske wieder zu Kurzcodes. Fehlen im Impressum Name, Anschrift oder E-Mail als Kurzcode oder in der Datenschutzerklärung jeder Kurzcode, wird die Seite nicht gespeichert.
+- Fakten liefern die Plugins über den Filter `bid_legal_facts` (Liste ganzer Sätze). Nie persönliche Daten, Zugangsdaten oder Amazon-Produktdaten (CLAUDE.md: Amazon-Daten nie an externe KI).
 
 ## Schutz gegen Adresssammler
 
