@@ -27,6 +27,7 @@ final class StarterContentTest extends TestCase {
 		Monkey\setUp();
 		Functions\stubEscapeFunctions();
 		Functions\when( 'sanitize_title' )->alias( static fn( $value ): string => strtolower( (string) $value ) );
+		Functions\when( 'wp_strip_all_tags' )->alias( static fn( string $t ): string => strip_tags( $t ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Ersatz für WordPress im Test.
 	}
 
 	/**
@@ -75,7 +76,7 @@ final class StarterContentTest extends TestCase {
 	public function test_data_file(): void {
 		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
 		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
-		$this->assertCount( 18, $posts );
+		$this->assertCount( 40, $posts );
 		$worlds = StarterContent::worlds( is_array( $data ) ? $data : array() );
 		$this->assertCount( 6, $worlds );
 		foreach ( $posts as $post ) {
@@ -108,6 +109,34 @@ final class StarterContentTest extends TestCase {
 			$this->assertNotContains( StarterContent::fingerprint( $post['content'] ), $post['previous'], $post['slug'] );
 		}
 		$this->assertGreaterThanOrEqual( 3, count( array_filter( array_column( $posts, 'format' ), static fn( string $format ): bool => 'brauch-ich-wirklich-nicht' === $format ) ) );
+	}
+
+	/**
+	 * Jede Startkategorie hat mindestens einen Startbeitrag, jeder Beitrag einen Kernsatz, Slugs sind eindeutig.
+	 */
+	public function test_every_category_has_post_with_kernsatz(): void {
+		$root  = dirname( __DIR__, 3 );
+		$data  = json_decode( (string) file_get_contents( $root . '/bid-core/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
+		$this->assertSame( count( $posts ), count( array_unique( array_column( $posts, 'slug' ) ) ) );
+		$used = array_column( $posts, 'category' );
+		$cats = json_decode( (string) file_get_contents( $root . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		foreach ( (array) ( is_array( $cats ) ? $cats['worlds'] : array() ) as $world ) {
+			foreach ( (array) $world['categories'] as $name ) {
+				$this->assertContains( $name, $used, (string) $name );
+			}
+		}
+		$formats = json_decode( (string) file_get_contents( $root . '/bid-catalog/data/formats.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$known   = array_column( (array) ( is_array( $formats ) ? $formats['formats'] : array() ), 'slug' );
+		foreach ( $posts as $post ) {
+			$this->assertNotSame( '', $post['kernsatz'], $post['slug'] );
+			$this->assertLessThanOrEqual( 120, mb_strlen( $post['kernsatz'] ), $post['slug'] );
+			if ( '' !== $post['format'] ) {
+				$this->assertContains( $post['format'], $known, $post['slug'] );
+			}
+			$short = $post['title'] . ' ' . $post['excerpt'] . ' ' . $post['kernsatz'];
+			$this->assertDoesNotMatchRegularExpression( '/\d\s*(€|EUR|Euro)|Testsieger|Bestseller|meistverkauft|beliebteste|garantiert|getestet|im Test|Kaufempfehlung|wir empfehlen/i', $short, $post['slug'] );
+		}
 	}
 	/**
 	 * Kategorie-Motive werden auch gefunden, wenn WordPress „&“ als „&amp;“ speichert oder nur der Slug bekannt ist.

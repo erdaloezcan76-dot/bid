@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Sources\Amazon;
 
 /**
- * Trägt einmal Standard-Suchbegriffe in Kategorien ohne Suchbegriffe ein (data/shelf-keywords.json)
- * und füllt leere Regale bald nach dem Eintragen des Amazon-Zugangs, statt bis zum nächsten
+ * Trägt einmal Standard-Suchbegriffe und Amazon-Suchkategorien in Kategorien ohne eigene Angaben ein,
+ * dazu Suchbegriffe der Startbeiträge (alles aus data/shelf-keywords.json), und füllt leere Regale bald nach dem Eintragen des Amazon-Zugangs, statt bis zum nächsten
  * Tageslauf zu warten. Gepflegte Suchbegriffe werden nie überschrieben.
  */
 final class DefaultKeywords {
@@ -20,14 +20,18 @@ final class DefaultKeywords {
 	public const HOOK_FIRST = 'bid_amazon_shelves_first';
 	public const PER_RUN    = 12;
 	public const META_TRIED = 'bid_amazon_shelf_tried';
+	public const OPTION_IDX = 'bid_sources_shelf_index_seeded';
+	public const OPTION_PST = 'bid_sources_post_keywords_seeded';
 
-	private const LOCK = 'bid_amazon_shelves_first_lock';
+	private const LOCK      = 'bid_amazon_shelves_first_lock';
+	private const POST_LOCK = 'bid_amazon_post_seed_lock';
 
 	/**
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
 		add_action( 'admin_init', array( self::class, 'maybe_seed' ), 30 );
+		add_action( 'admin_init', array( self::class, 'maybe_seed_posts' ), 30 );
 		add_action( 'admin_init', array( self::class, 'maybe_schedule_first' ), 31 );
 		add_action( self::HOOK_FIRST, array( self::class, 'fill_first' ) );
 	}
@@ -54,11 +58,113 @@ final class DefaultKeywords {
 	 * Einmal: Standard-Suchbegriffe eintragen.
 	 */
 	public static function maybe_seed(): void {
-		if ( get_option( self::OPTION ) || ! current_user_can( 'manage_options' ) || ! taxonomy_exists( Shelf::TAXONOMY ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ! taxonomy_exists( Shelf::TAXONOMY ) ) {
 			return;
 		}
-		self::seed( dirname( __DIR__, 2 ) . '/data/shelf-keywords.json' );
-		update_option( self::OPTION, gmdate( 'c' ), false );
+		if ( ! get_option( self::OPTION ) ) {
+			self::seed( self::file() );
+			update_option( self::OPTION, gmdate( 'c' ), false );
+		}
+		if ( ! get_option( self::OPTION_IDX ) ) {
+			self::seed_indexes( self::data() );
+			update_option( self::OPTION_IDX, gmdate( 'c' ), false );
+		}
+	}
+
+	/**
+	 * Pfad der Datendatei.
+	 */
+	public static function file(): string {
+		return dirname( __DIR__, 2 ) . '/data/shelf-keywords.json';
+	}
+
+	/**
+	 * Inhalt der Datendatei.
+	 *
+	 * @return array<mixed>
+	 */
+	public static function data(): array {
+		$file = self::file();
+		$data = json_decode( is_readable( $file ) ? (string) file_get_contents( $file ) : '', true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Plugins.
+		return is_array( $data ) ? $data : array();
+	}
+
+	/**
+	 * Gültige Paare Kategoriename => Amazon-Suchkategorie.
+	 *
+	 * @param array<mixed> $data Inhalt der Datei.
+	 * @return array<string, string>
+	 */
+	public static function index_pairs( array $data ): array {
+		$pairs = array();
+		foreach ( (array) ( $data['search_index'] ?? array() ) as $name => $index ) {
+			$name  = trim( (string) $name );
+			$index = Shelf::clean_index( $index );
+			if ( '' !== $name && 'All' !== $index ) {
+				$pairs[ $name ] = $index;
+			}
+		}
+		return $pairs;
+	}
+
+	/**
+	 * Gültige Paare Beitrags-Slug => Suchbegriffe.
+	 *
+	 * @param array<mixed> $data Inhalt der Datei.
+	 * @return array<string, string>
+	 */
+	public static function post_pairs( array $data ): array {
+		$pairs = array();
+		foreach ( (array) ( $data['posts'] ?? array() ) as $slug => $keywords ) {
+			$slug     = (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $slug ) );
+			$keywords = Shelf::clean_keywords( is_string( $keywords ) ? $keywords : '' );
+			if ( '' !== $slug && '' !== $keywords ) {
+				$pairs[ $slug ] = $keywords;
+			}
+		}
+		return $pairs;
+	}
+
+	/**
+	 * Suchkategorien in Kategorien ohne eigene Angabe eintragen.
+	 *
+	 * @param array<mixed> $data Inhalt der Datei.
+	 */
+	public static function seed_indexes( array $data ): int {
+		$count = 0;
+		foreach ( self::index_pairs( $data ) as $name => $index ) {
+			$term = self::term( $name );
+			if ( null !== $term && '' === (string) get_term_meta( $term->term_id, Shelf::META_INDEX, true ) ) {
+				update_term_meta( $term->term_id, Shelf::META_INDEX, $index );
+				++$count;
+			}
+		}
+		return $count;
+	}
+
+	/**
+	 * Suchbegriffe der Startbeiträge eintragen, sobald es die Beiträge gibt (je Beitrag nur einmal,
+	 * höchstens alle zehn Minuten geprüft). Gepflegte Suchbegriffe bleiben.
+	 */
+	public static function maybe_seed_posts(): void {
+		if ( ! current_user_can( 'manage_options' ) || false !== get_transient( self::POST_LOCK ) ) {
+			return;
+		}
+		set_transient( self::POST_LOCK, 1, 10 * MINUTE_IN_SECONDS );
+		$done = get_option( self::OPTION_PST, array() );
+		$done = is_array( $done ) ? $done : array();
+		$left = array_diff_key( self::post_pairs( self::data() ), array_flip( array_map( 'strval', $done ) ) );
+		foreach ( $left as $slug => $keywords ) {
+			$post = get_page_by_path( $slug, OBJECT, Shelf::POST_TYPES );
+			if ( ! $post instanceof \WP_Post ) {
+				continue;
+			}
+			if ( '' === Shelf::post_keywords( $post->ID ) ) {
+				PostShelf::set( $post->ID, $keywords );
+			}
+			$done[] = $slug;
+		}
+		update_option( self::OPTION_PST, array_values( array_unique( $done ) ), false );
 	}
 
 	/**
@@ -97,12 +203,42 @@ final class DefaultKeywords {
 	}
 
 	/**
-	 * Kategorien mit Suchbegriffen, die noch nie gesucht oder versucht wurden.
+	 * Noch nie gefüllte und noch nicht versuchte Regale: zuerst Kategorien, dann Beiträge.
 	 *
-	 * @return list<int>
+	 * @return list<array{0: string, 1: int}>
 	 */
 	public static function unfilled(): array {
-		return array_values( array_filter( self::with_keywords(), static fn( int $id ): bool => '' === (string) get_term_meta( $id, Shelf::META_FILLED, true ) && '' === (string) get_term_meta( $id, self::META_TRIED, true ) ) );
+		$jobs = array();
+		foreach ( self::with_keywords() as $id ) {
+			if ( '' === (string) get_term_meta( $id, Shelf::META_FILLED, true ) && '' === (string) get_term_meta( $id, self::META_TRIED, true ) ) {
+				$jobs[] = array( 'term', $id );
+			}
+		}
+		foreach ( Shelf::posts_with_keywords() as $id ) {
+			if ( '' === (string) get_post_meta( $id, Shelf::POST_FILLED, true ) && '' === (string) get_post_meta( $id, self::META_TRIED, true ) ) {
+				$jobs[] = array( 'post', $id );
+			}
+		}
+		return $jobs;
+	}
+
+	/**
+	 * Ein Regal füllen; bei Fehlern als versucht markieren (der Tageslauf versucht es weiter).
+	 *
+	 * @param array{0: string, 1: int} $job Art und ID.
+	 * @return array{ok: bool, count: int, message: string}
+	 */
+	private static function run_job( array $job ): array {
+		$post   = 'post' === $job[0];
+		$result = $post ? Shelf::fill_post( $job[1] ) : Shelf::fill( $job[1] );
+		if ( ! $result['ok'] ) {
+			if ( $post ) {
+				update_post_meta( $job[1], self::META_TRIED, gmdate( 'c' ) );
+			} else {
+				update_term_meta( $job[1], self::META_TRIED, gmdate( 'c' ) );
+			}
+		}
+		return $result;
 	}
 
 	/**
@@ -125,56 +261,70 @@ final class DefaultKeywords {
 		if ( ! Credentials::configured() ) {
 			return;
 		}
-		$ids = self::unfilled();
-		foreach ( array_slice( $ids, 0, self::PER_RUN ) as $index => $term_id ) {
+		$jobs = self::unfilled();
+		foreach ( array_slice( $jobs, 0, self::PER_RUN ) as $index => $job ) {
 			if ( $index > 0 ) {
 				usleep( Refresher::PAUSE_MICROS );
 			}
-			$result = Shelf::fill( $term_id );
-			if ( ! $result['ok'] ) {
-				// Zugang abgelehnt, gedrosselt oder kein Treffer: als versucht markieren, der Tageslauf versucht es weiter.
-				update_term_meta( $term_id, self::META_TRIED, gmdate( 'c' ) );
-				if ( Client::paused() ) {
-					return;
-				}
+			if ( ! self::run_job( $job )['ok'] && Client::paused() ) {
+				return;
 			}
 		}
-		if ( count( $ids ) > self::PER_RUN ) {
+		if ( count( $jobs ) > self::PER_RUN ) {
 			wp_schedule_single_event( time() + 120, self::HOOK_FIRST );
 		}
 	}
 
 	/**
-	 * Knopf „Leere Regale jetzt füllen“: Kategorien mit Suchbegriffen, deren Regal leer ist.
+	 * Knopf „Leere Regale jetzt füllen“: Kategorien und Beiträge mit Suchbegriffen, deren Regal leer ist.
 	 *
-	 * @param int $max Höchstzahl Kategorien in diesem Lauf.
+	 * @param int $max Höchstzahl Regale in diesem Lauf.
 	 * @return array{filled: int, failed: int, left: int, message: string}
 	 */
 	public static function fill_empty( int $max = self::PER_RUN ): array {
-		$ids   = array_values( array_filter( self::with_keywords(), static fn( int $id ): bool => array() === Shelf::asins( $id, 1 ) ) );
+		$jobs  = self::empty_jobs();
 		$stats = array(
 			'filled'  => 0,
 			'failed'  => 0,
-			'left'    => max( 0, count( $ids ) - $max ),
+			'left'    => max( 0, count( $jobs ) - $max ),
 			'message' => '',
 		);
-		foreach ( array_slice( $ids, 0, max( 0, $max ) ) as $index => $term_id ) {
+		foreach ( array_slice( $jobs, 0, max( 0, $max ) ) as $index => $job ) {
 			if ( $index > 0 ) {
 				usleep( Refresher::PAUSE_MICROS );
 			}
-			$result = Shelf::fill( $term_id );
+			$result = self::run_job( $job );
 			if ( $result['ok'] ) {
 				++$stats['filled'];
 				continue;
 			}
 			++$stats['failed'];
 			$stats['message'] = $result['message'];
-			update_term_meta( $term_id, self::META_TRIED, gmdate( 'c' ) );
 			if ( Client::paused() ) {
 				break;
 			}
 		}
 		return $stats;
+	}
+
+	/**
+	 * Leere Regale mit Suchbegriffen: zuerst Kategorien, dann Beiträge.
+	 *
+	 * @return list<array{0: string, 1: int}>
+	 */
+	public static function empty_jobs(): array {
+		$jobs = array();
+		foreach ( self::with_keywords() as $id ) {
+			if ( array() === Shelf::asins( $id, 1 ) ) {
+				$jobs[] = array( 'term', $id );
+			}
+		}
+		foreach ( Shelf::posts_with_keywords() as $id ) {
+			if ( array() === Shelf::post_asins( $id ) ) {
+				$jobs[] = array( 'post', $id );
+			}
+		}
+		return $jobs;
 	}
 
 	/**

@@ -12,10 +12,12 @@ namespace BrauchIchDoch\Sources\Amazon;
 use WP_Term;
 
 /**
- * Ein Regal zeigt „Passende Produkte“ zu einer Kategorie (`bid_category`).
+ * Ein Regal zeigt Amazon-Produkte zu einer Kategorie (`bid_category`) oder zu einem Beitrag.
  *
  * Inhalt eines Regals: fest gewählte Produkte zuerst, danach die Treffer der automatischen Suche
- * (Suchbegriffe je Kategorie, täglich neu). Ausgeblendete Produkte kommen nicht wieder.
+ * (Suchbegriffe je Kategorie oder je Beitrag, täglich neu). Ausgeblendete Produkte kommen nicht wieder.
+ * Überschrift „Bei Amazon häufig gekauft“ nur mit Datenbeleg: ohne feste Produkte, mit Amazon-Verkaufsrang
+ * bei mindestens drei Produkten, geordnet nach diesem Rang (wie Tierstartklar). Sonst „Passende Produkte“.
  * Eigene Vorlage nur für Amazon, ohne Preis, Link direkt zu Amazon (ADR-0003). Ohne gültige Daten
  * oder wenn Amazon nicht freigegeben ist, wird nichts ausgegeben.
  */
@@ -29,8 +31,22 @@ final class Shelf {
 	public const META_FILLED   = 'bid_amazon_shelf_filled';
 	public const SHORTCODE     = 'bid_amazon_regal';
 	public const HOOK          = 'bid_amazon_shelves';
+	public const META_INDEX    = 'bid_amazon_shelf_index';
+	public const META_ORDER    = 'bid_amazon_shelf_order';
+	public const POST_KEYWORDS = 'bid_amazon_post_keywords';
+	public const POST_AUTO     = 'bid_amazon_post_auto';
+	public const POST_FILLED   = 'bid_amazon_post_filled';
+	public const POST_TYPES    = array( 'post', 'bid_guide', 'bid_collection' );
+	public const ORDER_RANK    = 'rank';
+	public const ORDER_MATCH   = 'match';
 	public const MAX_STORED    = 24;
 	public const MAX_SHOWN     = 8;
+	public const MIN_RANKED    = 3;
+
+	/**
+	 * Suchkategorien (searchIndex) von amazon.de. „All“ sucht überall, sortiert aber nicht.
+	 */
+	public const INDEXES = array( 'All', 'Fashion', 'Shoes', 'Jewelry', 'Watches', 'Luggage', 'SportsAndOutdoors', 'Beauty', 'HealthPersonalCare', 'HomeAndKitchen', 'ToolsAndHomeImprovement', 'Electronics', 'Computers', 'Lighting', 'GardenAndOutdoor', 'OfficeProducts' );
 
 	/**
 	 * Hooks registrieren.
@@ -189,7 +205,122 @@ final class Shelf {
 	}
 
 	/**
-	 * Automatische Treffer einer Kategorie neu suchen. Eine Anfrage an Amazon.
+	 * Suchkategorie einer Kategorie (Term-Meta, sonst „All“).
+	 *
+	 * @param int $term_id Kategorie.
+	 */
+	public static function search_index( int $term_id ): string {
+		return $term_id > 0 ? self::clean_index( get_term_meta( $term_id, self::META_INDEX, true ) ) : 'All';
+	}
+
+	/**
+	 * Nur bekannte Suchkategorien, sonst „All“.
+	 *
+	 * @param mixed $index Eingabe.
+	 */
+	public static function clean_index( mixed $index ): string {
+		return is_string( $index ) && in_array( $index, self::INDEXES, true ) ? $index : 'All';
+	}
+
+	/**
+	 * Reihenfolge eines Regals: nach Amazon-Verkaufsrang (Standard) oder wie die Suche sie liefert.
+	 *
+	 * @param int $term_id Kategorie.
+	 */
+	public static function order( int $term_id ): string {
+		return $term_id > 0 && self::ORDER_MATCH === get_term_meta( $term_id, self::META_ORDER, true ) ? self::ORDER_MATCH : self::ORDER_RANK;
+	}
+
+	/**
+	 * ASINs nach Amazon-Verkaufsrang, kleinster Rang zuerst; ohne Rang ans Ende, sonst stabile Reihenfolge (ohne WordPress testbar).
+	 *
+	 * @param array<array<string, mixed>> $items Artikel mit `asin` und `sales_rank`.
+	 * @return list<string>
+	 */
+	public static function by_rank( array $items ): array {
+		$list = array();
+		foreach ( array_values( $items ) as $index => $item ) {
+			$rank   = (int) ( $item['sales_rank'] ?? 0 );
+			$list[] = array( $rank > 0 ? $rank : PHP_INT_MAX, $index, (string) ( $item['asin'] ?? '' ) );
+		}
+		usort( $list, static fn( array $a, array $b ): int => array( $a[0], $a[1] ) <=> array( $b[0], $b[1] ) );
+		return array_values( array_filter( array_map( static fn( array $row ): string => $row[2], $list ) ) );
+	}
+
+	/**
+	 * Zeilen für „Bei Amazon häufig gekauft“: nur Produkte mit Verkaufsrang, nach Rang geordnet.
+	 * Null, wenn feste Produkte im Regal liegen oder zu wenige Ränge vorliegen (dann „Passende Produkte“).
+	 *
+	 * @param list<array<string, mixed>> $rows   Gültige Zeilen aus dem Speicher.
+	 * @param string[]                   $pinned Feste Produkte.
+	 * @return list<array<string, mixed>>|null
+	 */
+	public static function ranked( array $rows, array $pinned ): ?array {
+		if ( array() !== $pinned ) {
+			return null;
+		}
+		$ranked = array_values( array_filter( $rows, static fn( array $row ): bool => (int) ( $row['sales_rank'] ?? 0 ) > 0 ) );
+		if ( count( $ranked ) < self::MIN_RANKED ) {
+			return null;
+		}
+		$by_asin = array();
+		foreach ( $ranked as $row ) {
+			$by_asin[ (string) $row['asin'] ] = $row;
+		}
+		$result = array();
+		foreach ( self::by_rank( $ranked ) as $asin ) {
+			$result[] = $by_asin[ $asin ];
+		}
+		return array_slice( $result, 0, self::MAX_SHOWN );
+	}
+
+	/**
+	 * Eine Suche für ein Regal. In einer Suchkategorie sortiert nach „Featured“; schlägt sie fehl,
+	 * folgt ein zweiter Versuch in „All“. Treffer werden gespeichert und auf Wunsch nach Rang geordnet.
+	 *
+	 * @param string $keywords Suchbegriffe.
+	 * @param string $index    Suchkategorie.
+	 * @param bool   $rank     Nach Verkaufsrang ordnen.
+	 * @return array{ok: bool, asins: list<string>, message: string}
+	 */
+	public static function search( string $keywords, string $index, bool $rank ): array {
+		$query = array(
+			'keywords' => $keywords,
+			'count'    => Request::MAX_ITEMS,
+		);
+		if ( 'All' !== $index ) {
+			$query['search_index'] = $index;
+			$query['sort']         = 'Featured';
+		}
+		$result = Client::search_items( $query );
+		if ( ! $result['ok'] && 'All' !== $index && ! Client::paused() ) {
+			$result = Client::search_items(
+				array(
+					'keywords' => $keywords,
+					'count'    => Request::MAX_ITEMS,
+				)
+			);
+		}
+		if ( ! $result['ok'] ) {
+			return array(
+				'ok'      => false,
+				'asins'   => array(),
+				'message' => $result['message'],
+			);
+		}
+		foreach ( $result['items'] as $item ) {
+			Store::save( $item );
+		}
+		$asins = $rank ? self::by_rank( $result['items'] ) : array_values( array_map( static fn( array $item ): string => (string) $item['asin'], $result['items'] ) );
+		return array(
+			'ok'      => true,
+			'asins'   => $asins,
+			'message' => '',
+		);
+	}
+
+	/**
+	 * Automatische Treffer einer Kategorie neu suchen. Eine Anfrage an Amazon (zwei, wenn die Suchkategorie scheitert).
 	 *
 	 * @param int $term_id Kategorie.
 	 * @return array{ok: bool, count: int, message: string}
@@ -203,12 +334,7 @@ final class Shelf {
 				'message' => __( 'Für diese Kategorie sind keine Suchbegriffe hinterlegt.', 'bid-sources' ),
 			);
 		}
-		$result = Client::search_items(
-			array(
-				'keywords' => $keywords,
-				'count'    => Request::MAX_ITEMS,
-			)
-		);
+		$result = self::search( $keywords, self::search_index( $term_id ), self::ORDER_RANK === self::order( $term_id ) );
 		if ( ! $result['ok'] ) {
 			return array(
 				'ok'      => false,
@@ -216,18 +342,94 @@ final class Shelf {
 				'message' => $result['message'],
 			);
 		}
-		$asins = array();
-		foreach ( $result['items'] as $item ) {
-			Store::save( $item );
-			$asins[] = (string) $item['asin'];
-		}
-		self::set_list( $term_id, self::META_AUTO, $asins );
+		self::set_list( $term_id, self::META_AUTO, $result['asins'] );
 		update_term_meta( $term_id, self::META_FILLED, gmdate( 'c' ) );
 		return array(
 			'ok'      => true,
-			'count'   => count( $asins ),
+			'count'   => count( $result['asins'] ),
 			'message' => '',
 		);
+	}
+
+	/**
+	 * Suchbegriffe eines Beitrags (eigenes Regal passend zum Thema des Beitrags).
+	 *
+	 * @param int $post_id Beitrag.
+	 */
+	public static function post_keywords( int $post_id ): string {
+		return self::clean_keywords( get_post_meta( $post_id, self::POST_KEYWORDS, true ) );
+	}
+
+	/**
+	 * Treffer des eigenen Regals eines Beitrags.
+	 *
+	 * @param int $post_id Beitrag.
+	 * @return list<string>
+	 */
+	public static function post_asins( int $post_id ): array {
+		return '' === self::post_keywords( $post_id ) ? array() : self::asin_list( get_post_meta( $post_id, self::POST_AUTO, true ) );
+	}
+
+	/**
+	 * Erste Kategorie eines Beitrags (für Suchkategorie, Reihenfolge und Freigabe), 0 ohne Kategorie.
+	 *
+	 * @param int $post_id Beitrag.
+	 */
+	public static function post_term( int $post_id ): int {
+		$terms = taxonomy_exists( self::TAXONOMY ) ? get_the_terms( $post_id, self::TAXONOMY ) : false;
+		$first = is_array( $terms ) ? reset( $terms ) : false;
+		return $first instanceof WP_Term ? $first->term_id : 0;
+	}
+
+	/**
+	 * Eigenes Regal eines Beitrags neu suchen.
+	 *
+	 * @param int $post_id Beitrag.
+	 * @return array{ok: bool, count: int, message: string}
+	 */
+	public static function fill_post( int $post_id ): array {
+		$keywords = self::post_keywords( $post_id );
+		if ( '' === $keywords ) {
+			return array(
+				'ok'      => false,
+				'count'   => 0,
+				'message' => __( 'Für diesen Beitrag sind keine Suchbegriffe hinterlegt.', 'bid-sources' ),
+			);
+		}
+		$term   = self::post_term( $post_id );
+		$result = self::search( $keywords, self::search_index( $term ), self::ORDER_RANK === self::order( $term ) );
+		if ( ! $result['ok'] ) {
+			return array(
+				'ok'      => false,
+				'count'   => 0,
+				'message' => $result['message'],
+			);
+		}
+		update_post_meta( $post_id, self::POST_AUTO, array_slice( $result['asins'], 0, self::MAX_STORED ) );
+		update_post_meta( $post_id, self::POST_FILLED, gmdate( 'c' ) );
+		return array(
+			'ok'      => true,
+			'count'   => count( $result['asins'] ),
+			'message' => '',
+		);
+	}
+
+	/**
+	 * Beiträge mit eigenen Suchbegriffen.
+	 *
+	 * @return list<int>
+	 */
+	public static function posts_with_keywords(): array {
+		$ids = get_posts(
+			array(
+				'post_type'   => self::POST_TYPES,
+				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+				'numberposts' => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_numberposts -- nur IDs, im Admin und im Tageslauf.
+				'fields'      => 'ids',
+				'meta_key'    => self::POST_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin und im Hintergrund.
+			)
+		);
+		return array_values( array_map( 'intval', is_array( $ids ) ? $ids : array() ) );
 	}
 
 	/**
@@ -251,7 +453,14 @@ final class Shelf {
 			}
 			$result = self::fill( (int) $term_id );
 			if ( ! $result['ok'] && Client::paused() ) {
-				break;
+				return;
+			}
+		}
+		foreach ( self::posts_with_keywords() as $post_id ) {
+			usleep( Refresher::PAUSE_MICROS );
+			$result = self::fill_post( $post_id );
+			if ( ! $result['ok'] && Client::paused() ) {
+				return;
 			}
 		}
 	}
@@ -321,32 +530,34 @@ final class Shelf {
 	 * @param int $post_id Inhalt oder 0.
 	 */
 	public static function render( int $term_id, int $post_id = 0 ): string {
-		if ( $term_id <= 0 && $post_id > 0 ) {
+		$own = $term_id <= 0 && $post_id > 0 ? self::post_asins( $post_id ) : array();
+		if ( array() !== $own ) {
+			$term_id = self::post_term( $post_id );
+		} elseif ( $term_id <= 0 && $post_id > 0 ) {
 			$term_id = self::term_for_post( $post_id );
 		}
-		if ( $term_id <= 0 ) {
+		if ( $term_id <= 0 && array() === $own ) {
 			return '';
 		}
 		if ( ! self::enabled( $term_id, $post_id ) ) {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
-		$rows = array();
-		foreach ( self::asins( $term_id ) as $asin ) {
+		$pinned = array() !== $own ? array() : self::get_list( $term_id, self::META_PINNED );
+		$rows   = array();
+		foreach ( array() !== $own ? $own : self::asins( $term_id ) as $asin ) {
 			$row = Store::get( $asin );
 			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
 				$rows[] = $row;
-			}
-			if ( count( $rows ) >= self::MAX_SHOWN ) {
-				break;
 			}
 		}
 		if ( array() === $rows ) {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
-		$term = get_term( $term_id, self::TAXONOMY );
+		$term   = $term_id > 0 ? get_term( $term_id, self::TAXONOMY ) : null;
+		$ranked = self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
-		return self::html( $rows, $term instanceof WP_Term ? $term->name : '', $images );
+		return self::html( $ranked ?? array_slice( $rows, 0, self::MAX_SHOWN ), $term instanceof WP_Term ? $term->name : '', $images, null !== $ranked );
 	}
 
 	/**
@@ -473,18 +684,25 @@ final class Shelf {
 	 * @param list<array<string, mixed>> $rows   Gültige Zeilen aus dem Speicher.
 	 * @param string                     $name   Name der Kategorie.
 	 * @param bool                       $images Bilder direkt zeigen.
+	 * @param bool                       $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
 	 */
-	public static function html( array $rows, string $name, bool $images = false ): string {
-		$html  = '<section class="bid-shelf" data-bid-source="amazon" aria-labelledby="bid-shelf-title">';
+	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false ): string {
+		$html  = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . '" data-bid-source="amazon" aria-labelledby="bid-shelf-title">';
 		$html .= '<div class="bid-shelf__head">';
 		$html .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
-		$html .= '<h2 class="bid-shelf__title" id="bid-shelf-title">' . esc_html__( 'Passende Produkte', 'bid-sources' ) . '</h2>';
-		$html .= '<p class="bid-shelf__note">' . esc_html(
-			'' !== $name
+		$html .= '<h2 class="bid-shelf__title" id="bid-shelf-title">' . esc_html( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) ) . '</h2>';
+		if ( $ranked ) {
+			$note = '' !== $name
+				/* translators: %s: Name der Kategorie. */
+				? sprintf( __( 'Passend zu „%s“, geordnet nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
+				: __( 'Geordnet nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' );
+		} else {
+			$note = '' !== $name
 				/* translators: %s: Name der Kategorie. */
 				? sprintf( __( 'Passend zu „%s“. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
-				: __( 'Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' )
-		) . '</p>';
+				: __( 'Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' );
+		}
+		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
 		if ( ! $images && function_exists( 'bid_core_external_image' ) ) {
 			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
 				. ' <button type="button" class="bid-shelf__load" data-bid-ext-always>' . esc_html__( 'Bilder immer laden', 'bid-sources' ) . '</button></p>';

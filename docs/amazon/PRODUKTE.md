@@ -32,15 +32,26 @@ Jede Kategorie kann ein Regal haben. Es erscheint auf der Kategorieseite und unt
 - **Entfernen:** Ein entfernter automatischer Treffer kommt bei der täglichen Suche nicht wieder.
 - Shortcode für beliebige Stellen: `[bid_amazon_regal kategorie="slug"]`.
 
-Das Regal heißt bewusst „Passende Produkte“, nicht „Bestseller“: Begriffe wie „Bestseller“ oder „beliebt“ nur mit Datenbeleg (CLAUDE.md).
+**Überschrift „Bei Amazon häufig gekauft“ (Stand 05.12.2026).** Die Creators API hat keine fertige Bestsellerliste wie die Seite „Amazon Bestseller“. Sie liefert aber je Produkt den **Amazon-Verkaufsrang** in seiner Hauptkategorie (`browseNodeInfo.websiteSalesRank`). Tierstartklar baut seine „Bestseller“-Boxen genauso: Suche in einer Amazon-Suchkategorie mit Sortierung „Featured“, danach nach Verkaufsrang geordnet, Überschrift seit 29.11. „Bei Amazon häufig gekauft“. BrauchIchDoch übernimmt das:
 
-**Bestseller:** Die Creators API hat keine fertige Bestsellerliste. `searchItems` sortiert nach Relevanz, „Featured“, Neuheiten oder Kundenbewertung, und je Produkt liefert sie den Amazon-Verkaufsrang in seiner Kategorie (`browseNodeInfo.websiteSalesRank`, wird schon abgefragt). [OFFEN] Ein Regal „Meistverkauft laut Amazon-Verkaufsrang“ ließe sich daraus bauen, mit Quelle und Stand im Regal; vorher prüfen, ob die Lizenzbedingungen diese Darstellung erlauben. Browse Nodes werden erst eingetragen, wenn ihre IDs nach der Freischaltung über die API geprüft sind.
+- Jede Kategorie hat eine **Amazon-Suchkategorie** (`bid_amazon_shelf_index`, Standard aus `data/shelf-keywords.json` → `search_index`, im Regal änderbar). Nur mit Suchkategorie sortiert Amazon; scheitert sie, sucht das Regal in „All“.
+- **Reihenfolge** je Kategorie (`bid_amazon_shelf_order`): „Nach Amazon-Verkaufsrang“ (Standard) oder „Wie die Suche“.
+- Die Überschrift „Bei Amazon häufig gekauft“ erscheint nur mit Datenbeleg: **keine festen Produkte im Regal** und **mindestens drei Produkte mit Verkaufsrang**. Gezeigt werden dann nur Produkte mit Rang, kleinster Rang zuerst, mit dem Hinweis „geordnet nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung“. Sonst bleibt es bei „Passende Produkte“.
+- Bewusst **nicht** „Bestseller“: Das Regal zeigt die bestplatzierten Treffer *unserer Suche*, nicht die Spitze der ganzen Amazon-Kategorie. „Bestseller“ würde mehr versprechen, als die Daten belegen (TEXTREGELN, ADR-0003). Ränge gelten höchstens 24 Stunden, der stündliche Abgleich hält sie aktuell.
+- [OFFEN] Ob Amazon für eine Suchkategorie die Sortierung „Featured“ annimmt, zeigt sich erst mit freigeschaltetem Zugang. Die Rückfalllösung „All“ sorgt dafür, dass Regale trotzdem gefüllt werden.
+
+## Regal je Beitrag
+
+Im Editor jedes Beitrags (auch Durchblick und Kollektionen) gibt es rechts den Kasten **„Amazon-Produkte zu diesem Beitrag“**. Mit Suchbegriffen zeigt der Beitrag ein eigenes Regal zu seinem Thema (z. B. „Fusselrasierer“ statt des Regals „Oberteile“), leer bleibt es beim Regal der Kategorie. Die Suche läuft kurz nach dem Speichern im Hintergrund und danach täglich. Suchkategorie und Reihenfolge kommen von der ersten Kategorie des Beitrags. Post-Meta: `bid_amazon_post_keywords`, `bid_amazon_post_auto`, `bid_amazon_post_filled`. Die Startbeiträge bekommen ihre Suchbegriffe aus `data/shelf-keywords.json` → `posts`, sobald es sie gibt (gepflegte bleiben).
+
+Browse Nodes werden erst eingetragen, wenn ihre IDs nach der Freischaltung über die API geprüft sind.
 
 ## Technik
 
 | Teil | Datei |
 |---|---|
 | Regal, tägliche Suche, Ausgabe | `plugins/bid-sources/src/Amazon/Shelf.php` |
+| Regal je Beitrag (Kasten im Editor) | `plugins/bid-sources/src/Amazon/PostShelf.php` |
 | Admin-Seite | `plugins/bid-sources/src/Amazon/ProductsPage.php` |
 | Template-Tag | `bid_sources_amazon_shelf( $term_id, $post_id )` |
 | Theme | Pattern `brauchichdoch/product-shelf` in Beitrags- und Kategorievorlagen |

@@ -40,7 +40,8 @@
    "motif": "a soft knitted wool sweater with a few small pills, folded on a wooden table, with a small handheld fabric shaver beside it",
    "previous": [
     "b808f52f4c7d36c526de300dc9af6386"
-   ]
+   ],
+   "kernsatz": "Knötchen machen Pullover alt, bevor sie es sind. Zwei Minuten mit dem Fusselrasierer machen sie wieder jung."
   },
   {
    "slug": "jeans-waschen",
@@ -74,7 +75,8 @@
    "motif": "neatly folded dark blue jeans turned inside out next to a washing machine with a laundry basket",
    "previous": [
     "166673a69438c80a4c71ae9c95f4b521"
-   ]
+   ],
+   "kernsatz": "Deine Jeans verblasst nicht vom Tragen, sondern vom Waschen. Weniger und kälter hilft oft schon."
   },
   {
    "slug": "zwiebellook",
@@ -109,7 +111,8 @@
    "motif": "three clothing layers laid out flat on linen: a t-shirt, a fine knit sweater and a light jacket",
    "previous": [
     "6dcf2dfa4685af37f4e0b03a410241ae"
-   ]
+   ],
+   "kernsatz": "Eine dicke Schicht ist morgens zu kalt und mittags zu warm. Drei dünne passen sich dem Tag an."
   },
   {
    "slug": "regenjacke-oder-schirm",
@@ -143,7 +146,8 @@
    "motif": "a rain jacket hanging on a hook by the front door next to a closed umbrella, raindrops on the window",
    "previous": [
     "566b73d91aebbcd9d93b62b29ba4f259"
-   ]
+   ],
+   "kernsatz": "Schirm oder Jacke? Kommt drauf an, ob du läufst, radelst oder die Hände frei brauchst."
   },
   {
    "slug": "merinosocken",
@@ -179,7 +183,8 @@
    "previous": [
     "afb412dd616f8c4a0171eb3bf1edcbb1",
     "7f7f97b966d2c4d6575c0f952f9f08ec"
-   ]
+   ],
+   "kernsatz": "Kalte Füße sind oft feuchte Füße. Ein Paar Merinosocken kann mehr ausmachen als fünf Paar Baumwolle."
   },
   {
    "slug": "schuhe-impraegnieren",
@@ -216,7 +221,8 @@
    "previous": [
     "98e2ddb6997cd37b9e7968e1a940ce02",
     "9216265c037bcf5b26cb782dbd26ab63"
-   ]
+   ],
+   "kernsatz": "Nasse Füße sind oft kein Materialfehler, sondern fehlender Schutz. Imprägnieren dauert Minuten."
   },
   {
    "slug": "stirnlampe-im-alltag",
@@ -252,7 +258,8 @@
    "previous": [
     "96964462e1d5631c3f85981969c870fb",
     "a766646eae69e63ca57dba9045de49e0"
-   ]
+   ],
+   "kernsatz": "Gebaut für Berg und Zelt, im Alltag erstaunlich nützlich: zwei freie Hände und Licht, wo du hinschaust."
   },
   {
    "slug": "festes-shampoo",
@@ -285,7 +292,8 @@
    "motif": "a round solid shampoo bar on a wooden soap dish in a bright bathroom",
    "previous": [
     "c9526054788100fd06e3eb8979681636"
-   ]
+   ],
+   "kernsatz": "Ein Stück statt einer Flasche: weniger Verpackung, wenig Platz im Gepäck, kein Auslaufen."
   },
   {
    "slug": "silikondeckel",
@@ -319,7 +327,8 @@
    "motif": "stretchy silicone lids covering bowls of leftovers on a kitchen counter",
    "previous": [
     "b1bd2ec66cd9c417deb3cc00bf00dd25"
-   ]
+   ],
+   "kernsatz": "Schüssel auf, Deckel drüber, fertig. Folie war gestern."
   },
   {
    "slug": "tracker-am-schluessel",
@@ -352,7 +361,8 @@
    "motif": "a set of house keys with a small round tracker on a keyring, on a hallway sideboard",
    "previous": [
     "0406b1605cd98a3815ca94788e51228b"
-   ]
+   ],
+   "kernsatz": "Wo ist der Schlüssel? Ein kleiner Anhänger kann die Antwort aufs Handy schicken."
   },
   {
    "slug": "gute-winterjacke",
@@ -388,7 +398,8 @@
    "motif": "a warm winter parka hanging on a coat hook in morning light, a scarf draped beside it",
    "previous": [
     "54a91d097594b92f99b08879a1ecb4ac"
-   ]
+   ],
+   "kernsatz": "Eine Jacke für viele Winter statt jedes Jahr eine neue. Wenn du sie täglich trägst, zählt jedes Detail."
   },
   {
    "slug": "mechanische-uhr",
@@ -422,7 +433,8 @@
    "motif": "a mechanical wristwatch with a leather strap resting on a wooden desk, close-up",
    "previous": [
     "d90b23eb1618469110e27a8f790f0fd3"
-   ]
+   ],
+   "kernsatz": "Brauchen tut sie niemand. Und genau deshalb ist sie für manche das schönste Teil am Handgelenk."
   },
   {
    "slug": "kopfhoerer-anc",
@@ -455,7 +467,8 @@
    "motif": "over-ear headphones resting on a desk next to a cup of coffee and a notebook",
    "previous": [
     "3903c46943f675a57701e0db72964ef4"
-   ]
+   ],
+   "kernsatz": "Ruhe auf Knopfdruck in Bahn, Büro und Flugzeug. Für Vielpendler oft mehr Lebensqualität als Gadget."
   },
   {
    "slug": "wanderschuhe-kaufen",
@@ -498,7 +511,8 @@
    "previous": [
     "f8d6d978570d3c3d36fca612fcf1f6fe",
     "163675f411b9eebb77e44fcc613f6a85"
-   ]
+   ],
+   "kernsatz": "Passform vor Marke, Gelände vor Optik. Der richtige Wanderschuh hängt davon ab, wo du gehst."
   },
   {
    "slug": "dunkle-jahreszeit",
@@ -527,7 +541,8 @@
    "previous": [
     "da44c8370d43a77a1bedd1251221005e",
     "2a6ec0fc49b85125186e1826a40f1af4"
-   ]
+   ],
+   "kernsatz": "Wenn es um fünf dunkel wird, helfen kleine Dinge für Licht, Wärme und trockene Füße."
   },
   {
    "slug": "reiniger-fuer-alles",
@@ -556,7 +571,8 @@
     "Ein kleinerer Putzschrank spart Geld, Platz und Verpackung. Und er macht das Putzen einfacher, weil du nicht jedes Mal überlegen musst, welche Flasche jetzt die richtige ist. Bevor du ein neues Spezialmittel kaufst, lohnt die Frage: Habe ich schon etwas, das das kann?",
     "h2:Brauch ich wirklich nicht",
     "Für jede Oberfläche einen eigenen Reiniger brauchst du wirklich nicht. Ein Neutralreiniger, ein Kalkreiniger, Spülmittel und gute Tücher decken den Alltag in den meisten Haushalten ab. Was fehlt, kommt dazu, wenn es gebraucht wird."
-   ]
+   ],
+   "kernsatz": "Zehn Flaschen im Putzschrank? Für den normalen Haushalt reichen oft drei."
   },
   {
    "slug": "zehn-schritte-pflege",
@@ -583,7 +599,8 @@
     "Eine kurze Routine hat einen Vorteil, den lange Routinen selten haben: Man hält sie durch. Morgens und abends ein paar Minuten, ohne nachzudenken. Wer Freude an einer längeren Routine hat und sie gut verträgt, darf sie natürlich behalten. Es gibt nur keinen Grund, sich unter Druck zu setzen, weil das Bad nicht aussieht wie ein Laborregal.",
     "h2:Brauch ich wirklich nicht",
     "Eine Pflegeroutine mit zehn Schritten brauchst du in den meisten Fällen nicht. Reinigung, Feuchtigkeit, Sonnenschutz und bei Bedarf ein gezieltes Extra. Das spart Geld, Platz im Bad und Zeit am Morgen."
-   ]
+   ],
+   "kernsatz": "Zehn Schritte sehen gut aus auf Social Media. Deine Haut kommt oft mit drei aus."
   },
   {
    "slug": "ladegeraet-fuer-jedes-geraet",
@@ -612,6 +629,617 @@
     "Alte Netzteile und Kabel gehören nicht in den Hausmüll, sondern zu einer Sammelstelle für Elektrogeräte. Viele Händler nehmen sie zurück. Wer aufräumt, gewinnt eine Schublade und behält nur, was er wirklich nutzt.",
     "h2:Brauch ich wirklich nicht",
     "Für jedes Gerät ein eigenes Ladegerät brauchst du wirklich nicht. Ein gutes Netzteil mit ausreichender Leistung und zwei passende Kabel reichen für die meisten Geräte im Alltag, und für unterwegs vielleicht ein kleines zweites."
+   ],
+   "kernsatz": "Eine Schublade voller Netzteile? Dank USB-C reichen oft ein oder zwei gute Ladegeräte."
+  },
+  {
+   "slug": "kleid-im-herbst",
+   "type": "post",
+   "world": "mode",
+   "category": "Kleider & Röcke",
+   "format": "clever-kombiniert",
+   "tags": [
+    "saison-herbst"
+   ],
+   "motif": "a midi dress with a chunky knit cardigan, opaque tights and ankle boots laid out flat on a light wooden floor",
+   "title": "Clever kombiniert: das Kleid, das auch im Herbst kann",
+   "excerpt": "Das Lieblingskleid muss im September nicht in den Schrank. Mit Strumpfhose, Strick und den richtigen Schuhen trägt es sich durch den Herbst.",
+   "kernsatz": "Ein Kleid für den Sommer? Mit drei Teilen dazu wird es ein Kleid fürs halbe Jahr.",
+   "paragraphs": [
+    "Im Sommer ist das Kleid die einfachste Entscheidung des Tages: anziehen, fertig. Sobald es kühler wird, wandert es bei vielen nach hinten in den Schrank. Muss es nicht. Mit ein paar Teilen, die oft eh schon da sind, wird aus dem Sommerkleid ein Herbstoutfit, das warm hält und trotzdem nach dir aussieht.",
+    "h2:Welche Kleider gut mitgehen",
+    "Nicht jedes Kleid macht den Wechsel gleich gut mit. Midi- und Maxikleider aus Jersey, Viskose mit etwas Stand, Strick oder Cord lassen sich leichter in den Herbst holen als hauchdünne Chiffonkleider. Auch die Farbe spielt mit: Gedeckte Töne, dunkle Blumenmuster oder Uni-Kleider in Braun, Grün, Rot oder Navy wirken neben Strick und Leder oft stimmiger als knallige Pastelltöne. Ein Muss ist das aber nicht, Kontraste können genauso gut aussehen.",
+    "h2:Schicht eins: Strumpfhose",
+    "Die Strumpfhose ist der einfachste Schritt. Blickdichte Modelle mit höherer Den-Zahl halten wärmer als feine, durchscheinende. Wer friert, findet auch Varianten mit Wolle oder angerautem Innenmaterial. Schwarz passt fast immer, eine Strumpfhose im Ton der Schuhe streckt optisch.",
+    "h2:Schicht zwei: Strick oder Shirt drunter oder drüber",
+    "Ein dünner Rollkragen oder ein enges Langarmshirt unter einem Trägerkleid macht aus einem Sommerteil sofort ein Herbstteil. Andersrum geht es auch: ein grober Cardigan oder ein kurzer Pullover über dem Kleid. Liegt der Pulli locker über einem fließenden Rock, kann ein schmaler Gürtel in der Taille helfen, damit die Form nicht verloren geht.",
+    "h2:Schicht drei: Schuhe und Jacke",
+    "Ankle Boots, Chelsea Boots oder derbe Schnürschuhe holen das Kleid in die Übergangszeit. Zu langen Kleidern passen auch hohe Stiefel, die unter dem Saum verschwinden und die Beine warm halten. Bei der Jacke funktionieren Lederjacken, kurze Wolljacken und Trenchcoats meist gut. Eine Jacke, die ungefähr auf Höhe der Taille oder deutlich länger als das Kleid endet, sieht oft ruhiger aus als eine, die knapp darüber aufhört.",
+    "h2:Kleine Stolperfallen",
+    "Viskose und Jersey können sich an Strumpfhosen festsaugen und hochrutschen. Ein Unterrock oder ein Antistatik-Spray kann da helfen. Und wer Kleider aus empfindlichem Material im Herbst häufiger trägt, sollte die Pflegehinweise im Blick behalten: Manche Stoffe vertragen nur Handwäsche oder wenig Hitze.",
+    "h2:Brauch ich ein extra Herbstkleid?",
+    "Nicht unbedingt. Oft reicht es, das zu kombinieren, was schon im Schrank hängt. Wenn du aber merkst, dass du Kleider gern trägst und im Herbst ständig zur Jeans greifst, weil nichts passt: Ein Midikleid aus wärmerem Material ist dann vielleicht kein Luxus. Brauch ich doch, wenn es den Herbst über wirklich getragen wird."
+   ]
+  },
+  {
+   "slug": "wassersaeule-erklaert",
+   "type": "post",
+   "world": "mode",
+   "category": "Funktionskleidung",
+   "format": "was-taugt-das",
+   "tags": [
+    "saison-herbst"
+   ],
+   "motif": "close-up of water droplets beading on the fabric of a dark rain jacket, soft daylight",
+   "title": "Was taugt das? Wassersäule und Atmungsaktivität einfach erklärt",
+   "excerpt": "10.000 mm, 20.000 mm, RET-Wert: Auf Funktionsjacken stehen viele Zahlen. Was sie bedeuten und welche für deinen Alltag wirklich zählen.",
+   "kernsatz": "Große Zahl auf dem Etikett heißt nicht automatisch trocken. Entscheidend ist, wofür du die Jacke trägst.",
+   "paragraphs": [
+    "Funktionsjacken kommen mit Zahlen, die nach Labor klingen: Wassersäule in Millimetern, Atmungsaktivität in Gramm oder als RET-Wert. Klingt kompliziert, ist es aber nicht. Wer die drei, vier wichtigsten Angaben einordnen kann, sieht schneller, ob eine Jacke zum eigenen Alltag passt oder nur gut klingt.",
+    "h2:Wassersäule: wie dicht ist der Stoff?",
+    "Die Wassersäule gibt an, wie viel Wasserdruck ein Stoff aushält, bevor Wasser durchdrückt. Gemessen wird in Millimetern. Je höher die Zahl, desto mehr Druck verträgt das Material. Druck entsteht nicht nur durch Regen von oben, sondern auch durch Rucksackträger auf den Schultern oder wenn du dich auf eine nasse Bank setzt.",
+    "Als grobe Orientierung gilt: Ab etwa 1.300 mm darf sich ein Stoff nach gängiger Norm wasserdicht nennen. Für den Alltag in der Stadt reichen oft mittlere Werte. Wer viel Rad fährt, lange im Regen unterwegs ist oder mit Rucksack wandert, profitiert eher von höheren Werten. Die Zahl allein macht aber noch keine dichte Jacke.",
+    "h2:Nähte und Reißverschlüsse",
+    "Der beste Stoff nützt wenig, wenn Wasser durch Nähte und Reißverschlüsse kommt. Bei wasserdichten Jacken sind die Nähte deshalb oft von innen verklebt, sogenannte getapte Nähte. Reißverschlüsse sind abgedeckt oder beschichtet. Steht nur „wasserabweisend“ auf dem Etikett, ist die Jacke meist für kurze Schauer gedacht, nicht für Dauerregen.",
+    "h2:Atmungsaktivität: wie gut kommt Schweiß raus?",
+    "Eine Jacke kann dicht sein und trotzdem innen nass werden, nämlich von dir selbst. Atmungsaktive Membranen oder Beschichtungen lassen Wasserdampf von innen nach außen durch. Angegeben wird das oft als MVTR in Gramm pro Quadratmeter und 24 Stunden (höher ist besser) oder als RET-Wert (niedriger ist besser). Die Messverfahren unterscheiden sich, daher lassen sich Zahlen verschiedener Hersteller nicht immer direkt vergleichen.",
+    "Für Spaziergänge und Wege zur Bahn ist Atmungsaktivität weniger wichtig. Auf dem Rad, beim Wandern oder Laufen merkst du den Unterschied deutlich. Unterarm-Reißverschlüsse, Netzfutter und ein lockerer Schnitt helfen zusätzlich.",
+    "h2:Die Imprägnierung außen",
+    "Die meisten Funktionsjacken haben außen eine wasserabweisende Ausrüstung, damit Tropfen abperlen. Lässt sie nach, saugt sich der Oberstoff voll. Die Jacke ist dann oft noch dicht, fühlt sich aber klamm an und atmet schlechter. Waschen nach Pflegeetikett und gelegentliches Nachimprägnieren können die Wirkung auffrischen.",
+    "h2:Was taugt das also?",
+    "Die Zahlen taugen als Orientierung, nicht als Urteil. Für die Stadt reicht oft eine solide, wasserdichte Jacke mit verklebten Nähten. Für Rad, Berg und lange Regentage lohnt es sich, auf höhere Wassersäule und gute Atmungsaktivität zu achten. Brauch ich doch, wenn du wirklich oft draußen bist. Für drei Regentage im Jahr reicht meist weniger."
+   ]
+  },
+  {
+   "slug": "weisse-sneaker-sauber",
+   "type": "post",
+   "world": "schuhe-accessoires",
+   "category": "Sneaker",
+   "format": "ein-problem-eine-loesung",
+   "tags": [],
+   "motif": "a pair of white leather sneakers next to a soft brush and a small bowl of soapy water on a bathroom floor",
+   "title": "Ein Problem, eine Lösung: weiße Sneaker bleiben nicht von allein weiß",
+   "excerpt": "Grauer Rand, gelbe Sohle, Fleck auf der Kappe: Weiße Sneaker sehen schnell alt aus. Mit einer kleinen Routine bleiben sie länger frisch.",
+   "kernsatz": "Weiße Sneaker sind kein Wegwerfprodukt. Zehn Minuten Pflege im Monat machen den Unterschied.",
+   "paragraphs": [
+    "Das Problem: Neue weiße Sneaker sehen genau zwei Wochen lang aus wie im Schaufenster. Dann kommt der erste Regen, die erste volle Bahn, der erste Festivalabend. Die Sohle wird grau, das Obermaterial fleckig, und irgendwann landen sie im Schuhregal ganz hinten.",
+    "Die Lösung: keine Wundertinktur, sondern eine kleine Routine. Wer früh anfängt und regelmäßig ein bisschen macht, hat oft länger was von seinen Schuhen als jemand, der einmal im Jahr verzweifelt schrubbt.",
+    "h2:Vor dem ersten Tragen",
+    "Viele Sneaker lassen sich vor dem ersten Rausgehen imprägnieren. Ein passendes Spray für das jeweilige Material, also Glattleder, Rauleder oder Textil, kann dafür sorgen, dass Schmutz und Flüssigkeiten nicht so schnell einziehen. Wichtig: draußen oder bei offenem Fenster sprühen und gut trocknen lassen.",
+    "h2:Die schnelle Runde nach dem Tragen",
+    "Trockenen Dreck am besten trocken abbürsten, bevor er sich mit Wasser festsetzt. Für Glattleder reicht oft ein feuchtes Tuch. Die Gummisohle lässt sich mit einer weichen Bürste und etwas Wasser mit ein wenig mildem Spülmittel reinigen. Manche schwören auf Schmutzradierer aus Melaminharz für den Sohlenrand. Die arbeiten wie sehr feines Schleifpapier, also sanft und nur auf Gummi, nicht auf Leder.",
+    "h2:Die gründliche Runde",
+    "Schnürsenkel raus und separat waschen, das allein macht oft schon viel aus. Spezielle Sneaker-Reiniger sind meist als Schaum oder Konzentrat erhältlich und werden mit einer Bürste aufgetragen. Danach mit einem Tuch abnehmen und den Schuh mit Papier ausstopfen, damit er seine Form behält. Trocknen bei Raumtemperatur, nicht auf der Heizung und nicht in der prallen Sonne. Hitze kann Kleber lösen und Leder spröde machen.",
+    "h2:Und die Waschmaschine?",
+    "Manche Textil-Sneaker vertragen eine Wäsche bei niedriger Temperatur in einem Wäschenetz. Leder-Sneaker gehören dagegen fast nie in die Maschine. Ein Blick auf die Herstellerangaben spart hier Ärger, denn einige Marken raten ausdrücklich davon ab.",
+    "h2:Gelbe Sohlen",
+    "Vergilbte Sohlen entstehen oft durch Alterung des Materials und UV-Licht. Das lässt sich nur begrenzt rückgängig machen. Dunkel und trocken lagern hilft, den Prozess zu verlangsamen.",
+    "h2:Brauch ich dafür ein Set?",
+    "Eine weiche Bürste, ein Tuch und ein milder Reiniger reichen für den Anfang. Ein Reinigungsset bündelt das in einer Box und kann praktisch sein, wenn du mehrere Paar Sneaker hast oder sie oft trägst. Brauch ich doch, wenn deine weißen Sneaker jeden Tag ran müssen."
+   ]
+  },
+  {
+   "slug": "sandalen-fussbett",
+   "type": "post",
+   "world": "schuhe-accessoires",
+   "category": "Sandalen",
+   "format": "teuer-oder-guenstig",
+   "tags": [],
+   "motif": "a pair of leather sandals with a cork footbed on a sunny stone terrace",
+   "title": "Teuer oder günstig? Sandalen mit Fußbett",
+   "excerpt": "Kork, Leder, Schaum oder Gummi: Sandalen mit Fußbett gibt es in allen Preisklassen. Wo der Unterschied liegt und wann sich mehr Geld lohnen kann.",
+   "kernsatz": "Bei Sandalen zahlst du nicht für das Logo, sondern im besten Fall für Fußbett, Material und Reparierbarkeit.",
+   "paragraphs": [
+    "Sandalen mit ausgeformtem Fußbett sind längst kein Oma-Schuh mehr, sondern Sommer-Standard. Das Angebot reicht von günstigen Modellen aus Schaumstoff bis zu Lederversionen mit Korkbett, die man neu besohlen lassen kann. Die Frage ist nicht, ob teuer besser ist, sondern wofür du sie trägst.",
+    "h2:Was ein Fußbett leisten soll",
+    "Ein ausgeformtes Fußbett hat meist eine Fersenmulde, eine Wölbung unter dem Längsgewölbe und eine Zehenkante. Das kann den Fuß führen und Druck besser verteilen als eine flache Sohle. Ob es sich gut anfühlt, ist sehr individuell. Wer Fußprobleme oder Einlagen hat, sollte das besser mit Fachleuten klären, als sich auf eine Sandale zu verlassen.",
+    "h2:Wo günstige Modelle punkten",
+    "Sandalen aus EVA-Schaum oder Gummi sind leicht, wasserfest und meist schnell abgewaschen. Für Strand, Schwimmbad, Dusche im Camping oder als Zweitpaar sind sie oft genau richtig. Nach einer Saison im Dauereinsatz kann das Fußbett allerdings durchgetreten sein. Dann ist Ersatz statt Reparatur angesagt.",
+    "h2:Wo sich mehr Geld lohnen kann",
+    "Teurere Modelle setzen oft auf Kork-Latex-Fußbetten, Riemen aus Leder und eine austauschbare Laufsohle. Kork passt sich mit der Zeit dem Fuß an, das Einlaufen dauert deshalb ein paar Tage. Leder fühlt sich auf der Haut meist angenehm an und kann gepflegt werden. Wer die Sandalen den ganzen Sommer jeden Tag trägt, kann von dieser Bauweise profitieren, weil sie sich oft reparieren lässt, statt im Müll zu landen.",
+    "h2:Worauf du bei jedem Preis achten kannst",
+    "Die Länge: Zwischen Zehen und Vorderkante sollte etwas Platz sein, die Ferse sollte in der Mulde sitzen und nicht über den Rand ragen. Die Weite: Viele Hersteller bieten schmale und normale Weiten an. Die Riemen: Lassen sie sich verstellen, passt die Sandale über den Tag besser, wenn Füße in der Hitze anschwellen. Und das Gewicht: Für Reisen sind leichte Modelle angenehmer im Koffer.",
+    "h2:Pflege",
+    "Kork-Fußbetten mögen kein Dauerbaden und keine Heizung. Manche Hersteller empfehlen, den Rand gelegentlich mit Korkversiegelung zu behandeln, damit er nicht bröselt. Lederriemen freuen sich über etwas Lederpflege. Schaumstoff-Sandalen kannst du meist einfach abspülen.",
+    "h2:Also teuer oder günstig?",
+    "Für Pool und Strand reicht günstig oft völlig. Für den Alltag, den Städtetrip und lange Sommertage auf den Beinen kann sich ein solides Modell mit Korkbett und Leder lohnen, vor allem wenn es reparierbar ist. Brauch ich doch, wenn die Sandalen von Mai bis September deine Hauptschuhe sind."
+   ]
+  },
+  {
+   "slug": "rucksack-fuer-alles",
+   "type": "post",
+   "world": "schuhe-accessoires",
+   "category": "Taschen & Rucksäcke",
+   "format": "brauch-ich-doch",
+   "tags": [],
+   "motif": "a minimalist city backpack with a laptop sleeve, leaning against a bike in an urban street",
+   "title": "Brauch ich doch! Ein Rucksack, der Laptop und Alltag kann",
+   "excerpt": "Uni, Büro, Fitnessstudio, Wochenendtrip: Ein guter Alltagsrucksack ersetzt oft drei Taschen. Worauf es ankommt, damit er wirklich passt.",
+   "kernsatz": "Drei Taschen für drei Situationen? Ein durchdachter Rucksack macht oft alle drei Jobs.",
+   "paragraphs": [
+    "Laptop in der Umhängetasche, Sportsachen im Beutel, Brotdose in der Jackentasche. Viele schleppen jeden Tag ein kleines Taschen-Chaos durch die Stadt. Ein gut gewählter Rucksack räumt das auf, entlastet die Schulter und lässt die Hände frei für Kaffee, Handy oder Fahrradlenker.",
+    "h2:Warum eigentlich Rucksack?",
+    "Ein Rucksack verteilt das Gewicht auf beide Schultern, statt eine Seite zu belasten. Gerade mit Laptop, Ladegerät und Wasserflasche kann das spürbar angenehmer sein. Auf dem Rad bleibt er an Ort und Stelle, und in der Bahn passt er zwischen die Füße. Wer viel unterwegs ist, merkt den Unterschied oft schon nach ein paar Tagen.",
+    "h2:Das Laptopfach",
+    "Ein gepolstertes, separates Fach schützt den Laptop vor Stößen. Praktisch ist es, wenn das Fach nicht ganz bis zum Boden reicht. Dann landet das Gerät beim Abstellen nicht direkt auf dem Boden. Vor dem Kauf lohnt ein Blick auf die Maße: Die Zoll-Angabe des Rucksacks sollte zur Größe deines Laptops passen, nicht nur ungefähr.",
+    "h2:Volumen: wie viel passt rein?",
+    "Für Laptop, Mittagessen und eine Jacke reichen oft 18 bis 25 Liter. Wer Sportsachen oder Wechselkleidung mitnimmt, ist mit 25 bis 30 Litern entspannter. Größer heißt aber auch: Der Rucksack wird schnell voll gepackt und schwer. Manche Modelle haben einen Erweiterungsreißverschluss, der bei Bedarf ein paar Liter dazugibt.",
+    "h2:Material und Wetter",
+    "Wasserabweisende Stoffe, beschichtetes Nylon oder Polyester halten einen Schauer meist gut ab. Wirklich wasserdicht sind Rucksäcke mit verschweißten Nähten oder Rolltop-Verschluss. Wer täglich mit dem Rad fährt, kann mit einer Regenhülle nachrüsten. Für Leder- oder Canvas-Rucksäcke gilt: schön, aber bei Regen eher empfindlich und schwerer.",
+    "h2:Details, die im Alltag zählen",
+    "Gepolsterte, verstellbare Schultergurte und ein gepolsterter Rücken machen lange Wege angenehmer. Ein Brustgurt hält die Träger an Ort und Stelle. Ein kleines Fach mit Schlüsselclip, eine Außentasche für die Trinkflasche und ein Fach am Rücken für Wertsachen sparen Suchzeit. Reflektoren helfen, im Dunkeln gesehen zu werden. Und als Handgepäck kann ein Rucksack auf Reisen eine eigene Tasche ersetzen, wenn die Maße zur Airline passen.",
+    "h2:Probier ihn voll an",
+    "Ein Rucksack fühlt sich leer immer gut an. Wenn möglich, pack ihn mit dem, was du täglich mitnimmst, und lauf ein paar Schritte. Drückt etwas am Rücken oder rutschen die Träger, passt das Modell vielleicht nicht zu deinem Körper.",
+    "h2:Brauch ich doch?",
+    "Wenn du mit Laptop pendelst, Rad fährst oder morgens oft zwischen zwei Taschen hin und her überlegst: wahrscheinlich ja. Ein Rucksack, der zu deinem Alltag passt, kann ein paar Taschen ersetzen. Brauch ich doch!"
+   ]
+  },
+  {
+   "slug": "silberschmuck-angelaufen",
+   "type": "post",
+   "world": "schuhe-accessoires",
+   "category": "Schmuck",
+   "format": "ein-problem-eine-loesung",
+   "tags": [],
+   "motif": "a small silver chain and ring on a soft polishing cloth on a white table",
+   "title": "Ein Problem, eine Lösung: Silberschmuck läuft dunkel an",
+   "excerpt": "Die Lieblingskette ist plötzlich grau-schwarz. Warum Silber anläuft, wie du es sanft wieder zum Glänzen bringst und wie du es länger schön hältst.",
+   "kernsatz": "Angelaufenes Silber ist kein Totalschaden. Es ist Chemie, und gegen die gibt es einfache Tricks.",
+   "paragraphs": [
+    "Das Problem: Die Silberkette aus dem Sommer liegt ein paar Wochen in der Schublade und ist danach dunkel. Der Ring, den du jeden Tag trägst, sieht dagegen gut aus. Kein Zufall, sondern Chemie.",
+    "h2:Warum Silber anläuft",
+    "Silber reagiert mit Schwefelverbindungen aus der Luft. Dabei bildet sich eine dünne dunkle Schicht, Silbersulfid. Feuchtigkeit, Parfum, Kosmetik, Schweiß, manche Lebensmittel und sogar bestimmte Gummis oder Pappen können das beschleunigen. Sterlingsilber, also 925er Silber, enthält einen kleinen Anteil anderer Metalle und läuft deshalb ebenfalls an. Schmuck, der oft getragen wird, wird durch die Reibung meist automatisch ein wenig mitpoliert.",
+    "h2:Die sanfte Lösung: Poliertuch",
+    "Ein Silberputztuch ist mit einem Pflegemittel getränkt und für leichte Verfärbungen gedacht. Einfach die Oberfläche damit abreiben, bis sie wieder glänzt. Das Tuch wird dabei schwarz, das ist normal. Es ist klein, passt in jede Schublade und reicht oft für lange Zeit.",
+    "h2:Bei stärkerem Anlaufen",
+    "Für stark verfärbten Schmuck gibt es Silberbäder und Pflegecremes. Silberbäder lösen die Verfärbung chemisch, auch in Ritzen und Gliedern, an die ein Tuch kaum herankommt. Aber Vorsicht: Steine, Perlen, Emaille, geklebte Teile und bewusst geschwärzte Stellen, sogenannte Oxidierung als Design, können darunter leiden. Bei unklarem Material oder wertvollen Stücken lieber bei einem Juwelier nachfragen.",
+    "h2:Was nicht so gut ist",
+    "Zahnpasta wird oft als Hausmittel genannt. Sie enthält aber Schleifpartikel, die feine Kratzer hinterlassen können. Auch grobe Schwämme und Scheuermittel sind keine gute Idee. Bei vergoldetem oder rhodiniertem Silber gilt besondere Vorsicht, denn die dünne Beschichtung kann sich beim Polieren abtragen.",
+    "h2:Vorbeugen ist einfacher",
+    "Schmuck trocken und möglichst luftdicht lagern, zum Beispiel in kleinen verschließbaren Beuteln oder in einer Schmuckbox mit Fächern. Anti-Anlauf-Streifen oder Tücher in der Box können Schwefel aus der Luft binden. Beim Duschen, Schwimmen und Sport den Schmuck abnehmen, und Parfum und Creme zuerst auftragen, dann den Schmuck anlegen.",
+    "h2:Brauch ich ein Putztuch?",
+    "Wenn du Silberschmuck trägst: ja, wahrscheinlich doch. Es kostet wenig Platz, kaum Aufwand und holt die Kette in ein paar Minuten zurück. Brauch ich doch, wenn deine Lieblingsstücke in der Schublade gerade grau werden."
+   ]
+  },
+  {
+   "slug": "rfid-schutz-geldboerse",
+   "type": "post",
+   "world": "schuhe-accessoires",
+   "category": "Gürtel & Kleinleder",
+   "format": "was-taugt-das",
+   "tags": [],
+   "motif": "a slim leather wallet with a few cards on a wooden table next to a phone",
+   "title": "Was taugt das? RFID-Schutz im Portemonnaie",
+   "excerpt": "Viele Geldbörsen werben mit RFID-Schutz gegen das Auslesen von Karten. Was dahintersteckt, was er kann und wo seine Grenzen liegen.",
+   "kernsatz": "RFID-Schutz ist kein Muss, aber ein netter Bonus. Wichtiger sind Größe, Material und Kartenfächer.",
+   "paragraphs": [
+    "„Mit RFID-Schutz“ steht heute auf vielen Portemonnaies und Kartenetuis. Klingt nach Sicherheit, aber was genau ist da geschützt? Und brauchst du das wirklich, oder ist es eher ein Marketing-Label?",
+    "h2:Was RFID und NFC sind",
+    "Kontaktlos-Bankkarten, viele Ausweise und Firmenkarten haben einen kleinen Chip mit Antenne. Ein Lesegerät kann ihn über Funk auf sehr kurze Distanz ansprechen, beim Bezahlen sind das wenige Zentimeter. RFID-Schutz bedeutet, dass in die Geldbörse eine dünne Metallfolie oder ein Gewebe eingearbeitet ist, das diese Funkverbindung abschirmen soll.",
+    "h2:Wie groß ist das Risiko?",
+    "Theoretisch könnte jemand mit einem Lesegerät nah genug an eine Karte herankommen, um Daten auszulesen. In der Praxis sind die Möglichkeiten nach Angaben von Banken und Fachleuten begrenzt: Beim kontaktlosen Bezahlen werden in der Regel keine vollständigen Daten übertragen, die für Online-Käufe reichen würden, und für höhere Beträge braucht es meist eine PIN. Ganz ausgeschlossen ist Missbrauch aber nicht. Wie hoch das Risiko für dich ist, hängt auch davon ab, welche Karten du dabeihast.",
+    "h2:Was der Schutz kann",
+    "Eine gut gemachte Abschirmung verhindert, dass Karten im geschlossenen Portemonnaie ausgelesen werden. Ein Nebeneffekt, den viele mögen: Am Drehkreuz oder Kartenleser wird nicht versehentlich die falsche Karte erwischt, wenn mehrere im Etui stecken.",
+    "h2:Wo die Grenzen liegen",
+    "Der Schutz wirkt nur, solange die Karte im geschlossenen Fach steckt. Wie gut die Abschirmung ist, lässt sich von außen schwer prüfen. Ein einfacher Test: Portemonnaie mit Karte an ein Kartenlesegerät halten, zum Beispiel an der Bürotür. Reagiert es nicht, schirmt die Hülle offenbar ab. Und: Wer die Karte zum Zahlen sowieso herausnimmt, profitiert vom Schutz nur, solange sie drin ist.",
+    "h2:Was beim Kauf oft wichtiger ist",
+    "Größe und Fächer: Passen Karten, Scheine und Münzen so hinein, wie du sie nutzt? Ein schlankes Kartenetui reicht vielen, die fast alles mit Karte oder Handy bezahlen. Material: Glattleder altert anders als Synthetik oder Textil. Verarbeitung: saubere Nähte und Kanten, ein Reißverschluss oder Druckknopf, der nicht nach drei Monaten aufgibt.",
+    "h2:Was taugt das also?",
+    "RFID-Schutz kann ein sinnvolles Extra sein, ersetzt aber keine Vorsicht mit Karten und PIN. Als alleiniger Grund für den Kauf taugt er eher nicht. Brauch ich doch? Wenn ohnehin eine neue Geldbörse fällig ist und der Schutz dabei ist: nimm ihn mit. Extra deswegen eine neue kaufen musst du nicht."
+   ]
+  },
+  {
+   "slug": "isomatte-r-wert",
+   "type": "post",
+   "world": "outdoor-sport",
+   "category": "Camping",
+   "format": "frueher-gebraucht",
+   "tags": [],
+   "motif": "a sleeping pad and sleeping bag inside a small tent at dusk, warm lantern light",
+   "title": "Das hätte ich früher gebraucht: eine Isomatte, die zur Nacht passt",
+   "excerpt": "Kalte Nacht im Zelt trotz dickem Schlafsack? Oft liegt es an der Isomatte. Was der R-Wert verrät und welche Matte zu welcher Tour passt.",
+   "kernsatz": "Der Schlafsack wärmt von oben, die Isomatte von unten. Und unten frierst du meistens zuerst.",
+   "paragraphs": [
+    "Viele kennen die erste Zeltnacht im Frühjahr: dicker Schlafsack, Mütze auf, und trotzdem kriecht die Kälte von unten durch. Das liegt oft nicht am Schlafsack, sondern an der Matte. Denn die Füllung des Schlafsacks wird unter deinem Gewicht platt gedrückt und isoliert dort kaum noch. Die Arbeit macht dann die Isomatte.",
+    "h2:Der R-Wert erklärt",
+    "Der R-Wert gibt an, wie gut eine Isomatte gegen Kälte vom Boden isoliert. Je höher, desto wärmer. Viele Hersteller messen inzwischen nach einer einheitlichen Norm, ASTM F3340, was den Vergleich zwischen Marken leichter macht. Als grobe Orientierung: Werte um 2 eignen sich eher für warme Sommernächte, Werte um 3 bis 4 für Frühjahr und Herbst, ab etwa 5 wird es wintertauglich. Wie warm du es empfindest, ist aber sehr individuell.",
+    "h2:Die drei Bauarten",
+    "Schaummatten aus geschlossenzelligem Schaum sind leicht, robust und können nicht platzen. Sie sind allerdings eher dünn und sperrig. Selbstaufblasende Matten verbinden offenzelligen Schaum mit Luft, sind bequemer und packen sich kleiner, wiegen aber mehr. Luftmatten sind oft am komfortabelsten und kleinsten, brauchen aber Aufpumpen und können bei einem Loch Luft verlieren. Ein Flickset gehört da ins Gepäck.",
+    "h2:Was zu welcher Tour passt",
+    "Für Festival und Campingplatz mit Auto zählen eher Komfort und Dicke, Gewicht ist egal. Für Radreisen und Trekking zählen Packmaß und Gewicht. Für kalte Nächte zählt der R-Wert. Manche kombinieren eine dünne Schaummatte unten mit einer Luftmatte darauf. Die R-Werte addieren sich dann ungefähr, und die Schaummatte schützt die Luftmatte vor spitzen Steinen.",
+    "h2:Kleine Dinge, große Wirkung",
+    "Ein Pumpsack spart Puste und verhindert, dass Atemfeuchte in die Matte kommt. Eine rutschfeste Oberfläche hält dich nachts auf der Matte. Und Seitenschläfer freuen sich über etwas mehr Dicke, damit die Hüfte nicht auf den Boden durchdrückt.",
+    "h2:Pflege",
+    "Selbstaufblasende Matten zu Hause möglichst entrollt und mit offenem Ventil lagern, damit sich der Schaum nicht dauerhaft zusammendrückt. Luftmatten nach der Tour trocknen lassen, bevor sie zurück in den Packsack kommen.",
+    "h2:Das hätte ich früher gebraucht",
+    "Wer ein paar Mal pro Jahr draußen schläft, für den kann eine Matte mit passendem R-Wert der größte Unterschied zwischen erholt und verfroren sein. Brauch ich doch, und zwar vor dem nächsten Schlafsack."
+   ]
+  },
+  {
+   "slug": "laufen-im-dunkeln",
+   "type": "post",
+   "world": "outdoor-sport",
+   "category": "Laufen",
+   "format": "kleines-geld",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "a runner on an evening street wearing a reflective vest and a small clip light, city lights in the background",
+   "title": "Kleines Geld, große Wirkung: gesehen werden beim Laufen im Dunkeln",
+   "excerpt": "Im Winter ist die Abendrunde oft eine Nachtrunde. Reflektoren und kleine Lichter sorgen dafür, dass Autos und Räder dich früher sehen.",
+   "kernsatz": "Du siehst die Autos. Die Autos dich oft nicht. Ein paar Reflektoren ändern das.",
+   "paragraphs": [
+    "Im Winter wird die Feierabendrunde schnell zur Nachtrunde. Mit dunkler Laufkleidung bist du für Autofahrende und Radfahrende im Dunkeln oft erst spät zu sehen. Das Gute: Dagegen helfen ein paar kleine, leichte Dinge, die kaum etwas wiegen und schnell angelegt sind.",
+    "h2:Reflektieren oder leuchten?",
+    "Reflektoren werfen das Licht von Scheinwerfern zurück. Sie brauchen keine Batterie, wirken aber nur, wenn sie angestrahlt werden. Lichter, etwa LED-Clips oder Leuchtbänder, sind dagegen aus sich heraus sichtbar, auch für Menschen ohne eigene Lampe. Viele kombinieren beides.",
+    "h2:Bewegung fällt auf",
+    "Reflektoren an Stellen, die sich bewegen, also Knöcheln und Handgelenken, fallen im Scheinwerferlicht oft besser auf als ein Streifen auf dem Rücken. Das Auge erkennt die typische Laufbewegung schneller als einen hellen Punkt. Reflektierende Schnapp- oder Klettbänder für die Knöchel sind deshalb ein einfacher Anfang.",
+    "h2:Die Weste",
+    "Eine leichte Laufweste mit großen reflektierenden Flächen macht dich von vorne und hinten sichtbar. Laufwesten sind meist dünn, sitzen eng und flattern nicht. Manche haben kleine Taschen für Schlüssel oder Handy. Achte darauf, dass die Reflexflächen nicht von einem Rucksack verdeckt werden.",
+    "h2:Licht an",
+    "Ein kleines Clip-Licht am Hosenbund oder an der Jacke, rot nach hinten, weiß nach vorne, kann zusätzlich helfen. Auf unbeleuchteten Wegen sorgt eine Stirnlampe dafür, dass du auch selbst siehst, wohin du trittst. Wiederaufladbare Lampen sparen Batterien und lassen sich per USB laden.",
+    "h2:Was sonst noch hilft",
+    "Helle Kleidung allein reicht im Dunkeln oft nicht, ist aber in der Dämmerung schon besser als Schwarz. Auf Strecken ohne Gehweg gilt: Eher dem Verkehr entgegen laufen, damit du Autos kommen siehst. Kopfhörer leiser stellen oder ein Ohr frei lassen, damit du hörst, was sich nähert.",
+    "h2:Kleines Geld, große Wirkung",
+    "Reflektorbänder und ein Clip-Licht sind leicht, klein und kosten wenig im Vergleich zu Laufschuhen oder Jacke. Brauch ich doch, wenn deine Runde in der dunklen Jahreszeit draußen stattfindet. Und das tut sie bei den meisten von Oktober bis März."
+   ]
+  },
+  {
+   "slug": "kalte-finger-auf-dem-rad",
+   "type": "post",
+   "world": "outdoor-sport",
+   "category": "Radsport",
+   "format": "ein-problem-eine-loesung",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "gloved hands on a bicycle handlebar on a frosty morning street",
+   "title": "Ein Problem, eine Lösung: kalte Finger auf dem Rad",
+   "excerpt": "Nach zehn Minuten Fahrtwind sind die Finger taub, bremsen wird zäh. Warum Hände auf dem Rad so schnell frieren und was dagegen hilft.",
+   "kernsatz": "Auf dem Rad friert nicht die Luft, sondern der Fahrtwind. Und den hält nicht jeder Handschuh ab.",
+   "paragraphs": [
+    "Das Problem: Draußen sind es vier Grad, du radelst los, und nach zehn Minuten spürst du die Fingerspitzen kaum noch. Schalten und Bremsen fühlen sich zäh an. Das ist nicht nur unangenehm, sondern auch ein Sicherheitsthema, denn kalte Finger reagieren langsamer.",
+    "h2:Warum gerade die Hände?",
+    "Auf dem Rad bewegen sich die Hände kaum, liegen aber voll im Fahrtwind. Der Wind kühlt die Haut zusätzlich zur Lufttemperatur, das ist der sogenannte Windchill. Bei Tempo 20 fühlt sich eine kühle Temperatur deutlich kälter an als im Stehen. Normale Strickhandschuhe lassen diesen Wind fast ungebremst durch.",
+    "h2:Die Lösung: winddicht statt dick",
+    "Fahrradhandschuhe für den Winter haben meist eine winddichte Membran oder einen winddichten Außenstoff. Das ist oft wichtiger als dicke Füllung. Zu dicke Handschuhe machen Bremsen und Schalten schwerer, deshalb sind viele Radhandschuhe an der Innenhand dünner und griffig. Verlängerte Bündchen verhindern, dass zwischen Jacke und Handschuh kalte Luft reinzieht.",
+    "h2:Welche Art Handschuh?",
+    "Fingerhandschuhe bieten das beste Gefühl am Lenker. Lobster-Handschuhe, bei denen je zwei Finger zusammen in einem Fach stecken, sind wärmer, weil sich die Finger gegenseitig wärmen, erlauben aber trotzdem Bremsen. Für sehr kalte Tage gibt es Lenkerstulpen, die am Lenker befestigt werden. Darin fährst du mit dünnen Handschuhen oder sogar ohne, weil der Wind komplett draußen bleibt. Die sehen nicht cool aus, können aber sehr warm sein.",
+    "h2:Kleine Tricks",
+    "Handschuhe vor dem Losfahren anziehen, wenn die Hände noch warm sind. Ein dünner Unterziehhandschuh aus Merino oder Fleece kann zusätzlich wärmen. Und weil Wärme im Körper zuerst zu Kopf und Rumpf geht, hilft eine warme Jacke und eine Mütze unter dem Helm auch den Händen.",
+    "h2:Handy und Touchscreen",
+    "Viele Handschuhe haben Touchscreen-taugliche Fingerkuppen. Das ist praktisch für Navigation, funktioniert aber je nach Modell unterschiedlich gut. Am besten während der Fahrt sowieso nicht tippen.",
+    "h2:Brauch ich spezielle Radhandschuhe?",
+    "Wer nur im Sommer fährt: nein. Wer auch im Winter mit dem Rad zur Arbeit, Uni oder Schule pendelt: Brauch ich doch! Winddichte Handschuhe sind dann kein Extra, sondern der Unterschied zwischen entspannt und taub ankommen."
+   ]
+  },
+  {
+   "slug": "widerstandsbaender",
+   "type": "post",
+   "world": "outdoor-sport",
+   "category": "Fitness",
+   "format": "brauch-ich-doch",
+   "tags": [],
+   "motif": "a set of colorful fabric resistance bands on a yoga mat in a bright living room",
+   "title": "Brauch ich doch! Ein Satz Widerstandsbänder fürs Wohnzimmer",
+   "excerpt": "Kein Studio, kein Platz, keine Zeit? Widerstandsbänder passen in eine Schublade und machen aus dem Wohnzimmer einen kleinen Trainingsraum.",
+   "kernsatz": "Ein Fitnessstudio passt nicht in die Schublade. Ein Satz Bänder schon.",
+   "paragraphs": [
+    "Für Kraftübungen braucht es kein volles Studio. Viele Übungen funktionieren mit dem eigenen Körpergewicht, und mit Widerstandsbändern lässt sich das gut ergänzen. Sie sind leicht, günstig im Verhältnis zu Hanteln, nehmen kaum Platz weg und passen in jede Reisetasche.",
+    "h2:Was die Bänder können",
+    "Ein Widerstandsband erzeugt Zug, gegen den du arbeitest. Je weiter du es dehnst, desto stärker wird der Widerstand. So lassen sich Beine, Po, Rücken, Schultern und Arme trainieren. Viele nutzen Bänder auch zum Aufwärmen, für Mobilität oder als Unterstützung bei Klimmzügen.",
+    "h2:Die gängigen Arten",
+    "Mini-Bänder sind kleine Schlaufen, die meist um Oberschenkel oder Knöchel kommen, beliebt für Po- und Hüftübungen. Stoffbänder rutschen dabei weniger und rollen sich seltener ein als solche aus reinem Latex. Lange Loop-Bänder sind große Schlaufen für Ganzkörperübungen und Klimmzug-Unterstützung. Tubes mit Griffen ähneln Seilzügen im Studio und lassen sich oft mit einem Türanker befestigen.",
+    "h2:Die Stärke",
+    "Bänder werden meist in Stufen von leicht bis schwer angeboten, oft farbig markiert. Die Farben sind aber nicht einheitlich zwischen den Marken. Ein Set mit mehreren Stärken ist für den Anfang praktisch, weil Beine meist mehr Widerstand vertragen als Schultern. Manche Hersteller geben den Widerstand in Kilogramm an. Das sind Richtwerte, die von der Dehnung abhängen.",
+    "h2:Worauf du achten kannst",
+    "Material: Bei einer Latexallergie gibt es latexfreie Varianten aus TPE oder Stoff. Haltbarkeit: Bänder vor dem Training kurz auf Risse prüfen, besonders bei Latex. Ein reißendes Band kann wehtun. Lagerung: nicht in die pralle Sonne und nicht an scharfe Kanten. Und für den Türanker: Er gehört auf die Scharnierseite, und die Tür sollte geschlossen sein.",
+    "h2:So startest du",
+    "Einige Übungen reichen schon: Kniebeugen mit Band um die Oberschenkel, Rudern mit Band um einen festen Gegenstand, seitliche Schritte mit Mini-Band, Brustpresse mit Tube. Wer unsicher ist, wie eine Übung sauber aussieht, findet bei Trainerinnen, Trainern und in Physiotherapie-Praxen Hilfe. Bei Beschwerden oder Vorerkrankungen gilt: erst ärztlich abklären.",
+    "h2:Brauch ich doch?",
+    "Wenn du gern zu Hause trainierst, oft reist oder dir ein Studio gerade nicht passt: ziemlich wahrscheinlich ja. Ein Satz Bänder kostet wenig Platz und macht viele Übungen möglich. Brauch ich doch! Den Rest erledigt die Motivation."
+   ]
+  },
+  {
+   "slug": "skibrille-wechselscheibe",
+   "type": "post",
+   "world": "outdoor-sport",
+   "category": "Wintersport",
+   "format": "kennst-du-das-schon",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "a ski goggle with a spare lens resting on fresh snow in bright sunlight",
+   "title": "Kennst du das schon? Skibrille mit Wechselscheibe",
+   "excerpt": "Morgens Sonne, mittags Nebel: Eine Skibrille mit Wechselscheibe passt sich dem Licht an, ohne dass du zwei Brillen mitschleppst.",
+   "kernsatz": "Eine Brille, zwei Scheiben, jedes Licht. Der Tag am Berg ändert sich schneller als du denkst.",
+   "paragraphs": [
+    "Am Berg ändert sich das Licht ständig. Morgens knallt die Sonne auf den Schnee, mittags zieht Nebel auf, am Nachmittag liegt die Piste im flachen Licht und jede Bodenwelle verschwindet. Eine einzelne Scheibe ist für all das oft ein Kompromiss. Brillen mit Wechselscheibe lösen das ziemlich elegant.",
+    "h2:Wie das funktioniert",
+    "Die Scheibe lässt sich aus dem Rahmen nehmen und gegen eine andere tauschen. Bei vielen Modellen halten Magnete die Scheibe, sodass der Wechsel auch mit Handschuhen in wenigen Sekunden klappt. Ältere Systeme arbeiten mit Clips oder Rahmen, in die die Scheibe eingedrückt wird. Das geht auch, dauert aber länger und ist mit kalten Fingern fummeliger.",
+    "h2:Was die Scheibenfarben bedeuten",
+    "Skibrillen werden in Filterkategorien von S0 bis S4 eingeteilt. Je höher die Zahl, desto dunkler die Scheibe und desto mehr Licht hält sie ab. Für Sonne sind dunklere Scheiben gedacht, oft verspiegelt. Für Nebel, Schneefall und schlechte Sicht helfen helle Scheiben in Gelb, Orange oder Rosa, die Kontraste betonen können. S4 ist im Straßenverkehr nicht erlaubt, auf der Piste aber kein Thema.",
+    "h2:Worauf es außerdem ankommt",
+    "UV-Schutz ist bei Skibrillen in der Regel Standard, ein Blick auf die Angabe schadet trotzdem nicht. Eine Doppelscheibe mit Antibeschlag-Beschichtung und gute Belüftung im Rahmen helfen gegen Beschlagen. Wichtig ist auch die Passform: Die Brille sollte ohne Lücke zum Helm sitzen und nicht auf die Nase drücken. Für Brillenträger gibt es OTG-Modelle, die über die eigene Brille passen.",
+    "h2:Pflege",
+    "Die Innenseite der Scheibe ist empfindlich. Nicht mit dem Handschuh wischen, sondern trocknen lassen oder vorsichtig abtupfen. Die Ersatzscheibe gehört in ein Mikrofasersäckchen oder Etui, damit sie im Rucksack nicht verkratzt.",
+    "h2:Und selbsttönende Scheiben?",
+    "Photochrome Scheiben passen ihre Tönung selbst ans Licht an. Das ist bequem, der Wechsel dauert aber etwas, und der Tönungsbereich ist begrenzt. Für extrem helle und sehr schlechte Bedingungen kann eine echte Wechselscheibe flexibler sein.",
+    "h2:Brauch ich das?",
+    "Wer ein Wochenende im Jahr fährt, kommt oft mit einer Allround-Scheibe aus. Wer öfter auf der Piste ist, bei jedem Wetter fährt oder im Nebel schon mal die Bodenwellen nicht gesehen hat: Brauch ich doch!"
+   ]
+  },
+  {
+   "slug": "trockene-haende-winter",
+   "type": "post",
+   "world": "beauty-pflege",
+   "category": "Körperpflege",
+   "format": "ein-problem-eine-loesung",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "hands applying a small amount of cream next to a knitted glove on a windowsill in winter light",
+   "title": "Ein Problem, eine Lösung: trockene Hände im Winter",
+   "excerpt": "Rissige Knöchel, spannende Haut: Im Winter leiden die Hände oft zuerst. Was dahintersteckt und welche kleinen Gewohnheiten helfen können.",
+   "kernsatz": "Heizungsluft, Kälte, Händewaschen: Deine Hände haben im Winter Stress. Ein bisschen Pflege hilft.",
+   "paragraphs": [
+    "Das Problem: Ab November fühlen sich die Hände an wie Papier. Die Knöchel werden rau, manchmal reißt die Haut sogar ein. Wer viel draußen ist, oft Hände wäscht oder desinfiziert, merkt das besonders.",
+    "h2:Warum gerade im Winter?",
+    "Kalte Luft draußen und warme, trockene Heizungsluft drinnen entziehen der Haut Feuchtigkeit. Die Handrücken haben zudem relativ wenige Talgdrüsen. Häufiges Waschen mit heißem Wasser und Seife kann den natürlichen Schutzfilm zusätzlich angreifen. Das Ergebnis: Die Haut wird trocken, spannt und kann leichter einreißen.",
+    "h2:Die Lösung: Pflege, die bleibt",
+    "Für sehr trockene Hände greifen viele zu reichhaltigeren Cremes. Typische Inhaltsstoffe sind Glycerin oder Urea, die Feuchtigkeit binden können, und Fette wie Sheabutter oder Lanolin, die einen schützenden Film bilden. Urea-haltige Cremes können auf eingerissener Haut kurz brennen. Wer empfindlich reagiert, findet auch parfümfreie Produkte.",
+    "h2:Wann eincremen?",
+    "Am besten direkt nach dem Händewaschen, wenn die Haut noch leicht feucht ist. Und abends vor dem Schlafen. Ein bekannter Trick für sehr raue Hände: abends etwas mehr Creme auftragen und dünne Baumwollhandschuhe darüber ziehen. Über Nacht hat die Pflege dann Zeit einzuziehen.",
+    "h2:Kleine Gewohnheiten mit Wirkung",
+    "Lauwarm statt heiß waschen. Eine milde Waschlotion statt aggressiver Seife verwenden. Hände gründlich abtrocknen, auch zwischen den Fingern. Draußen Handschuhe tragen, gerade bei Wind. Beim Putzen und Abwaschen Haushaltshandschuhe nutzen. Und eine kleine Tube Handcreme in Jacke oder Tasche, damit du unterwegs nicht bis zum Abend wartest.",
+    "h2:Wann zum Arzt?",
+    "Sind die Hände stark gerötet, nässen, jucken heftig oder heilen Risse über Wochen nicht ab, kann mehr dahinterstecken, etwa ein Ekzem. Dann ist ein Besuch in der Hautarztpraxis sinnvoller als die nächste Creme.",
+    "h2:Brauch ich eine eigene Handcreme?",
+    "Die Gesichtscreme für die Hände? Geht notfalls, ist aber oft leichter und für Handrücken weniger gedacht. Wer im Winter trockene Hände hat: Brauch ich doch! Eine Tube in der Jacke und eine am Waschbecken reicht meistens."
+   ]
+  },
+  {
+   "slug": "pinsel-set-alltag",
+   "type": "post",
+   "world": "beauty-pflege",
+   "category": "Make-up",
+   "format": "brauch-ich-wirklich-nicht",
+   "tags": [],
+   "motif": "three simple make-up brushes in a small glass on a bright bathroom shelf",
+   "title": "Brauch ich wirklich nicht: 20 Pinsel für ein Alltags-Make-up",
+   "excerpt": "Große Pinselsets sehen auf dem Schminktisch toll aus. Für ein schnelles Alltags-Make-up reichen oft drei bis fünf. Welche das sind.",
+   "kernsatz": "Zwanzig Pinsel sehen nach Profi aus. Für den Alltag reichen fünf, die du wirklich benutzt.",
+   "paragraphs": [
+    "Auf Social Media sieht Make-up oft aus wie ein Handwerk mit Werkzeugkoffer. Riesige Pinselsets mit 15, 20 oder 30 Teilen werden dabei gerne mitverkauft. Für Profis, die Gesichter auf Fotos oder Bühnen schminken, ergibt das Sinn. Für ein Alltags-Make-up in zehn Minuten eher nicht.",
+    "h2:Was ein Pinsel eigentlich tut",
+    "Pinsel verteilen und verblenden Produkte. Ihre Form entscheidet, wie viel Produkt sie aufnehmen und wie weich das Ergebnis wird. Viele Pinsel in großen Sets sind sich sehr ähnlich und unterscheiden sich nur leicht in Größe oder Winkel. Am Ende greifen viele immer wieder zu denselben drei, vier Stück.",
+    "h2:Diese fünf reichen oft",
+    "Ein großer, weicher Puderpinsel für Puder und Bronzer. Ein etwas kleinerer, abgeschrägter Pinsel für Rouge oder Kontur. Ein flacher Lidschattenpinsel zum Auftragen und ein flauschiger Blendingpinsel zum Verblenden. Und, wenn du flüssige Foundation magst, ein dichter Foundationpinsel oder ein Make-up-Schwamm. Viele tragen Foundation und Concealer aber genauso gut mit den Fingern auf.",
+    "h2:Qualität statt Menge",
+    "Ein guter Pinsel verliert kaum Haare, hat eine stabile Zwinge, also die Metallhülse zwischen Griff und Borsten, und ist dicht genug gebunden. Synthetische Borsten sind heute weit verbreitet, eignen sich für Puder und Creme und sind leicht zu reinigen. Tierhaar braucht es für ein schönes Ergebnis nicht.",
+    "h2:Reinigen nicht vergessen",
+    "Pinsel sammeln Produktreste, Hautfett und Bakterien. Deshalb regelmäßig mit lauwarmem Wasser und milder Seife oder einem Pinselreiniger auswaschen und liegend trocknen lassen. Stehend nach oben läuft Wasser in die Zwinge und kann den Kleber lösen. Mit fünf Pinseln ist das schnell erledigt. Mit zwanzig wird es ein Projekt.",
+    "h2:Wann mehr Pinsel Sinn ergeben",
+    "Wenn du gern aufwendige Augen-Make-ups machst, mit vielen Farben arbeitest oder Make-up als Hobby liebst, können spezielle Pinsel für Details, Lidstrich oder Lippen ein echter Gewinn sein. Dann aber am besten gezielt einzeln ergänzen, statt ein Set mit vielen Doppelungen zu kaufen.",
+    "h2:Brauch ich wirklich nicht",
+    "Ein riesiges Pinselset für das tägliche Make-up brauchst du wirklich nicht. Drei bis fünf gute Pinsel, die du kennst und regelmäßig reinigst, reichen für die meisten Looks. Den Platz im Badezimmer nimmst du gern zurück."
+   ]
+  },
+  {
+   "slug": "parfum-konzentrationen",
+   "type": "post",
+   "world": "beauty-pflege",
+   "category": "Düfte",
+   "format": "was-taugt-das",
+   "tags": [],
+   "motif": "three unlabeled perfume bottles of different sizes on a marble tray in soft light",
+   "title": "Was taugt das? Eau de Parfum, Eau de Toilette und Body Mist",
+   "excerpt": "Derselbe Duft, drei Namen auf der Flasche. Was hinter den Bezeichnungen steckt und was das für Haltbarkeit und Gefühl auf der Haut bedeutet.",
+   "kernsatz": "EdP, EdT, Body Mist: Gleicher Name, anderer Auftritt. Der Unterschied steckt in der Konzentration.",
+   "paragraphs": [
+    "Viele Düfte gibt es in mehreren Varianten: als Eau de Parfum, Eau de Toilette, manchmal als Parfum, Eau de Cologne oder Body Mist. Auf den ersten Blick klingt das gleich. Der Unterschied liegt vor allem darin, wie viel Duftöl im Alkohol gelöst ist.",
+    "h2:Die Konzentrationen grob erklärt",
+    "Feste Grenzwerte gibt es nicht, die Angaben variieren je nach Hersteller. Als grobe Orientierung gilt: Parfum oder Extrait hat den höchsten Anteil an Duftstoffen, oft um 20 Prozent oder mehr. Eau de Parfum liegt häufig etwa zwischen 10 und 20 Prozent, Eau de Toilette eher zwischen 5 und 15 Prozent. Eau de Cologne und Body Mists sind meist deutlich leichter.",
+    "h2:Was das für dich bedeutet",
+    "Höhere Konzentration bedeutet oft, dass ein Duft länger auf der Haut bleibt und intensiver wirkt. Ein Eau de Parfum hält bei vielen Menschen mehrere Stunden, ein Eau de Toilette eher kürzer. Ein Body Mist ist eher ein leichter Frischekick für zwischendurch. Wie lange ein Duft tatsächlich hält, hängt aber auch von deiner Haut, der Temperatur und den Duftnoten ab.",
+    "h2:Nicht nur mehr, sondern auch anders",
+    "Eau de Parfum und Eau de Toilette desselben Duftes riechen nicht immer gleich. Manche Hersteller passen die Zusammensetzung an, sodass die eine Version zum Beispiel frischer, die andere wärmer wirkt. Wer einen Duft liebt, sollte die andere Version vorher riechen, statt automatisch die stärkere zu nehmen.",
+    "h2:Duftnoten kurz erklärt",
+    "Die Kopfnote riechst du direkt nach dem Aufsprühen, oft frisch und zitrisch. Nach einiger Zeit kommt die Herznote, oft blumig oder würzig. Die Basisnote bleibt am längsten, häufig holzig, warm oder pudrig. Deshalb lohnt es sich, einen Duft auf der Haut eine Weile wirken zu lassen, bevor du dich entscheidest.",
+    "h2:So hält ein Duft länger",
+    "Auf gut eingecremte Haut sprühen, denn auf trockener Haut verfliegt Duft oft schneller. Pulsstellen wie Handgelenke und Hals sind beliebt. Nicht verreiben, das kann den Duftverlauf verändern. Und die Flasche kühl und dunkel lagern, nicht im Badezimmer auf der Fensterbank.",
+    "h2:Was taugt das also?",
+    "Eau de Parfum taugt für alle, die einen Duft den ganzen Tag spüren wollen. Eau de Toilette eher für alle, die es leichter mögen oder häufiger nachsprühen. Brauch ich doch? Wenn du deinen Lieblingsduft gefunden hast, ist die richtige Konzentration der kleine Unterschied, der zählt."
+   ]
+  },
+  {
+   "slug": "rasierhobel-oder-system",
+   "type": "post",
+   "world": "beauty-pflege",
+   "category": "Rasur",
+   "format": "teuer-oder-guenstig",
+   "tags": [],
+   "motif": "a classic safety razor and a shaving brush on a white bathroom shelf",
+   "title": "Teuer oder günstig? Rasierhobel oder Systemrasierer",
+   "excerpt": "Systemrasierer sind bequem, Ersatzklingen auf Dauer aber ein Kostenfaktor. Der Rasierhobel ist in der Anschaffung oft teurer, danach meist günstiger. Ein Vergleich.",
+   "kernsatz": "Teuer beim Kauf, günstig im Unterhalt oder andersrum: Bei Rasierern kommt es auf die Klingen an.",
+   "paragraphs": [
+    "Bei Rasierern ist die Frage nach teuer oder günstig gar nicht so einfach. Der Griff ist der kleinste Teil der Rechnung. Was über die Jahre ins Geld geht, sind die Klingen. Und da unterscheiden sich Systemrasierer und Rasierhobel deutlich.",
+    "h2:Systemrasierer: bequem mit laufenden Kosten",
+    "Systemrasierer haben mehrere Klingen in einem beweglichen Kopf, der sich der Haut anpasst. Das macht die Rasur für viele einfach und schnell, auch ohne viel Übung. Die Wechselklingen passen allerdings meist nur zum System des jeweiligen Herstellers. Gerade Mehrklingen-Köpfe sind auf Dauer eher ein spürbarer Posten im Badbudget, vor allem bei täglicher Rasur.",
+    "h2:Rasierhobel: einmal investieren",
+    "Der Rasierhobel arbeitet mit einer einzelnen, beidseitig geschliffenen Klinge. Der Hobel selbst aus Metall kann viele Jahre halten. Die Klingen sind genormt, passen in fast jeden Hobel und sind meist deutlich günstiger als Systemklingen. Viele Nutzerinnen und Nutzer wechseln sie nach einigen Rasuren. Unterm Strich kann der Hobel deshalb auf Dauer günstiger sein, auch wenn der Einstieg mehr kostet.",
+    "h2:Der Haken: Übung",
+    "Ein Rasierhobel hat keinen beweglichen Kopf. Winkel und Druck machst du selbst. Wenig Druck, flacher Winkel von etwa 30 Grad und kurze Züge sind der Klassiker. Die ersten Rasuren können etwas länger dauern, und ein kleiner Schnitt am Anfang ist nicht ungewöhnlich. Wer empfindliche Haut hat, berichtet aber oft, dass eine einzelne Klinge weniger reizt als mehrere. Das ist allerdings individuell.",
+    "h2:Weniger Müll",
+    "Systemrasierer erzeugen Kunststoffmüll durch Klingenköpfe und Verpackung. Hobelklingen bestehen aus Metall und sind meist in Papier verpackt. Gebrauchte Klingen am besten in einer kleinen Dose sammeln, damit sich niemand beim Entsorgen schneidet.",
+    "h2:Was beide gut machen",
+    "Egal womit: Bart oder Haare mit warmem Wasser vorbereiten, Rasierschaum, Gel oder Seife verwenden, mit dem Wuchs rasieren und danach kalt abspülen. Eine scharfe Klinge ist bei beiden wichtiger als die Marke.",
+    "h2:Also teuer oder günstig?",
+    "Wer sich selten rasiert und es einfach mag, fährt mit einem Systemrasierer gut. Wer oft rasiert, Lust auf ein bisschen Technik hat und langfristig sparen will, für den kann sich der Hobel lohnen. Brauch ich doch, wenn dich die Klingenkosten ohnehin nerven."
+   ]
+  },
+  {
+   "slug": "waeschenetze",
+   "type": "post",
+   "world": "alltag-haushalt",
+   "category": "Wäsche",
+   "format": "kleines-geld",
+   "tags": [],
+   "motif": "white mesh laundry bags with delicate clothes inside next to a washing machine",
+   "title": "Kleines Geld, große Wirkung: Wäschenetze",
+   "excerpt": "BHs mit Bügel, feine Strickteile, Socken, die verschwinden: Ein paar Wäschenetze schützen Kleidung und Maschine. Unscheinbar, aber praktisch.",
+   "kernsatz": "Ein Wäschenetz ist das langweiligste Teil im Haushalt. Und eins der nützlichsten.",
+   "paragraphs": [
+    "Ein Wäschenetz ist ein Beutel aus feinem Netzstoff mit Reißverschluss. Klingt unspektakulär, ist es auch. Aber es kann Kleidung schonen, verlorene Socken verhindern und sogar die Waschmaschine schützen. Für sehr wenig Geld.",
+    "h2:Wofür Netze gut sind",
+    "Feine Wäsche wie Spitze, Seide oder dünne Strickteile reibt in der Trommel weniger an anderen Stücken, wenn sie im Netz liegt. BHs mit Bügeln sind ein Klassiker: Löst sich ein Bügel, kann er in die Trommel oder die Pumpe gelangen und dort Schaden anrichten. Im Netz bleibt er drin. Kleine Teile wie Babysocken, Masken oder Haarbänder verschwinden nicht mehr irgendwo in der Gummidichtung.",
+    "h2:Auch für Kordeln und Reißverschlüsse",
+    "Hoodies mit langen Kordeln, Kleidung mit Häkchen oder offenen Reißverschlüssen können andere Teile beschädigen oder sich verheddern. Im Netz bleibt das unter Kontrolle. Reißverschlüsse vor dem Waschen schließen hilft zusätzlich.",
+    "h2:Welche Größen?",
+    "Ein Set mit verschiedenen Größen ist praktisch: kleine für Socken und Unterwäsche, mittlere für BHs und Shirts, große für Pullover oder Bettwäsche-Kleinkram. Feinmaschige Netze schützen empfindliche Stoffe besser, grobmaschige lassen mehr Wasser durch. Ein Reißverschluss mit Abdeckung verhindert, dass der Zipper sich im Netz verhakt oder aufgeht.",
+    "h2:Nicht zu voll",
+    "Ein vollgestopftes Netz lässt Wasser und Waschmittel schlechter durch. Die Wäsche darin wird dann womöglich nicht richtig sauber. Lieber zwei Netze halb voll als eins zum Platzen.",
+    "h2:Sortier-Trick",
+    "Manche nutzen Netze auch zum Sortieren: ein Netz pro Person in der WG oder Familie, oder ein Netz für Socken, die so paarweise zusammenbleiben. Nach der Wäsche ist dann direkt klar, was wohin gehört.",
+    "h2:Kleines Geld, große Wirkung",
+    "Ein Set Wäschenetze kostet wenig und hält meist lange. Wenn du feine Wäsche, BHs mit Bügeln oder einen Sockenfresser in der Maschine hast: Brauch ich doch! Und ehrlich, schon die erste gerettete Socke fühlt sich wie ein kleiner Sieg an."
+   ]
+  },
+  {
+   "slug": "saisonwechsel-kleiderschrank",
+   "type": "post",
+   "world": "alltag-haushalt",
+   "category": "Aufbewahrung",
+   "format": "clever-kombiniert",
+   "tags": [],
+   "motif": "flat storage bags and stackable boxes with folded sweaters under a bed and on a shelf",
+   "title": "Clever kombiniert: Vakuumbeutel und Kleiderboxen für den Saisonwechsel",
+   "excerpt": "Winterjacken im Sommer, Shorts im Winter: Mit Vakuumbeuteln und Boxen wird der Schrank leerer und der Saisonwechsel einfacher.",
+   "kernsatz": "Dein Schrank ist nicht zu klein. Er ist nur mit zwei Jahreszeiten gleichzeitig voll.",
+   "paragraphs": [
+    "Viele Kleiderschränke platzen aus allen Nähten. Oft liegt das nicht an zu viel Kleidung, sondern daran, dass Sommer- und Wintersachen gleichzeitig darin hängen. Wer zweimal im Jahr umräumt, gewinnt Platz und Überblick. Mit der richtigen Kombination aus Vakuumbeuteln und Boxen geht das schneller als gedacht.",
+    "h2:Vakuumbeutel: für alles Fluffige",
+    "Daunenjacken, dicke Pullover, Bettdecken und Kissen nehmen viel Platz weg, weil sie viel Luft enthalten. Vakuumbeutel werden mit dem Staubsauger oder einer kleinen Pumpe leer gesaugt und schrumpfen dann auf einen Bruchteil. Unters Bett oder ganz oben in den Schrank passen sie gut.",
+    "Aber Vorsicht: Daunen und Wolle sollten nicht zu lange stark zusammengepresst lagern, weil sich die Füllung danach eventuell nicht mehr ganz aufbauscht. Viele Hersteller von Daunenjacken raten eher zu lockerer Lagerung. Für Bettwäsche, Handtücher und synthetische Füllungen ist Vakuum meist unproblematisch.",
+    "h2:Boxen: für alles, was Luft braucht",
+    "Stoffboxen mit Deckel oder Kunststoffboxen mit Belüftung eignen sich für Wolle, Strick, Schuhe und Kleidung, die nicht gequetscht werden soll. Faltbare Boxen lassen sich im Sommer klein machen, wenn sie leer sind. Ein Sichtfenster oder ein Etikett spart später die Suche nach dem einen Pullover.",
+    "h2:Die Kombination",
+    "Synthetik, Bettwäsche und Sommerkleidung ins Vakuum, Wolle und Daunen in Boxen. Die Boxen kommen in den Schrank oder aufs Regal, die flachen Vakuumbeutel unters Bett. So nutzt du Platz, der sonst leer bleibt.",
+    "h2:Vor dem Einlagern",
+    "Nur saubere und trockene Kleidung einpacken. Schweiß, Hautfett und Essensreste locken Motten an, und Restfeuchte kann Stockflecken verursachen. Lavendelsäckchen oder Zedernholz werden oft gegen Motten genannt, können Befall aber nicht sicher verhindern. Sauber einlagern und zwischendurch nachsehen bringt meist mehr.",
+    "h2:Bonus: aussortieren",
+    "Der Saisonwechsel ist der perfekte Moment, um auszumisten. Was du die ganze Saison nicht getragen hast, kann vielleicht weg: verkaufen, verschenken, spenden.",
+    "h2:Brauch ich doch?",
+    "Wenn dein Schrank voll ist und die Winterjacke im Juli im Weg hängt: Brauch ich doch! Ein paar Beutel und Boxen machen aus zwei Jahreszeiten im Schrank eine. Und der Rest wartet ordentlich auf seinen Auftritt."
+   ]
+  },
+  {
+   "slug": "akkuschrauber-erste-wohnung",
+   "type": "post",
+   "world": "alltag-haushalt",
+   "category": "Werkzeug",
+   "format": "brauch-ich-doch",
+   "tags": [],
+   "motif": "a compact cordless screwdriver with a small bit set on a wooden floor next to a flat-pack shelf",
+   "title": "Brauch ich doch! Ein kleiner Akkuschrauber für die erste Wohnung",
+   "excerpt": "Regal aufbauen, Lampe anschrauben, Bett zerlegen: Ein kompakter Akkuschrauber spart Zeit, Nerven und Handgelenke. Was er können sollte.",
+   "kernsatz": "Ein Regal mit 40 Schrauben baut sich mit Inbus auf. Aber du willst ja auch noch was vom Abend haben.",
+   "paragraphs": [
+    "Die erste eigene Wohnung kommt meist mit Möbeln aus dem Karton. Und mit kleinen Inbusschlüsseln, Schrauben in zehn Größen und Handgelenken, die nach dem dritten Regal streiken. Ein kleiner Akkuschrauber ist da kein Profiwerkzeug, sondern eine echte Erleichterung.",
+    "h2:Akkuschrauber oder Bohrschrauber?",
+    "Kleine Akkuschrauber sind kompakt, leicht und oft in Stabform gebaut. Sie sind für Möbelaufbau, Lampen, Schranktüren und kleine Reparaturen gedacht. Akku-Bohrschrauber haben mehr Kraft, ein Bohrfutter und können auch in Holz bohren. Für Löcher in Beton oder Mauerwerk braucht es dagegen eine Schlagbohrmaschine oder einen Bohrhammer. Für den Start reicht vielen der kleine Schrauber, und für das Bild an der Betonwand fragst du die Nachbarn.",
+    "h2:Was er können sollte",
+    "Ein Drehmomentregler oder eine Kupplung verhindert, dass Schrauben in Spanplatte überdreht werden. Das ist bei Möbeln aus dem Karton besonders wichtig. Rechts- und Linkslauf für Auf- und Abbau sind Standard. Ein kleines LED-Licht hilft in dunklen Ecken. Und ein Bitset mit den gängigen Kreuz-, Schlitz-, Torx- und Inbusbits macht ihn sofort einsatzbereit.",
+    "h2:Akku und Laden",
+    "Viele kleine Schrauber haben einen fest eingebauten Akku und laden per USB-C. Das ist praktisch, weil das Handy-Ladegerät oft reicht. Wer später größere Werkzeuge kaufen will, kann auch über ein Akku-System nachdenken, bei dem ein Akku in mehrere Geräte einer Marke passt.",
+    "h2:Vorsicht bei Möbeln",
+    "Akkuschrauber sind schnell. Bei Möbeln ist das manchmal zu schnell: Die letzten Umdrehungen deshalb gern von Hand oder mit niedriger Stufe machen. So bleiben Gewinde in Spanplatten heil und die Montage hält länger.",
+    "h2:Mehr als nur Möbel",
+    "Lockere Türgriffe, das Fahrradschutzblech, die Batterieklappe am Kinderspielzeug, Steckdosenabdeckungen beim Streichen: Wer einen Schrauber hat, merkt schnell, wie oft er gebraucht wird. Aber Arbeiten an der Elektroinstallation gehören in die Hände von Fachleuten.",
+    "h2:Brauch ich doch?",
+    "In der ersten Wohnung: ziemlich sicher. Ein kleiner Akkuschrauber mit Bitset nimmt kaum Platz weg und spart beim Aufbau Stunden. Brauch ich doch! Und beim nächsten Umzug sowieso."
+   ]
+  },
+  {
+   "slug": "kalk-in-der-dusche",
+   "type": "post",
+   "world": "alltag-haushalt",
+   "category": "Bad",
+   "format": "ein-problem-eine-loesung",
+   "tags": [],
+   "motif": "a squeegee hanging on a clean glass shower wall with water droplets",
+   "title": "Ein Problem, eine Lösung: Kalk an Duschwand und Armatur",
+   "excerpt": "Weiße Flecken auf der Glaswand, matte Armaturen: Kalk kommt jeden Tag wieder. Mit einem Abzieher und dreißig Sekunden nach dem Duschen bleibt er weitgehend weg.",
+   "kernsatz": "Gegen Kalk hilft kein Wundermittel. Dreißig Sekunden Abziehen nach dem Duschen bringen oft mehr.",
+   "paragraphs": [
+    "Das Problem: Die Glaswand der Dusche ist frisch geputzt, und zwei Tage später sieht sie aus wie Milchglas. Die Armatur wird matt, die Fliesenfugen grau. Schuld ist meist Kalk, also Mineralien, die im Leitungswasser gelöst sind und beim Trocknen zurückbleiben. Je härter das Wasser in deiner Region, desto schneller passiert das.",
+    "h2:Die Lösung: Wasser weg, bevor es trocknet",
+    "Kalk bleibt da, wo Wasser verdunstet. Wer nach dem Duschen die Glaswand mit einem Abzieher trocken zieht, nimmt den Großteil des Wassers mit, bevor sich Kalk ablagern kann. Das dauert meist keine halbe Minute. Danach noch kurz die Armatur mit einem Mikrofasertuch abwischen, fertig.",
+    "h2:Der Abzieher",
+    "Ein Duschabzieher mit weicher, gerader Gummilippe arbeitet sauber, ohne Schlieren zu hinterlassen. Edelstahl- oder Aluminiumgriffe rosten nicht. Ein Haken oder Saugnapf an der Wand sorgt dafür, dass er immer griffbereit ist. Denn ganz ehrlich: Wenn er erst aus dem Schrank geholt werden muss, wird es nichts mit der Routine.",
+    "h2:Wenn der Kalk schon da ist",
+    "Für vorhandene Ablagerungen helfen saure Reiniger. Viele nutzen Essig- oder Zitronensäurelösung. Aber Vorsicht: Säure kann Naturstein wie Marmor oder Kalkstein angreifen und manchen Armaturbeschichtungen schaden. Auch Silikonfugen mögen keine dauerhafte Säureattacke. Ein Blick auf die Hinweise des Herstellers lohnt sich. Mittel einwirken lassen, mit einem weichen Schwamm nacharbeiten und gründlich mit Wasser abspülen.",
+    "h2:Was nicht so gut ist",
+    "Scheuermilch und kratzige Schwämme können Glas, Chrom und Kunststoff zerkratzen. In den feinen Kratzern setzt sich danach noch schneller neuer Kalk fest. Und Reiniger mit Säure und Chlor nie mischen, dabei können gefährliche Gase entstehen.",
+    "h2:Bonus: Duschkopf",
+    "Auch der Duschkopf verkalkt, die Düsen spritzen dann schief. Viele Duschköpfe haben Gumminoppen, die sich mit dem Finger freirubbeln lassen. Bei stärkerem Kalk den Duschkopf abschrauben und in Entkalkerlösung legen, sofern der Hersteller das erlaubt.",
+    "h2:Brauch ich einen Abzieher?",
+    "Wenn du eine Glasdusche hast und hartes Wasser: Brauch ich doch! Er kostet wenig, braucht kaum Platz und spart dir das große Kalk-Schrubben am Wochenende. Kleines Ritual, große Wirkung."
+   ]
+  },
+  {
+   "slug": "smarte-steckdose",
+   "type": "post",
+   "world": "gadgets",
+   "category": "Smart Home",
+   "format": "was-taugt-das",
+   "tags": [],
+   "motif": "a small white smart plug in a wall socket with a desk lamp plugged in, smartphone on the table",
+   "title": "Was taugt das? Smarte Steckdosen",
+   "excerpt": "Ein Stecker zwischen Steckdose und Gerät, dazu eine App: Smarte Steckdosen schalten Lampen per Zeitplan und zeigen den Stromverbrauch. Was sie können und was nicht.",
+   "kernsatz": "Smart Home muss nicht kompliziert sein. Manchmal fängt es mit einem Zwischenstecker an.",
+   "paragraphs": [
+    "Smart Home klingt nach teurer Technik und einem Wochenende mit Kabeln. Dabei fängt es für viele mit einem kleinen Gerät an: der smarten Steckdose. Sie wird einfach zwischen Wandsteckdose und Gerät gesteckt und lässt sich dann per App, Sprachassistent oder Zeitplan schalten.",
+    "h2:Was sie kann",
+    "Die Grundfunktion ist simpel: Strom an, Strom aus. Das klappt per Handy von unterwegs, nach Zeitplan oder automatisch, zum Beispiel bei Sonnenuntergang. Die Stehlampe geht dann abends von allein an, auch wenn du im Urlaub bist. Die Weihnachtsbeleuchtung schaltet sich um Mitternacht ab. Der Ventilator läuft nur, wenn du ihn brauchst.",
+    "h2:Strom messen",
+    "Viele Modelle messen den Verbrauch des angeschlossenen Geräts. Das ist überraschend aufschlussreich: Wie viel zieht der Fernseher im Standby? Was verbraucht der alte Kühlschrank im Keller? Mit diesen Zahlen lässt sich besser einschätzen, wo sich Sparen lohnt. Wie genau die Messung ist, unterscheidet sich je nach Gerät.",
+    "h2:WLAN, Zigbee, Matter",
+    "Smarte Steckdosen kommunizieren auf unterschiedliche Weise. WLAN-Modelle verbinden sich direkt mit dem Router und brauchen keine Zentrale. Zigbee- oder Thread-Modelle brauchen eine Bridge oder einen passenden Hub, arbeiten dafür oft stromsparender und stabiler in größeren Systemen. Matter ist ein neuerer Standard, der Geräte verschiedener Marken besser zusammenbringen soll. Wer schon einen Sprachassistenten oder ein System hat, sollte prüfen, was dazu passt.",
+    "h2:Was sie nicht kann",
+    "Eine smarte Steckdose macht ein Gerät nicht smart. Sie schaltet nur den Strom. Eine Kaffeemaschine mit Knopf startet also nicht von allein, nur weil Strom fließt. Und sie hat eine maximale Last: Für Heizlüfter, Wasserkocher oder andere Geräte mit hoher Leistung muss die Steckdose dafür ausgelegt sein. Die Angabe steht auf dem Gerät oder in der Anleitung.",
+    "h2:Datenschutz und Sicherheit",
+    "Viele Steckdosen laufen über eine Cloud des Herstellers. Das heißt: Daten über dein Schaltverhalten liegen auf fremden Servern. Ein Blick in die Datenschutzhinweise und regelmäßige Updates lohnen sich. Manche Modelle lassen sich auch lokal steuern. Und wie bei jedem Elektrogerät: auf CE-Kennzeichnung und nachvollziehbare Anbieter achten.",
+    "h2:Was taugt das also?",
+    "Eine smarte Steckdose taugt als einfacher, günstiger Einstieg ins Smart Home und als Stromdetektiv für den eigenen Haushalt. Brauch ich doch, wenn du Lampen automatisieren oder Stromfresser finden willst. Und wenn nicht: auch okay, der Lichtschalter funktioniert ja auch noch."
+   ]
+  },
+  {
+   "slug": "handykette",
+   "type": "post",
+   "world": "gadgets",
+   "category": "Smartphone-Zubehör",
+   "format": "kennst-du-das-schon",
+   "tags": [],
+   "motif": "a smartphone hanging on a braided crossbody phone strap against a denim jacket",
+   "title": "Kennst du das schon? Die Handykette zum Umhängen",
+   "excerpt": "Hände frei, Handy griffbereit: Handyketten und -bänder sind Accessoire und Alltagshelfer zugleich. Was es gibt und worauf du achten kannst.",
+   "kernsatz": "Handy in der Hand, Handy in der Tasche, Handy weg. Oder einfach: Handy am Band.",
+   "paragraphs": [
+    "Ein Handy ohne Hülle ist heute selten. Ein Handy an einer Kette oder einem Band dagegen sieht man immer öfter: über die Schulter getragen, quer über den Körper, um das Handgelenk. Was nach Modetrend aussieht, ist im Alltag ziemlich praktisch.",
+    "h2:Warum überhaupt?",
+    "Auf dem Festival, beim Städtetrip, auf dem Markt oder mit Kind an der Hand: Oft brauchst du beide Hände, willst aber das Handy schnell griffbereit haben. In der Jackentasche ist es weg, in der Tasche musst du suchen. Am Band hängt es einfach da, bereit für Foto, Ticket oder Karte. Und es fällt dir nicht so schnell aus der Hand oder bleibt irgendwo liegen.",
+    "h2:Die Varianten",
+    "Lange Umhängebänder werden quer über den Körper getragen, ähnlich wie eine kleine Tasche. Kurze Handschlaufen kommen ums Handgelenk und verhindern, dass das Handy runterfällt. Ketten aus Perlen oder Metall sind eher Accessoire, Bänder aus geflochtenem Nylon oder Paracord eher sportlich und robust. Manche lassen sich in der Länge verstellen.",
+    "h2:Wie das Band am Handy hält",
+    "Es gibt zwei gängige Lösungen. Hüllen mit Ösen, an denen das Band direkt befestigt wird. Oder kleine Einlegeplättchen mit Öse, die zwischen Handy und Hülle gesteckt werden und unten durch die Ladeöffnung herausschauen. Diese Plättchen funktionieren mit vielen vorhandenen Hüllen. Bei sehr dicken Hüllen oder kabellosem Laden kann das Plättchen allerdings stören.",
+    "h2:Worauf du achten kannst",
+    "Belastbarkeit: Das Band muss das Gewicht des Handys sicher halten, auch bei einem Ruck. Karabiner und Ösen aus Metall sind meist robuster als aus Kunststoff. Länge: Das Handy sollte etwa auf Hüfthöhe hängen, damit es nicht beim Gehen gegen die Beine schlägt. Material: Weiche Bänder scheuern weniger am Hals, schwere Ketten können auf Dauer drücken.",
+    "h2:Sicherheit unterwegs",
+    "Ein Handy am Körper ist für Taschendiebe schwerer zu greifen als eins in der Gesäßtasche. Ganz ausgeschlossen ist ein schneller Griff aber nicht, und ein Handy offen vor dem Körper lädt in vollen Bahnen eher zum Hinschauen ein. Im Gedränge also lieber eine Hand drauf.",
+    "h2:Brauch ich das?",
+    "Wenn du oft mit vollen Händen unterwegs bist, viel fotografierst oder dein Handy gern mal irgendwo liegen lässt: Brauch ich doch! Und nebenbei sieht es auch noch gut aus."
    ]
   }
  ],

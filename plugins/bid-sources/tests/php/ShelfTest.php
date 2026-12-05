@@ -159,4 +159,111 @@ final class ShelfTest extends TestCase {
 		}
 		$this->assertSame( array( 'A' => 'x y' ), DefaultKeywords::pairs( array( 'categories' => array( 'A' => " x\n y ", 'B' => '', '' => 'z' ) ) ) );
 	}
+
+	/**
+	 * Reihenfolge nach Amazon-Verkaufsrang: kleinster zuerst, ohne Rang ans Ende, sonst stabil.
+	 */
+	public function test_by_rank(): void {
+		$items = array(
+			array(
+				'asin'       => 'A1',
+				'sales_rank' => 0,
+			),
+			array(
+				'asin'       => 'A2',
+				'sales_rank' => 500,
+			),
+			array(
+				'asin'       => 'A3',
+				'sales_rank' => 20,
+			),
+			array(
+				'asin'       => 'A4',
+				'sales_rank' => 0,
+			),
+		);
+		$this->assertSame( array( 'A3', 'A2', 'A1', 'A4' ), Shelf::by_rank( $items ) );
+		$this->assertSame( array(), Shelf::by_rank( array() ) );
+	}
+
+	/**
+	 * „Bei Amazon häufig gekauft“ nur ohne feste Produkte und mit mindestens drei Rängen.
+	 */
+	public function test_ranked(): void {
+		$rows   = array(
+			array(
+				'asin'       => 'A1',
+				'sales_rank' => '300',
+			),
+			array(
+				'asin'       => 'A2',
+				'sales_rank' => '0',
+			),
+			array(
+				'asin'       => 'A3',
+				'sales_rank' => '10',
+			),
+			array(
+				'asin'       => 'A4',
+				'sales_rank' => '40',
+			),
+		);
+		$ranked = Shelf::ranked( $rows, array() );
+		$this->assertIsArray( $ranked );
+		$this->assertSame( array( 'A3', 'A4', 'A1' ), array_column( $ranked, 'asin' ) );
+		$this->assertNull( Shelf::ranked( $rows, array( 'A2' ) ) );
+		$this->assertNull( Shelf::ranked( array_slice( $rows, 0, 2 ), array() ) );
+	}
+
+	/**
+	 * Überschrift und Hinweis je nach Datenbeleg, nie „Bestseller“.
+	 */
+	public function test_html_ranked_heading(): void {
+		$row  = array(
+			'asin'       => 'B0ABCDEF12',
+			'title'      => 'Isomatte',
+			'detail_url' => 'https://www.amazon.de/dp/B0ABCDEF12?tag=x-21',
+		);
+		$html = Shelf::html( array( $row ), 'Camping', true, true );
+		$this->assertStringContainsString( 'Bei Amazon häufig gekauft', $html );
+		$this->assertStringContainsString( 'Amazon-Verkaufsrang', $html );
+		$this->assertStringContainsString( 'Anzeige', $html );
+		$this->assertStringNotContainsString( 'Passende Produkte', $html );
+		$this->assertStringNotContainsString( 'Bestseller', $html );
+		$this->assertStringContainsString( 'Passende Produkte', Shelf::html( array( $row ), 'Camping', true ) );
+	}
+
+	/**
+	 * Nur bekannte Amazon-Suchkategorien, sonst „All“.
+	 */
+	public function test_clean_index(): void {
+		$this->assertSame( 'Fashion', Shelf::clean_index( 'Fashion' ) );
+		$this->assertSame( 'All', Shelf::clean_index( 'Fashion; DROP' ) );
+		$this->assertSame( 'All', Shelf::clean_index( null ) );
+	}
+
+	/**
+	 * Datendatei: jede Startkategorie hat eine gültige Suchkategorie, jeder Startbeitrag mit Suchbegriffen existiert.
+	 */
+	public function test_default_indexes_and_post_keywords(): void {
+		$root = dirname( __DIR__, 3 );
+		$data = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/shelf-keywords.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$data = is_array( $data ) ? $data : array();
+		$idx  = DefaultKeywords::index_pairs( $data );
+		$cats = json_decode( (string) file_get_contents( $root . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		foreach ( (array) ( is_array( $cats ) ? $cats['worlds'] : array() ) as $world ) {
+			foreach ( (array) $world['categories'] as $name ) {
+				$this->assertArrayHasKey( $name, $idx, (string) $name );
+			}
+		}
+		$posts   = DefaultKeywords::post_pairs( $data );
+		$starter = json_decode( (string) file_get_contents( $root . '/bid-core/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$slugs   = array_column( (array) ( is_array( $starter ) ? $starter['posts'] : array() ), 'slug' );
+		$this->assertGreaterThanOrEqual( 30, count( $posts ) );
+		foreach ( $posts as $slug => $keywords ) {
+			$this->assertContains( $slug, $slugs, $slug );
+			$this->assertDoesNotMatchRegularExpression( '/preis|euro|€|günstig|billig|bestseller|angebot/iu', $keywords );
+		}
+		$this->assertSame( array( 'a-b' => 'x' ), DefaultKeywords::post_pairs( array( 'posts' => array( 'A-B!' => 'x', 'c' => '' ) ) ) );
+	}
 }

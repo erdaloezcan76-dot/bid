@@ -181,6 +181,11 @@ final class ProductsPage {
 			self::back( __( 'Bitte eine Kategorie wählen.', 'bid-sources' ), false );
 		}
 		$args = array( 'term' => $term_id );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		update_term_meta( $term_id, Shelf::META_INDEX, Shelf::clean_index( sanitize_text_field( wp_unslash( $_POST['bid_index'] ?? 'All' ) ) ) );
+		$order = sanitize_key( wp_unslash( $_POST['bid_order'] ?? '' ) );
+		update_term_meta( $term_id, Shelf::META_ORDER, in_array( $order, array( Shelf::ORDER_MATCH ), true ) ? Shelf::ORDER_MATCH : Shelf::ORDER_RANK );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		if ( '' === $keywords ) {
 			delete_term_meta( $term_id, Shelf::META_KEYWORDS );
 			delete_term_meta( $term_id, Shelf::META_AUTO );
@@ -323,7 +328,7 @@ final class ProductsPage {
 		self::render_results( Shelf::asin_list( $results['asins'] ?? array() ), $groups, $term_id );
 
 		echo '<h2 id="regale">' . esc_html__( '2. Regale je Kategorie', 'bid-sources' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Jede Kategorie kann ein Regal „Passende Produkte“ haben. Es erscheint auf der Kategorieseite und unter jedem Beitrag der Kategorie. Feste Produkte stehen vorn, danach die Treffer der automatischen Suche, die täglich neu läuft.', 'bid-sources' ) . '</p>';
+		echo '<p>' . esc_html__( 'Jede Kategorie kann ein Regal haben. Es erscheint auf der Kategorieseite und unter jedem Beitrag der Kategorie, der keine eigenen Suchbegriffe hat (Kasten „Amazon-Produkte zu diesem Beitrag“ im Editor). Feste Produkte stehen vorn, danach die Treffer der automatischen Suche, die täglich neu läuft.', 'bid-sources' ) . '</p>';
 		self::render_fill();
 		if ( $term_id > 0 ) {
 			self::render_shelf( $term_id );
@@ -336,7 +341,7 @@ final class ProductsPage {
 	 * Knopf „Leere Regale jetzt füllen“.
 	 */
 	private static function render_fill(): void {
-		$empty = count( array_filter( DefaultKeywords::with_keywords(), static fn( int $id ): bool => array() === Shelf::asins( $id, 1 ) ) );
+		$empty = count( DefaultKeywords::empty_jobs() );
 		echo '<p>';
 		/* translators: %d: Anzahl leerer Regale. */
 		echo esc_html( sprintf( _n( '%d Regal mit Suchbegriffen ist noch leer.', '%d Regale mit Suchbegriffen sind noch leer.', $empty, 'bid-sources' ), $empty ) ) . ' ';
@@ -508,8 +513,17 @@ final class ProductsPage {
 		echo '<input type="hidden" name="bid_term" value="' . esc_attr( (string) $term_id ) . '" />';
 		echo '<label for="bid-shelf-keywords"><strong>' . esc_html__( 'Suchbegriffe für die automatische Suche', 'bid-sources' ) . '</strong></label><br />';
 		echo '<input type="text" id="bid-shelf-keywords" name="bid_keywords" class="regular-text" value="' . esc_attr( Shelf::keywords( $term_id ) ) . '" placeholder="' . esc_attr__( 'z. B. Merinosocken', 'bid-sources' ) . '" /> ';
+		echo '<p><label for="bid-shelf-index"><strong>' . esc_html__( 'Amazon-Kategorie der Suche', 'bid-sources' ) . '</strong></label><br /><select id="bid-shelf-index" name="bid_index">';
+		foreach ( Shelf::INDEXES as $index ) {
+			echo '<option value="' . esc_attr( $index ) . '"' . selected( Shelf::search_index( $term_id ), $index, false ) . '>' . esc_html( 'All' === $index ? __( 'Alle (ohne Sortierung)', 'bid-sources' ) : $index ) . '</option>';
+		}
+		echo '</select></p>';
+		echo '<p><label for="bid-shelf-order"><strong>' . esc_html__( 'Reihenfolge und Überschrift', 'bid-sources' ) . '</strong></label><br /><select id="bid-shelf-order" name="bid_order">';
+		echo '<option value="' . esc_attr( Shelf::ORDER_RANK ) . '"' . selected( Shelf::order( $term_id ), Shelf::ORDER_RANK, false ) . '>' . esc_html__( 'Nach Amazon-Verkaufsrang: „Bei Amazon häufig gekauft“', 'bid-sources' ) . '</option>';
+		echo '<option value="' . esc_attr( Shelf::ORDER_MATCH ) . '"' . selected( Shelf::order( $term_id ), Shelf::ORDER_MATCH, false ) . '>' . esc_html__( 'Wie die Suche: „Passende Produkte“', 'bid-sources' ) . '</option>';
+		echo '</select></p>';
 		submit_button( __( 'Speichern und jetzt suchen', 'bid-sources' ), 'secondary', 'submit', false );
-		echo '<p class="description">' . esc_html__( 'Leer lassen schaltet die automatische Suche aus.', 'bid-sources' );
+		echo '<p class="description">' . esc_html__( 'Leer lassen schaltet die automatische Suche aus. „Bei Amazon häufig gekauft“ erscheint nur ohne feste Produkte und wenn Amazon für mindestens drei Produkte einen Verkaufsrang liefert, sonst „Passende Produkte“. Mit einer Amazon-Kategorie sortiert die Suche nach „Featured“; scheitert sie, sucht das Regal in allen Kategorien.', 'bid-sources' );
 		if ( '' !== $filled ) {
 			/* translators: %s: Datum und Uhrzeit. */
 			echo ' ' . esc_html( sprintf( __( 'Zuletzt gesucht: %s.', 'bid-sources' ), wp_date( 'd.m.Y H:i', (int) strtotime( $filled ) ) ) );
