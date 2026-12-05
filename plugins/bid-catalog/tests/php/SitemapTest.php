@@ -57,8 +57,12 @@ final class SitemapTest extends TestCase {
 		$this->assertSame( 'bid_noindex', $args['meta_query'][0][0]['key'] );
 		$this->assertSame( 'bid_thin', $args['meta_query'][1][1]['key'] );
 		$terms = Visibility::filter_terms_query( array(), 'bid_format' );
-		$this->assertSame( '0', $terms['meta_query'][0][1]['value'] );
-		$this->assertSame( array(), Visibility::filter_terms_query( array(), 'bid_category' ) );
+		$this->assertSame( 'AND', $terms['meta_query']['relation'] );
+		$this->assertSame( 'bid_noindex', $terms['meta_query'][0][0]['key'] );
+		$this->assertSame( '0', $terms['meta_query'][1][1]['value'] );
+		$category = Visibility::filter_terms_query( array(), 'bid_category' );
+		$this->assertCount( 2, $category['meta_query'] );
+		$this->assertSame( 'bid_noindex', $category['meta_query'][0][1]['key'] );
 	}
 
 	/**

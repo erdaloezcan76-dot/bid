@@ -26,4 +26,4 @@ Kein zusätzlicher Dienst, keine Kosten. In der Sitemap stehen nur WordPress-Adr
 
 ## Folgen
 - Mindestlängen unter BrauchIchDoch → Prüfung steuern auch das automatische noindex. Bestehende Inhalte bekommen das Merkmal beim nächsten Speichern.
-- [OFFEN] Strukturierte Daten und Titel/Beschreibung je Seite folgen in Phase 2, ebenfalls ohne Amazon-Daten.
+- Strukturierte Daten, Titel/Beschreibung je Seite, Open Graph und Änderungsdatum in der Sitemap: siehe ADR-0011 (ebenfalls ohne Amazon-Daten).

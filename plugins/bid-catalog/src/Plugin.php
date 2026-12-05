@@ -16,7 +16,10 @@ use BrauchIchDoch\Catalog\Admin\WorldMaintenance;
 use BrauchIchDoch\Catalog\Admin\WorldMetaBox;
 use BrauchIchDoch\Catalog\Admin\WorldPartnersBulk;
 use BrauchIchDoch\Catalog\Domain\Seeder;
+use BrauchIchDoch\Catalog\Seo\Fields;
+use BrauchIchDoch\Catalog\Seo\Head;
 use BrauchIchDoch\Catalog\Seo\LegacyPaths;
+use BrauchIchDoch\Catalog\Seo\Settings;
 use BrauchIchDoch\Catalog\Seo\Visibility;
 
 /**
@@ -40,6 +43,8 @@ final class Plugin {
 		PublishCheckBox::register_guards();
 		Visibility::register();
 		LegacyPaths::register();
+		Fields::register();
+		Head::register();
 		( new WorldMaintenance() )->register();
 		if ( is_admin() ) {
 			( new PublishCheckBox() )->register();
@@ -47,6 +52,7 @@ final class Plugin {
 			( new WorldPartnersBulk() )->register();
 			( new FormatFields() )->register();
 			( new CategoryFields() )->register();
+			( new Settings() )->register();
 			add_action( 'admin_init', array( self::class, 'seed_categories' ) );
 		}
 	}
