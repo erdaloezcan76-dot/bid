@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.6.2
+Version: 0.6.4
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -190,6 +190,8 @@ input:focus-visible { outline: 3px solid var(--bid-ink); outline-offset: 3px; }
 	min-height: 68px;
 	padding-block: 10px;
 }
+/* WordPress gibt Blöcken im Fluss-Layout oben Abstand (blockGap); im Kopf würde das Menü und Werkzeuge nach unten schieben. */
+.bid-header__bar > * { margin-block: 0; }
 .bid-brand { display: inline-flex; flex: none; align-items: center; line-height: 0; }
 .bid-brand__logo { width: auto; height: 28px; }
 .bid-brand__logo--dark { display: none; }
@@ -632,6 +634,48 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 4;
 }
+.bid-tile { position: relative; overflow: hidden; isolation: isolate; }
+.bid-tile__format,
+.bid-tile__quote { position: relative; }
+
+/*
+ * Markenelement der Kachel: großes, angeschnittenes Format-Symbol und ein gelber Akzent.
+ * Vier Varianten (bid-tile--v1 bis --v4, fest je Beitrag) verschieben, drehen und formen beides anders.
+ */
+.bid-tile__deco { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.bid-tile__deco .bid-icon {
+	position: absolute;
+	width: 52%;
+	height: auto;
+	aspect-ratio: 1;
+	color: var(--bid-ink);
+	opacity: 0.09;
+	stroke-width: 1.4;
+}
+.bid-tile__accent { position: absolute; background: var(--bid-signal); }
+/* 1: Symbol oben rechts gekippt, gelber Punkt unten rechts. */
+.bid-tile--v1 .bid-tile__deco .bid-icon { top: -10%; right: -8%; transform: rotate(14deg); }
+.bid-tile--v1 .bid-tile__accent { right: 18px; bottom: 18px; width: 22px; height: 22px; border-radius: 50%; }
+/* 2: Symbol unten rechts angeschnitten, gelber Balken schräg oben rechts. */
+.bid-tile--v2 .bid-tile__deco .bid-icon { right: -14%; bottom: -22%; width: 62%; transform: rotate(-10deg); }
+.bid-tile--v2 .bid-tile__accent { top: 22px; right: -30px; width: 140px; height: 12px; transform: rotate(-35deg); }
+/* 3: Viertelkreis gelb oben rechts, Symbol mittig rechts. */
+.bid-tile--v3 .bid-tile__deco .bid-icon { top: 24%; right: -10%; width: 46%; }
+.bid-tile--v3 .bid-tile__accent { top: -44px; right: -44px; width: 110px; height: 110px; border-radius: 50%; opacity: 0.85; }
+/* 4: Punktraster oben rechts, gelbe Unterstreichung unter dem Format, Symbol unten rechts klein gedreht. */
+.bid-tile--v4 .bid-tile__deco::before {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background-image: radial-gradient(color-mix(in srgb, var(--bid-ink) 16%, transparent) 1.2px, transparent 1.4px);
+	background-size: 14px 14px;
+	-webkit-mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 55%);
+	mask-image: radial-gradient(circle at 100% 0, #000 0, transparent 55%);
+}
+.bid-tile--v4 .bid-tile__deco .bid-icon { right: 6%; bottom: -8%; width: 38%; transform: rotate(22deg); }
+.bid-tile--v4 .bid-tile__accent { top: 42px; left: 20px; width: 44px; height: 4px; border-radius: 2px; }
+.bid-lead-card .bid-tile--lead .bid-tile__deco .bid-icon { width: 34%; }
+
 .bid-lead-card .bid-tile__quote { font-size: 28px; }
 /* Aufmacher ohne Bild: Kachel so hoch wie ihr Text, keine leere Bildfläche. */
 .bid-lead-card .bid-tile--lead {
@@ -777,6 +821,70 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-head__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bid-head__media .bid-ki { height: 100%; }
 .bid-head .bid-search { max-width: 480px; }
+
+/* Markenfläche statt Bild: Weltfarbe, Punktraster, großes Wort, gelber Sticker. */
+.bid-head__brand {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	padding: clamp(20px, 3vw, 36px);
+	box-sizing: border-box;
+	border-radius: 18px;
+	background-image: radial-gradient(color-mix(in srgb, var(--bid-ink) 14%, transparent) 1.2px, transparent 1.4px);
+	background-size: 18px 18px;
+	isolation: isolate;
+}
+.bid-head__brand::after {
+	position: absolute;
+	right: -12%;
+	bottom: -38%;
+	z-index: -1;
+	width: 70%;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--bid-signal) 35%, transparent);
+	filter: blur(2px);
+	content: "";
+}
+.bid-head__word {
+	display: -webkit-box;
+	overflow: hidden;
+	max-width: 85%;
+	color: var(--bid-ink);
+	font: 800 clamp(40px, 5.4vw, 76px)/0.95 var(--bid-display);
+	letter-spacing: -0.035em;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+.bid-head__sticker {
+	position: absolute;
+	top: clamp(18px, 3vw, 32px);
+	right: clamp(18px, 3vw, 32px);
+	display: grid;
+	place-content: center;
+	width: clamp(112px, 12vw, 148px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--bid-signal);
+	box-shadow: 0 10px 24px rgb(0 0 0 / 0.14);
+	color: var(--bid-on-signal);
+	font-family: var(--bid-display);
+	line-height: 1;
+	text-align: center;
+	transform: rotate(-10deg);
+}
+.bid-head__sticker span { font-size: clamp(13px, 1.2vw, 15px); font-weight: 700; }
+.bid-head__sticker s { margin: 3px 0 2px; font-size: clamp(12px, 1.1vw, 14px); font-weight: 600; opacity: 0.7; text-decoration-thickness: 2px; }
+.bid-head__sticker strong { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
+@media (max-width: 860px) {
+	.bid-head__brand { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 520px) {
+	.bid-head__brand { aspect-ratio: 4 / 3; }
+}
 .bid-main > .bid-section:first-child { padding-top: 56px; }
 .bid-band + .bid-section,
 .bid-head + .bid-section { padding-top: 56px; }

@@ -5,7 +5,7 @@
  * Categories: banner
  * Inserter: no
  *
- * Brotkrumen, Titel, Text oben (Auszug der Welt, sonst Kurzbeschreibung) und Bild der Welt. Ohne Bild einspaltig.
+ * Brotkrumen, Titel, Text oben (Auszug der Welt, sonst Kurzbeschreibung) und Bild der Welt. Ohne Bild die Markenfläche.
  * Gibt es einen Auszug, steht die Kurzbeschreibung als Stichworte neben der Zahl der Kategorien.
  *
  * @package BrauchIchDoch\Theme
@@ -20,7 +20,7 @@ $bid_count    = count( brauchichdoch_top_categories( $bid_world_id ) );
 $bid_image    = brauchichdoch_world_image( $bid_world_id, 'large', true );
 ?>
 <!-- wp:html -->
-<section class="bid-head<?php echo '' === $bid_image ? ' bid-head--solo' : ''; ?>">
+<section class="bid-head">
 <div class="bid-head__text">
 <nav class="bid-crumbs" aria-label="<?php esc_attr_e( 'Brotkrumen', 'brauchichdoch' ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Start', 'brauchichdoch' ); ?></a> / <?php esc_html_e( 'Produktwelten', 'brauchichdoch' ); ?></nav>
 <h1 class="bid-head__title"><?php echo esc_html( get_the_title( $bid_world_id ) ); ?></h1>
@@ -40,6 +40,8 @@ $bid_image    = brauchichdoch_world_image( $bid_world_id, 'large', true );
 </div>
 <?php if ( '' !== $bid_image ) : ?>
 <div class="bid-head__media"><?php echo wp_kses_post( $bid_image ); ?></div>
+<?php else : ?>
+	<?php echo brauchichdoch_brand_panel( get_the_title( $bid_world_id ), (string) get_post_field( 'post_name', $bid_world_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Funktion escapt selbst. ?>
 <?php endif; ?>
 </section>
 <!-- /wp:html -->
