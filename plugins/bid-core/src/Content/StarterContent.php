@@ -439,7 +439,8 @@ final class StarterContent {
 	/**
 	 * Eine Welt veröffentlichen und nur ihre Beiträge anlegen; vorhandene werden übersprungen.
 	 *
-	 * @param string $slug Welt-Slug aus der Datei.
+	 * @param string $slug  Welt-Slug aus der Datei.
+	 * @param int    $limit Höchstzahl neuer Beiträge in diesem Durchlauf.
 	 * @return int Anzahl neu angelegter Beiträge.
 	 */
 	private function create( string $slug, int $limit = self::PER_RUN ): int {
