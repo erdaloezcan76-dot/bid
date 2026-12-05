@@ -29,8 +29,8 @@ add_filter(
 add_action(
 	'template_redirect',
 	static function (): void {
-		// robots.txt bleibt erreichbar, damit Suchmaschinen das „Disallow: /“ lesen.
-		if ( is_robots() || is_user_logged_in() ) {
+		// robots.txt bleibt erreichbar, damit Suchmaschinen das „Disallow: /“ lesen; das Favicon für den Browser-Tab.
+		if ( is_robots() || is_favicon() || is_user_logged_in() ) {
 			return;
 		}
 		nocache_headers();
