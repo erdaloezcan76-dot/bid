@@ -5,6 +5,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-core: Starttexte oben und unten für alle sechs öffentlichen Produktwelten und ihre 36 Startkategorien (`data/page-texts.json`, Ton „Durchblick“, nach `docs/redaktion/TEXTREGELN.md`). Werden einmal automatisch in leere Felder gesetzt (Welt: Auszug und Inhalt, Kategorie: Beschreibung und „Text unten auf der Seite“). Knopf „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte bringt später unveränderte Texte auf den neuen Stand; von Hand geschriebene Texte bleiben unberührt.
+- bid-sources: Standard-Suchbegriffe für die Regale „Passende Produkte“ aller Startkategorien (`data/shelf-keywords.json`), einmal in Kategorien ohne Suchbegriffe eingetragen. Sobald der Amazon-Zugang in wp-config.php steht, werden leere Regale im Hintergrund gefüllt (12 Kategorien je Lauf), statt bis zum Tageslauf zu warten.
+- bid-sources: Wo ein Regal leer bleibt, sehen nur Administratoren auf der Kategorie- und Weltseite einen Hinweis, welche Schritte fehlen (Zugang, Partner an, Welt angehakt, Suchbegriffe).
 - bid-core: Knopf „Startbeiträge aktualisieren“ unter BrauchIchDoch → Startinhalte. Bringt angelegte Startbeiträge auf den Stand der Datei (Titel, Auszug, Text), solange niemand sie von Hand bearbeitet hat (Vergleich über einen Fingerabdruck des sichtbaren Texts, frühere Fassungen stehen als `previous` in `starter-content.json`), und legt neue Startbeiträge in bereits veröffentlichten Welten an. Ergebnis als Hinweis: aktualisiert, neu, übersprungen.
 - Startinhalte: drei neue Beiträge im Format „Brauch ich wirklich nicht“ (Reiniger für jede Oberfläche, Pflegeroutine mit zehn Schritten, Ladegerät für jedes Gerät).
 - bid-core: Datenschutz-Härtungen (`Privacy\Hardening`, abschaltbar mit dem Filter `bid_privacy_hardening`). Kein Emoji-Skript mehr (es konnte Grafiken von einem fremden Server laden), Autorenseiten leiten zur Startseite, die Benutzerliste der REST-API ist ohne Anmeldung nicht mehr abrufbar.
@@ -14,6 +17,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: KI-Bilder im Stapel. Unter BrauchIchDoch → KI-Bilder „Nächste 10“, „Nächste 20“ oder „Alle offenen erzeugen“, wahlweise nur Welten oder nur Hauptkategorien. Ein Bild nach dem anderen im Hintergrund (WP-Cron, sonst solange die Seite offen ist), Halt beim Monatsbudget, „Anhalten“ jederzeit. Auf Wunsch werden Entwürfe ohne Prüfung freigegeben. Die Liste zeigt je Bildplatz den Status (Offen, In der Warteschlange, Entwurf prüfen, Freigegeben).
 
 ### Geändert
+- Theme: Aufmacher-Kachel ohne Bild ist jetzt nur so hoch wie ihr Text (vorher 4:3-Fläche, die wie ein fehlendes Bild wirkte), und der Kernsatz steht nicht doppelt im Anriss.
+- Theme: Produktwelt-Kopf zeigt als Text oben den Auszug der Welt; die Kurzbeschreibung steht dann als Stichworte neben der Zahl der Kategorien.
 - Der Bereich „Kaufberatung“ heißt jetzt „Durchblick“ (Menü, Archiv, Admin, Prüfhinweise). Neue Adressen `/durchblick/` und `/durchblick/<name>/`, alte Adressen unter `/kaufberatung/` leiten dauerhaft weiter (bid-catalog `Seo\LegacyPaths`, Permalinks werden einmalig neu geschrieben). Interner Schlüssel `bid_guide` unverändert.
 - Theme: Startseite ohne Verkaufston („Kein Shop. Keine Kasse. Nur Durchblick.“, „Was cool ist, was du brauchst. Und was eher nicht.“), Archiv „Durchblick“ mit neuem Einleitungstext, „So arbeiten wir“-Kurztext und Weltenabschnitt ohne „Beratung“ und „Ratgeber“.
 - Startinhalte: Wanderschuh-Beitrag heißt „Wanderschuhe: was wirklich zählt und was nicht“ (Slug bleibt), „So arbeiten wir“ sagt jetzt klar: kein Shop, wir verkaufen nichts.

@@ -11,6 +11,7 @@ namespace BrauchIchDoch\Sources\Tests;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
+use BrauchIchDoch\Sources\Amazon\DefaultKeywords;
 use BrauchIchDoch\Sources\Amazon\Shelf;
 use PHPUnit\Framework\TestCase;
 
@@ -109,5 +110,53 @@ final class ShelfTest extends TestCase {
 			Shelf::interleave( array( array( 'A1', 'A2', 'A3' ), array( 'B1', 'B2', 'A1' ) ), 5 )
 		);
 		$this->assertSame( array(), Shelf::interleave( array(), 8 ) );
+	}
+
+	/**
+	 * Der Hinweis für Administratoren nennt genau die fehlenden Schritte, nie Zugangswerte.
+	 */
+	public function test_missing_steps(): void {
+		$on  = array(
+			'slug'    => 'amazon',
+			'enabled' => true,
+		);
+		$off = array(
+			'slug'    => 'amazon',
+			'enabled' => false,
+		);
+		$all = Shelf::missing_steps( false, $off, array(), false, false );
+		$this->assertCount( 3, $all );
+		$this->assertStringContainsString( 'wp-config.php', $all[0] );
+		$this->assertStringContainsString( 'Amazon einschalten', $all[1] );
+
+		$world = Shelf::missing_steps( true, $on, array( 'awin' ), true, false );
+		$this->assertCount( 1, $world );
+		$this->assertStringContainsString( 'Partner in dieser Welt', $world[0] );
+
+		$wait = Shelf::missing_steps( true, $on, array( 'amazon' ), true, false );
+		$this->assertCount( 1, $wait );
+		$this->assertStringContainsString( 'Noch keine Produkte', $wait[0] );
+
+		$this->assertSame( array(), Shelf::missing_steps( true, $on, null, true, true ) );
+		$this->assertCount( 1, Shelf::missing_steps( true, array(), null, true, true ) );
+	}
+
+	/**
+	 * Standard-Suchbegriffe: jede Startkategorie hat welche, bereinigt und ohne Preisbezug.
+	 */
+	public function test_default_keywords(): void {
+		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/shelf-keywords.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$pairs = DefaultKeywords::pairs( is_array( $data ) ? $data : array() );
+
+		$catalog = json_decode( (string) file_get_contents( dirname( __DIR__, 3 ) . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		foreach ( (array) $catalog['worlds'] as $world ) {
+			foreach ( (array) $world['categories'] as $name ) {
+				$this->assertArrayHasKey( $name, $pairs, $name );
+			}
+		}
+		foreach ( $pairs as $keywords ) {
+			$this->assertDoesNotMatchRegularExpression( '/preis|euro|€|günstig|billig|bestseller|angebot/iu', $keywords );
+		}
+		$this->assertSame( array( 'A' => 'x y' ), DefaultKeywords::pairs( array( 'categories' => array( 'A' => " x\n y ", 'B' => '', '' => 'z' ) ) ) );
 	}
 }

@@ -1,0 +1,355 @@
+{
+  "_hinweis": "Starttexte für Produktwelten und Kategorien (Text oben und unten). Werden nur auf Knopfdruck unter BrauchIchDoch → Startinhalte eingesetzt, und nur in leere oder seitdem unveränderte Felder. Regeln: docs/redaktion/TEXTREGELN.md. Zeilen mit „h2:“ werden Zwischenüberschriften.",
+  "worlds": {
+    "mode": {
+      "intro": "Kein Laufsteg, kein Trendalarm. Hier geht es darum, was ein Kleidungsstück im Alltag können muss, woraus es besteht und woran du siehst, ob es zu dir und deinem Tag passt.",
+      "bottom": [
+        "h2:Mode mit Durchblick",
+        "Ob ein Teil lange Freude macht, entscheidet sich selten am Bügel. Es geht um Material, Schnitt und Verarbeitung, und darum, wofür du es wirklich trägst: Büro, Fahrrad, Spielplatz oder Abendessen. In dieser Produktwelt ordnen wir Jacken, Oberteile, Hosen, Kleider, Basics und Funktionskleidung so ein, dass du schneller siehst, was zählt und was nur gut klingt.",
+        "h2:Worauf es oft ankommt",
+        "Bei Stoffen lohnt ein Blick aufs Etikett: Baumwolle, Wolle, Leinen und Kunstfasern verhalten sich beim Tragen, Waschen und Altern sehr unterschiedlich. Bei Schnitten hilft die Frage, wie du dich bewegst. Und bei Funktionskleidung lohnt es sich, Angaben wie Wassersäule oder Atmungsaktivität einordnen zu können, statt nur dem Etikett zu glauben.",
+        "Wir verkaufen nichts. Wenn du über einen Link bei einem Partner einkaufst, bekommen wir eventuell eine Provision. Das ist bei jedem Link gekennzeichnet und ändert nichts daran, was in den Texten steht."
+      ]
+    },
+    "schuhe-accessoires": {
+      "intro": "Schuhe, Taschen, Uhren und alles, was ein Outfit zusammenhält. Hier geht es um Passform, Material und Pflege, damit du weißt, worauf du achten kannst, bevor dir etwas drückt, reißt oder nach einem Winter alt aussieht.",
+      "bottom": [
+        "h2:Schuhe und Accessoires mit Durchblick",
+        "Ein Schuh kann noch so gut aussehen: Wenn er nicht passt, bleibt er im Regal. Deshalb geht es in dieser Produktwelt zuerst um Leisten, Weite, Sohle und Obermaterial und erst dann um Optik. Bei Taschen, Rucksäcken, Gürteln, Uhren und Schmuck schauen wir auf das, was im Alltag zählt: Gewicht, Verschlüsse, Material und wie gut sich etwas pflegen oder reparieren lässt.",
+        "h2:Pflege entscheidet mit",
+        "Leder, Wildleder und Textil brauchen unterschiedliche Pflege. Oft ist ein nasser oder fleckiger Schuh kein Materialfehler, sondern fehlender Schutz. Wer das einmal weiß, hat länger etwas von seinen Lieblingsstücken. Genau solche Zusammenhänge findest du in den Beiträgen dieser Welt.",
+        "Wir verkaufen nichts. Wenn du über einen Link bei einem Partner einkaufst, bekommen wir eventuell eine Provision. Das ist bei jedem Link gekennzeichnet."
+      ]
+    },
+    "outdoor-sport": {
+      "intro": "Draußen unterwegs, ob Wanderweg, Laufrunde, Radtour oder Skipiste. Hier sortieren wir Bekleidung, Ausrüstung und Zubehör nach dem, was du vorhast, und erklären, welche Angaben dabei wirklich etwas aussagen.",
+      "bottom": [
+        "h2:Outdoor und Sport mit Durchblick",
+        "Bei Outdoor-Ausrüstung ist die Versuchung groß, mehr zu kaufen, als die Tour verlangt. Eine Regenjacke für den Arbeitsweg mit dem Rad muss etwas anderes können als eine für mehrtägige Touren in den Bergen. Deshalb fragen wir zuerst: wofür, wie oft, bei welchem Wetter? Danach ergibt sich vieles von selbst.",
+        "h2:Zahlen richtig lesen",
+        "Wassersäule, Temperaturbereich bei Schlafsäcken, Sprengung bei Laufschuhen, Rahmengröße beim Rad: Viele Angaben sind nützlich, wenn man weiß, wie sie zustande kommen und wo ihre Grenzen liegen. In den Beiträgen dieser Welt erklären wir solche Begriffe so, dass du sie beim Vergleichen selbst einordnen kannst.",
+        "Wir verkaufen nichts. Wenn du über einen Link bei einem Partner einkaufst, bekommen wir eventuell eine Provision. Das ist bei jedem Link gekennzeichnet."
+      ]
+    },
+    "beauty-pflege": {
+      "intro": "Pflege, Make-up, Duft und Rasur ohne Wunderversprechen. Hier geht es darum, was Inhaltsstoffe und Routinen leisten können, was eher Marketing ist und wie du herausfindest, was zu deiner Haut und deinem Alltag passt.",
+      "bottom": [
+        "h2:Beauty und Pflege mit Durchblick",
+        "Haut und Haare sind verschieden, und was bei einer Person gut funktioniert, kann bei einer anderen wenig bringen oder sogar reizen. Deshalb gibt es hier keine Heilversprechen und keine Wundermittel, sondern Einordnung: Welche Inhaltsstoffe stecken typischerweise in einer Produktart, wofür sind sie gedacht, und worauf achten viele Menschen mit empfindlicher Haut?",
+        "h2:Weniger kann mehr sein",
+        "Eine Routine muss nicht zehn Schritte haben. Oft reichen wenige Produkte, die zusammenpassen und regelmäßig benutzt werden. Bei Hautproblemen, Allergien oder Unsicherheit ist eine Hautärztin oder ein Hautarzt die richtige Adresse, nicht ein Onlineartikel.",
+        "Wir verkaufen nichts. Wenn du über einen Link bei einem Partner einkaufst, bekommen wir eventuell eine Provision. Das ist bei jedem Link gekennzeichnet."
+      ]
+    },
+    "alltag-haushalt": {
+      "intro": "Putzen, Waschen, Ordnung, Werkzeug und kleine Helfer. Hier geht es um konkrete Probleme im Alltag und darum, welche Dinge sie wirklich lösen und welche nur eine weitere Schublade füllen.",
+      "bottom": [
+        "h2:Alltag und Haushalt mit Durchblick",
+        "Für fast jedes Haushaltsproblem gibt es ein Spezialprodukt. Die ehrliche Frage lautet oft: Brauchst du das wirklich, oder reicht etwas, das du schon hast? In dieser Produktwelt beginnen wir beim Problem, also Kalk, Flecken, Chaos im Schrank oder ein wackelndes Regal, und schauen dann, welche Lösungen es gibt und für wen sie sich lohnen können.",
+        "h2:Sicher und sinnvoll",
+        "Bei Reinigungsmitteln lohnt ein Blick auf Gebrauchshinweise und Warnsymbole: Manche Mittel dürfen nicht gemischt werden, andere greifen bestimmte Oberflächen an. Bei Werkzeug zählt, wie oft du es benutzt. Für gelegentliche Arbeiten reicht oft eine einfachere Ausführung, wer regelmäßig bohrt und schraubt, achtet eher auf Ausdauer und Ersatzteile.",
+        "Wir verkaufen nichts. Wenn du über einen Link bei einem Partner einkaufst, bekommen wir eventuell eine Provision. Das ist bei jedem Link gekennzeichnet."
+      ]
+    },
+    "gadgets": {
+      "intro": "Kleine Technik mit Aha-Moment: Smart Home, Audio, Laden und Zubehör fürs Smartphone. Hier geht es darum, was ein Gadget im Alltag wirklich verändert und was nach drei Tagen in der Schublade liegt.",
+      "bottom": [
+        "h2:Gadgets mit Durchblick",
+        "Technik verspricht gern viel. Ob ein Gerät hilft, hängt oft weniger an der Zahl der Funktionen als daran, ob es zu deinen anderen Geräten passt, wie einfach es sich einrichten lässt und wie lange es Updates bekommt. In dieser Produktwelt erklären wir Begriffe wie Schnellladen, Bluetooth-Codecs oder Smart-Home-Standards so, dass du Angaben selbst vergleichen kannst.",
+        "h2:Kompatibilität zuerst",
+        "Bevor ein Gadget überhaupt in Frage kommt, lohnt sich ein kurzer Check: Funktioniert es mit deinem Smartphone, deinem Ladegerät, deinem WLAN oder deiner Smart-Home-Zentrale? Diese Frage spart oft mehr Ärger als jeder Vergleich von Datenblättern.",
+        "Wir verkaufen nichts. Wenn du über einen Link bei einem Partner einkaufst, bekommen wir eventuell eine Provision. Das ist bei jedem Link gekennzeichnet."
+      ]
+    }
+  },
+  "categories": {
+    "Jacken & Mäntel": {
+      "top": "Von der leichten Übergangsjacke bis zum Wintermantel: Hier geht es darum, welche Jacke zu welchem Wetter und welchem Weg passt und woran du Wärme, Wetterschutz und Verarbeitung erkennst.",
+      "bottom": [
+        "h2:Worauf du bei Jacken und Mänteln achten kannst",
+        "Die wichtigste Frage zuerst: Wofür ist die Jacke da? Für den Weg zur Bahn zählen andere Dinge als für lange Spaziergänge oder das Fahrrad. Wolle kann warm halten und auch feucht noch angenehm sein, Daunen und synthetische Füllungen unterscheiden sich vor allem darin, wie sie mit Nässe umgehen. Wasserdichte Jacken erkennst du an verschweißten oder abgeklebten Nähten, nicht nur am Wort auf dem Etikett.",
+        "Beim Schnitt hilft ein Test zu Hause: Arme nach vorn strecken, hinsetzen, Rucksack aufsetzen. Wenn dabei nichts spannt und die Ärmel nicht hochrutschen, passt die Jacke zu deinem Alltag."
+      ]
+    },
+    "Oberteile": {
+      "top": "Shirts, Pullover, Hemden und Strick: Hier geht es um Material, Passform und Pflege, damit Lieblingsteile nicht nach drei Wäschen ihre Form verlieren.",
+      "bottom": [
+        "h2:Worauf du bei Oberteilen achten kannst",
+        "Bei T-Shirts sagt das Stoffgewicht oft mehr als die Marke: Schwerere Baumwolle wirkt in der Regel formstabiler, leichtere fällt luftiger. Bei Strick kommt es auf Faser und Verarbeitung an. Wolle kann Gerüche gut abgeben und muss seltener gewaschen werden, Mischgewebe mit Kunstfasern neigen oft stärker zu Knötchen.",
+        "Pflege entscheidet mit: Auf links waschen, nicht zu heiß und Strick liegend trocknen kann die Lebensdauer deutlich verlängern. Das Pflegeetikett ist dabei die beste Orientierung."
+      ]
+    },
+    "Hosen & Jeans": {
+      "top": "Jeans, Chinos, Stoffhosen: Hier geht es um Schnitte, Stoffe und Größenangaben, damit eine Hose nicht nur im Spiegel, sondern auch auf dem Fahrrad und im Büro passt.",
+      "bottom": [
+        "h2:Worauf du bei Hosen und Jeans achten kannst",
+        "Größen sind zwischen Herstellern selten einheitlich. Hilfreicher als die Zahl auf dem Etikett sind oft die Maße einer Hose, die dir schon gut passt: Bundweite, Schrittlänge und Leibhöhe. Bei Jeans spielt der Stretch-Anteil eine große Rolle. Etwas Elasthan macht die Hose bequemer, kann sie aber mit der Zeit ausleiern lassen.",
+        "Wer viel Rad fährt oder lange sitzt, achtet eher auf einen höheren Bund hinten und einen Stoff, der nicht zu steif ist. Für das Büro zählt eher, wie gut eine Hose nach einem langen Tag noch aussieht."
+      ]
+    },
+    "Kleider & Röcke": {
+      "top": "Vom Alltagskleid bis zum Rock fürs Büro: Hier geht es um Schnitt, Stoff und Länge, und darum, was im Alltag bequem bleibt.",
+      "bottom": [
+        "h2:Worauf du bei Kleidern und Röcken achten kannst",
+        "Stoff entscheidet über Fall und Gefühl. Viskose fällt oft weich und fließend, Baumwolle wirkt strukturierter, Leinen knittert gern, bleibt aber luftig. Bei Strickkleidern lohnt ein Blick auf die Dicke, damit das Kleid nicht zu sehr aufträgt oder durchscheint.",
+        "Für den Alltag hilft eine einfache Probe: Hinsetzen, Treppen steigen, Arme heben. Wenn dabei nichts verrutscht oder einengt, passt das Teil auch zu langen Tagen. Taschen sind übrigens kein Luxus, sondern bei vielen ein echter Grund für oder gegen ein Kleid."
+      ]
+    },
+    "Unterwäsche & Socken": {
+      "top": "Basics, die man jeden Tag trägt: Hier geht es um Material, Passform und Haltbarkeit von Unterwäsche und Socken.",
+      "bottom": [
+        "h2:Worauf du bei Unterwäsche und Socken achten kannst",
+        "Gerade bei Teilen, die direkt auf der Haut liegen, merkt man Material schnell. Baumwolle wird oft als angenehm empfunden, Merinowolle kann Feuchtigkeit gut aufnehmen und Gerüche länger zurückhalten, Kunstfasern trocknen in der Regel schneller. Bei Socken lohnt ein Blick auf verstärkte Ferse und Spitze, dort entstehen Löcher meist zuerst.",
+        "Gummibünde und Nähte entscheiden mit, ob etwas den ganzen Tag bequem bleibt. Flache Nähte und Bündchen, die nicht einschneiden, sind oft wichtiger als jedes Muster."
+      ]
+    },
+    "Funktionskleidung": {
+      "top": "Regenjacken, Fleece, Funktionsshirts und Softshells: Hier geht es darum, was Angaben wie Wassersäule oder Atmungsaktivität bedeuten und welche Funktion du für deinen Alltag wirklich brauchst.",
+      "bottom": [
+        "h2:Worauf du bei Funktionskleidung achten kannst",
+        "Funktionskleidung arbeitet oft im Zwiebelprinzip: eine Schicht, die Feuchtigkeit von der Haut wegführt, eine, die wärmt, und eine, die Wind und Regen abhält. Nicht jeder braucht alle drei. Für den Stadtalltag reicht oft eine gute Regenjacke, auf längeren Touren lohnt das ganze System.",
+        "Die Wassersäule gibt an, wie viel Wasserdruck ein Stoff aushält. Wichtig ist aber auch, wie die Nähte verarbeitet sind und ob die Imprägnierung noch wirkt. Viele Jacken können nach dem Waschen neu imprägniert werden, damit Wasser wieder abperlt."
+      ]
+    },
+    "Sneaker": {
+      "top": "Vom Alltags-Sneaker bis zum Klassiker: Hier geht es um Passform, Sohle und Material und darum, wie Sneaker länger gut aussehen.",
+      "bottom": [
+        "h2:Worauf du bei Sneakern achten kannst",
+        "Viele Sneaker fallen je nach Modell unterschiedlich aus, selbst innerhalb einer Marke. Ein Blick in die Größenangaben des Herstellers und das Messen der eigenen Fußlänge können Rücksendungen sparen. Bei der Sohle lohnt die Frage, ob du viel stehst, viel läufst oder sie vor allem zum Anschauen trägst.",
+        "Glattleder lässt sich oft leicht abwischen, Wildleder und Textil brauchen mehr Schutz. Eine Imprägnierung vor dem ersten Tragen kann helfen, dass Schmutz und Wasser schlechter einziehen."
+      ]
+    },
+    "Stiefel": {
+      "top": "Chelsea Boots, Schnürstiefel, Winterstiefel: Hier geht es um Schaft, Sohle, Futter und Pflege, damit Stiefel nicht nur im ersten Winter gut aussehen.",
+      "bottom": [
+        "h2:Worauf du bei Stiefeln achten kannst",
+        "Bei Stiefeln entscheidet die Sohle oft über den Alltag: Profil für glatte Wege, eine Gummisohle für Nässe, eine Ledersohle eher für trockene Tage. Ob ein Stiefel gefüttert sein sollte, hängt davon ab, wie lange du draußen bist und wie leicht du frierst.",
+        "Leder braucht Pflege. Reinigen, trocknen lassen, pflegen und imprägnieren kann viel ausmachen, gerade wenn Streusalz im Spiel ist. Viele Lederstiefel lassen sich außerdem neu besohlen, das kann sich bei guter Verarbeitung lohnen."
+      ]
+    },
+    "Sandalen": {
+      "top": "Riemchen, Fußbett oder Trekking: Hier geht es darum, welche Sandale zu Stadt, Strand oder Wanderweg passt und worauf du bei Halt und Material achten kannst.",
+      "bottom": [
+        "h2:Worauf du bei Sandalen achten kannst",
+        "Ein ausgeformtes Fußbett wird von vielen als bequem empfunden, braucht aber oft etwas Eingewöhnung. Flache Sandalen ohne Fußbett sind leichter, bieten aber weniger Halt. Für längere Wege zählen verstellbare Riemen, eine rutschfeste Sohle und ein Fersenriemen, der den Fuß hält.",
+        "Kork und Leder mögen keine Dauernässe, Kunststoff und Gummi trocknen schneller. Wer Sandalen am Wasser trägt, achtet daher eher auf Materialien, die Nässe vertragen."
+      ]
+    },
+    "Taschen & Rucksäcke": {
+      "top": "Rucksäcke für den Alltag, Taschen fürs Büro, Beutel für alles dazwischen: Hier geht es um Tragekomfort, Fächer und Material.",
+      "bottom": [
+        "h2:Worauf du bei Taschen und Rucksäcken achten kannst",
+        "Ein Rucksack trägt sich oft bequemer, wenn die Last nah am Rücken liegt und die Träger gepolstert und verstellbar sind. Bei einem Laptop lohnt ein eigenes, gepolstertes Fach. Wichtig ist auch das Leergewicht: Was leer schon schwer ist, wird voll nicht leichter.",
+        "Beim Material geht es um Alltag und Wetter. Beschichtete Stoffe halten Regen eher ab, Leder wird mit der Zeit weicher und braucht Pflege. Reißverschlüsse und Nähte sind die Stellen, an denen Taschen oft zuerst nachgeben."
+      ]
+    },
+    "Schmuck": {
+      "top": "Ketten, Ringe, Ohrringe und Armbänder: Hier geht es um Materialien, Verträglichkeit und Pflege, damit Schmuck lange schön bleibt.",
+      "bottom": [
+        "h2:Worauf du bei Schmuck achten kannst",
+        "Beim Material lohnt ein genauer Blick. Echtsilber trägt oft einen Stempel wie 925, Gold wird in Karat oder Promille angegeben. Vergoldeter Schmuck hat nur eine dünne Goldschicht, die sich mit der Zeit abtragen kann. Edelstahl gilt als robust und pflegeleicht.",
+        "Manche Menschen reagieren empfindlich auf Nickel. Wer das von sich weiß, achtet auf entsprechende Angaben des Herstellers. Schmuck hält in der Regel länger, wenn er nicht mit Parfum, Chlorwasser oder Reinigungsmitteln in Kontakt kommt."
+      ]
+    },
+    "Uhren": {
+      "top": "Quarz, Automatik oder smart: Hier geht es darum, was die Uhrwerke unterscheidet und welche Angaben zu Gehäuse, Glas und Wasserdichtheit wirklich etwas sagen.",
+      "bottom": [
+        "h2:Worauf du bei Uhren achten kannst",
+        "Quarzuhren laufen mit Batterie und sind in der Regel sehr genau. Automatikuhren ziehen sich durch die Bewegung am Handgelenk auf und brauchen gelegentlich einen Service. Smartwatches können viel mehr, müssen aber regelmäßig geladen werden und hängen von Software-Updates ab.",
+        "Angaben zur Wasserdichtheit in bar oder Metern sind kein Freibrief zum Tauchen. Sie beschreiben Prüfbedingungen, keine Tauchtiefe. Wer schwimmen möchte, schaut daher genau in die Herstellerangaben. Saphirglas gilt als kratzfester als Mineralglas."
+      ]
+    },
+    "Gürtel & Kleinleder": {
+      "top": "Gürtel, Geldbörsen, Kartenetuis und Schlüsselanhänger: Hier geht es um Leder, Verarbeitung und Größen.",
+      "bottom": [
+        "h2:Worauf du bei Gürteln und Kleinleder achten kannst",
+        "Bei Leder lohnt ein Blick auf die Bezeichnung. Vollnarbenleder behält die natürliche Oberfläche und kann mit der Zeit Patina entwickeln, gespaltenes oder beschichtetes Leder wirkt oft gleichmäßiger, altert aber anders. Saubere Kanten und Nähte sind ein gutes Zeichen für die Verarbeitung.",
+        "Gürtel werden meist in Zentimetern angegeben, oft gemessen bis zum mittleren Loch. Am einfachsten ist es, einen gut passenden Gürtel auszumessen. Bei Geldbörsen hilft die Frage, wie viele Karten und wie viel Bargeld du wirklich dabei hast."
+      ]
+    },
+    "Wandern": {
+      "top": "Vom Sonntagsspaziergang bis zur Mehrtagestour: Hier geht es um Schuhe, Rucksäcke, Bekleidung und Zubehör, sortiert nach dem, was du vorhast.",
+      "bottom": [
+        "h2:Worauf du beim Wandern achten kannst",
+        "Für gut ausgebaute Wege reichen oft leichte Schuhe mit griffiger Sohle. Auf steinigem oder steilem Gelände geben höhere Schuhe mit festerer Sohle mehr Halt. Neue Wanderschuhe sollten vor einer langen Tour eingelaufen werden, damit Druckstellen nicht erst am Berg auffallen.",
+        "Beim Rucksack zählt die Tourlänge. Für einen Tag reichen meist 20 bis 30 Liter, für Hüttentouren darf es mehr sein. Ein Hüftgurt kann das Gewicht von den Schultern nehmen. Regenschutz, Wasser und ein kleines Erste-Hilfe-Set gehören auf fast jede Tour."
+      ]
+    },
+    "Camping": {
+      "top": "Zelt, Schlafsack, Isomatte und Küche: Hier geht es darum, wie du draußen gut schläfst und was du wirklich mitnehmen musst.",
+      "bottom": [
+        "h2:Worauf du beim Camping achten kannst",
+        "Beim Schlafsack sind die Temperaturangaben wichtig, aber sie beruhen auf Normwerten. Wie warm du es tatsächlich hast, hängt auch von der Isomatte ab, denn der Boden zieht viel Wärme. Der sogenannte R-Wert einer Isomatte zeigt an, wie gut sie isoliert.",
+        "Beim Zelt ist die Frage, wie du unterwegs bist. Wer alles trägt, achtet auf Gewicht und Packmaß, wer mit dem Auto anreist, eher auf Platz und Komfort. Ein Probeaufbau zu Hause spart Stress, wenn es am Zeltplatz schon dunkel wird."
+      ]
+    },
+    "Laufen": {
+      "top": "Laufschuhe, Kleidung und kleine Helfer: Hier geht es darum, was beim Laufen zählt, egal ob du anfängst oder schon Kilometer sammelst.",
+      "bottom": [
+        "h2:Worauf du beim Laufen achten kannst",
+        "Der Laufschuh ist das Wichtigste. Begriffe wie Dämpfung, Sprengung und Stabilität beschreiben, wie sich ein Schuh verhält. Was sich für dich gut anfühlt, merkst du am ehesten beim Anprobieren und ein paar Schritten. Viele Laufgeschäfte bieten an, auf einem Laufband zu testen, wie du aufsetzt.",
+        "Bei der Kleidung gilt: Baumwolle saugt Schweiß auf und bleibt lange nass, Funktionsstoffe trocknen meist schneller. Im Dunkeln helfen reflektierende Elemente und eine Lampe, damit dich andere früh sehen."
+      ]
+    },
+    "Radsport": {
+      "top": "Vom Arbeitsweg bis zur Ausfahrt: Hier geht es um Bekleidung, Helme, Licht und Zubehör rund ums Fahrrad.",
+      "bottom": [
+        "h2:Worauf du beim Radfahren achten kannst",
+        "Beim Helm zählt vor allem, dass er richtig sitzt. Er sollte waagerecht auf dem Kopf liegen, nicht wackeln und mit dem Verstellrad im Nacken angepasst werden. Ein Helm nach einem Sturz zu ersetzen, wird von Herstellern in der Regel geraten, auch wenn man keinen Schaden sieht.",
+        "Für den Alltag sind gutes Licht, Schutzbleche und eine Regenjacke mit längerem Rücken oft wichtiger als Spezialkleidung. Bei Fahrradlicht lohnt ein Blick auf die Zulassung für den Straßenverkehr in Deutschland."
+      ]
+    },
+    "Fitness": {
+      "top": "Training zu Hause oder im Studio: Hier geht es um Matten, Gewichte, Bänder und Kleidung, und darum, was du für den Anfang wirklich brauchst.",
+      "bottom": [
+        "h2:Worauf du bei Fitness-Zubehör achten kannst",
+        "Für den Einstieg zu Hause reicht oft wenig: eine rutschfeste Matte, ein paar Widerstandsbänder und eventuell Kurzhanteln. Verstellbare Hanteln sparen Platz, wenn du später mehr Gewicht brauchst. Größere Geräte lohnen sich eher, wenn das Training schon zur Gewohnheit geworden ist.",
+        "Bei Matten zählen Dicke, Rutschfestigkeit und wie leicht sie sich reinigen lassen. Wer Schmerzen hat oder nach einer Verletzung wieder anfängt, bespricht das Training am besten vorher mit einer Ärztin, einem Arzt oder in der Physiotherapie."
+      ]
+    },
+    "Wintersport": {
+      "top": "Ski, Snowboard, Rodeln und Winterwandern: Hier geht es um Bekleidung, Schutz und Zubehör für Schnee und Kälte.",
+      "bottom": [
+        "h2:Worauf du beim Wintersport achten kannst",
+        "Für den Schnee gilt das Zwiebelprinzip besonders: eine Schicht, die Schweiß ableitet, eine, die wärmt, und eine Jacke und Hose, die Wind und Nässe abhalten. Baumwolle direkt auf der Haut kann schnell auskühlen, wenn sie nass wird.",
+        "Helm und Brille gehören für viele zur Grundausstattung. Eine Skibrille mit passender Scheibe hilft bei unterschiedlichem Licht, und Handschuhe sollten nicht so eng sitzen, dass die Finger kalt werden. Leihen kann sich lohnen, wenn du nur ein paar Tage im Jahr fährst."
+      ]
+    },
+    "Gesichtspflege": {
+      "top": "Reinigung, Pflege und Sonnenschutz fürs Gesicht: Hier geht es darum, was Produktarten leisten können und wie eine einfache Routine aussehen kann.",
+      "bottom": [
+        "h2:Worauf du bei Gesichtspflege achten kannst",
+        "Eine einfache Routine besteht oft aus drei Schritten: sanft reinigen, pflegen und tagsüber vor Sonne schützen. Ob eher leichte Gele oder reichhaltige Cremes passen, hängt vom Hauttyp ab. Viele empfinden es als hilfreich, neue Produkte einzeln einzuführen, um zu merken, was die Haut verträgt.",
+        "Inhaltsstoffe stehen in der INCI-Liste auf der Verpackung, sortiert nach Menge. Wer empfindlich reagiert, kann dort nach Duftstoffen oder Alkohol schauen. Bei anhaltenden Hautproblemen ist eine Hautärztin oder ein Hautarzt die richtige Anlaufstelle."
+      ]
+    },
+    "Körperpflege": {
+      "top": "Duschen, Eincremen, Deo und Hände: Hier geht es um Pflege für jeden Tag und darum, was die Haut dabei braucht.",
+      "bottom": [
+        "h2:Worauf du bei Körperpflege achten kannst",
+        "Heißes Wasser und häufiges Duschen können die Haut austrocknen. Milde Duschprodukte und eine Pflege danach werden von vielen als angenehm empfunden, besonders im Winter. Bei Deos unterscheiden sich Deodorants, die Geruch überdecken, von Antitranspirantien, die die Schweißbildung verringern sollen.",
+        "Feste Produkte wie Seifen oder Shampoo-Stücke sparen Verpackung. Ob sie zu dir passen, hängt vom Hauttyp und vom Wasser bei dir zu Hause ab."
+      ]
+    },
+    "Haare": {
+      "top": "Shampoo, Pflege, Styling und Werkzeuge: Hier geht es darum, was Haare brauchen und welche Geräte und Produkte im Alltag den Unterschied machen können.",
+      "bottom": [
+        "h2:Worauf du bei Haarpflege achten kannst",
+        "Shampoo reinigt vor allem die Kopfhaut, Spülung und Kur pflegen eher die Längen. Feines Haar wirkt mit leichten Produkten oft voller, trockenes oder lockiges Haar mag es meist reichhaltiger. Was wirklich passt, zeigt sich oft erst nach ein paar Wochen.",
+        "Bei Föhn, Glätteisen und Lockenstab lohnt eine einstellbare Temperatur. Hitzeschutz kann helfen, das Haar weniger zu strapazieren. Wer häufig stylt, gönnt den Haaren zwischendurch auch mal einen Tag ohne Hitze."
+      ]
+    },
+    "Make-up": {
+      "top": "Foundation, Concealer, Mascara und Lippen: Hier geht es um Texturen, Farbtöne und darum, wie du Produkte findest, die zu dir passen.",
+      "bottom": [
+        "h2:Worauf du bei Make-up achten kannst",
+        "Den passenden Farbton zu finden, ist online oft schwierig. Hilfreich ist es, den Unterton der Haut zu kennen, also eher warm, kühl oder neutral. Viele Hersteller zeigen Farbtöne auf unterschiedlichen Hauttypen, das kann bei der Auswahl helfen.",
+        "Texturen reichen von leicht bis deckend und von matt bis strahlend. Was im Alltag angenehm bleibt, hängt von Hauttyp und Tageslänge ab. Pinsel und Schwämmchen regelmäßig zu reinigen, ist hygienischer und kann das Ergebnis verbessern."
+      ]
+    },
+    "Düfte": {
+      "top": "Parfum, Eau de Toilette und Duftnoten: Hier geht es darum, was die Bezeichnungen bedeuten und wie du einen Duft findest, der zu dir passt.",
+      "bottom": [
+        "h2:Worauf du bei Düften achten kannst",
+        "Die Bezeichnungen geben meist die Konzentration an. Ein Eau de Parfum enthält in der Regel mehr Duftöl als ein Eau de Toilette und kann länger wahrnehmbar sein. Wie lange ein Duft hält, hängt aber auch von der Haut ab.",
+        "Ein Duft entwickelt sich über die Zeit: Kopfnote, Herznote und Basisnote. Was im ersten Moment gefällt, kann nach einer Stunde anders riechen. Viele probieren einen Duft deshalb erst auf der Haut aus und entscheiden später. Proben oder kleine Größen können dabei helfen."
+      ]
+    },
+    "Rasur": {
+      "top": "Nassrasur, Elektrorasierer, Trimmer und Pflege: Hier geht es darum, welche Rasur zu deiner Haut und deinem Alltag passt.",
+      "bottom": [
+        "h2:Worauf du bei der Rasur achten kannst",
+        "Nassrasur kann sehr gründlich sein, braucht aber Zeit und scharfe Klingen. Elektrorasierer sind schneller und oft schonender für empfindliche Haut, rasieren aber nicht immer so nah. Trimmer eignen sich für Bart und Konturen.",
+        "Rasurbrand entsteht häufig durch stumpfe Klingen, zu viel Druck oder Rasur gegen den Strich. Warmes Wasser, ein Rasierschaum oder Gel und eine Pflege danach werden von vielen als angenehm empfunden."
+      ]
+    },
+    "Putzen & Ordnung": {
+      "top": "Putzmittel, Tücher, Besen und Systeme für Ordnung: Hier geht es darum, womit Sauberkeit einfacher wird und was nur ein weiteres Spezialmittel im Schrank ist.",
+      "bottom": [
+        "h2:Worauf du beim Putzen achten kannst",
+        "Für vieles reichen wenige Mittel: ein Allzweckreiniger, ein Mittel gegen Kalk, eines gegen Fett und gute Mikrofasertücher. Spezialreiniger können sinnvoll sein, wenn ein Material empfindlich ist, etwa Naturstein oder geöltes Holz. Ein Blick in die Pflegehinweise des Herstellers hilft.",
+        "Manche Reiniger dürfen nicht gemischt werden, zum Beispiel chlorhaltige Mittel mit Säuren. Warnhinweise auf der Verpackung lesen ist deshalb kein Spaßverderber, sondern Schutz."
+      ]
+    },
+    "Wäsche": {
+      "top": "Waschmittel, Fleckenmittel, Trockner und Bügeln: Hier geht es darum, wie Kleidung sauber wird und dabei möglichst lange gut aussieht.",
+      "bottom": [
+        "h2:Worauf du bei der Wäsche achten kannst",
+        "Vollwaschmittel enthalten meist Bleichmittel und eignen sich für helle Wäsche, Colorwaschmittel schonen Farben. Für Wolle und Seide gibt es spezielle Mittel. Die richtige Dosierung hängt von der Wasserhärte bei dir zu Hause ab, die erfährst du bei deinem Wasserversorger.",
+        "Bei Flecken gilt oft: schnell handeln, nicht reiben, sondern tupfen. Viele Flecken lassen sich mit kaltem Wasser leichter lösen als mit heißem. Das Pflegeetikett zeigt, welche Temperatur ein Teil verträgt."
+      ]
+    },
+    "Aufbewahrung": {
+      "top": "Boxen, Körbe, Regale und Organizer: Hier geht es darum, wie Dinge einen Platz bekommen, ohne dass du neues Chaos kaufst.",
+      "bottom": [
+        "h2:Worauf du bei Aufbewahrung achten kannst",
+        "Bevor neue Boxen ins Haus kommen, lohnt Ausmisten. Erst danach zeigt sich, wie viel Platz du wirklich brauchst. Messen spart Ärger: Schranktiefe, Regalhöhe und Schubladenbreite entscheiden, welche Organizer passen.",
+        "Durchsichtige Boxen zeigen schnell, was drin ist, geschlossene wirken ruhiger. Stapelbare Systeme nutzen die Höhe, Beschriftungen helfen, damit Ordnung auch nach Wochen noch hält."
+      ]
+    },
+    "Werkzeug": {
+      "top": "Vom Schraubendreher bis zum Akkubohrer: Hier geht es darum, welches Werkzeug für welche Arbeit sinnvoll ist und wie viel Ausstattung du wirklich brauchst.",
+      "bottom": [
+        "h2:Worauf du bei Werkzeug achten kannst",
+        "Für die meisten Haushalte reicht eine Grundausstattung: Schraubendreher, Zange, Hammer, Maßband, Wasserwaage und ein Akkuschrauber. Wer öfter bohrt, schaut auf einen Bohrhammer, der auch in Beton zurechtkommt.",
+        "Bei Akku-Werkzeug kann es sich lohnen, bei einem System zu bleiben, damit Akkus und Ladegeräte zu mehreren Geräten passen. Sicherheitsbrille und Gehörschutz gehören bei lauten oder staubigen Arbeiten dazu."
+      ]
+    },
+    "Bad": {
+      "top": "Handtücher, Duschzubehör, Aufbewahrung und kleine Helfer fürs Bad: Hier geht es um Material, Pflege und Platz.",
+      "bottom": [
+        "h2:Worauf du im Bad achten kannst",
+        "Bei Handtüchern sagt das Gewicht pro Quadratmeter etwas über Dichte und Saugfähigkeit. Schwerere Handtücher fühlen sich oft flauschiger an, trocknen aber langsamer. Neue Handtücher saugen nach den ersten Wäschen meist besser.",
+        "Feuchtigkeit ist im Bad das größte Thema. Regelmäßiges Lüften und Materialien, die Nässe vertragen, helfen gegen Schimmel und muffigen Geruch. Kalk lässt sich mit passenden Reinigern oft leichter entfernen, wenn er sich nicht erst festsetzen kann."
+      ]
+    },
+    "Kleine Helfer": {
+      "top": "Kleine Dinge, die einen Unterschied machen können: Hier geht es um praktische Helfer für Küche, Flur, Büro und unterwegs.",
+      "bottom": [
+        "h2:Worauf du bei kleinen Helfern achten kannst",
+        "Ein Helfer ist dann gut, wenn er ein Problem löst, das du wirklich hast. Die Frage „Wie oft würde ich das benutzen?“ sortiert viele Ideen schnell aus. Was bleibt, darf gern klein, günstig und genial sein.",
+        "Bei Dingen, die oft benutzt werden, zählen Material und Verarbeitung mehr als bei Spielereien. Und manchmal ist der beste Helfer gar kein neues Produkt, sondern ein anderer Platz für etwas, das schon da ist."
+      ]
+    },
+    "Smart Home": {
+      "top": "Licht, Steckdosen, Thermostate und Sensoren: Hier geht es darum, wie smarte Geräte zusammenarbeiten und was sie im Alltag wirklich verändern.",
+      "bottom": [
+        "h2:Worauf du bei Smart Home achten kannst",
+        "Die wichtigste Frage ist die Kompatibilität. Geräte sprechen unterschiedliche Funkstandards und funktionieren mit verschiedenen Apps und Sprachassistenten. Der Standard Matter soll das vereinfachen, doch nicht jedes Gerät unterstützt ihn. Ein Blick in die Herstellerangaben spart Frust.",
+        "Smarte Geräte hängen von Software ab. Wie lange ein Hersteller Updates liefert und ob ein Gerät auch ohne Cloud funktioniert, ist für viele ein wichtiger Punkt. Datenschutz gehört ebenfalls dazu: Was wird gespeichert, und wo?"
+      ]
+    },
+    "Audio": {
+      "top": "Kopfhörer, Lautsprecher und Zubehör: Hier geht es um Klang, Komfort, Akku und Verbindung und darum, was die technischen Angaben bedeuten.",
+      "bottom": [
+        "h2:Worauf du bei Audio achten kannst",
+        "Bei Kopfhörern zählen Sitz und Anwendung: In-Ear für unterwegs, Over-Ear für längeres Hören zu Hause. Aktive Geräuschunterdrückung kann in Bahn und Flugzeug angenehm sein. Wie gut sie wirkt, ist von Modell zu Modell verschieden.",
+        "Bluetooth-Codecs wie AAC, aptX oder LDAC beeinflussen, wie Musik übertragen wird. Wichtig ist, dass Kopfhörer und Smartphone denselben Codec unterstützen. Für Lautsprecher lohnt ein Blick auf Akkulaufzeit und Schutz gegen Spritzwasser, wenn sie mit nach draußen sollen."
+      ]
+    },
+    "Smartphone-Zubehör": {
+      "top": "Hüllen, Schutzglas, Halterungen und Kabel: Hier geht es darum, was dein Smartphone schützt und was nur Platz in der Schublade braucht.",
+      "bottom": [
+        "h2:Worauf du bei Smartphone-Zubehör achten kannst",
+        "Eine Hülle muss genau zu deinem Modell passen, schon kleine Unterschiede bei Kamera oder Tasten machen sie unbrauchbar. Schutzglas kann Kratzer am Display verhindern, ersetzt aber keine Hülle bei Stürzen.",
+        "Bei Kabeln und Adaptern lohnt es sich, auf den Anschluss und die unterstützte Ladeleistung zu achten. Nicht jedes USB-C-Kabel überträgt gleich viel Strom oder Daten. Halterungen fürs Auto oder Fahrrad sollten fest sitzen und sich mit einer Hand bedienen lassen."
+      ]
+    },
+    "Laden & Strom": {
+      "top": "Ladegeräte, Powerbanks und Mehrfachstecker: Hier geht es darum, wie schnelles und sicheres Laden funktioniert.",
+      "bottom": [
+        "h2:Worauf du beim Laden achten kannst",
+        "Schnellladen funktioniert nur, wenn Ladegerät, Kabel und Gerät denselben Standard unterstützen, zum Beispiel USB Power Delivery. Die Wattzahl des Ladegeräts sagt, wie viel Leistung es höchstens liefern kann. Ein Gerät nimmt sich trotzdem nur so viel, wie es verträgt.",
+        "Bei Powerbanks ist die Kapazität in Milliamperestunden angegeben. Durch Umwandlungsverluste kommt davon nicht alles im Smartphone an. Für Flugreisen gelten Grenzen für die Größe von Powerbanks, die Fluggesellschaften nennen sie auf ihren Seiten."
+      ]
+    },
+    "Kleine Technik": {
+      "top": "Tracker, Lampen, Mini-Gadgets und praktische Elektronik: Hier geht es um Technik, die im Alltag einen kleinen, aber spürbaren Unterschied machen kann.",
+      "bottom": [
+        "h2:Worauf du bei kleiner Technik achten kannst",
+        "Kleine Technik ist schnell gekauft und schnell vergessen. Die Frage, wie oft du ein Gerät nutzen würdest, hilft beim Sortieren. Bei Geräten mit Akku zählt, wie lange er hält und wie das Gerät geladen wird. Ein USB-C-Anschluss erspart oft ein weiteres Kabel.",
+        "Bei Trackern und vernetzten Geräten lohnt ein Blick darauf, mit welchem System sie arbeiten. Manche funktionieren nur mit bestimmten Smartphones. Auch hier gilt: Was nach drei Tagen in der Schublade liegt, war kein Schnäppchen."
+      ]
+    }
+  }
+}
