@@ -5,6 +5,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-core: Knopf „Angaben in Impressum und Datenschutz einsetzen“ unter BrauchIchDoch → Impressum. Erscheint, solange eine der beiden Seiten die Angaben nicht anzeigt, auch wenn sie von Hand bearbeitet wurde. Ersetzt die alten Platzhalter durch die Kurzcodes oder setzt den Anbieterblock an den Anfang; übriger Text bleibt, die alte Fassung liegt in den Revisionen. Die Maske zeigt außerdem, ob die Seiten noch Entwürfe sind oder fehlen.
 - bid-core: Eingabemaske „BrauchIchDoch → Impressum“ für Name, Anschrift, E-Mail, Telefon (optional), Umsatzsteuer-ID (optional) und Verantwortlichen nach § 18 Abs. 2 MStV (optional). Die Angaben liegen nur in der Datenbank (Option `bid_contact`, nicht in der REST-API). Fehlen Pflichtangaben, erscheint im Admin ein Hinweis. Technik aus Tierstartklar übernommen (`docs/recht/KONTAKTDATEN.md`).
 - bid-core: Kurzcode `[bid_kontakt feld="…"]`. Name, E-Mail und Telefon stehen nur rückwärts im Quelltext, werden per CSS lesbar angezeigt, sind nicht kopierbar und werden per Skript zum `mailto:`/`tel:`-Link mit Screenreader-Text. E-Mail-Adressen, die direkt im Text von Seiten und Beiträgen stehen, werden automatisch genauso geschützt.
 - Seitenentwürfe Impressum und Datenschutz: Anbieterangaben per Kurzcode statt Platzhalter.

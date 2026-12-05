@@ -64,6 +64,24 @@ final class Contact {
 	public const REQUIRED = array( 'name', 'strasse', 'ort', 'email' );
 
 	/**
+	 * Aktion „Angaben in Impressum und Datenschutz einsetzen“.
+	 */
+	public const INSERT_ACTION = 'bid_contact_insert';
+
+	/**
+	 * Alte Platzhalter aus den ersten Seitenentwürfen, die der Knopf ersetzt.
+	 */
+	public const OLD_PLACEHOLDERS = array(
+		'impressum'   => array(
+			'anbieter' => '<!-- wp:paragraph -->' . "\n" . '<p>[PLATZHALTER: Angaben nach § 5 DDG ergänzt der Inhaber: Name, ladungsfähige Anschrift, E-Mail-Adresse. Rechtliche Prüfung vor Veröffentlichung.]</p>' . "\n" . '<!-- /wp:paragraph -->',
+			'mstv'     => '<!-- wp:paragraph -->' . "\n" . '<p>[PLATZHALTER: Falls vorhanden: Umsatzsteuer-ID, Verantwortlicher für journalistisch-redaktionelle Inhalte nach § 18 Abs. 2 MStV.]</p>' . "\n" . '<!-- /wp:paragraph -->',
+		),
+		'datenschutz' => array(
+			'anbieter' => '<p>[PLATZHALTER: Name, ladungsfähige Anschrift und E-Mail-Adresse wie im Impressum.]</p>',
+		),
+	);
+
+	/**
 	 * Hängt Kurzcode, Inhaltsfilter und Einstellungen ein.
 	 */
 	public static function hooks(): void {
@@ -72,6 +90,7 @@ final class Contact {
 		add_action( 'admin_init', array( self::class, 'register_settings' ), 20 );
 		add_action( 'admin_menu', array( self::class, 'add_menu' ), 20 );
 		add_action( 'admin_notices', array( self::class, 'admin_notice' ) );
+		add_action( 'admin_post_' . self::INSERT_ACTION, array( self::class, 'handle_insert' ) );
 	}
 
 	/**
@@ -447,6 +466,7 @@ final class Contact {
 		} else {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Noch nicht gespeichert:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( array( self::class, 'label' ), $missing ) ) ) . '. ' . esc_html__( 'Nach dem Ausfüllen unten auf „Angaben speichern“ klicken.', 'bid-core' ) . '</p></div>';
 		}
+		$open  = array();
 		$pages = array(
 			'impressum'   => __( 'Impressum', 'bid-core' ),
 			'datenschutz' => __( 'Datenschutzerklärung', 'bid-core' ),
@@ -454,25 +474,108 @@ final class Contact {
 		foreach ( $pages as $slug => $title ) {
 			$page = get_page_by_path( $slug, OBJECT, 'page' );
 			if ( ! $page instanceof \WP_Post ) {
+				printf(
+					'<div class="notice notice-error inline"><p>%s</p></div>',
+					/* translators: 1: Seitentitel, 2: Adresse. */
+					esc_html( sprintf( __( 'Keine Seite „%1$s“ mit der Adresse %2$s gefunden. Unter „BrauchIchDoch → Startinhalte“ auf „Seitenentwürfe aktualisieren“ klicken, dann wird sie angelegt.', 'bid-core' ), $title, '/' . $slug . '/' ) )
+				);
 				continue;
 			}
-			$link = (string) get_permalink( $page );
+			$link  = (string) get_permalink( $page );
+			$draft = 'publish' !== $page->post_status ? ' ' . __( '(noch Entwurf: nur angemeldet sichtbar, vor dem Start veröffentlichen)', 'bid-core' ) : '';
 			if ( self::page_uses_shortcode( (string) $page->post_content ) ) {
 				printf(
 					'<p>%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a></p>',
 					/* translators: %s: Seitentitel. */
-					esc_html( sprintf( __( '%s übernimmt die Angaben automatisch.', 'bid-core' ), $title ) ),
+					esc_html( sprintf( __( '%s übernimmt die Angaben automatisch.', 'bid-core' ), $title ) . $draft ),
 					esc_url( $link ),
 					esc_html__( 'Ansehen', 'bid-core' )
 				);
 			} else {
-				printf(
-					'<div class="notice notice-info inline"><p>%1$s</p></div>',
-					/* translators: 1: Seitentitel, 2: Kurzcode. */
-					esc_html( sprintf( __( '%1$s enthält die Angaben noch nicht. Unter „BrauchIchDoch → Startinhalte“ den Knopf „Seitenentwürfe aktualisieren“ drücken (gilt nur für unveränderte Entwürfe) oder in der Seite den Kurzcode %2$s einsetzen.', 'bid-core' ), $title, '[bid_kontakt feld="email"]' ) )
-				);
+				$open[] = $title;
 			}
 		}
+		if ( array() !== $open ) {
+			echo '<div class="notice notice-warning inline"><p>';
+			/* translators: %s: Liste der Seiten. */
+			echo esc_html( sprintf( __( 'Diese Seiten zeigen die Angaben noch nicht an: %s.', 'bid-core' ), implode( ', ', $open ) ) );
+			echo '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0 0 .8em">';
+			echo '<input type="hidden" name="action" value="' . esc_attr( self::INSERT_ACTION ) . '" />';
+			wp_nonce_field( self::INSERT_ACTION );
+			submit_button( __( 'Angaben in Impressum und Datenschutz einsetzen', 'bid-core' ), 'primary', 'submit', false );
+			echo '</form><p>' . esc_html__( 'Setzt die Platzhalter für Name, Anschrift, E-Mail und Telefon in die Seiten ein. Dein übriger Text bleibt, die alte Fassung liegt unter „Revisionen“.', 'bid-core' ) . '</p></div>';
+		}
+		$result = isset( $_GET['bid_eingesetzt'] ) ? sanitize_key( wp_unslash( $_GET['bid_eingesetzt'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
+		if ( 'ok' === $result ) {
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'Angaben eingesetzt. Impressum und Datenschutz zeigen sie jetzt an.', 'bid-core' ) . '</p></div>';
+		}
+	}
+
+	/**
+	 * Setzt die Kurzcodes in Impressum und Datenschutz ein (nur Seiten ohne Kurzcode).
+	 */
+	public static function handle_insert(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'bid-core' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::INSERT_ACTION );
+		foreach ( array( 'impressum', 'datenschutz' ) as $slug ) {
+			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			if ( ! $page instanceof \WP_Post || self::page_uses_shortcode( (string) $page->post_content ) ) {
+				continue;
+			}
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => wp_slash( self::insert_into( $slug, (string) $page->post_content ) ),
+				)
+			);
+		}
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE . '&bid_eingesetzt=ok' ) );
+		exit;
+	}
+
+	/**
+	 * Baut die Kurzcodes in einen Seiteninhalt ein: alte Platzhalter werden ersetzt,
+	 * sonst kommt der Anbieterblock an den Anfang (Impressum) bzw. hinter „Verantwortlich“ (Datenschutz).
+	 *
+	 * @param string $slug    impressum|datenschutz.
+	 * @param string $content Bisheriger Inhalt.
+	 */
+	public static function insert_into( string $slug, string $content ): string {
+		if ( self::page_uses_shortcode( $content ) ) {
+			return $content;
+		}
+		$content = str_replace( "\r\n", "\n", $content );
+		if ( 'impressum' === $slug ) {
+			$block = self::imprint_block();
+			$old   = self::OLD_PLACEHOLDERS['impressum'];
+			$out   = str_contains( $content, $old['anbieter'] ) ? str_replace( $old['anbieter'], $block, $content ) : $block . "\n\n" . $content;
+			$mstv  = '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV', 'bid-core' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n" . '<!-- wp:paragraph -->' . "\n" . '<p>[bid_kontakt feld="mstv"]</p>' . "\n" . '<!-- /wp:paragraph -->';
+			return str_contains( $out, $old['mstv'] ) ? str_replace( $old['mstv'], $mstv, $out ) : rtrim( $out ) . "\n\n" . $mstv;
+		}
+		$line = '<p>[bid_kontakt feld="name"], [bid_kontakt feld="anschrift" form="zeile"], ' . esc_html__( 'E-Mail:', 'bid-core' ) . ' [bid_kontakt feld="email"]</p>';
+		$old  = self::OLD_PLACEHOLDERS['datenschutz']['anbieter'];
+		if ( str_contains( $content, $old ) ) {
+			return str_replace( $old, $line, $content );
+		}
+		$para = '<!-- wp:paragraph -->' . "\n" . $line . "\n" . '<!-- /wp:paragraph -->';
+		if ( 1 === preg_match( '#<h2[^>]*>[^<]*Verantwortlich[^<]*</h2>\s*<!-- /wp:heading -->#u', $content, $m, PREG_OFFSET_CAPTURE ) ) {
+			$end = (int) $m[0][1] + strlen( $m[0][0] );
+			return substr( $content, 0, $end ) . "\n\n" . $para . substr( $content, $end );
+		}
+		return $para . "\n\n" . $content;
+	}
+
+	/**
+	 * Anbieterblock fürs Impressum (Blockmarkup mit Kurzcodes, ohne Daten).
+	 */
+	public static function imprint_block(): string {
+		return '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Angaben nach § 5 DDG', 'bid-core' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n"
+			. '<!-- wp:paragraph -->' . "\n" . '<p>[bid_kontakt feld="name"]<br />' . "\n" . '[bid_kontakt feld="anschrift"]</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n"
+			. '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">' . esc_html__( 'Kontakt', 'bid-core' ) . '</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n"
+			. '<!-- wp:paragraph -->' . "\n" . '<p>' . esc_html__( 'E-Mail:', 'bid-core' ) . ' [bid_kontakt feld="email"]<br />' . "\n" . '[bid_kontakt feld="telefon" vor="Telefon: "]</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n"
+			. '<!-- wp:shortcode -->' . "\n" . '[bid_kontakt feld="ustid"]' . "\n" . '<!-- /wp:shortcode -->';
 	}
 
 	/**

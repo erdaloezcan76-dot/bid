@@ -28,7 +28,7 @@ Die Angaben liegen nur in der Datenbank (Option `bid_contact`), nie im Repositor
 - `anschrift` gibt Straße, Ort und Land untereinander aus, mit `form="zeile"` durch Komma getrennt.
 - `mstv` gibt die verantwortliche Person mit Anschrift oder „Anschrift wie oben“ aus.
 
-Die Seitenvorlagen in `plugins/bid-core/data/pages.json` nutzen den Kurzcode. Unveränderte Entwürfe bringt „BrauchIchDoch → Startinhalte → Seitenentwürfe aktualisieren“ auf den neuen Stand. Bearbeitete Seiten bleiben unberührt; dort den Kurzcode von Hand einsetzen.
+Die Seitenvorlagen in `plugins/bid-core/data/pages.json` nutzen den Kurzcode. Unveränderte Entwürfe bringt „BrauchIchDoch → Startinhalte → Seitenentwürfe aktualisieren“ auf den neuen Stand. Bearbeitete Seiten bleiben dabei unberührt. Für sie gibt es in der Maske den Knopf „Angaben in Impressum und Datenschutz einsetzen“: Er ersetzt die alten Platzhalter durch die Kurzcodes oder setzt den Anbieterblock an den Anfang (Impressum) bzw. hinter die Überschrift „Verantwortlich“ (Datenschutz). Der übrige Text bleibt, die alte Fassung liegt in den Revisionen.
 
 ## Schutz gegen Adresssammler
 
