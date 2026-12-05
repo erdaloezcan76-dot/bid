@@ -1,10 +1,14 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 <!-- wp:group {"tagName":"main","className":"bid-main bid-article","layout":{"type":"default"}} -->
 <main class="wp-block-group bid-main bid-article">
-<!-- wp:group {"className":"bid-article-head bid-page-head","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"bid-article-hero","layout":{"type":"default"}} -->
+<div class="wp-block-group bid-article-hero"><!-- wp:group {"className":"bid-article-head bid-page-head","layout":{"type":"default"}} -->
 <div class="wp-block-group bid-article-head bid-page-head"><!-- wp:post-title {"level":1,"className":"bid-article-head__title"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
-<!-- wp:post-content {"className":"bid-article__body","layout":{"type":"constrained","contentSize":"720px"}} /-->
+<!-- wp:group {"className":"bid-article-layout","layout":{"type":"default"}} -->
+<div class="wp-block-group bid-article-layout"><!-- wp:post-content {"className":"bid-article__body","layout":{"type":"default"}} /--></div>
+<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
 <!-- wp:template-part {"slug":"footer","area":"footer"} /-->

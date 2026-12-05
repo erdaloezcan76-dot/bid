@@ -499,3 +499,79 @@ function brauchichdoch_brand_panel( string $word, string $world_slug = '' ): str
 		. '<span class="bid-head__word">' . esc_html( $word ) . '</span>'
 		. '</div>';
 }
+
+/**
+ * Zwischenüberschriften (h2) eines Beitrags mit Sprungziel, für „In diesem Beitrag“.
+ * Das Sprungziel ist eine vorhandene id oder der Text als Slug; brauchichdoch_heading_ids() setzt dieselben ids in den Text.
+ *
+ * @param WP_Post $post Inhalt.
+ * @return array<int, array{id: string, text: string}>
+ */
+function brauchichdoch_headings( WP_Post $post ): array {
+	if ( ! preg_match_all( '/<h2\b([^>]*)>(.*?)<\/h2>/is', $post->post_content, $matches, PREG_SET_ORDER ) ) {
+		return array();
+	}
+	$seen = array();
+	$list = array();
+	foreach ( $matches as $hit ) {
+		$text = trim( wp_strip_all_tags( $hit[2] ) );
+		if ( '' === $text ) {
+			continue;
+		}
+		$list[] = array(
+			'id'   => brauchichdoch_heading_id( $hit[1], $text, $seen ),
+			'text' => $text,
+		);
+	}
+	return $list;
+}
+
+/**
+ * Sprungziel einer Überschrift: vorhandene id, sonst eindeutiger Slug aus dem Text.
+ *
+ * @param string             $attrs Attribute des h2.
+ * @param string             $text  Text der Überschrift.
+ * @param array<string, int> $seen  Bereits vergebene ids (wird ergänzt).
+ */
+function brauchichdoch_heading_id( string $attrs, string $text, array &$seen ): string {
+	if ( preg_match( '/\bid\s*=\s*["\']([^"\']+)["\']/i', $attrs, $found ) ) {
+		$id = $found[1];
+	} else {
+		$id = sanitize_title( $text );
+		$id = '' === $id ? 'abschnitt' : $id;
+	}
+	$seen[ $id ] = ( $seen[ $id ] ?? 0 ) + 1;
+	return $seen[ $id ] > 1 ? $id . '-' . $seen[ $id ] : $id;
+}
+
+/**
+ * Gibt Zwischenüberschriften im Beitragstext ein Sprungziel, damit „In diesem Beitrag“ dorthin springt.
+ * Nur im Hauptinhalt einzelner Beiträge; nur h2 ohne eigene id bekommen eine.
+ *
+ * @param string $content Beitragstext.
+ */
+function brauchichdoch_heading_ids( string $content ): string {
+	if ( ! is_singular( brauchichdoch_content_types() ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$post = get_post();
+	if ( ! $post instanceof WP_Post ) {
+		return $content;
+	}
+	$ids = array();
+	foreach ( brauchichdoch_headings( $post ) as $heading ) {
+		$ids[ $heading['text'] ] = $heading['id'];
+	}
+	return (string) preg_replace_callback(
+		'/<h2\b([^>]*)>(.*?)<\/h2>/is',
+		static function ( array $hit ) use ( $ids ): string {
+			$text = trim( wp_strip_all_tags( $hit[2] ) );
+			if ( ! isset( $ids[ $text ] ) || preg_match( '/\bid\s*=/i', $hit[1] ) ) {
+				return $hit[0];
+			}
+			return '<h2' . $hit[1] . ' id="' . esc_attr( $ids[ $text ] ) . '">' . $hit[2] . '</h2>';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'brauchichdoch_heading_ids', 30 );

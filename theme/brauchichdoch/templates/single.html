@@ -1,10 +1,14 @@
 <!-- wp:template-part {"slug":"header","area":"header"} /-->
 <!-- wp:group {"tagName":"main","className":"bid-main bid-article","layout":{"type":"default"}} -->
 <main class="wp-block-group bid-main bid-article">
-<!-- wp:pattern {"slug":"brauchichdoch/article-head"} /-->
-<!-- wp:pattern {"slug":"brauchichdoch/kernsatz"} /-->
-<!-- wp:post-content {"className":"bid-article__body","layout":{"type":"constrained","contentSize":"720px"}} /-->
-<!-- wp:pattern {"slug":"brauchichdoch/product-shelf"} /-->
+<!-- wp:group {"className":"bid-article-hero","layout":{"type":"default"}} -->
+<div class="wp-block-group bid-article-hero"><!-- wp:pattern {"slug":"brauchichdoch/article-head"} /-->
+<!-- wp:pattern {"slug":"brauchichdoch/kernsatz"} /--></div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bid-article-layout","layout":{"type":"default"}} -->
+<div class="wp-block-group bid-article-layout"><!-- wp:post-content {"className":"bid-article__body","layout":{"type":"default"}} /-->
+<!-- wp:pattern {"slug":"brauchichdoch/article-aside"} /--></div>
+<!-- /wp:group -->
 <!-- wp:pattern {"slug":"brauchichdoch/related"} /-->
 </main>
 <!-- /wp:group -->

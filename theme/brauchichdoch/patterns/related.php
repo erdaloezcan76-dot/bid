@@ -5,8 +5,8 @@
  * Categories: query
  * Inserter: no
  *
- * Vier weitere Inhalte als Zeilen: zuerst die gepflegten verwandten Beiträge (bid-core, `bid_core_related_posts`),
- * dann aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
+ * Drei weitere Inhalte als Karten über die volle Breite: zuerst die gepflegten verwandten Beiträge (bid-core,
+ * `bid_core_related_posts`), dann aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
  *
  * @package BrauchIchDoch\Theme
  */
@@ -23,7 +23,7 @@ $bid_args     = array(
 	'suppress_filters' => false,
 );
 $bid_related  = function_exists( 'bid_core_related_posts' ) ? bid_core_related_posts( $bid_post->ID ) : array();
-if ( null !== $bid_category && count( $bid_related ) < 4 ) {
+if ( null !== $bid_category && count( $bid_related ) < 3 ) {
 	$bid_related = array_merge(
 		$bid_related,
 		get_posts(
@@ -38,7 +38,7 @@ if ( null !== $bid_category && count( $bid_related ) < 4 ) {
 		)
 	);
 }
-if ( count( $bid_related ) < 4 ) {
+if ( count( $bid_related ) < 3 ) {
 	$bid_related = array_merge( $bid_related, get_posts( $bid_args ) );
 }
 $bid_unique = array();
@@ -47,7 +47,7 @@ foreach ( $bid_related as $bid_item ) {
 		$bid_unique[ $bid_item->ID ] = $bid_item;
 	}
 }
-$bid_related = array_slice( array_values( $bid_unique ), 0, 4 );
+$bid_related = array_slice( array_values( $bid_unique ), 0, 3 );
 if ( array() === $bid_related ) {
 	return;
 }
@@ -56,9 +56,9 @@ if ( array() === $bid_related ) {
 <section class="bid-related" aria-labelledby="bid-related-title">
 <div class="bid-related__inner">
 <p class="bid-eyebrow" id="bid-related-title"><?php esc_html_e( 'Passt auch dazu', 'brauchichdoch' ); ?></p>
-<ul class="bid-rows">
+<ul class="bid-card-grid">
 <?php foreach ( $bid_related as $bid_item ) : ?>
-	<?php echo brauchichdoch_row( $bid_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
+	<?php echo brauchichdoch_card( $bid_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php endforeach; ?>
 </ul>
 </div>

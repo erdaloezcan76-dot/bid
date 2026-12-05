@@ -40,20 +40,22 @@ Jede Kategorie kann ein Regal haben. Es erscheint auf der Kategorieseite und unt
 - Bewusst **nicht** „Bestseller“: Das Regal zeigt die bestplatzierten Treffer *unserer Suche*, nicht die Spitze der ganzen Amazon-Kategorie. „Bestseller“ würde mehr versprechen, als die Daten belegen (TEXTREGELN, ADR-0003). Ränge gelten höchstens 24 Stunden, der stündliche Abgleich hält sie aktuell.
 - [OFFEN] Ob Amazon für eine Suchkategorie die Sortierung „Featured“ annimmt, zeigt sich erst mit freigeschaltetem Zugang. Die Rückfalllösung „All“ sorgt dafür, dass Regale trotzdem gefüllt werden.
 
-## Weitere Regale unter dem Hauptregal (Stand 05.12.2026)
+## Top-10-Liste und weitere Regale (Stand 05.12.2026, abends)
 
-Wunsch von E: alles nutzen, was die Creators API hergibt. Die API liefert keine fertigen Listen (keine Bestseller-, Neuheiten- oder Angebotsliste), sondern Suchen mit Sortierung und Filtern. Daraus entstehen auf Kategorie- und Weltseiten unter „Passende Produkte“ bis zu drei weitere Regale mit je 4 Produkten (Klasse `Amazon\Extras`):
+Wunsch von E: alles nutzen, was die Creators API hergibt, und eine 10er-Box wie die „Bestseller“-Box von Tierstartklar/Kauf bei Jack. Die API liefert keine fertigen Listen (keine Bestseller-, Neuheiten- oder Angebotsliste), sondern Suchen mit Sortierung und Filtern. Daraus entstehen (Klasse `Amazon\Extras`):
 
-| Regal | Anfrage | Bedingung für die Anzeige |
-|---|---|---|
-| Bei Amazon häufig gekauft | `sortBy: Featured`, geordnet nach `websiteSalesRank` | mindestens 3 Produkte mit Rang; entfällt, wenn das Hauptregal schon so heißt |
-| Neu bei Amazon | `sortBy: NewestArrivals` | Suchkategorie gesetzt (Amazon sortiert in „All“ nicht), mindestens 2 Produkte |
-| Bei Amazon gut bewertet | `sortBy: AvgCustomerReviews`, `minReviewsRating: 4` | Suchkategorie gesetzt, mindestens 2 Produkte; Sterne werden nie angezeigt |
+| Box | Anfrage | Wo | Bedingung |
+|---|---|---|---|
+| Bei Amazon häufig gekauft: Top 10 | `sortBy: Featured`, bis zu 10 Produkte, geordnet nach `websiteSalesRank`, nummerierte Liste | Kategorie: ganz oben, mit Plätzen 1–10. Welt: ganz oben, abwechselnd aus den Top-Listen ihrer Kategorien, ebenfalls mit Plätzen 1–10 (Wunsch von E; der Hinweis sagt „je Kategorie nach dem Amazon-Verkaufsrang“). Beitrag: nach dem eigenen Regal, Top-Liste der Kategorie | mindestens 3 Produkte mit Rang; Überschrift nennt die echte Zahl („Top 7“) |
+| Neu bei Amazon | `sortBy: NewestArrivals` | Kategorie und Welt, unter „Passende Produkte“, 4 Produkte | Suchkategorie gesetzt (Amazon sortiert in „All“ nicht), mindestens 2 Produkte |
+| Bei Amazon gut bewertet | `sortBy: AvgCustomerReviews`, `minReviewsRating: 4` | Kategorie und Welt, 4 Produkte | Suchkategorie gesetzt, mindestens 2 Produkte; Sterne werden nie angezeigt |
+| Box mitten im Beitrag | „gut bewertet“, sonst „neu“ der Kategorie, 3 Produkte | vor der dritten Zwischenüberschrift (h2), wie die Box „beliebt“ bei Tierstartklar | mindestens 3 h2 und 3 Produkte; Option `bid_amazon_inline_box` |
 
-- Gleiche Suchbegriffe und Suchkategorie wie das Hauptregal. Produkte aus dem Hauptregal oder einem früheren Regal erscheinen nicht noch einmal, Dubletten (gleicher Titel und Marke) auch nicht.
-- Stündlicher Lauf `bid_amazon_extras`: bis zu 12 fällige Kategorien, jede einmal am Tag, 3 Anfragen je Kategorie (bei 36 Kategorien gut 100 Anfragen am Tag).
-- Je Regal abschaltbar unter BrauchIchDoch → Produkte → „3. Weitere Regale“ (Option `bid_amazon_extra_shelves`).
-- Bewusst nicht: Angebote, Rabatte, Preisgruppen (Preisbezug, Amazon-Preise nie, REGELN „keine Deals“) und „Bestseller“ (keine Datenbasis). `[OFFEN]` Marken-Regale (`brand`-Filter) und Zubehör (`getVariations`) brauchen gepflegte Marken bzw. feste Produkte, später.
+- Warum nicht „Bestseller“: Die API hat keine Bestsellerliste. Unsere Liste ordnet eine Suche nach Amazons Verkaufsrang, das belegt „häufig gekauft“, aber nicht „Bestseller“ (REGELN: Begriffe nur mit Datenbeleg). Tierstartklar nennt dieselbe Box seit 29.11.2026 ebenfalls „Bei Amazon häufig gekauft“; der interne Typ heißt dort nur `bestseller`.
+- Gleiche Suchbegriffe und Suchkategorie wie das Hauptregal. Produkte der Top-Liste, der Box im Beitrag oder eines früheren Regals erscheinen nicht noch einmal, Dubletten (gleicher Titel und Marke) auch nicht. „Passende Produkte“ zeigt also die übrigen Treffer.
+- Lauf `bid_amazon_extras`: stündlich bis zu 12 fällige Kategorien, jede einmal am Tag, 3 Anfragen je Kategorie. Sind danach noch Kategorien offen, folgt `bid_amazon_extras_soon` nach 2 Minuten, bis alle durch sind. Nach einem Update (Option `bid_amazon_extras_version`) und nach „Speichern und jetzt füllen“ startet ein Lauf sofort.
+- Je Box abschaltbar unter BrauchIchDoch → Produkte → „3. Weitere Regale“ (Optionen `bid_amazon_extra_shelves`, `bid_amazon_inline_box`).
+- Bewusst nicht: Angebote, Rabatte, Preisgruppen (Preisbezug, Amazon-Preise nie, REGELN „keine Deals“). `[OFFEN]` Marken-Regale (`brand`-Filter) und Zubehör (`getVariations`) brauchen gepflegte Marken bzw. feste Produkte, später.
 - `[ANNAHME]` Der Hinweis „nur Produkte mit im Schnitt mindestens 4 von 5 Sternen bei Amazon“ beschreibt den Suchfilter, nicht eine von uns geprüfte Bewertung. Vor dem öffentlichen Start mit den Amazon-Richtlinien abgleichen.
 
 ## Regal je Beitrag

@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.7.0
+Version: 0.8.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -13,7 +13,7 @@ Text Domain: brauchichdoch
 
 /* Grundlagen. */
 :root {
-	/* Zwei Breiten für alle Seiten: Lesespalte (Kopf, Kernsatz, Text, Regal und Weiterlesen auf Beiträgen) und Seitenbreite (Übersichten). */
+	/* Seitenbreite für alle Seiten; Lesebreite für Texte auf Übersichten. Beiträge: Text links, Seitenleiste rechts. */
 	--bid-read: 720px;
 	--bid-wrap: 1240px;
 	--bid-gutter: 24px;
@@ -911,9 +911,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	display: flex;
 	flex-direction: column;
 	gap: 18px;
-	max-width: calc(var(--bid-read) + 2 * var(--bid-gutter));
-	margin: 0 auto;
-	padding: 44px var(--bid-gutter) 0;
+	margin: 0;
 }
 .bid-article-head .bid-pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; background: var(--wp--preset--color--signal-soft); font-size: 13px; }
 .bid-article-head__title { margin: 0; font: 700 clamp(32px, 4.2vw, 46px)/1.07 var(--bid-display); letter-spacing: -0.025em; overflow-wrap: break-word; hyphens: manual; }
@@ -931,20 +929,85 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 }
 .bid-article-head__meta a { color: var(--bid-muted); }
 .bid-kernsatz {
+	position: relative;
 	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
+	justify-content: flex-end;
 	gap: 14px;
-	/* Genau so breit wie Kopf und Text: links und rechts bündig mit der Lesespalte. */
-	margin: 28px max(var(--bid-gutter), calc((100% - var(--bid-read)) / 2)) 0;
-	padding: 32px 36px;
-	border-radius: 18px;
+	min-height: 340px;
+	margin: 0;
+	padding: 40px;
+	overflow: hidden;
+	border-radius: 22px;
 }
+.bid-kernsatz::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(color-mix(in srgb, var(--bid-ink) 12%, transparent) 1.2px, transparent 1.4px);
+	background-size: 18px 18px;
+	pointer-events: none;
+}
+.bid-kernsatz > * { position: relative; }
+.bid-kernsatz > .bid-kernsatz__sticker { position: absolute; }
 .bid-kernsatz .bid-eyebrow { color: var(--bid-text-2); }
-.bid-kernsatz__quote { margin: 0; font: 600 clamp(22px, 2.6vw, 28px)/1.2 var(--bid-display); letter-spacing: -0.01em; }
-@media (max-width: 760px) { .bid-kernsatz { padding: 24px; } }
-.bid-article__body { padding: 28px var(--bid-gutter) 56px; }
-.bid-page-head { padding-bottom: 8px; }
+.bid-kernsatz__quote { margin: 0; font: 700 clamp(26px, 2.6vw, 34px)/1.15 var(--bid-display); letter-spacing: -0.015em; }
+.bid-article__body { min-width: 0; padding: 0 0 56px; }
+
+/* Beitragsseiten (Entscheidung E, 05.12.2026, Variante B): oben breite Bühne, Kopf links und „Kurz gesagt“ rechts;
+   darunter Text links, Seitenleiste rechts mit Produkten und „In diesem Beitrag“. Ohne Kernsatz bzw. ohne Seitenleiste nutzt der Kopf bzw. Text die Lesebreite. */
+.bid-article-hero,
+.bid-article-layout {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--bid-wrap);
+	margin-inline: auto;
+	padding-inline: var(--bid-gutter);
+}
+.bid-article-hero > *,
+.bid-article-layout > * { margin-block: 0; }
+.bid-article-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 44px 56px; }
+.bid-article-hero:not(:has(.bid-kernsatz)) { grid-template-columns: minmax(0, calc(var(--bid-read) + 80px)); padding-bottom: 32px; }
+.bid-article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
+.bid-article-layout:not(:has(.bid-article-aside)) { grid-template-columns: minmax(0, calc(var(--bid-read) + 80px)); }
+.bid-article-aside { display: flex; flex-direction: column; gap: 20px; align-self: stretch; padding-bottom: 56px; }
+.bid-article-aside__shelf { display: flex; flex-direction: column; gap: 20px; }
+.bid-article-aside .bid-shelf + .bid-shelf,
+.bid-article-aside .bid-shelf + .bid-shelf-hint { margin-top: 0; }
+.bid-article-aside .bid-shelf { padding: 22px 24px; }
+.bid-article-aside .bid-shelf__title { font-size: 22px; }
+.bid-article-aside .bid-shelf__note { font-size: 13px; }
+.bid-article-aside .bid-shelf .bid-shelf__list { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 16px; }
+.bid-article-aside .bid-shelf .bid-shelf__item { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: 4px 14px; padding: 10px; }
+.bid-article-aside .bid-shelf .bid-shelf__image { grid-row: 1 / span 3; grid-column: 1; width: 72px; }
+.bid-article-aside .bid-shelf .bid-shelf__brand,
+.bid-article-aside .bid-shelf .bid-shelf__name,
+.bid-article-aside .bid-shelf .bid-shelf__button { grid-row: auto; grid-column: 2; align-self: auto; }
+.bid-article-aside .bid-shelf .bid-shelf__name { font-size: 14px; -webkit-line-clamp: 2; }
+.bid-article-aside .bid-shelf .bid-shelf__button { justify-self: start; margin-top: 2px; padding: 5px 10px; font-size: 12px; white-space: nowrap; }
+.bid-article-aside .bid-shelf .bid-shelf__rank { position: absolute; top: 4px; left: 4px; z-index: 1; width: 24px; height: 24px; font-size: 12px; }
+.bid-article-aside .bid-shelf .bid-shelf__image { position: relative; }
+.bid-article-aside .bid-shelf__image .bid-ext-media__load { position: absolute; inset: 4px; padding: 2px; border: 1px dashed var(--bid-line-strong); border-radius: 8px; background: transparent; font-size: 10px; line-height: 1.2; white-space: normal; }
+.bid-article-aside .bid-shelf__disclosure { margin-top: 16px; font-size: 12px; }
+.bid-toc { position: sticky; top: 24px; padding: 22px 24px; border: 1px solid var(--bid-line); border-radius: 18px; background: var(--bid-surface); }
+.bid-toc ol { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: bid-toc; }
+.bid-toc li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--bid-line); font-size: 15px; line-height: 1.4; counter-increment: bid-toc; }
+.bid-toc li::before { content: counter(bid-toc); display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bid-signal); color: var(--bid-on-signal); font: 700 12px/1 var(--bid-display); }
+.bid-toc a { color: var(--bid-ink); text-decoration: none; }
+.bid-toc a:hover { text-decoration: underline; }
+.bid-article__body h2[id] { scroll-margin-top: 24px; }
+@media (max-width: 960px) {
+	.bid-article-hero,
+	.bid-article-layout,
+	.bid-article-hero:not(:has(.bid-kernsatz)),
+	.bid-article-layout:not(:has(.bid-article-aside)) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.bid-article-hero { padding-block: 32px 40px; }
+	.bid-kernsatz { min-height: 0; padding: 28px; }
+	.bid-kernsatz > .bid-kernsatz__sticker { position: relative; top: auto; right: auto; align-self: flex-end; width: 104px; margin: -8px -6px -8px 0; }
+	.bid-kernsatz__sticker strong { font-size: 24px; }
+	.bid-toc { display: none; }
+}
 .bid-article__body > p,
 .bid-article__body > ul,
 .bid-article__body > ol { font-size: 18px; line-height: 1.7; }
@@ -957,7 +1020,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	font-size: 14px;
 }
 .bid-related { padding: 56px 0 72px; border-top: 1px solid var(--bid-line); background: var(--bid-surface); }
-.bid-related__inner { max-width: calc(var(--bid-read) + 2 * var(--bid-gutter)); }
+.bid-related .bid-eyebrow + .bid-card-grid { margin-top: 16px; }
 .bid-related .bid-eyebrow { margin-bottom: 8px; }
 
 /* KI-Kennzeichnung (bid-core). */
@@ -1070,11 +1133,6 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-shelf { padding: 28px; border: 1px solid var(--bid-line); border-radius: 18px; background: var(--bid-surface); }
 .bid-shelf + .bid-shelf, .bid-shelf + .bid-shelf-hint { margin-top: 32px; }
 .bid-shelf__head { display: flex; flex-direction: column; gap: 8px; max-width: var(--bid-read); }
-/* Auf Beiträgen, Durchblick, Kollektionen und Seiten bleibt das Regal in der Lesespalte: zwei Produkte pro Reihe. */
-.bid-article .bid-shelf-wrap { max-width: calc(var(--bid-read) + 2 * var(--bid-gutter)); padding-top: 0; }
-.bid-article .bid-shelf { padding: 24px; }
-.bid-article .bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.bid-article .bid-shelf__image { aspect-ratio: 4 / 3; }
 .bid-shelf__ad { align-self: flex-start; padding: 3px 9px; border: 1px solid var(--bid-line); border-radius: 999px; color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .bid-shelf__title { margin: 0; font: 700 clamp(24px, 2.6vw, 28px)/1.15 var(--bid-display); letter-spacing: -0.015em; }
 .bid-shelf__note, .bid-shelf__consent { margin: 0; color: var(--bid-muted); font-size: 15px; }
@@ -1107,6 +1165,25 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	.bid-shelf__item { padding: 10px; }
 	.bid-shelf__button { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
 	.bid-shelf__image .bid-ext-media__load { padding: 5px 9px; font-size: 12px; }
+}
+
+/* Top-Liste „Bei Amazon häufig gekauft: Top 10“: Kacheln wie die übrigen Regale, Platz 1–10 als Badge oben links am Bild (Plätze 1–3 gelb). */
+.bid-shelf__list--top .bid-shelf__item { position: relative; }
+.bid-shelf__rank { position: absolute; top: 22px; left: 22px; z-index: 1; display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 9px; box-sizing: border-box; border-radius: 999px; background: var(--bid-ink); color: var(--bid-on-ink); font: 800 18px/1 var(--bid-display); letter-spacing: -0.02em; box-shadow: 0 0 0 3px var(--bid-surface); }
+.bid-shelf__list--top .bid-shelf__item:nth-child(-n+3) .bid-shelf__rank { background: var(--bid-signal); color: var(--bid-on-signal); }
+.bid-shelf__list--top .bid-shelf__item:first-child .bid-shelf__rank { min-width: 44px; height: 44px; font-size: 21px; }
+.bid-article-aside .bid-shelf .bid-shelf__rank, .bid-article-aside .bid-shelf .bid-shelf__item:first-child .bid-shelf__rank { min-width: 24px; height: 24px; padding: 0 5px; font-size: 12px; box-shadow: 0 0 0 2px var(--bid-surface); }
+.bid-shelf.bid-shelf--compact { margin: 40px 0; padding: 20px; }
+.bid-shelf .bid-shelf__list--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.bid-shelf__list--compact .bid-shelf__item { padding: 10px; }
+.bid-shelf__list--compact .bid-shelf__name { font-size: 14px; }
+@media (max-width: 600px) {
+	.bid-shelf__rank { top: 16px; left: 16px; min-width: 30px; height: 30px; padding: 0 7px; font-size: 15px; }
+	.bid-shelf__list--top .bid-shelf__item:first-child .bid-shelf__rank { min-width: 34px; height: 34px; font-size: 17px; }
+	.bid-shelf .bid-shelf__list--compact { grid-template-columns: minmax(0, 1fr); }
+	.bid-shelf__list--compact .bid-shelf__item { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 4px 12px; }
+	.bid-shelf__list--compact .bid-shelf__image { grid-row: 1 / span 3; }
+	.bid-shelf__list--compact .bid-shelf__button { margin-top: 4px; }
 }
 
 /* Amazon-Produktbox (bid-sources): eigene Vorlage, ohne Preis. */
