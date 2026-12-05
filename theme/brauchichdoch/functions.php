@@ -256,10 +256,10 @@ function brauchichdoch_tile( WP_Post $post, string $extra = '' ): string {
 	$format = brauchichdoch_format_term( $post );
 	$world  = brauchichdoch_world_slug( $post );
 	// Gestaltungsvariante 1–4 fest aus der Beitrags-ID: Lage von Symbol und gelbem Akzent wechseln, damit Kacheln nebeneinander nicht gleich aussehen.
-	$class  = trim( 'bid-tile bid-tile--v' . ( 1 + $post->ID % 4 ) . ' ' . brauchichdoch_tint( $world ) . ' ' . $extra );
-	$deco   = '<span class="bid-tile__deco" aria-hidden="true"><span class="bid-tile__accent"></span>'
+	$class = trim( 'bid-tile bid-tile--v' . ( 1 + $post->ID % 4 ) . ' ' . brauchichdoch_tint( $world ) . ' ' . $extra );
+	$deco  = '<span class="bid-tile__deco" aria-hidden="true"><span class="bid-tile__accent"></span>'
 		. brauchichdoch_icon( null !== $format ? brauchichdoch_format_icon( $format->slug ) : 'spark', 160 ) . '</span>';
-	$label  = null !== $format
+	$label = null !== $format
 		? '<span class="bid-tile__format">' . brauchichdoch_icon( brauchichdoch_format_icon( $format->slug ) ) . esc_html( $format->name ) . '</span>'
 		: '<span class="bid-tile__format"></span>';
 	return '<span class="' . esc_attr( $class ) . '">' . $deco . $label
