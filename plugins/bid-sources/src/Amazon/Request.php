@@ -72,8 +72,8 @@ final class Request {
 	/**
 	 * Body für searchItems. Ohne Preisfilter.
 	 *
-	 * @param array{keywords?: string, browse_node?: string, search_index?: string, sort?: string, count?: int} $query Suche.
-	 * @param string                                                                                            $tag   Partner-Tag.
+	 * @param array{keywords?: string, browse_node?: string, search_index?: string, sort?: string, count?: int, min_rating?: int} $query Suche.
+	 * @param string                                                                                                              $tag   Partner-Tag.
 	 * @return array<string, mixed>
 	 */
 	public static function search( array $query, string $tag ): array {
@@ -97,6 +97,10 @@ final class Request {
 		$sort = $query['sort'] ?? '';
 		if ( in_array( $sort, self::SORTS, true ) ) {
 			$body['sortBy'] = $sort;
+		}
+		$rating = (int) ( $query['min_rating'] ?? 0 );
+		if ( $rating >= 1 && $rating <= 4 ) {
+			$body['minReviewsRating'] = $rating;
 		}
 		return $body;
 	}

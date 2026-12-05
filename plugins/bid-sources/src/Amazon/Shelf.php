@@ -558,7 +558,13 @@ final class Shelf {
 		$ranked = self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
-		return self::html( $ranked ?? array_slice( $rows, 0, self::MAX_SHOWN ), $term instanceof WP_Term ? $term->name : '', $images, null !== $ranked );
+		$shown  = $ranked ?? array_slice( $rows, 0, self::MAX_SHOWN );
+		$name   = $term instanceof WP_Term ? $term->name : '';
+		$html   = self::html( $shown, $name, $images, null !== $ranked );
+		if ( 0 === $post_id && array() === $own ) {
+			$html .= Extras::render( array( $term_id ), $name, array_column( $shown, 'asin' ), null !== $ranked, $images );
+		}
+		return $html;
 	}
 
 	/**
@@ -653,7 +659,8 @@ final class Shelf {
 			return self::admin_hint( (int) $categories[0]['id'], true );
 		}
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
-		return self::html( $rows, get_the_title( $world_id ), $images );
+		$name   = get_the_title( $world_id );
+		return self::html( $rows, $name, $images ) . Extras::render( array_map( static fn( array $c ): int => (int) $c['id'], $categories ), $name, array_column( $rows, 'asin' ), false, $images );
 	}
 
 	/**
@@ -711,12 +718,17 @@ final class Shelf {
 	 * @param string                     $name   Name der Kategorie.
 	 * @param bool                       $images Bilder direkt zeigen.
 	 * @param bool                       $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
+	 * @param array{title?: string, note?: string, key?: string} $extra Weiteres Regal: eigene Überschrift, Hinweis und Schlüssel.
 	 */
-	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false ): string {
-		$html  = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . '" data-bid-source="amazon" aria-labelledby="bid-shelf-title">';
+	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false, array $extra = array() ): string {
+		$key   = (string) preg_replace( '/[^a-z0-9-]/', '', (string) ( $extra['key'] ?? '' ) );
+		$id    = 'bid-shelf-title' . ( '' !== $key ? '-' . $key : '' );
+		$title = (string) ( $extra['title'] ?? '' );
+		$title = '' !== $title ? $title : ( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) );
+		$html  = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . ( '' !== $key ? ' bid-shelf--extra bid-shelf--' . esc_attr( $key ) : '' ) . '" data-bid-source="amazon" aria-labelledby="' . esc_attr( $id ) . '">';
 		$html .= '<div class="bid-shelf__head">';
 		$html .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
-		$html .= '<h2 class="bid-shelf__title" id="bid-shelf-title">' . esc_html( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) ) . '</h2>';
+		$html .= '<h2 class="bid-shelf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
 		if ( $ranked ) {
 			$note = '' !== $name
 				/* translators: %s: Name der Kategorie. */
@@ -728,8 +740,11 @@ final class Shelf {
 				? sprintf( __( 'Passend zu „%s“. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
 				: __( 'Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' );
 		}
+		if ( '' !== (string) ( $extra['note'] ?? '' ) ) {
+			$note = (string) $extra['note'];
+		}
 		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
-		if ( ! $images && function_exists( 'bid_core_external_image' ) ) {
+		if ( ! $images && '' === $key && function_exists( 'bid_core_external_image' ) ) {
 			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
 				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Produktbilder erlauben', 'bid-sources' ) . '</button></p>';
 		}

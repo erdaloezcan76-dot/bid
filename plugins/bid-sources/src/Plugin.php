@@ -23,6 +23,7 @@ final class Plugin {
 		Amazon\Refresher::register();
 		Amazon\Box::register();
 		Amazon\Shelf::register();
+		Amazon\Extras::register();
 		Amazon\DefaultKeywords::register();
 		Amazon\PostShelf::register();
 		if ( is_admin() ) {
@@ -48,6 +49,7 @@ final class Plugin {
 	public static function deactivate(): void {
 		Amazon\Refresher::unschedule();
 		Amazon\Shelf::unschedule();
+		Amazon\Extras::unschedule();
 		Amazon\DefaultKeywords::unschedule();
 		Feeds\Importer::unschedule();
 	}

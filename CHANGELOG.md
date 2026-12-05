@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt
+- bid-sources: Weitere Amazon-Regale auf Kategorie- und Weltseiten unter „Passende Produkte“: „Bei Amazon häufig gekauft“ (Verkaufsrang), „Neu bei Amazon“ (Amazon-Sortierung Neuheiten) und „Bei Amazon gut bewertet“ (Filter ab 4 Sternen, Sterne werden nicht angezeigt), je 4 Produkte, ohne Doppelte, ohne Preise. Stündliche Suche im Hintergrund, jede Kategorie einmal am Tag. Je Regal abschaltbar unter BrauchIchDoch → Produkte. Details: `docs/amazon/PRODUKTE.md`.
+- Theme 0.6.2: Abstand zwischen mehreren Regalen.
+
 ### Geändert
 - bid-core: Produktbilder von Amazon und Partnern laden sofort, wenn der Besucher im Einwilligungs-Banner „Produktbilder“ erlaubt (neue Stufe `media`, vor „Statistik“). Der Banner erscheint damit beim ersten Besuch, jede Stufe ist einzeln wählbar (ohne Vorauswahl), dazu „Nur notwendige“, „Auswahl speichern“ und „Alle erlauben“. Kommt eine Stufe dazu, fragt der Banner alle neu. Ohne Erlaubnis bleibt der Platzhalter mit „Bild laden“ für einzelne Bilder; „Bilder immer laden“ entfällt und öffnet stattdessen den Banner. Alte „Bilder immer laden“-Einträge gelten weiter, bis der Besucher im Banner neu wählt. Kurzcode `[bid_bilder_einwilligung]` gibt nichts mehr aus.
 - Seitenentwurf Datenschutz: Abschnitt 5 beschreibt die Einwilligung über den Banner.
