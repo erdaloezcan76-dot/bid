@@ -87,6 +87,12 @@ final class StarterContentTest extends TestCase {
 		foreach ( $worlds as $world ) {
 			$this->assertNotSame( '', StarterContent::motif_for( is_array( $data ) ? $data : array(), 'bid_world', $world ), $world );
 		}
+		// Jede Welt aus bid-catalog hat ein Motiv, auch die intern vorbereiteten (Auto, Freizeit, Kaffee, Küche, Wohnen).
+		$catalog = json_decode( (string) file_get_contents( dirname( __DIR__, 3 ) . '/bid-catalog/data/worlds.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
+		$this->assertGreaterThanOrEqual( 11, count( (array) ( is_array( $catalog ) ? $catalog['worlds'] : array() ) ) );
+		foreach ( (array) ( is_array( $catalog ) ? $catalog['worlds'] : array() ) as $world ) {
+			$this->assertNotSame( '', StarterContent::motif_for( is_array( $data ) ? $data : array(), 'bid_world', (string) $world['slug'] ), (string) $world['slug'] );
+		}
 		$categories = json_decode( (string) file_get_contents( dirname( __DIR__, 3 ) . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Testdatei.
 		foreach ( (array) ( is_array( $categories ) ? $categories['worlds'] : array() ) as $world ) {
 			foreach ( (array) $world['categories'] as $name ) {

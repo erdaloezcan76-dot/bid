@@ -179,6 +179,34 @@ final class Generator {
 	 * @return list<int>|WP_Error IDs der neuen Anhänge.
 	 */
 	public static function generate( Target $target, string $quality ): array|WP_Error {
+		$result = self::request( $target, $quality );
+		// Fehler am Bildplatz merken, damit die Liste den Grund zeigt; Erfolg löscht ihn.
+		Images::set_error( $target, is_wp_error( $result ) ? $result->get_error_message() : '' );
+		return $result;
+	}
+
+	/**
+	 * Ob ein Fehler vorübergehend ist (Netz, Ratenbegrenzung, Serverfehler der API) und ein zweiter Versuch lohnt.
+	 *
+	 * @param WP_Error $error Fehler.
+	 */
+	public static function is_temporary( WP_Error $error ): bool {
+		if ( 'bid_ki_http' === $error->get_error_code() ) {
+			return true;
+		}
+		$data   = $error->get_error_data();
+		$status = is_array( $data ) ? (int) ( $data['status'] ?? 0 ) : 0;
+		return 'bid_ki_api' === $error->get_error_code() && ( 429 === $status || $status >= 500 );
+	}
+
+	/**
+	 * Anfrage an die Bild-API und Ablage der Entwürfe.
+	 *
+	 * @param Target $target  Ziel.
+	 * @param string $quality Qualität.
+	 * @return list<int>|WP_Error
+	 */
+	private static function request( Target $target, string $quality ): array|WP_Error {
 		$key = self::key();
 		if ( null === $key ) {
 			return new WP_Error( 'bid_ki_key', __( 'Der OpenAI-Schlüssel fehlt in wp-config.php (BID_OPENAI_KEY).', 'bid-core' ) );
@@ -220,13 +248,14 @@ final class Generator {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'bid_ki_http', __( 'Die Bild-API war nicht erreichbar. Bitte später erneut versuchen.', 'bid-core' ) );
+			/* translators: %s: technischer Grund, z. B. Zeitüberschreitung. */
+			return new WP_Error( 'bid_ki_http', sprintf( __( 'Die Bild-API war nicht erreichbar (%s). Bitte später erneut versuchen.', 'bid-core' ), sanitize_text_field( $response->get_error_message() ) ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$body = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $code || ! is_array( $body ) || ! isset( $body['data'] ) || ! is_array( $body['data'] ) ) {
 			$message = is_array( $body ) && isset( $body['error']['message'] ) && is_string( $body['error']['message'] ) ? $body['error']['message'] : (string) $code;
-			return new WP_Error( 'bid_ki_api', sprintf( /* translators: %s: Fehlermeldung der API. */ __( 'Die Bild-API meldet einen Fehler: %s', 'bid-core' ), sanitize_text_field( $message ) ) );
+			return new WP_Error( 'bid_ki_api', sprintf( /* translators: %s: Fehlermeldung der API. */ __( 'Die Bild-API meldet einen Fehler: %s', 'bid-core' ), sanitize_text_field( $message ) ), array( 'status' => $code ) );
 		}
 
 		$ids = array();
