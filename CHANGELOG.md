@@ -5,6 +5,14 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Hinzugefügt
+- bid-core: Eingabemaske „BrauchIchDoch → Impressum“ für Name, Anschrift, E-Mail, Telefon (optional), Umsatzsteuer-ID (optional) und Verantwortlichen nach § 18 Abs. 2 MStV (optional). Die Angaben liegen nur in der Datenbank (Option `bid_contact`, nicht in der REST-API). Fehlen Pflichtangaben, erscheint im Admin ein Hinweis. Technik aus Tierstartklar übernommen (`docs/recht/KONTAKTDATEN.md`).
+- bid-core: Kurzcode `[bid_kontakt feld="…"]`. Name, E-Mail und Telefon stehen nur rückwärts im Quelltext, werden per CSS lesbar angezeigt, sind nicht kopierbar und werden per Skript zum `mailto:`/`tel:`-Link mit Screenreader-Text. E-Mail-Adressen, die direkt im Text von Seiten und Beiträgen stehen, werden automatisch genauso geschützt.
+- Seitenentwürfe Impressum und Datenschutz: Anbieterangaben per Kurzcode statt Platzhalter.
+
+### Geändert
+- bid-core: Das Kontaktformular schickt Nachrichten an die E-Mail-Adresse aus der Impressum-Maske, ohne sie weiter an die Administrator-E-Mail.
+
+### Hinzugefügt
 - bid-core: Starttexte oben und unten für alle sechs öffentlichen Produktwelten und ihre 36 Startkategorien (`data/page-texts.json`, Ton „Durchblick“, nach `docs/redaktion/TEXTREGELN.md`). Werden einmal automatisch in leere Felder gesetzt (Welt: Auszug und Inhalt, Kategorie: Beschreibung und „Text unten auf der Seite“). Knopf „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte bringt später unveränderte Texte auf den neuen Stand; von Hand geschriebene Texte bleiben unberührt.
 - bid-sources: Standard-Suchbegriffe für die Regale „Passende Produkte“ aller Startkategorien (`data/shelf-keywords.json`), einmal in Kategorien ohne Suchbegriffe eingetragen. Sobald der Amazon-Zugang in wp-config.php steht, werden leere Regale im Hintergrund gefüllt (12 Kategorien je Lauf), statt bis zum Tageslauf zu warten.
 - bid-sources: Wo ein Regal leer bleibt, sehen nur Administratoren auf der Kategorie- und Weltseite einen Hinweis, welche Schritte fehlen (Zugang, Partner an, Welt angehakt, Suchbegriffe).

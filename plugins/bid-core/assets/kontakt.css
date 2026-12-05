@@ -1,0 +1,20 @@
+/* Geschützte Kontaktdaten: lesbar, aber nicht markier- oder kopierbar. */
+.bid-geschuetzt {
+	-webkit-user-select: none;
+	user-select: none;
+	white-space: nowrap;
+}
+
+.bid-geschuetzt__wert {
+	unicode-bidi: bidi-override;
+	direction: rtl;
+}
+
+.bid-geschuetzt__text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
