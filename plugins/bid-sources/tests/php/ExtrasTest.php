@@ -165,7 +165,6 @@ final class ExtrasTest extends TestCase {
 	 */
 	public function test_pick_html(): void {
 		Functions\when( 'esc_attr__' )->returnArg();
-		Functions\when( 'get_page_by_path' )->justReturn( null );
 		$html = InPost::pick_html(
 			array(
 				'asin'       => 'B0ABCDEF12',

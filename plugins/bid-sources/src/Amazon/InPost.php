@@ -63,7 +63,7 @@ final class InPost {
 	/**
 	 * Wo Highlight und kleine Box stehen (Position im Inhalt oder null), ohne WordPress testbar.
 	 *
-	 * @param list<int> $h2 Positionen der h2.
+	 * @param array<int, int> $h2 Positionen der h2.
 	 * @return array{pick: ?int, box: ?int}
 	 */
 	public static function slots( array $h2 ): array {

@@ -822,19 +822,19 @@ final class Shelf {
 	 *
 	 * @param array<string, mixed> $row    Zeile.
 	 * @param bool                 $images Bild direkt zeigen.
-	 * @param string               $class  CSS-Klasse des Rahmens.
+	 * @param string               $css    CSS-Klasse des Rahmens.
 	 */
-	public static function media( array $row, bool $images, string $class ): string {
+	public static function media( array $row, bool $images, string $css ): string {
 		$title = (string) ( $row['title'] ?? '' );
 		$image = Parser::https_url( $row['image_url'] ?? '' );
-		$media = '<div class="' . esc_attr( $class ) . ' ' . esc_attr( $class ) . '--empty" aria-hidden="true"></div>';
+		$media = '<div class="' . esc_attr( $css ) . ' ' . esc_attr( $css ) . '--empty" aria-hidden="true"></div>';
 		if ( $images && '' !== $image ) {
-			return '<div class="' . esc_attr( $class ) . '"><img src="' . esc_url( $image ) . '" alt="" loading="lazy" /></div>';
+			return '<div class="' . esc_attr( $css ) . '"><img src="' . esc_url( $image ) . '" alt="" loading="lazy" /></div>';
 		}
 		if ( '' !== $image && function_exists( 'bid_core_external_image' ) ) {
 			// Ohne Einwilligung ein Platzhalter, den bid-core nach Einwilligung oder Klick füllt.
 			$holder = bid_core_external_image( $image, $title, 'Amazon' );
-			return '' === $holder ? $media : '<div class="' . esc_attr( $class ) . '">' . $holder . '</div>';
+			return '' === $holder ? $media : '<div class="' . esc_attr( $css ) . '">' . $holder . '</div>';
 		}
 		return $media;
 	}
