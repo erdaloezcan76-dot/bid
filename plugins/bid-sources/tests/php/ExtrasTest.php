@@ -83,7 +83,7 @@ final class ExtrasTest extends TestCase {
 	}
 
 	/**
-	 * „Häufig gekauft“ braucht drei Ränge und ordnet danach, die anderen zwei Produkte; höchstens vier.
+	 * „Häufig gekauft“ braucht drei Ränge und ordnet danach (bis zu zehn), die anderen zwei Produkte.
 	 */
 	public function test_pick(): void {
 		$rows = array();
@@ -94,9 +94,9 @@ final class ExtrasTest extends TestCase {
 				'sales_rank' => $rank,
 			);
 		}
-		$this->assertSame( array( 'B000000004', 'B000000002', 'B000000003', 'B000000000' ), array_column( Extras::pick( 'haeufig', $rows ), 'asin' ) );
+		$this->assertSame( array( 'B000000004', 'B000000002', 'B000000003', 'B000000000', 'B000000005' ), array_column( Extras::pick( 'haeufig', $rows ), 'asin' ) );
 		$this->assertSame( array(), Extras::pick( 'haeufig', array_slice( $rows, 0, 3 ) ) );
-		$this->assertCount( Extras::SHOWN, Extras::pick( 'neu', $rows ) );
+		$this->assertCount( 6, Extras::pick( 'neu', $rows ) );
 		$this->assertSame( array(), Extras::pick( 'neu', array_slice( $rows, 0, 1 ) ) );
 	}
 
@@ -127,5 +127,55 @@ final class ExtrasTest extends TestCase {
 		$this->assertStringNotContainsString( 'Passende Produkte', $html );
 		$this->assertStringNotContainsString( '€', $html );
 		$this->assertStringContainsString( '4 von 5 Sternen', Extras::note( 'bewertet', 'Hosen' ) );
+	}
+
+	/**
+	 * Top-Listen mehrerer Kategorien abwechselnd, ohne Dubletten, höchstens zehn.
+	 */
+	public function test_merge_top(): void {
+		$found = array();
+		foreach ( array( 'A', 'B', 'C', 'D' ) as $letter ) {
+			$found[ 'B00000000' . $letter ] = array(
+				'asin'  => 'B00000000' . $letter,
+				'title' => 'Produkt ' . $letter,
+			);
+		}
+		$rows = Extras::merge_top( array( array( 'B00000000A', 'B00000000B' ), array( 'B00000000C', 'B00000000A', 'B00000000D' ) ), $found );
+		$this->assertSame( array( 'B00000000A', 'B00000000C', 'B00000000B', 'B00000000D' ), array_column( $rows, 'asin' ) );
+		$this->assertSame( 'Bei Amazon häufig gekauft: Top 4', Extras::top_title( count( $rows ) ) );
+	}
+
+	/**
+	 * Die Box im Beitrag steht vor der dritten h2, mit weniger h2 gar nicht.
+	 */
+	public function test_inline_offset(): void {
+		$content = '<p>a</p><h2>1</h2><p>b</p><h2 class="x">2</h2><p>c</p><h2 id="y">3</h2><p>d</p>';
+		$this->assertSame( strpos( $content, '<h2 id="y">' ), Extras::inline_offset( $content ) );
+		$this->assertNull( Extras::inline_offset( '<h2>1</h2><h2>2</h2><header>x</header>' ) );
+	}
+
+	/**
+	 * Top-Liste: nummerierte Liste mit Plätzen, nie „Bestseller“, ohne Preis.
+	 */
+	public function test_top_html(): void {
+		$rows = array();
+		foreach ( array( 1, 2, 3 ) as $i ) {
+			$rows[] = array(
+				'asin'       => 'B0ABCDEF1' . $i,
+				'title'      => 'Chino ' . $i,
+				'detail_url' => 'https://www.amazon.de/dp/B0ABCDEF1' . $i,
+			);
+		}
+		$html = Extras::top_html( $rows, 'Hosen', false, true, false );
+		$this->assertStringContainsString( '<ol class="bid-shelf__list bid-shelf__list--top">', $html );
+		$this->assertStringContainsString( 'Bei Amazon häufig gekauft: Top 3', $html );
+		$this->assertStringContainsString( '<span class="bid-shelf__rank" aria-hidden="true">3</span>', $html );
+		$this->assertStringContainsString( 'Amazon-Verkaufsrang', $html );
+		$this->assertStringNotContainsString( 'Bestseller', $html );
+		$this->assertStringNotContainsString( '€', $html );
+		$plain = Extras::top_html( $rows, 'Mode', false, false, false );
+		$this->assertStringContainsString( '<ul class="bid-shelf__list bid-shelf__list--top-plain">', $plain );
+		$this->assertStringNotContainsString( 'bid-shelf__rank', $plain );
+		$this->assertSame( '', Extras::top_html( array(), 'Mode', false, true, true ) );
 	}
 }

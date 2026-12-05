@@ -344,17 +344,22 @@ final class ProductsPage {
 	private static function render_extras(): void {
 		$on = Extras::enabled();
 		echo '<h2 id="weitere-regale">' . esc_html__( '3. Weitere Regale unter dem Hauptregal', 'bid-sources' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Auf Kategorie- und Weltseiten erscheinen unter „Passende Produkte“ weitere Regale mit je 4 Produkten aus derselben Suche, aber anders sortiert. Ein Regal erscheint nur, wenn Amazon genug Produkte liefert, und nie doppelt mit dem Hauptregal. Gesucht wird stündlich im Hintergrund für bis zu 12 Kategorien, jede einmal am Tag. „Neu“ und „gut bewertet“ brauchen eine Amazon-Suchkategorie. Angebote, Preisgruppen und eine echte Bestsellerliste liefert die Schnittstelle nicht, und Amazon-Preise zeigen wir nie.', 'bid-sources' ) . '</p>';
+		echo '<p>' . esc_html__( '„Bei Amazon häufig gekauft“ ist eine Top-10-Liste nach Amazon-Verkaufsrang: auf Kategorie- und Weltseiten ganz oben, in Beiträgen nach dem eigenen Regal. „Neu bei Amazon“ und „Bei Amazon gut bewertet“ zeigen je 4 Produkte unter „Passende Produkte“. In Beiträgen steht vor der dritten Zwischenüberschrift eine kleine Box mit 3 Produkten. Ein Regal erscheint nur, wenn Amazon genug Produkte liefert, und nie doppelt. Gesucht wird im Hintergrund für bis zu 12 Kategorien je Lauf; sind noch Kategorien offen, folgt der nächste Lauf nach 2 Minuten. Speichern startet einen neuen Lauf. „Neu“ und „gut bewertet“ brauchen eine Amazon-Suchkategorie. Angebote, Preisgruppen und eine offizielle Bestsellerliste liefert die Schnittstelle nicht, darum heißt die Liste nie „Bestseller“, und Amazon-Preise zeigen wir nie.', 'bid-sources' ) . '</p>';
 		echo self::form( 'extras' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
 		foreach ( Extras::kinds() as $kind => $conf ) {
 			printf(
 				'<p><label><input type="checkbox" name="bid_extras[]" value="%1$s" %2$s /> %3$s</label></p>',
 				esc_attr( $kind ),
 				checked( in_array( $kind, $on, true ), true, false ),
-				esc_html( $conf['label'] )
+				esc_html( 'haeufig' === $kind ? Extras::top_title( Extras::TOP ) : $conf['label'] )
 			);
 		}
-		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
+		printf(
+			'<p><label><input type="checkbox" name="bid_inline" value="1" %1$s /> %2$s</label></p>',
+			checked( Extras::inline_enabled(), true, false ),
+			esc_html__( 'Kleine Box mit 3 Produkten mitten im Beitrag', 'bid-sources' )
+		);
+		submit_button( __( 'Speichern und jetzt füllen', 'bid-sources' ), 'secondary', 'submit', false );
 		echo '</form>';
 	}
 
@@ -364,12 +369,15 @@ final class ProductsPage {
 	public static function handle_extras(): void {
 		self::guard( 'extras' );
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
-		$raw = isset( $_POST['bid_extras'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_extras'] ) ) : array();
+		$raw    = isset( $_POST['bid_extras'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_extras'] ) ) : array();
+		$inline = isset( $_POST['bid_inline'] ) ? '1' : '0';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_option( Extras::OPTION, Extras::enabled_from( $raw ), false );
-		// Neu eingeschaltete Regale beim nächsten Lauf gleich füllen.
+		update_option( Extras::OPTION_INL, $inline, false );
+		// Alle Regale gleich neu füllen (Läufe im Abstand von zwei Minuten, bis alle Kategorien durch sind).
 		delete_metadata( 'term', 0, Extras::META_FILLED, '', true );
-		self::back( __( 'Weitere Regale gespeichert.', 'bid-sources' ), true, array() );
+		Extras::soon( 5 );
+		self::back( __( 'Gespeichert. Die Regale werden jetzt im Hintergrund gefüllt, nach etwa 10 bis 20 Minuten sind alle Kategorien durch.', 'bid-sources' ), true, array() );
 	}
 
 	/**

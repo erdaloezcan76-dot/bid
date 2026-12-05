@@ -551,22 +551,28 @@ final class Shelf {
 				$rows[] = $row;
 			}
 		}
-		$rows = self::unique_rows( $rows );
-		if ( array() === $rows ) {
+		$term   = $term_id > 0 ? get_term( $term_id, self::TAXONOMY ) : null;
+		$name   = $term instanceof WP_Term ? $term->name : '';
+		$top    = Extras::top_rows( array( $term_id ) );
+		$skip   = array_merge( array_map( 'strval', array_column( $top, 'asin' ) ), Extras::used() );
+		$rows   = array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) );
+		$ranked = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
+		if ( array() === $rows && array() === $top ) {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
-		$term   = $term_id > 0 ? get_term( $term_id, self::TAXONOMY ) : null;
-		$ranked = self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
 		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
 		$shown = array_slice( $ranked ?? $rows, 0, $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN );
-		$name  = $term instanceof WP_Term ? $term->name : '';
-		$html  = self::html( $shown, $name, $images, null !== $ranked );
-		if ( 0 === $post_id && array() === $own ) {
-			$html .= Extras::render( array( $term_id ), $name, array_column( $shown, 'asin' ), null !== $ranked, $images );
+		if ( $post_id > 0 ) {
+			// Beitrag: erst die eigene Auswahl, dann die Top-Liste der Kategorie.
+			$main = array() === $shown ? '' : self::html( $shown, $name, $images, null !== $ranked );
+			return $main . Extras::top_html( $top, $name, $images, true, '' === $main );
 		}
-		return $html;
+		// Kategorie: Top-Liste zuerst, dann „Passende Produkte“, dann „Neu“ und „gut bewertet“.
+		$html  = Extras::top_html( $top, $name, $images, true, true );
+		$html .= array() === $shown ? '' : self::html( $shown, $name, $images, null !== $ranked, array( 'hint' => '' === $html ) );
+		return $html . Extras::render( array( $term_id ), $name, array_merge( $skip, array_column( $shown, 'asin' ) ), $images );
 	}
 
 	/**
@@ -643,12 +649,18 @@ final class Shelf {
 		if ( ! self::enabled( (int) $categories[0]['id'], $world_id ) ) {
 			return self::admin_hint( (int) $categories[0]['id'], true );
 		}
+		$ids   = array_map( static fn( array $c ): int => (int) $c['id'], $categories );
+		$top   = Extras::top_rows( $ids );
+		$skip  = array_map( 'strval', array_column( $top, 'asin' ) );
 		$lists = array();
-		foreach ( $categories as $category ) {
-			$lists[] = self::asins( (int) $category['id'], self::MAX_SHOWN );
+		foreach ( $ids as $id ) {
+			$lists[] = self::asins( $id, self::MAX_SHOWN );
 		}
 		$rows = array();
 		foreach ( self::interleave( $lists, self::MAX_STORED ) as $asin ) {
+			if ( in_array( $asin, $skip, true ) ) {
+				continue;
+			}
 			$row = Store::get( $asin );
 			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
 				$rows = self::unique_rows( array_merge( $rows, array( $row ) ) );
@@ -657,12 +669,14 @@ final class Shelf {
 				break;
 			}
 		}
-		if ( array() === $rows ) {
+		if ( array() === $rows && array() === $top ) {
 			return self::admin_hint( (int) $categories[0]['id'], true );
 		}
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
 		$name   = get_the_title( $world_id );
-		return self::html( $rows, $name, $images ) . Extras::render( array_map( static fn( array $c ): int => (int) $c['id'], $categories ), $name, array_column( $rows, 'asin' ), false, $images );
+		$html   = Extras::top_html( $top, $name, $images, false, true );
+		$html  .= array() === $rows ? '' : self::html( $rows, $name, $images, false, array( 'hint' => '' === $html ) );
+		return $html . Extras::render( $ids, $name, array_merge( $skip, array_column( $rows, 'asin' ) ), $images );
 	}
 
 	/**
@@ -716,18 +730,20 @@ final class Shelf {
 	/**
 	 * HTML des Regals.
 	 *
-	 * @param list<array<string, mixed>>                         $rows   Gültige Zeilen aus dem Speicher.
-	 * @param string                                             $name   Name der Kategorie.
-	 * @param bool                                               $images Bilder direkt zeigen.
-	 * @param bool                                               $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
-	 * @param array{title?: string, note?: string, key?: string} $extra  Weiteres Regal: eigene Überschrift, Hinweis und Schlüssel.
+	 * @param list<array<string, mixed>>                                                    $rows   Gültige Zeilen aus dem Speicher.
+	 * @param string                                                                        $name   Name der Kategorie.
+	 * @param bool                                                                          $images Bilder direkt zeigen.
+	 * @param bool                                                                          $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
+	 * @param array{title?: string, note?: string, key?: string, layout?: string, hint?: bool} $extra  Weiteres Regal: Überschrift, Hinweis, Schlüssel, Darstellung (top, top-plain, compact), Bildhinweis.
 	 */
 	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false, array $extra = array() ): string {
 		$key   = (string) preg_replace( '/[^a-z0-9-]/', '', (string) ( $extra['key'] ?? '' ) );
 		$id    = 'bid-shelf-title' . ( '' !== $key ? '-' . $key : '' );
 		$title = (string) ( $extra['title'] ?? '' );
-		$title = '' !== $title ? $title : ( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) );
-		$html  = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . ( '' !== $key ? ' bid-shelf--extra bid-shelf--' . esc_attr( $key ) : '' ) . '" data-bid-source="amazon" aria-labelledby="' . esc_attr( $id ) . '">';
+		$title  = '' !== $title ? $title : ( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) );
+		$layout = in_array( $extra['layout'] ?? '', array( 'top', 'top-plain', 'compact' ), true ) ? (string) $extra['layout'] : '';
+		$hint   = isset( $extra['hint'] ) ? (bool) $extra['hint'] : '' === $key;
+		$html   = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . ( '' !== $key ? ' bid-shelf--extra bid-shelf--' . esc_attr( $key ) : '' ) . ( '' !== $layout ? ' bid-shelf--' . esc_attr( $layout ) : '' ) . '" data-bid-source="amazon" aria-labelledby="' . esc_attr( $id ) . '">';
 		$html .= '<div class="bid-shelf__head">';
 		$html .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
 		$html .= '<h2 class="bid-shelf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
@@ -746,15 +762,16 @@ final class Shelf {
 			$note = (string) $extra['note'];
 		}
 		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
-		if ( ! $images && '' === $key && function_exists( 'bid_core_external_image' ) ) {
+		if ( ! $images && $hint && function_exists( 'bid_core_external_image' ) ) {
 			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
 				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-sources' ) . '</button></p>';
 		}
-		$html .= '</div><ul class="bid-shelf__list">';
-		foreach ( $rows as $row ) {
-			$html .= self::item( $row, $images );
+		$tag   = 'top' === $layout ? 'ol' : 'ul';
+		$html .= '</div><' . $tag . ' class="bid-shelf__list' . ( '' !== $layout ? ' bid-shelf__list--' . esc_attr( $layout ) : '' ) . '">';
+		foreach ( array_values( $rows ) as $position => $row ) {
+			$html .= self::item( $row, $images, 'top' === $layout ? $position + 1 : 0 );
 		}
-		return $html . '</ul>' . self::disclosure( self::ad_page_url() ) . '</section>';
+		return $html . '</' . $tag . '>' . self::disclosure( self::ad_page_url() ) . '</section>';
 	}
 
 	/**
@@ -786,10 +803,11 @@ final class Shelf {
 	/**
 	 * Eine Produktkarte im Regal.
 	 *
-	 * @param array<string, mixed> $row    Zeile.
-	 * @param bool                 $images Bild direkt zeigen.
+	 * @param array<string, mixed> $row      Zeile.
+	 * @param bool                 $images   Bild direkt zeigen.
+	 * @param int                  $position Platz in der Top-Liste (0 = ohne Nummer).
 	 */
-	private static function item( array $row, bool $images ): string {
+	private static function item( array $row, bool $images, int $position = 0 ): string {
 		$url   = Parser::https_url( $row['detail_url'] ?? '' );
 		$title = (string) ( $row['title'] ?? '' );
 		$brand = (string) ( $row['brand'] ?? '' );
@@ -803,7 +821,7 @@ final class Shelf {
 			$holder = bid_core_external_image( $image, $title, 'Amazon' );
 			$media  = '' === $holder ? $media : '<div class="bid-shelf__image">' . $holder . '</div>';
 		}
-		$html  = '<li class="bid-shelf__item">' . $media;
+		$html  = '<li class="bid-shelf__item">' . ( $position > 0 ? '<span class="bid-shelf__rank" aria-hidden="true">' . esc_html( (string) $position ) . '</span>' : '' ) . $media;
 		$html .= '' !== $brand ? '<span class="bid-shelf__brand">' . esc_html( $brand ) . '</span>' : '';
 		$html .= '<a class="bid-shelf__name"' . $link . '>' . esc_html( $title ) . '</a>';
 		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-shelf__mark">*</sup></a>';
