@@ -35,14 +35,14 @@ final class WorldPartnersBulk {
 	/**
 	 * Liste mit dem Partner, ohne Doppelte.
 	 *
-	 * @param mixed  $list Gespeicherte Liste.
-	 * @param string $slug Partner.
+	 * @param mixed  $stored Gespeicherte Liste.
+	 * @param string $slug   Partner.
 	 * @return list<string>
 	 */
-	public static function with_partner( mixed $list, string $slug ): array {
-		$list   = array_values( array_filter( array_map( 'strval', is_array( $list ) ? $list : array() ), static fn( string $s ): bool => '' !== $s ) );
-		$list[] = $slug;
-		return array_values( array_unique( $list ) );
+	public static function with_partner( mixed $stored, string $slug ): array {
+		$slugs   = array_values( array_filter( array_map( 'strval', is_array( $stored ) ? $stored : array() ), static fn( string $s ): bool => '' !== $s ) );
+		$slugs[] = $slug;
+		return array_values( array_unique( $slugs ) );
 	}
 
 	/**
@@ -55,7 +55,7 @@ final class WorldPartnersBulk {
 			array(
 				'post_type'   => Registry::WORLD,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future' ),
-				'numberposts' => 200,
+				'numberposts' => 100,
 				'fields'      => 'ids',
 			)
 		);
