@@ -27,6 +27,7 @@ final class Links {
 	 */
 	public static function register(): void {
 		add_filter( 'the_content', array( self::class, 'resolve' ), 20 );
+		add_filter( 'bid_catalog_term_text', array( self::class, 'resolve' ), 20 );
 	}
 
 	/**

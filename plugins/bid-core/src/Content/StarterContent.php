@@ -192,7 +192,7 @@ final class StarterContent {
 				'category' => trim( (string) ( $row['category'] ?? '' ) ),
 				'format'   => (string) preg_replace( '/[^a-z0-9\-]/', '', (string) ( $row['format'] ?? '' ) ),
 				'tags'     => array_values( array_filter( array_map( 'strval', (array) ( $row['tags'] ?? array() ) ) ) ),
-				'content'  => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ),
+				'content'  => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ) . self::faq_blocks( self::faq( $row['faq'] ?? array() ) ),
 				'previous' => array_values( array_filter( array_map( 'strval', (array) ( $row['previous'] ?? array() ) ), static fn( string $hash ): bool => 1 === preg_match( '/^[a-f0-9]{32}$/', $hash ) ) ),
 			);
 		}
@@ -228,6 +228,60 @@ final class StarterContent {
 			}
 		}
 		return implode( "\n\n", $html );
+	}
+
+	/**
+	 * Gültige Fragen und Antworten aus den Daten (ohne WordPress testbar).
+	 *
+	 * @param mixed $rows Liste aus {"q": Frage, "a": Antwort}.
+	 * @return list<array{q: string, a: string}>
+	 */
+	public static function faq( mixed $rows ): array {
+		$list = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$q = is_array( $row ) ? trim( (string) ( $row['q'] ?? '' ) ) : '';
+			$a = is_array( $row ) ? trim( (string) ( $row['a'] ?? '' ) ) : '';
+			if ( '' !== $q && '' !== $a ) {
+				$list[] = array(
+					'q' => $q,
+					'a' => $a,
+				);
+			}
+		}
+		return $list;
+	}
+
+	/**
+	 * „Häufige Fragen“ als Überschrift und Details-Blöcke (eine Frage je Block). Das FAQ-Schema
+	 * erkennt diese Blöcke automatisch (bid-catalog).
+	 *
+	 * @param list<array{q: string, a: string}> $faq Fragen und Antworten.
+	 */
+	public static function faq_blocks( array $faq ): string {
+		if ( array() === $faq ) {
+			return '';
+		}
+		$html = array( "\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html__( 'Häufige Fragen', 'bid-core' ) . "</h2>\n<!-- /wp:heading -->" );
+		foreach ( $faq as $row ) {
+			$html[] = "<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>" . esc_html( $row['q'] ) . "</summary><!-- wp:paragraph -->\n<p>" . Links::markup( esc_html( $row['a'] ) ) . "</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->";
+		}
+		return implode( "\n\n", $html );
+	}
+
+	/**
+	 * „Häufige Fragen“ als schlichtes HTML (für Felder ohne Blöcke, z. B. Text unten in Kategorien).
+	 *
+	 * @param list<array{q: string, a: string}> $faq Fragen und Antworten.
+	 */
+	public static function faq_html( array $faq ): string {
+		if ( array() === $faq ) {
+			return '';
+		}
+		$html = "\n<h2>" . esc_html__( 'Häufige Fragen', 'bid-core' ) . '</h2>';
+		foreach ( $faq as $row ) {
+			$html .= "\n" . '<details class="wp-block-details"><summary>' . esc_html( $row['q'] ) . '</summary><p>' . esc_html( $row['a'] ) . '</p></details>';
+		}
+		return $html;
 	}
 
 	/**

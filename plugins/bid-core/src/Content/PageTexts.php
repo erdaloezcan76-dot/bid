@@ -61,14 +61,14 @@ final class PageTexts {
 	 * Gültige Welttexte aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return array<string, array{top: string, bottom: string[]}>
+	 * @return array<string, array{top: string, bottom: string[], faq: list<array{q: string, a: string}>}>
 	 */
 	public static function worlds( array $data ): array {
 		$list = array();
 		foreach ( (array) ( $data['worlds'] ?? array() ) as $slug => $row ) {
 			$slug = (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $slug ) );
 			if ( '' !== $slug && is_array( $row ) ) {
-				$list[ $slug ] = self::row( (string) ( $row['intro'] ?? '' ), (array) ( $row['bottom'] ?? array() ) );
+				$list[ $slug ] = self::row( (string) ( $row['intro'] ?? '' ), (array) ( $row['bottom'] ?? array() ), $row['faq'] ?? array() );
 			}
 		}
 		return $list;
@@ -78,14 +78,14 @@ final class PageTexts {
 	 * Gültige Kategorietexte aus den Daten, Schlüssel ist der Name der Kategorie.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return array<string, array{top: string, bottom: string[]}>
+	 * @return array<string, array{top: string, bottom: string[], faq: list<array{q: string, a: string}>}>
 	 */
 	public static function categories( array $data ): array {
 		$list = array();
 		foreach ( (array) ( $data['categories'] ?? array() ) as $name => $row ) {
 			$name = trim( (string) $name );
 			if ( '' !== $name && is_array( $row ) ) {
-				$list[ $name ] = self::row( (string) ( $row['top'] ?? '' ), (array) ( $row['bottom'] ?? array() ) );
+				$list[ $name ] = self::row( (string) ( $row['top'] ?? '' ), (array) ( $row['bottom'] ?? array() ), $row['faq'] ?? array() );
 			}
 		}
 		return $list;
@@ -96,12 +96,14 @@ final class PageTexts {
 	 *
 	 * @param string       $top    Text oben.
 	 * @param array<mixed> $bottom Absätze unten.
-	 * @return array{top: string, bottom: string[]}
+	 * @param mixed        $faq    Häufige Fragen.
+	 * @return array{top: string, bottom: string[], faq: list<array{q: string, a: string}>}
 	 */
-	private static function row( string $top, array $bottom ): array {
+	private static function row( string $top, array $bottom, mixed $faq = array() ): array {
 		return array(
 			'top'    => trim( $top ),
 			'bottom' => array_values( array_filter( array_map( static fn( $p ): string => trim( (string) $p ), $bottom ), static fn( string $p ): bool => '' !== $p ) ),
+			'faq'    => StarterContent::faq( $faq ),
 		);
 	}
 
@@ -115,7 +117,7 @@ final class PageTexts {
 		foreach ( $paragraphs as $paragraph ) {
 			$html[] = str_starts_with( $paragraph, 'h2:' )
 				? '<h2>' . esc_html( trim( substr( $paragraph, 3 ) ) ) . '</h2>'
-				: '<p>' . esc_html( $paragraph ) . '</p>';
+				: '<p>' . Links::markup( esc_html( $paragraph ) ) . '</p>';
 		}
 		return implode( "\n", $html );
 	}
@@ -165,7 +167,7 @@ final class PageTexts {
 
 			$sets = array(
 				'top'    => array( 'post_excerpt', $world->post_excerpt, $row['top'] ),
-				'bottom' => array( 'post_content', $world->post_content, StarterContent::blocks( $row['bottom'] ) ),
+				'bottom' => array( 'post_content', $world->post_content, StarterContent::blocks( $row['bottom'] ) . StarterContent::faq_blocks( $row['faq'] ) ),
 			);
 
 			$update = array();
@@ -202,7 +204,7 @@ final class PageTexts {
 				}
 			}
 			if ( array() !== $row['bottom'] ) {
-				$next   = self::html( $row['bottom'] );
+				$next   = self::html( $row['bottom'] ) . StarterContent::faq_html( $row['faq'] );
 				$action = self::action( (string) get_term_meta( $term->term_id, self::TERM_BOTTOM, true ), $seed['bottom'], $next );
 				self::tally( $report, $action, $term->name );
 				if ( 'update' === $action ) {
