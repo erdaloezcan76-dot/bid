@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Startbeiträge mit einem Klick)
+- bid-core: „Startbeiträge aktualisieren“ braucht nur noch einen Klick. Die Seite arbeitet die Beiträge per AJAX in Schritten ab (je 150 prüfen, je 40 neu anlegen), zeigt den Fortschritt und lädt am Ende mit dem Bericht neu. Bei Serverfehlern wartet sie 15 Sekunden und versucht es erneut. Ohne JavaScript bleibt der alte Weg (40 je Klick).
+
 ### Hinzugefügt (Seiten-Cache)
 - bid-core: Zusammenarbeit mit LiteSpeed Cache (Hostinger), ADR-0009. Grundeinstellung wird beim ersten Admin-Aufruf gespeichert (Seiten-Cache an, Browser-Cache für Dateien, CSS verkleinert, Skripte unangetastet). Immer gesperrt: QUIC.cloud-CDN, Bildoptimierung und CSS-Dienste über fremde Server, Gastmodus, Cache für Angemeldete und REST, Crawler. Seiten mit Amazon-Regalen tragen das Etikett `bid_amazon`, leben höchstens 6 Stunden und werden neu erzeugt, sobald sich Amazon-Daten ändern. Gesetzte KI-Bilder und gespeicherte BrauchIchDoch-Einstellungen leeren den ganzen Cache. Abschaltbar mit `BID_LITESPEED` = false.
 - bid-sources: Hooks `bid_amazon_rendered` (Seite zeigt Amazon-Daten) und `bid_amazon_data_changed` (Regale oder Produktdaten geändert). bid-core: Hook `bid_ai_image_set`.

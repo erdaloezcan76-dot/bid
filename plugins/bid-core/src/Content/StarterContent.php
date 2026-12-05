@@ -33,6 +33,16 @@ final class StarterContent {
 	public const PER_RUN = 40;
 
 	/**
+	 * Vorhandene Beiträge, die ein Schritt der Seitenschleife prüft.
+	 */
+	public const CHECK_RUN = 150;
+
+	/**
+	 * AJAX-Aktion für die Schleife „Startbeiträge aktualisieren“.
+	 */
+	public const AJAX = 'bid_starter_step';
+
+	/**
 	 * Konstruktor.
 	 *
 	 * @param string $file Pfad zu starter-content.json.
@@ -45,6 +55,7 @@ final class StarterContent {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ), 30 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_action( 'wp_ajax_' . self::AJAX, array( $this, 'ajax_step' ) );
 	}
 
 	/**
@@ -356,18 +367,18 @@ final class StarterContent {
 			delete_transient( self::REPORT );
 			/* translators: 1: aktualisiert, 2: neu angelegt, 3: übersprungen, 4: schon aktuell. */
 			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( '%1$d aktualisiert, %2$d neu angelegt, %3$d übersprungen (von Hand bearbeitet), %4$d waren schon aktuell.', 'bid-core' ), (int) ( $report['update'] ?? 0 ), (int) ( $report['new'] ?? 0 ), (int) ( $report['skip'] ?? 0 ), (int) ( $report['current'] ?? 0 ) ) ) . '</p>';
-			if ( (int) ( $report['new'] ?? 0 ) >= self::PER_RUN ) {
+			if ( (int) ( $report['new'] ?? 0 ) >= self::PER_RUN && empty( $report['loop'] ) ) {
 				/* translators: %d: Höchstzahl je Klick. */
-				echo '<p><strong>' . esc_html( sprintf( __( 'Je Klick werden höchstens %d Beiträge neu angelegt. Bitte noch einmal klicken, bis „0 neu angelegt“ erscheint.', 'bid-core' ), self::PER_RUN ) ) . '</strong></p>';
+				echo '<p><strong>' . esc_html( sprintf( __( 'Ohne JavaScript werden je Klick höchstens %d Beiträge angelegt. Bitte noch einmal klicken, bis „0 neu angelegt“ erscheint.', 'bid-core' ), self::PER_RUN ) ) . '</strong></p>';
 			}
 			if ( ! empty( $report['skipped'] ) && is_array( $report['skipped'] ) ) {
 				echo '<p>' . esc_html__( 'Übersprungen:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( 'strval', $report['skipped'] ) ) ) . '</p>';
 			}
 			echo '</div>';
 		}
-		echo '<p>';
+		echo '<p data-bid-starter-refresh>';
 		self::button( 'refresh', '', __( 'Startbeiträge aktualisieren', 'bid-core' ), 'secondary' );
-		echo '</p><p>';
+		echo ' <span data-bid-starter-status aria-live="polite"></span></p><p class="description">' . esc_html__( 'Ein Klick reicht: Die Seite arbeitet alle Beiträge in kleinen Schritten ab. Lass sie offen, bis die Meldung erscheint.', 'bid-core' ) . '</p><p>';
 		self::button( 'remove', '', __( 'Startinhalte entfernen', 'bid-core' ), 'secondary' );
 		echo '</p>';
 		/**
@@ -375,6 +386,87 @@ final class StarterContent {
 		 */
 		do_action( 'bid_core_starter_page' );
 		echo '</div>';
+		self::render_step_script();
+	}
+
+	/**
+	 * Fängt den Knopf „Startbeiträge aktualisieren“ ab und ruft die Schritte nacheinander auf, bis alles
+	 * angelegt ist. Ohne JavaScript bleibt das Formular (ein Schritt je Klick).
+	 */
+	private static function render_step_script(): void {
+		$config = array(
+			'url'    => admin_url( 'admin-ajax.php' ),
+			'nonce'  => wp_create_nonce( self::AJAX ),
+			'action' => self::AJAX,
+			'done'   => admin_url( 'admin.php?page=' . self::SLUG . '&updated=1' ),
+			'start'  => __( 'Läuft …', 'bid-core' ),
+			'error'  => __( 'Kurze Pause, der Server antwortet nicht. Neuer Versuch in 15 Sekunden …', 'bid-core' ),
+		);
+		$js     = '(function(c){var box=document.querySelector("[data-bid-starter-refresh]");if(!box){return;}var form=box.querySelector("form"),el=box.querySelector("[data-bid-starter-status]"),fails=0;form.addEventListener("submit",function(e){e.preventDefault();var btn=form.querySelector("[type=submit]");btn.disabled=true;el.textContent=c.start;step(0);});function step(o){var b=new FormData();b.append("action",c.action);b.append("_ajax_nonce",c.nonce);b.append("offset",String(o));fetch(c.url,{method:"POST",body:b,credentials:"same-origin"}).then(function(r){return r.json();}).then(function(r){if(!r||!r.success){throw new Error();}fails=0;el.textContent=r.data.text;if(r.data.more){step(r.data.offset);}else{location.href=c.done;}}).catch(function(){if(++fails>20){form.querySelector("[type=submit]").disabled=false;return;}el.textContent=c.error;setTimeout(function(){step(o);},15000);});}})(' . wp_json_encode( $config ) . ');';
+		wp_print_inline_script_tag( $js );
+	}
+
+	/**
+	 * Ein Schritt der Seitenschleife: erst vorhandene Beiträge in Portionen prüfen, dann neue anlegen.
+	 */
+	public function ajax_step(): void {
+		check_ajax_referer( self::AJAX );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$offset = isset( $_POST['offset'] ) ? absint( wp_unslash( $_POST['offset'] ) ) : 0;
+		$key    = self::REPORT . '_run_' . get_current_user_id();
+		$stored = get_transient( $key );
+		$report = self::empty_report();
+		if ( $offset > 0 && is_array( $stored ) ) {
+			foreach ( array( 'update', 'new', 'skip', 'current' ) as $field ) {
+				$report[ $field ] = (int) ( $stored[ $field ] ?? 0 );
+			}
+			$report['skipped'] = array_map( 'strval', (array) ( $stored['skipped'] ?? array() ) );
+		}
+		$posts = self::posts( $this->read() );
+		$total = count( $posts );
+		$more  = true;
+		if ( $offset < $total ) {
+			$this->update_existing( array_slice( $posts, $offset, self::CHECK_RUN ), $report );
+			$offset = min( $total, $offset + self::CHECK_RUN );
+		} else {
+			$new            = $this->create_missing( self::PER_RUN );
+			$report['new'] += $new;
+			$more           = $new >= self::PER_RUN;
+		}
+		set_transient( $key, $report, HOUR_IN_SECONDS );
+		if ( ! $more ) {
+			delete_transient( $key );
+			set_transient( self::REPORT, $report + array( 'loop' => 1 ), 10 * MINUTE_IN_SECONDS );
+		}
+		$text = $offset < $total || 0 === $report['new']
+			/* translators: 1: geprüft, 2: gesamt. */
+			? sprintf( __( '%1$d von %2$d Startbeiträgen geprüft …', 'bid-core' ), $offset, $total )
+			/* translators: %d: neu angelegt. */
+			: sprintf( __( '%d Beiträge neu angelegt …', 'bid-core' ), $report['new'] );
+		wp_send_json_success(
+			array(
+				'offset' => $offset,
+				'more'   => $more,
+				'text'   => $text,
+			)
+		);
+	}
+
+	/**
+	 * Leerer Bericht.
+	 *
+	 * @return array{update: int, new: int, skip: int, current: int, skipped: string[]}
+	 */
+	private static function empty_report(): array {
+		return array(
+			'update'  => 0,
+			'new'     => 0,
+			'skip'    => 0,
+			'current' => 0,
+			'skipped' => array(),
+		);
 	}
 
 	/**
@@ -512,15 +604,20 @@ final class StarterContent {
 	 * @return array{update: int, new: int, skip: int, current: int, skipped: string[]}
 	 */
 	private function refresh(): array {
-		$data   = $this->read();
-		$report = array(
-			'update'  => 0,
-			'new'     => 0,
-			'skip'    => 0,
-			'current' => 0,
-			'skipped' => array(),
-		);
-		foreach ( self::posts( $data ) as $post ) {
+		$report = self::empty_report();
+		$this->update_existing( self::posts( $this->read() ), $report );
+		$report['new'] += $this->create_missing( self::PER_RUN );
+		return $report;
+	}
+
+	/**
+	 * Vorhandene, unbearbeitete Startbeiträge auf den Stand der Datei bringen.
+	 *
+	 * @param list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[]}> $posts  Beiträge aus der Datei.
+	 * @param array{update: int, new: int, skip: int, current: int, skipped: string[]}                                                                                                                                               $report Bericht, wird fortgeschrieben.
+	 */
+	private function update_existing( array $posts, array &$report ): void {
+		foreach ( $posts as $post ) {
 			$existing = post_type_exists( $post['type'] ) ? get_page_by_path( $post['slug'], OBJECT, $post['type'] ) : null;
 			if ( ! $existing instanceof \WP_Post || '1' !== (string) get_post_meta( $existing->ID, self::META, true ) ) {
 				continue;
@@ -559,12 +656,22 @@ final class StarterContent {
 				$report['skipped'][] = $existing->post_title;
 			}
 		}
-		foreach ( self::worlds( $data ) as $slug ) {
+	}
+
+	/**
+	 * In veröffentlichten Welten fehlende Startbeiträge anlegen.
+	 *
+	 * @param int $limit Höchstzahl neuer Beiträge.
+	 * @return int Anzahl neu angelegter Beiträge.
+	 */
+	private function create_missing( int $limit ): int {
+		$new = 0;
+		foreach ( self::worlds( $this->read() ) as $slug ) {
 			$world = get_page_by_path( $slug, OBJECT, 'bid_world' );
-			if ( $world instanceof \WP_Post && 'publish' === $world->post_status ) {
-				$report['new'] += $this->create( $slug, max( 0, self::PER_RUN - $report['new'] ) );
+			if ( $world instanceof \WP_Post && 'publish' === $world->post_status && $new < $limit ) {
+				$new += $this->create( $slug, $limit - $new );
 			}
 		}
-		return $report;
+		return $new;
 	}
 }
