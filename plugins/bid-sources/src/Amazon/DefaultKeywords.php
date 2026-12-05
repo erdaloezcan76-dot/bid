@@ -102,26 +102,7 @@ final class DefaultKeywords {
 	 * @return list<int>
 	 */
 	public static function unfilled(): array {
-		if ( ! taxonomy_exists( Shelf::TAXONOMY ) ) {
-			return array();
-		}
-
-		$ids = get_terms(
-			array(
-				'taxonomy'   => Shelf::TAXONOMY,
-				'hide_empty' => false,
-				'fields'     => 'ids',
-				'meta_key'   => Shelf::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin und im Hintergrund.
-			)
-		);
-
-		$list = array();
-		foreach ( is_array( $ids ) ? $ids : array() as $id ) {
-			if ( '' === (string) get_term_meta( (int) $id, Shelf::META_FILLED, true ) && '' === (string) get_term_meta( (int) $id, self::META_TRIED, true ) ) {
-				$list[] = (int) $id;
-			}
-		}
-		return $list;
+		return array_values( array_filter( self::with_keywords(), static fn( int $id ): bool => '' === (string) get_term_meta( $id, Shelf::META_FILLED, true ) && '' === (string) get_term_meta( $id, self::META_TRIED, true ) ) );
 	}
 
 	/**
@@ -161,6 +142,60 @@ final class DefaultKeywords {
 		if ( count( $ids ) > self::PER_RUN ) {
 			wp_schedule_single_event( time() + 120, self::HOOK_FIRST );
 		}
+	}
+
+	/**
+	 * Knopf „Leere Regale jetzt füllen“: Kategorien mit Suchbegriffen, deren Regal leer ist.
+	 *
+	 * @param int $max Höchstzahl Kategorien in diesem Lauf.
+	 * @return array{filled: int, failed: int, left: int, message: string}
+	 */
+	public static function fill_empty( int $max = self::PER_RUN ): array {
+		$ids   = array_values( array_filter( self::with_keywords(), static fn( int $id ): bool => array() === Shelf::asins( $id, 1 ) ) );
+		$stats = array(
+			'filled'  => 0,
+			'failed'  => 0,
+			'left'    => max( 0, count( $ids ) - $max ),
+			'message' => '',
+		);
+		foreach ( array_slice( $ids, 0, max( 0, $max ) ) as $index => $term_id ) {
+			if ( $index > 0 ) {
+				usleep( Refresher::PAUSE_MICROS );
+			}
+			$result = Shelf::fill( $term_id );
+			if ( $result['ok'] ) {
+				++$stats['filled'];
+				continue;
+			}
+			++$stats['failed'];
+			$stats['message'] = $result['message'];
+			update_term_meta( $term_id, self::META_TRIED, gmdate( 'c' ) );
+			if ( Client::paused() ) {
+				break;
+			}
+		}
+		return $stats;
+	}
+
+	/**
+	 * Kategorien mit Suchbegriffen.
+	 *
+	 * @return list<int>
+	 */
+	public static function with_keywords(): array {
+		if ( ! taxonomy_exists( Shelf::TAXONOMY ) ) {
+			return array();
+		}
+
+		$ids = get_terms(
+			array(
+				'taxonomy'   => Shelf::TAXONOMY,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+				'meta_key'   => Shelf::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin und im Hintergrund.
+			)
+		);
+		return array_values( array_map( 'intval', is_array( $ids ) ? $ids : array() ) );
 	}
 
 	/**
