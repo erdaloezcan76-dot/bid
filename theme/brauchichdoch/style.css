@@ -933,14 +933,14 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
-	max-width: 720px;
+	max-width: calc(720px - 2 * var(--bid-gutter));
 	margin: 28px auto 0;
 	padding: 32px 36px;
 	border-radius: 18px;
 }
 .bid-kernsatz .bid-eyebrow { color: var(--bid-text-2); }
 .bid-kernsatz__quote { margin: 0; font: 600 clamp(22px, 2.6vw, 28px)/1.2 var(--bid-display); letter-spacing: -0.01em; }
-@media (max-width: 768px) { .bid-kernsatz { margin-inline: var(--bid-gutter); padding: 24px; } }
+@media (max-width: 760px) { .bid-kernsatz { margin-inline: var(--bid-gutter); padding: 24px; } }
 .bid-article__body { padding: 28px var(--bid-gutter) 56px; }
 .bid-article__body > p,
 .bid-article__body > ul,
@@ -1094,12 +1094,8 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 @media (max-width: 960px) {
 	.bid-shelf__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 }
-/* In Beiträgen steht alles in einer Spalte: Kopf, Kurz gesagt, Text, Regal und „Passt auch dazu“ (720 px). */
-.bid-article .bid-shelf-wrap { max-width: 768px; padding-top: 8px; }
-.bid-article .bid-shelf { padding: 24px; }
-.bid-article .bid-shelf__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 600px) {
-	.bid-shelf__list, .bid-article .bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.bid-shelf__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.bid-shelf__item { padding: 10px; }
 	.bid-shelf__button { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
 	.bid-shelf__image .bid-ext-media__load { padding: 5px 9px; font-size: 12px; }

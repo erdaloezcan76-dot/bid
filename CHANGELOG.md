@@ -5,7 +5,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Behoben
-- Theme 0.6.3: Einheitliche Breiten in Beiträgen, Durchblick und Kollektionen. Kopf, „Kurz gesagt“, Text, Produktregal und „Passt auch dazu“ stehen in einer Spalte (720 px) mit gleicher Kante. Kollektionen hatten den Text auf voller Seitenbreite, „Kurz gesagt“ war schmaler eingerückt als der Rest. Regale in Beiträgen zeigen 3 Produkte pro Reihe (6 insgesamt, Handy 2), auf Welt- und Kategorieseiten bleibt es bei 4.
+- bid-sources: Regale in Beiträgen zeigen höchstens 6 Produkte (Textspalte, Layout im Theme).
 - bid-core: Der neue Cookie-Banner fragt alle Besucher einmal neu, damit auch frühere Entscheidungen auf „Alle akzeptieren“ umgestellt werden können.
 
 ### Hinzugefügt
