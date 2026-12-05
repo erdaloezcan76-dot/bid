@@ -159,7 +159,7 @@ final class Generator {
 	/**
 	 * Der fertige Prompt.
 	 *
-	 * @param list<string>          $facts Fakten.
+	 * @param array<int, string>    $facts Fakten.
 	 * @param array<string, string> $pages Aktuelle Inhalte je Slug.
 	 * @param array<string, string> $data  Gespeicherte Angaben (nur zum Entfernen).
 	 */

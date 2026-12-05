@@ -72,7 +72,7 @@ final class Plugin {
 	/**
 	 * Sätze zu den eingeschalteten Partnern.
 	 *
-	 * @param list<Domain\Partner> $partners Partner.
+	 * @param array<int, Domain\Partner> $partners Partner.
 	 * @return list<string>
 	 */
 	public static function partner_facts( array $partners ): array {
