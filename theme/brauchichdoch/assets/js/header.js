@@ -175,7 +175,7 @@
 			frame = window.requestAnimationFrame( fit );
 		};
 		if ( 'ResizeObserver' in window ) {
-			new window.ResizeObserver( schedule ).observe( nav );
+			new window.ResizeObserver( schedule ).observe( header );
 		} else {
 			window.addEventListener( 'resize', schedule );
 		}
@@ -185,6 +185,17 @@
 			document.fonts.ready.then( schedule );
 		}
 		fit();
+	}
+
+	/* Aktuelle Welt oder aktueller Bereich markieren (Adresse beginnt mit dem Link). */
+	if ( nav ) {
+		const here = window.location.pathname;
+		nav.querySelectorAll( '.bid-world-nav a[href]' ).forEach( ( link ) => {
+			const path = new window.URL( link.href, window.location.href ).pathname;
+			if ( '/' !== path && here.startsWith( path ) ) {
+				link.setAttribute( 'aria-current', 'page' );
+			}
+		} );
 	}
 
 	document.addEventListener( 'keydown', ( event ) => {

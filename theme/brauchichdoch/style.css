@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.5.2
+Version: 0.6.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -226,7 +226,6 @@ html[data-bid-theme="dark"] .bid-brand__logo--dark { display: block; }
 .bid-world-nav a:hover,
 .bid-nav__more-list a:hover { color: var(--bid-ink); }
 .bid-world-nav a[aria-current="page"] { color: var(--bid-ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--bid-signal); }
-.bid-world-nav__area a { font-weight: 600; }
 
 .bid-nav__more { position: relative; flex: none; }
 .bid-nav__more-toggle {
@@ -244,6 +243,57 @@ html[data-bid-theme="dark"] .bid-brand__logo--dark { display: block; }
 }
 .bid-nav__more-toggle .bid-icon { transition: transform 0.15s; }
 .bid-nav__more-toggle[aria-expanded="true"] .bid-icon { transform: rotate(180deg); }
+
+/*
+ * Breite Bildschirme: Menü mittig als Leiste mit Pillen. Logo und Werkzeuge bekommen gleich viel Platz,
+ * damit die Leiste wirklich in der Mitte steht. Aktive Welt gelb, Hover hell abgesetzt.
+ */
+@media (min-width: 961px) {
+	.bid-header__bar { gap: 24px; min-height: 76px; }
+	/* Beide Seiten mindestens so breit wie das Logo (28 px hoch = 236 px), sonst rutscht die Leiste aus der Mitte. */
+	.bid-brand,
+	.bid-header__tools { flex: 1 1 0; min-width: 236px; }
+	.bid-header__tools { justify-content: flex-end; }
+	.bid-nav {
+		flex: 0 1 auto;
+		gap: 2px;
+		padding: 4px;
+		border: 1px solid var(--bid-line);
+		border-radius: 999px;
+		background: var(--bid-ground);
+	}
+	.bid-world-nav { gap: 2px; margin: 0; padding: 0; border-radius: 999px; }
+	.bid-world-nav a,
+	.bid-nav__more-toggle {
+		padding: 8px 13px;
+		border-radius: 999px;
+		color: var(--bid-text-2);
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.2;
+		transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+	}
+	.bid-world-nav a:hover,
+	.bid-nav__more-toggle:hover,
+	.bid-nav__more-toggle[aria-expanded="true"] {
+		background: var(--bid-surface);
+		color: var(--bid-ink);
+		box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+	}
+	.bid-world-nav a[aria-current="page"],
+	.bid-world-nav a[aria-current="page"]:hover {
+		background: var(--bid-signal);
+		color: var(--bid-on-signal);
+		font-weight: 600;
+		box-shadow: none;
+	}
+	.bid-nav__more-toggle { padding-inline: 13px 11px; font-weight: 500; }
+	.bid-nav__more-list { top: calc(100% + 10px); }
+}
+@media (min-width: 961px) and (prefers-reduced-motion: reduce) {
+	.bid-world-nav a,
+	.bid-nav__more-toggle { transition: none; }
+}
 
 /* Aufklappfelder (Mehr, Farbschema). */
 .bid-nav__more-list,
