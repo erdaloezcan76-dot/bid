@@ -25,4 +25,13 @@ final class WorldPartnersBulkTest extends TestCase {
 		$this->assertSame( array( 'awin', 'amazon' ), WorldPartnersBulk::with_partner( array( 'awin' ), 'amazon' ) );
 		$this->assertSame( array( 'amazon', 'awin' ), WorldPartnersBulk::with_partner( array( 'amazon', 'awin', '' ), 'amazon' ) );
 	}
+
+	/**
+	 * Abschalten entfernt nur den Partner, auch doppelte Einträge, und räumt kaputte Werte weg.
+	 */
+	public function test_without_partner(): void {
+		$this->assertSame( array(), WorldPartnersBulk::without_partner( '', 'amazon' ) );
+		$this->assertSame( array( 'awin' ), WorldPartnersBulk::without_partner( array( 'amazon', 'awin', 'amazon', '' ), 'amazon' ) );
+		$this->assertSame( array( 'awin' ), WorldPartnersBulk::without_partner( array( 'awin' ), 'amazon' ) );
+	}
 }

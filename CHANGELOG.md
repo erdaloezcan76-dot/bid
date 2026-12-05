@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben
+- bid-catalog: Amazon (und jeder andere Partner) lässt sich jetzt in allen Produktwelten freischalten, auch in den fünf früher intern vorbereiteten (Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör, Freizeit & Reisen). Der Knopf unter BrauchIchDoch → Partner hat diese Welten bisher übersprungen, weil ihre Markierung „intern vorbereitet“ nach dem Veröffentlichen stehen blieb. Neu daneben: „<Partner> in allen Welten abschalten“. Einzeln geht es weiter je Welt im Kasten „Einstellungen der Produktwelt“.
+- bid-catalog: Die Markierung „intern vorbereitet“ fällt beim Veröffentlichen einer Welt automatisch weg (einmalig auch für schon veröffentlichte Welten). Welten, die ohne angemeldeten Nutzer angelegt wurden, bekommen beim nächsten Admin-Besuch den Administrator als Autor und erscheinen damit auch unter „Meine“. Neue Startwelten bekommen den anlegenden Nutzer als Autor.
+
 ### Hinzugefügt
 - Theme 0.6.0: Menü auf breiten Bildschirmen mittig als Leiste mit Pillen. Logo links, Lupe und Farbschema rechts, beide Seiten gleich breit, damit die Leiste genau in der Mitte steht. Einheitliche Schrift, heller Hover, die aktuelle Welt oder der aktuelle Bereich wird gelb markiert (`aria-current`). Was nicht passt, steht weiter unter „Mehr“. Handy unverändert.
 - Theme 0.5.2: Favicon überall. `/favicon.ico` zeigt ohne eigenes Website-Icon auf das Markenzeichen des Themes statt auf das WordPress-Logo (Weiterleitung über `do_faviconico`), die Anmeldeseite bekommt dieselben Icon-Angaben wie die Seite. `favicon.ico` (16, 32 und 48 px) liegt zusätzlich direkt im Web-Root, damit Browser und Suchmaschinen sie ohne WordPress finden. Der Zugangsschutz der Testumgebung lässt `/favicon.ico` durch.
@@ -18,7 +22,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Seitenentwürfe Impressum und Datenschutz: Anbieterangaben per Kurzcode statt Platzhalter.
 - Theme 0.5.1: Fuß feiner gesetzt. Gelbe Kante oben, Werbehinweis kleiner und ruhiger, Sternchen vor dem Amazon-Hinweis hochgestellt, unterste Zeile mit „© Jahr Brauch ich doch!“ links und „Created with ♥ by Netvee“ (Link auf netvee.de) rechts.
 - bid-sources: Knopf „Leere Regale jetzt füllen“ unter BrauchIchDoch → Produkte (bis zu 12 Kategorien je Klick, zeigt gefüllt, ohne Erfolg und noch leer).
-- bid-catalog: Knopf „<Partner> in allen Welten freischalten“ unter BrauchIchDoch → Partner. Hakt den Partner in allen Produktwelten außer den intern vorbereiteten an und zeigt, in wie vielen er schon freigeschaltet ist. Abwählen weiter je Welt. bid-affiliate: neuer Hook `bid_affiliate_partners_page`.
+- bid-catalog: Knopf „<Partner> in allen Welten freischalten“ unter BrauchIchDoch → Partner. Hakt den Partner in allen Produktwelten an und zeigt, in wie vielen er schon freigeschaltet ist. Abwählen weiter je Welt. bid-affiliate: neuer Hook `bid_affiliate_partners_page`.
 - bid-core: Starttexte oben und unten für alle sechs öffentlichen Produktwelten und ihre 36 Startkategorien (`data/page-texts.json`, Ton „Durchblick“, nach `docs/redaktion/TEXTREGELN.md`). Werden einmal automatisch in leere Felder gesetzt (Welt: Auszug und Inhalt, Kategorie: Beschreibung und „Text unten auf der Seite“). Knopf „Seitentexte einsetzen“ unter BrauchIchDoch → Startinhalte bringt später unveränderte Texte auf den neuen Stand; von Hand geschriebene Texte bleiben unberührt.
 - bid-sources: Standard-Suchbegriffe für die Regale „Passende Produkte“ aller Startkategorien (`data/shelf-keywords.json`), einmal in Kategorien ohne Suchbegriffe eingetragen. Sobald der Amazon-Zugang in wp-config.php steht, werden leere Regale im Hintergrund gefüllt (12 Kategorien je Lauf), statt bis zum Tageslauf zu warten.
 - bid-sources: Wo ein Regal leer bleibt, sehen nur Administratoren auf der Kategorie- und Weltseite einen Hinweis, welche Schritte fehlen (Zugang, Partner an, Welt angehakt, Suchbegriffe).

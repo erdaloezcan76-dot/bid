@@ -111,6 +111,7 @@ final class Seeder {
 			array(
 				'post_type'   => Registry::WORLD,
 				'post_status' => 'draft',
+				'post_author' => get_current_user_id(),
 				'post_title'  => sanitize_text_field( (string) ( $world['title'] ?? $slug ) ),
 				'post_name'   => $slug,
 				'menu_order'  => (int) ( $world['order'] ?? 0 ),
