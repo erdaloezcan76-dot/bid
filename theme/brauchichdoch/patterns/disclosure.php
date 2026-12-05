@@ -19,13 +19,13 @@ if ( function_exists( 'bid_affiliate_partners' ) ) {
 		}
 	}
 }
-$bid_disclosure = __( 'Mit „Anzeige“ gekennzeichnete Links und Boxen sind Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' );
+$bid_disclosure = esc_html__( 'Mit „Anzeige“ gekennzeichnete Links und Boxen sind Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' );
 if ( $bid_amazon_active ) {
-	// Sternchen als Fußnotenzeichen (Wunsch des Inhabers vom 05.12.2026); der Amazon-Wortlaut selbst bleibt unverändert.
-	$bid_disclosure .= ' *' . __( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' );
+	// Hochgestelltes Sternchen als Fußnotenzeichen (Wunsch des Inhabers vom 05.12.2026); der Amazon-Wortlaut selbst bleibt unverändert.
+	$bid_disclosure .= ' <sup class="bid-disclosure__mark">*</sup>' . esc_html__( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'brauchichdoch' );
 }
-$bid_disclosure .= ' ' . __( 'Bilder mit dem Hinweis „KI“ sind mit künstlicher Intelligenz erstellt.', 'brauchichdoch' );
+$bid_disclosure .= ' ' . esc_html__( 'Bilder mit dem Hinweis „KI“ sind mit künstlicher Intelligenz erstellt.', 'brauchichdoch' );
 ?>
 <!-- wp:paragraph {"className":"bid-disclosure"} -->
-<p class="bid-disclosure"><?php echo esc_html( $bid_disclosure ); ?></p>
+<p class="bid-disclosure"><?php echo wp_kses( $bid_disclosure, array( 'sup' => array( 'class' => true ) ) ); ?></p>
 <!-- /wp:paragraph -->

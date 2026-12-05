@@ -87,10 +87,31 @@ $bid_links = static function ( array $items ): void {
 </div>
 <div class="bid-footer__legal">
 <?php echo do_blocks( '<!-- wp:pattern {"slug":"brauchichdoch/disclosure"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Muster escapt selbst. ?>
+</div>
+<div class="bid-footer__bottom">
 <p class="bid-footer__copy">
 <?php
 /* translators: %s: Jahr. */
 echo esc_html( sprintf( __( '© %s Brauch ich doch!', 'brauchichdoch' ), wp_date( 'Y' ) ) );
+?>
+</p>
+<p class="bid-footer__credit">
+<?php
+echo wp_kses(
+	sprintf(
+		/* translators: 1: Herz-Symbol, 2: Link zu Netvee. */
+		esc_html__( 'Created with %1$s by %2$s', 'brauchichdoch' ),
+		'<span class="bid-footer__heart" aria-hidden="true">♥</span><span class="screen-reader-text">' . esc_html__( 'Liebe', 'brauchichdoch' ) . '</span>',
+		'<a href="' . esc_url( 'https://netvee.de' ) . '">Netvee</a>'
+	),
+	array(
+		'span' => array(
+			'class'       => true,
+			'aria-hidden' => true,
+		),
+		'a'    => array( 'href' => true ),
+	)
+);
 ?>
 </p>
 </div>

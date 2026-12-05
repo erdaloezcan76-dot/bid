@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.5.0
+Version: 0.5.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -100,7 +100,6 @@ html[data-bid-theme="dark"] {
 		color-scheme: dark;
 }
 }
-html[data-bid-theme="dark"] .bid-footer,
 html[data-bid-theme="dark"] .bid-related { border-top: 1px solid var(--bid-line); }
 
 body { -webkit-font-smoothing: antialiased; }
@@ -816,7 +815,7 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 }
 
 /* Fuß: Marke links, dann Welten, Entdecken, Rechtliches; darunter Werbehinweis und Copyright. Immer dunkel. */
-.bid-footer { padding: 72px 0 32px; background: var(--bid-footer-bg); color: #fff; }
+.bid-footer { padding: 72px 0 32px; border-top: 4px solid var(--bid-signal); background: var(--bid-footer-bg); color: #fff; }
 .bid-footer__cols {
 	display: grid;
 	grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(160px, 1fr));
@@ -847,17 +846,24 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-footer button:focus-visible { outline-color: var(--bid-signal); }
 .bid-footer__label { margin: 0 0 14px; color: #a29e95; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .bid-footer__draft { padding: 1px 6px; border-radius: 999px; background: #3a3833; color: #cfcbc2; font-size: 11px; font-weight: 600; vertical-align: 0.1em; }
-.bid-footer__legal {
+.bid-footer__legal { margin-top: 56px; padding-top: 28px; border-top: 1px solid #2e2c28; }
+.bid-disclosure { max-width: 760px; margin: 0; color: #8f8b83; font-size: 12px; line-height: 1.7; letter-spacing: 0.01em; text-wrap: pretty; }
+.bid-disclosure__mark { margin-right: 1px; color: var(--bid-signal); font-size: 0.85em; font-weight: 600; line-height: 0; }
+.bid-footer__bottom {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	justify-content: space-between;
-	gap: 12px 32px;
-	margin-top: 56px;
-	padding-top: 24px;
-	border-top: 1px solid #2e2c28;
+	gap: 8px 24px;
+	margin-top: 24px;
+	color: #8f8b83;
+	font-size: 12px;
 }
-.bid-disclosure { flex: 1 1 520px; max-width: 820px; margin: 0; color: #b4b0a7; font-size: 13px; line-height: 1.6; }
-.bid-footer__copy { flex: none; margin: 0; color: #a29e95; font-size: 13px; }
+.bid-footer__copy,
+.bid-footer__credit { margin: 0; }
+.bid-footer__credit a { color: #e9e6df; font-weight: 600; text-decoration: none; border-bottom: 1px solid #4a4741; }
+.bid-footer__credit a:hover { color: var(--bid-signal); border-bottom-color: var(--bid-signal); }
+.bid-footer__heart { color: var(--bid-signal); }
 @media (max-width: 960px) {
 	.bid-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.bid-footer__brand { grid-column: 1 / -1; }
