@@ -26,6 +26,7 @@ final class StarterContentTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 		Functions\stubEscapeFunctions();
+		Functions\stubTranslationFunctions();
 		Functions\when( 'sanitize_title' )->alias( static fn( $value ): string => strtolower( (string) $value ) );
 		Functions\when( 'wp_strip_all_tags' )->alias( static fn( string $t ): string => strip_tags( $t ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- Ersatz für WordPress im Test.
 	}
@@ -173,5 +174,53 @@ final class StarterContentTest extends TestCase {
 			}
 		}
 		$this->assertSame( array(), $missing );
+	}
+
+	/**
+	 * Links per Slug und FAQ-Blöcke.
+	 */
+	public function test_links_and_faq(): void {
+		$html = StarterContent::blocks( array( 'Siehe [[jeans-waschen|Jeans richtig waschen]] & mehr' ) );
+		$this->assertStringContainsString( '<a href="#" data-bid-slug="jeans-waschen">Jeans richtig waschen</a>', $html );
+		$this->assertSame( array( 'a', 'b-c' ), \BrauchIchDoch\Core\Content\Links::slugs( 'x [[a|A]] y [[b-c|B]] [[a|A2]]' ) );
+		$this->assertSame( 'x A y', \BrauchIchDoch\Core\Content\Links::plain( 'x [[a|A]] y' ) );
+		$faq = StarterContent::faq(
+			array(
+				array(
+					'q' => 'Frage?',
+					'a' => 'Antwort <b>',
+				),
+				array( 'q' => 'Ohne Antwort?' ),
+				'kaputt',
+			)
+		);
+		$this->assertCount( 1, $faq );
+		$blocks = StarterContent::faq_blocks( $faq );
+		$this->assertStringContainsString( '<!-- wp:details -->', $blocks );
+		$this->assertStringContainsString( '<summary>Frage?</summary>', $blocks );
+		$this->assertStringContainsString( 'Antwort &lt;b&gt;', $blocks );
+		$this->assertStringContainsString( '<details class="wp-block-details"><summary>Frage?</summary><p>', StarterContent::faq_html( $faq ) );
+		$this->assertSame( '', StarterContent::faq_blocks( array() ) );
+	}
+
+	/**
+	 * Alle Startbeiträge aus Hauptdatei und Weltdateien: je Kategorie 30, höchstens drei Links, Ziele existieren.
+	 */
+	public function test_all_world_files(): void {
+		$posts = StarterContent::posts( StarterContent::load( dirname( __DIR__, 2 ) . '/data/starter-content.json' ) );
+		$this->assertGreaterThanOrEqual( 1080, count( $posts ) );
+		$slugs = array_column( $posts, 'slug' );
+		$this->assertSame( count( $slugs ), count( array_unique( $slugs ) ) );
+		$count = array_count_values( array_column( $posts, 'category' ) );
+		foreach ( $count as $category => $n ) {
+			$this->assertGreaterThanOrEqual( 30, $n, (string) $category );
+		}
+		foreach ( $posts as $post ) {
+			preg_match_all( '/data-bid-slug="([a-z0-9\-]+)"/', explode( 'Häufige Fragen</h2>', $post['content'] )[0], $m );
+			$this->assertLessThanOrEqual( 3, count( $m[1] ), $post['slug'] );
+			foreach ( array_merge( $m[1], $post['related'] ) as $target ) {
+				$this->assertContains( $target, $slugs, $post['slug'] . ' → ' . $target );
+			}
+		}
 	}
 }

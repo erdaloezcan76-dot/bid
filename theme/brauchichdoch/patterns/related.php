@@ -5,7 +5,8 @@
  * Categories: query
  * Inserter: no
  *
- * Drei weitere Inhalte als Karten über die volle Breite, bevorzugt aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
+ * Drei weitere Inhalte als Karten über die volle Breite: zuerst die gepflegten verwandten Beiträge (bid-core,
+ * `bid_core_related_posts`), dann aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
  *
  * @package BrauchIchDoch\Theme
  */
@@ -21,28 +22,32 @@ $bid_args     = array(
 	'post__not_in'     => array( $bid_post->ID ),
 	'suppress_filters' => false,
 );
-$bid_related  = array();
-if ( null !== $bid_category ) {
-	$bid_related = get_posts(
-		$bid_args + array(
-			'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- ein Begriff.
-				array(
-					'taxonomy' => 'bid_category',
-					'terms'    => array( $bid_category->term_id ),
+$bid_related  = function_exists( 'bid_core_related_posts' ) ? bid_core_related_posts( $bid_post->ID ) : array();
+if ( null !== $bid_category && count( $bid_related ) < 3 ) {
+	$bid_related = array_merge(
+		$bid_related,
+		get_posts(
+			$bid_args + array(
+				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- ein Begriff.
+					array(
+						'taxonomy' => 'bid_category',
+						'terms'    => array( $bid_category->term_id ),
+					),
 				),
-			),
+			)
 		)
 	);
 }
 if ( count( $bid_related ) < 3 ) {
-	$bid_seen = array_map( static fn( WP_Post $bid_p ): int => $bid_p->ID, $bid_related );
-	foreach ( get_posts( $bid_args ) as $bid_more ) {
-		if ( ! in_array( $bid_more->ID, $bid_seen, true ) ) {
-			$bid_related[] = $bid_more;
-		}
+	$bid_related = array_merge( $bid_related, get_posts( $bid_args ) );
+}
+$bid_unique = array();
+foreach ( $bid_related as $bid_item ) {
+	if ( $bid_item instanceof WP_Post && $bid_item->ID !== $bid_post->ID && brauchichdoch_is_listable( $bid_item ) ) {
+		$bid_unique[ $bid_item->ID ] = $bid_item;
 	}
 }
-$bid_related = array_slice( array_values( array_filter( $bid_related, 'brauchichdoch_is_listable' ) ), 0, 3 );
+$bid_related = array_slice( array_values( $bid_unique ), 0, 3 );
 if ( array() === $bid_related ) {
 	return;
 }

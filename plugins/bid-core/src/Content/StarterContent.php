@@ -28,6 +28,11 @@ final class StarterContent {
 	private const REPORT = 'bid_starter_refresh_report';
 
 	/**
+	 * Höchstzahl neuer Beiträge je Klick, damit der Server nicht in die Zeitgrenze läuft.
+	 */
+	public const PER_RUN = 40;
+
+	/**
 	 * Konstruktor.
 	 *
 	 * @param string $file Pfad zu starter-content.json.
@@ -123,7 +128,37 @@ final class StarterContent {
 	 * @return array<mixed>
 	 */
 	private function read(): array {
-		$raw  = is_readable( $this->file ) ? (string) file_get_contents( $this->file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Plugins.
+		static $cache = array();
+		if ( ! isset( $cache[ $this->file ] ) ) {
+			$cache[ $this->file ] = self::load( $this->file );
+		}
+		return $cache[ $this->file ];
+	}
+
+	/**
+	 * Hauptdatei lesen und die Beiträge aus `posts/*.json` daneben anhängen (eine Datei je Welt).
+	 *
+	 * @param string $file Pfad zu starter-content.json.
+	 * @return array<mixed>
+	 */
+	public static function load( string $file ): array {
+		$data = self::json( $file );
+		$more = glob( dirname( $file ) . '/posts/*.json' );
+		foreach ( is_array( $more ) ? $more : array() as $extra ) {
+			$rows          = self::json( $extra );
+			$data['posts'] = array_merge( (array) ( $data['posts'] ?? array() ), array_values( (array) ( $rows['posts'] ?? array() ) ) );
+		}
+		return $data;
+	}
+
+	/**
+	 * Eine JSON-Datei des Plugins lesen.
+	 *
+	 * @param string $file Pfad.
+	 * @return array<mixed>
+	 */
+	private static function json( string $file ): array {
+		$raw  = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Plugins.
 		$data = json_decode( $raw, true );
 		return is_array( $data ) ? $data : array();
 	}
@@ -132,7 +167,7 @@ final class StarterContent {
 	 * Gültige Beiträge aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, category: string, format: string, tags: string[], content: string, previous: string[]}>
+	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[]}>
 	 */
 	public static function posts( array $data ): array {
 		$posts = array();
@@ -153,10 +188,11 @@ final class StarterContent {
 				'title'    => $title,
 				'excerpt'  => trim( (string) ( $row['excerpt'] ?? '' ) ),
 				'kernsatz' => Kernsatz::clean( (string) ( $row['kernsatz'] ?? '' ) ),
+				'related'  => array_values( array_filter( array_map( static fn( $slug ): string => (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $slug ) ), (array) ( $row['related'] ?? array() ) ) ) ),
 				'category' => trim( (string) ( $row['category'] ?? '' ) ),
 				'format'   => (string) preg_replace( '/[^a-z0-9\-]/', '', (string) ( $row['format'] ?? '' ) ),
 				'tags'     => array_values( array_filter( array_map( 'strval', (array) ( $row['tags'] ?? array() ) ) ) ),
-				'content'  => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ),
+				'content'  => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ) . self::faq_blocks( self::faq( $row['faq'] ?? array() ) ),
 				'previous' => array_values( array_filter( array_map( 'strval', (array) ( $row['previous'] ?? array() ) ), static fn( string $hash ): bool => 1 === preg_match( '/^[a-f0-9]{32}$/', $hash ) ) ),
 			);
 		}
@@ -188,10 +224,64 @@ final class StarterContent {
 			if ( str_starts_with( $paragraph, 'h2:' ) ) {
 				$html[] = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( trim( substr( $paragraph, 3 ) ) ) . "</h2>\n<!-- /wp:heading -->";
 			} else {
-				$html[] = "<!-- wp:paragraph -->\n<p>" . esc_html( $paragraph ) . "</p>\n<!-- /wp:paragraph -->";
+				$html[] = "<!-- wp:paragraph -->\n<p>" . Links::markup( esc_html( $paragraph ) ) . "</p>\n<!-- /wp:paragraph -->";
 			}
 		}
 		return implode( "\n\n", $html );
+	}
+
+	/**
+	 * Gültige Fragen und Antworten aus den Daten (ohne WordPress testbar).
+	 *
+	 * @param mixed $rows Liste aus {"q": Frage, "a": Antwort}.
+	 * @return list<array{q: string, a: string}>
+	 */
+	public static function faq( mixed $rows ): array {
+		$list = array();
+		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			$q = is_array( $row ) ? trim( (string) ( $row['q'] ?? '' ) ) : '';
+			$a = is_array( $row ) ? trim( (string) ( $row['a'] ?? '' ) ) : '';
+			if ( '' !== $q && '' !== $a ) {
+				$list[] = array(
+					'q' => $q,
+					'a' => $a,
+				);
+			}
+		}
+		return $list;
+	}
+
+	/**
+	 * „Häufige Fragen“ als Überschrift und Details-Blöcke (eine Frage je Block). Das FAQ-Schema
+	 * erkennt diese Blöcke automatisch (bid-catalog).
+	 *
+	 * @param list<array{q: string, a: string}> $faq Fragen und Antworten.
+	 */
+	public static function faq_blocks( array $faq ): string {
+		if ( array() === $faq ) {
+			return '';
+		}
+		$html = array( "\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html__( 'Häufige Fragen', 'bid-core' ) . "</h2>\n<!-- /wp:heading -->" );
+		foreach ( $faq as $row ) {
+			$html[] = "<!-- wp:details -->\n<details class=\"wp-block-details\"><summary>" . esc_html( $row['q'] ) . "</summary><!-- wp:paragraph -->\n<p>" . Links::markup( esc_html( $row['a'] ) ) . "</p>\n<!-- /wp:paragraph --></details>\n<!-- /wp:details -->";
+		}
+		return implode( "\n\n", $html );
+	}
+
+	/**
+	 * „Häufige Fragen“ als schlichtes HTML (für Felder ohne Blöcke, z. B. Text unten in Kategorien).
+	 *
+	 * @param list<array{q: string, a: string}> $faq Fragen und Antworten.
+	 */
+	public static function faq_html( array $faq ): string {
+		if ( array() === $faq ) {
+			return '';
+		}
+		$html = "\n<h2>" . esc_html__( 'Häufige Fragen', 'bid-core' ) . '</h2>';
+		foreach ( $faq as $row ) {
+			$html .= "\n" . '<details class="wp-block-details"><summary>' . esc_html( $row['q'] ) . '</summary><p>' . esc_html( $row['a'] ) . '</p></details>';
+		}
+		return $html;
 	}
 
 	/**
@@ -266,6 +356,10 @@ final class StarterContent {
 			delete_transient( self::REPORT );
 			/* translators: 1: aktualisiert, 2: neu angelegt, 3: übersprungen, 4: schon aktuell. */
 			echo '<div class="notice notice-success inline"><p>' . esc_html( sprintf( __( '%1$d aktualisiert, %2$d neu angelegt, %3$d übersprungen (von Hand bearbeitet), %4$d waren schon aktuell.', 'bid-core' ), (int) ( $report['update'] ?? 0 ), (int) ( $report['new'] ?? 0 ), (int) ( $report['skip'] ?? 0 ), (int) ( $report['current'] ?? 0 ) ) ) . '</p>';
+			if ( (int) ( $report['new'] ?? 0 ) >= self::PER_RUN ) {
+				/* translators: %d: Höchstzahl je Klick. */
+				echo '<p><strong>' . esc_html( sprintf( __( 'Je Klick werden höchstens %d Beiträge neu angelegt. Bitte noch einmal klicken, bis „0 neu angelegt“ erscheint.', 'bid-core' ), self::PER_RUN ) ) . '</strong></p>';
+			}
 			if ( ! empty( $report['skipped'] ) && is_array( $report['skipped'] ) ) {
 				echo '<p>' . esc_html__( 'Übersprungen:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( 'strval', $report['skipped'] ) ) ) . '</p>';
 			}
@@ -311,7 +405,7 @@ final class StarterContent {
 				array(
 					'post_type'   => array( 'post', 'bid_guide', 'bid_collection' ),
 					'post_status' => 'any',
-					'numberposts' => 100,
+					'numberposts' => 3000, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_numberposts -- nur IDs, selten, nur im Admin.
 					'fields'      => 'ids',
 					'meta_key'    => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin.
 				)
@@ -345,10 +439,11 @@ final class StarterContent {
 	/**
 	 * Eine Welt veröffentlichen und nur ihre Beiträge anlegen; vorhandene werden übersprungen.
 	 *
-	 * @param string $slug Welt-Slug aus der Datei.
+	 * @param string $slug  Welt-Slug aus der Datei.
+	 * @param int    $limit Höchstzahl neuer Beiträge in diesem Durchlauf.
 	 * @return int Anzahl neu angelegter Beiträge.
 	 */
-	private function create( string $slug ): int {
+	private function create( string $slug, int $limit = self::PER_RUN ): int {
 		$data    = $this->read();
 		$created = 0;
 		if ( ! in_array( $slug, self::worlds( $data ), true ) ) {
@@ -364,6 +459,9 @@ final class StarterContent {
 			);
 		}
 		foreach ( self::posts( $data ) as $post ) {
+			if ( $created >= $limit ) {
+				break;
+			}
 			if ( $post['world'] !== $slug || ! post_type_exists( $post['type'] ) || get_page_by_path( $post['slug'], OBJECT, $post['type'] ) ) {
 				continue;
 			}
@@ -386,6 +484,9 @@ final class StarterContent {
 			update_post_meta( $id, self::HASH, self::fingerprint( $post['content'] ) );
 			if ( '' !== $post['kernsatz'] ) {
 				update_post_meta( $id, Kernsatz::META, $post['kernsatz'] );
+			}
+			if ( array() !== $post['related'] ) {
+				update_post_meta( $id, Links::META, $post['related'] );
 			}
 			++$created;
 			$term = '' !== $post['category'] && taxonomy_exists( 'bid_category' ) ? get_term_by( 'name', $post['category'], 'bid_category' ) : false;
@@ -424,6 +525,9 @@ final class StarterContent {
 			if ( ! $existing instanceof \WP_Post || '1' !== (string) get_post_meta( $existing->ID, self::META, true ) ) {
 				continue;
 			}
+			if ( array() !== $post['related'] ) {
+				update_post_meta( $existing->ID, Links::META, $post['related'] );
+			}
 			// Kernsatz nur in leere Felder, ein von Hand gepflegter bleibt.
 			if ( '' !== $post['kernsatz'] && '' === (string) get_post_meta( $existing->ID, Kernsatz::META, true ) ) {
 				update_post_meta( $existing->ID, Kernsatz::META, $post['kernsatz'] );
@@ -458,7 +562,7 @@ final class StarterContent {
 		foreach ( self::worlds( $data ) as $slug ) {
 			$world = get_page_by_path( $slug, OBJECT, 'bid_world' );
 			if ( $world instanceof \WP_Post && 'publish' === $world->post_status ) {
-				$report['new'] += $this->create( $slug );
+				$report['new'] += $this->create( $slug, max( 0, self::PER_RUN - $report['new'] ) );
 			}
 		}
 		return $report;
