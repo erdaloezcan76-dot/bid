@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.8.0
+Version: 0.8.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -255,7 +255,7 @@ html[data-bid-theme="dark"] .bid-brand__logo--dark { display: block; }
 @media (min-width: 961px) {
 	.bid-header__bar { gap: 24px; min-height: 76px; }
 	/* Beide Seiten mindestens so breit wie das Logo (28 px hoch = 236 px), sonst rutscht die Leiste aus der Mitte. */
-	.bid-brand,
+	.bid-header .bid-brand,
 	.bid-header__tools { flex: 1 1 0; min-width: 236px; }
 	.bid-header__tools { justify-content: flex-end; }
 	.bid-nav {
@@ -687,6 +687,12 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	padding: 24px 26px 28px;
 }
 .bid-lead-card .bid-tile--lead .bid-tile__quote { max-width: 100%; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.18; }
+/* Aufmacher neben einer langen Liste: Farbfläche bzw. Bild wächst mit, statt dass unter dem Text eine leere weiße Fläche entsteht. */
+.bid-split--lead .bid-lead-card .bid-tile--lead { flex: 1 1 auto; justify-content: space-between; min-height: 280px; padding: 28px 30px 32px; }
+.bid-split--lead .bid-lead-card .bid-tile--lead .bid-tile__quote { font-size: clamp(28px, 3vw, 40px); line-height: 1.12; }
+.bid-split--lead .bid-lead-card .bid-tile--lead .bid-tile__deco .bid-icon { width: 46%; }
+.bid-split--lead .bid-lead-card .bid-card__media:not(.bid-tile) { flex: 1 1 auto; min-height: 280px; aspect-ratio: auto; }
+.bid-split--lead .bid-lead-card .bid-card__body { flex: none; }
 
 /* Zeilen. */
 .bid-rows { margin: 0; padding: 0; list-style: none; }
@@ -741,6 +747,14 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 
 /* Text oben und unten (aus dem Admin), z. B. Einleitung, Begriffe, Fragen. */
 .bid-text > * { max-width: var(--bid-read); }
+/* Breite Bildschirme: Text oben/unten zweispaltig wie im Magazin, damit rechts keine leere Hälfte bleibt. */
+@media (min-width: 1024px) {
+	.bid-band .bid-text { column-count: 2; column-gap: 64px; }
+	.bid-band .bid-text > * { max-width: none; break-inside: avoid; }
+	.bid-band .bid-text h2,
+	.bid-band .bid-text h3 { break-after: avoid; }
+	.bid-band .bid-text > h2:first-child { margin-top: 0; }
+}
 .bid-band:not(:has(.bid-text > *)) { display: none; }
 .bid-text > :first-child { margin-top: 0; }
 .bid-text > :last-child { margin-bottom: 0; }
@@ -1045,7 +1059,9 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(160px, 1fr));
 	gap: 40px 48px;
 }
-.bid-footer__brand { display: flex; flex-direction: column; gap: 14px; }
+.bid-footer__brand { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+/* Logo oben bündig mit den Spaltenüberschriften, Text direkt darunter. */
+.bid-footer__brand .bid-brand { margin-top: -6px; margin-bottom: 4px; }
 .bid-footer__brand .bid-brand__logo { height: 30px; }
 .bid-footer__brand p { max-width: 300px; margin: 0; color: #cfcbc2; font-size: 15px; line-height: 1.55; }
 .bid-footer__brand .bid-footer__claim { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 6px 12px; border: 1px solid #3a3833; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 600; }
