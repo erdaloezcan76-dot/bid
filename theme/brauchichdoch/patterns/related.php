@@ -5,7 +5,7 @@
  * Categories: query
  * Inserter: no
  *
- * Drei weitere Inhalte als Zeilen, bevorzugt aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
+ * Drei weitere Inhalte als Karten über die volle Breite, bevorzugt aus derselben Kategorie, ohne den aktuellen. Ohne Treffer bleibt der Abschnitt leer.
  *
  * @package BrauchIchDoch\Theme
  */
@@ -51,9 +51,9 @@ if ( array() === $bid_related ) {
 <section class="bid-related" aria-labelledby="bid-related-title">
 <div class="bid-related__inner">
 <p class="bid-eyebrow" id="bid-related-title"><?php esc_html_e( 'Passt auch dazu', 'brauchichdoch' ); ?></p>
-<ul class="bid-rows">
+<ul class="bid-card-grid">
 <?php foreach ( $bid_related as $bid_item ) : ?>
-	<?php echo brauchichdoch_row( $bid_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
+	<?php echo brauchichdoch_card( $bid_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php endforeach; ?>
 </ul>
 </div>
