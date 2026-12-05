@@ -24,6 +24,7 @@ final class Plugin {
 		Amazon\Box::register();
 		Amazon\Shelf::register();
 		Amazon\Extras::register();
+		Amazon\InPost::register();
 		Amazon\DefaultKeywords::register();
 		Amazon\PostShelf::register();
 		if ( is_admin() ) {
