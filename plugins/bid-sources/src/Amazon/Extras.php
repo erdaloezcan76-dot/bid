@@ -12,8 +12,9 @@ namespace BrauchIchDoch\Sources\Amazon;
 /**
  * Zusätzliche Regale aus dem, was die Creators API je Suche liefert (keine Preise, ADR-0003):
  *
- * - `haeufig`: „Bei Amazon häufig gekauft“, Sortierung „Featured“, geordnet nach Amazon-Verkaufsrang
- *   (nur mit mindestens drei Rängen, entfällt, wenn das Hauptregal schon so heißt).
+ * - `haeufig`: „Bei Amazon häufig gekauft: Top 10“, Sortierung „Featured“, geordnet nach Amazon-Verkaufsrang,
+ *   bis zu zehn Produkte als nummerierte Liste (wie die Box `bestseller` von Tierstartklar/Kauf bei Jack).
+ *   Nur mit mindestens drei Rängen. Steht auf Kategorie- und Weltseiten vor „Passende Produkte“, in Beiträgen danach.
  * - `neu`: „Neu bei Amazon“, Amazon-Sortierung „NewestArrivals“.
  * - `bewertet`: „Bei Amazon gut bewertet“, Filter `minReviewsRating` 4, Sortierung „AvgCustomerReviews“.
  *   Sterne oder Rezensionen werden nie angezeigt.
@@ -21,6 +22,10 @@ namespace BrauchIchDoch\Sources\Amazon;
  * Bewusst nicht: Angebote, Preisgruppen, Rabatte (Preisbezug, Amazon-Preise nie) und „Bestseller“
  * (die API hat keine Bestsellerliste). Jedes Regal ist unter BrauchIchDoch → Produkte abschaltbar.
  * Suchen laufen stündlich im Hintergrund für höchstens zwölf Kategorien, jede Kategorie einmal am Tag.
+ * Sind danach noch Kategorien offen, folgt der nächste Lauf nach zwei Minuten statt nach einer Stunde.
+ *
+ * In Beiträgen steht zusätzlich vor der dritten Zwischenüberschrift eine kleine Box mit drei Produkten
+ * („gut bewertet“, sonst „neu“), abschaltbar über die Option `bid_amazon_inline_box`.
  */
 final class Extras {
 
@@ -28,32 +33,79 @@ final class Extras {
 	public const META_PREFIX = 'bid_amazon_extra_';
 	public const META_FILLED = 'bid_amazon_extra_filled';
 	public const HOOK        = 'bid_amazon_extras';
+	public const HOOK_SOON   = 'bid_amazon_extras_soon';
+	public const OPTION_INL  = 'bid_amazon_inline_box';
+	public const OPTION_VER  = 'bid_amazon_extras_version';
+	public const VERSION     = '2';
 	public const PER_RUN     = 12;
 	public const SHOWN       = 4;
+	public const TOP         = 10;
+	public const INLINE      = 3;
 	public const MIN_RATING  = 4;
+
+	/**
+	 * ASINs, die die Box im Beitrag schon zeigt (damit das Regal am Ende sie nicht wiederholt).
+	 *
+	 * @var list<string>
+	 */
+	private static array $used = array();
 
 	/**
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
 		add_action( self::HOOK, array( self::class, 'run' ) );
+		add_action( self::HOOK_SOON, array( self::class, 'run' ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
+		add_filter( 'the_content', array( self::class, 'inline' ), 20 );
 	}
 
 	/**
-	 * Stündlichen Lauf einplanen.
+	 * Stündlichen Lauf einplanen. Nach einem Update einmal gleich füllen statt auf die volle Stunde zu warten.
 	 */
 	public static function schedule(): void {
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_event( time() + 600, 'hourly', self::HOOK );
 		}
+		if ( self::VERSION !== get_option( self::OPTION_VER ) ) {
+			update_option( self::OPTION_VER, self::VERSION, false );
+			self::soon( 30 );
+		}
 	}
 
 	/**
-	 * Lauf entfernen.
+	 * Einen zusätzlichen Lauf bald einplanen.
+	 *
+	 * @param int $delay Sekunden bis zum Lauf.
+	 */
+	public static function soon( int $delay = 120 ): void {
+		if ( ! wp_next_scheduled( self::HOOK_SOON ) ) {
+			wp_schedule_single_event( time() + $delay, self::HOOK_SOON );
+		}
+	}
+
+	/**
+	 * Läufe entfernen.
 	 */
 	public static function unschedule(): void {
 		wp_clear_scheduled_hook( self::HOOK );
+		wp_clear_scheduled_hook( self::HOOK_SOON );
+	}
+
+	/**
+	 * Ist die Box im Beitrag eingeschaltet (Standard: ja)?
+	 */
+	public static function inline_enabled(): bool {
+		return '0' !== (string) get_option( self::OPTION_INL, '1' );
+	}
+
+	/**
+	 * ASINs, die die Box im Beitrag schon zeigt.
+	 *
+	 * @return list<string>
+	 */
+	public static function used(): array {
+		return self::$used;
 	}
 
 	/**
@@ -210,6 +262,8 @@ final class Extras {
 		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
 			$term_id = (int) $term_id;
 			if ( $done >= self::PER_RUN ) {
+				// Noch Kategorien offen: in zwei Minuten weiter statt in einer Stunde.
+				self::soon();
 				return;
 			}
 			if ( '' === Shelf::keywords( $term_id ) || ! self::is_due( get_term_meta( $term_id, self::META_FILLED, true ), time() ) ) {
@@ -264,9 +318,9 @@ final class Extras {
 		if ( 'haeufig' === $kind ) {
 			$rows = array_values( array_filter( $rows, static fn( array $row ): bool => (int) ( $row['sales_rank'] ?? 0 ) > 0 ) );
 			usort( $rows, static fn( array $a, array $b ): int => (int) $a['sales_rank'] <=> (int) $b['sales_rank'] );
-			return count( $rows ) >= Shelf::MIN_RANKED ? array_slice( $rows, 0, self::SHOWN ) : array();
+			return count( $rows ) >= Shelf::MIN_RANKED ? array_slice( $rows, 0, self::TOP ) : array();
 		}
-		return count( $rows ) >= 2 ? array_slice( $rows, 0, self::SHOWN ) : array();
+		return count( $rows ) >= 2 ? $rows : array();
 	}
 
 	/**
@@ -292,19 +346,18 @@ final class Extras {
 	}
 
 	/**
-	 * Weitere Regale ausgeben.
+	 * Weitere Regale „Neu“ und „gut bewertet“ ausgeben („häufig gekauft“ steht als Top-10-Liste oben, siehe top_html()).
 	 *
 	 * @param int[]    $term_ids Kategorien.
 	 * @param string   $name     Name der Kategorie oder Welt.
-	 * @param string[] $shown    ASINs, die das Hauptregal schon zeigt.
-	 * @param bool     $ranked   Das Hauptregal heißt schon „Bei Amazon häufig gekauft“.
+	 * @param string[] $shown    ASINs, die schon gezeigt werden.
 	 * @param bool     $images   Bilder direkt zeigen.
 	 */
-	public static function render( array $term_ids, string $name, array $shown, bool $ranked, bool $images ): string {
+	public static function render( array $term_ids, string $name, array $shown, bool $images ): string {
 		$html  = '';
 		$kinds = self::kinds();
 		foreach ( self::enabled() as $kind ) {
-			if ( 'haeufig' === $kind && $ranked ) {
+			if ( 'haeufig' === $kind ) {
 				continue;
 			}
 			$rows = self::pick( $kind, self::rows( $kind, $term_ids, $shown ) );
@@ -312,13 +365,175 @@ final class Extras {
 				continue;
 			}
 			$shown = array_merge( $shown, array_column( $rows, 'asin' ) );
-			$extra = array( 'key' => $kind );
-			if ( 'haeufig' !== $kind ) {
-				$extra['title'] = $kinds[ $kind ]['label'];
-				$extra['note']  = self::note( $kind, $name );
-			}
-			$html .= Shelf::html( $rows, $name, $images, 'haeufig' === $kind, $extra );
+			$html .= Shelf::html(
+				array_slice( $rows, 0, self::SHOWN ),
+				$name,
+				$images,
+				false,
+				array(
+					'key'   => $kind,
+					'title' => $kinds[ $kind ]['label'],
+					'note'  => self::note( $kind, $name ),
+				)
+			);
 		}
 		return $html;
+	}
+
+	/**
+	 * Top-Liste „Bei Amazon häufig gekauft“: bis zu zehn Produkte nach Amazon-Verkaufsrang.
+	 *
+	 * Bei einer Kategorie in Rangfolge. Bei einer Welt abwechselnd aus den Listen ihrer Kategorien
+	 * (Ränge verschiedener Amazon-Kategorien sind nicht vergleichbar, darum dort ohne Nummern).
+	 *
+	 * @param int[] $term_ids Kategorien.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function top_rows( array $term_ids ): array {
+		if ( ! in_array( 'haeufig', self::enabled(), true ) || array() === $term_ids ) {
+			return array();
+		}
+		$lists = array();
+		$found = array();
+		foreach ( $term_ids as $term_id ) {
+			$rows = self::pick( 'haeufig', self::rows( 'haeufig', array( (int) $term_id ), array() ) );
+			foreach ( $rows as $row ) {
+				$found[ (string) $row['asin'] ] = $row;
+			}
+			$lists[] = array_column( $rows, 'asin' );
+		}
+		return self::merge_top( $lists, $found );
+	}
+
+	/**
+	 * Mehrere Top-Listen abwechselnd zu einer zusammenführen, ohne Dubletten (ohne WordPress testbar).
+	 *
+	 * @param array<int, array<int, mixed>>       $lists ASIN-Listen in Rangfolge.
+	 * @param array<string, array<string, mixed>> $found Zeilen je ASIN.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function merge_top( array $lists, array $found ): array {
+		$rows = array();
+		foreach ( Shelf::interleave( $lists, self::TOP * 2 ) as $asin ) {
+			if ( isset( $found[ $asin ] ) ) {
+				$rows[] = $found[ $asin ];
+			}
+		}
+		return array_slice( Shelf::unique_rows( $rows ), 0, self::TOP );
+	}
+
+	/**
+	 * Überschrift der Top-Liste mit der tatsächlichen Zahl der Produkte.
+	 *
+	 * @param int $count Zahl der Produkte.
+	 */
+	public static function top_title( int $count ): string {
+		/* translators: %d: Zahl der Produkte (höchstens 10). */
+		return sprintf( __( 'Bei Amazon häufig gekauft: Top %d', 'bid-sources' ), $count );
+	}
+
+	/**
+	 * Top-Liste ausgeben.
+	 *
+	 * @param list<array<string, mixed>> $rows     Zeilen aus top_rows().
+	 * @param string                     $name     Name der Kategorie oder Welt.
+	 * @param bool                       $images   Bilder direkt zeigen.
+	 * @param bool                       $numbered Nummern zeigen (nur bei einer Kategorie).
+	 * @param bool                       $hint     Hinweis zu Amazon-Bildern zeigen.
+	 */
+	public static function top_html( array $rows, string $name, bool $images, bool $numbered, bool $hint ): string {
+		if ( array() === $rows ) {
+			return '';
+		}
+		if ( $numbered ) {
+			$note = '' !== $name
+				/* translators: %s: Name der Kategorie. */
+				? sprintf( __( 'Passend zu „%s“, geordnet nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
+				: __( 'Geordnet nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' );
+		} else {
+			$note = '' !== $name
+				/* translators: %s: Name der Welt. */
+				? sprintf( __( 'Aus allen Kategorien von „%s“, je Kategorie nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ), $name )
+				: __( 'Je Kategorie nach dem Amazon-Verkaufsrang. Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' );
+		}
+		return Shelf::html(
+			$rows,
+			$name,
+			$images,
+			true,
+			array(
+				'key'    => 'haeufig',
+				'title'  => self::top_title( count( $rows ) ),
+				'note'   => $note,
+				'layout' => $numbered ? 'top' : 'top-plain',
+				'hint'   => $hint,
+			)
+		);
+	}
+
+	/**
+	 * Stelle vor der dritten Zwischenüberschrift (h2) finden, sonst null (ohne WordPress testbar).
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function inline_offset( string $content ): ?int {
+		if ( preg_match_all( '/<h2[\s>]/i', $content, $matches, PREG_OFFSET_CAPTURE ) < 3 ) {
+			return null;
+		}
+		return (int) $matches[0][2][1];
+	}
+
+	/**
+	 * Kleine Box mit drei Produkten mitten im Beitrag (wie „beliebt“ bei Tierstartklar), nur im Hauptinhalt.
+	 *
+	 * @param mixed $content Inhalt.
+	 */
+	public static function inline( mixed $content ): string {
+		$content = is_string( $content ) ? $content : '';
+		if ( ! self::inline_enabled() || is_feed() || ! is_singular( Shelf::POST_TYPES ) || ! in_the_loop() || ! is_main_query() ) {
+			return $content;
+		}
+		$offset  = self::inline_offset( $content );
+		$post_id = (int) get_the_ID();
+		if ( null === $offset || $post_id <= 0 ) {
+			return $content;
+		}
+		$term_id = Shelf::term_for_post( $post_id );
+		if ( $term_id <= 0 || ! Shelf::enabled( $term_id, $post_id ) ) {
+			return $content;
+		}
+		$on   = self::enabled();
+		$kind = '';
+		$rows = array();
+		foreach ( array( 'bewertet', 'neu' ) as $candidate ) {
+			if ( in_array( $candidate, $on, true ) ) {
+				$rows = self::pick( $candidate, self::rows( $candidate, array( $term_id ), array() ) );
+				$kind = $candidate;
+			}
+			if ( count( $rows ) >= self::INLINE ) {
+				break;
+			}
+		}
+		if ( count( $rows ) < self::INLINE ) {
+			return $content;
+		}
+		$rows       = array_slice( $rows, 0, self::INLINE );
+		self::$used = array_values( array_unique( array_merge( self::$used, array_map( 'strval', array_column( $rows, 'asin' ) ) ) ) );
+		$term       = get_term( $term_id, Shelf::TAXONOMY );
+		$name       = $term instanceof \WP_Term ? $term->name : '';
+		$box        = Shelf::html(
+			$rows,
+			$name,
+			(bool) apply_filters( 'bid_external_images_allowed', false ),
+			false,
+			array(
+				'key'    => 'mitte',
+				'title'  => self::kinds()[ $kind ]['label'],
+				'note'   => self::note( $kind, $name ),
+				'layout' => 'compact',
+				'hint'   => true,
+			)
+		);
+		return substr( $content, 0, $offset ) . $box . substr( $content, $offset );
 	}
 }
