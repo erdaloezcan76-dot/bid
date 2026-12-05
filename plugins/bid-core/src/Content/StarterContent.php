@@ -40,6 +40,12 @@ final class StarterContent {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ), 30 );
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+	}
+
+	/**
+	 * Motiv-Vorschläge für KI-Bilder anbieten. Auch außerhalb des Admins, denn der Stapel läuft per WP-Cron.
+	 */
+	public function register_motifs(): void {
 		add_filter( 'bid_ai_default_motif', array( $this, 'default_motif' ), 10, 2 );
 	}
 
@@ -55,7 +61,8 @@ final class StarterContent {
 			return $motif;
 		}
 		if ( 'term' === $target->type ) {
-			return self::motif_for( $this->read(), 'bid_category', $target->title );
+			$motif = self::motif_for( $this->read(), 'bid_category', $target->title );
+			return '' !== $motif ? $motif : self::motif_for( $this->read(), 'bid_category', $target->slug );
 		}
 		$post = get_post( $target->id );
 		return $post instanceof \WP_Post ? self::motif_for( $this->read(), $post->post_type, $post->post_name ) : '';
@@ -66,12 +73,22 @@ final class StarterContent {
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
 	 * @param string       $type Inhaltstyp oder `bid_category`.
-	 * @param string       $slug Slug, bei Kategorien der Name.
+	 * @param string       $slug Slug, bei Kategorien der Name (auch mit „&amp;“ aus der Datenbank) oder der Kategorie-Slug.
 	 */
 	public static function motif_for( array $data, string $type, string $slug ): string {
-		if ( 'bid_world' === $type || 'bid_category' === $type ) {
-			$motifs = (array) ( $data[ 'bid_world' === $type ? 'world_motifs' : 'category_motifs' ] ?? array() );
+		if ( 'bid_world' === $type ) {
+			$motifs = (array) ( $data['world_motifs'] ?? array() );
 			return is_string( $motifs[ $slug ] ?? null ) ? $motifs[ $slug ] : '';
+		}
+		if ( 'bid_category' === $type ) {
+			// WordPress speichert „&“ in Kategorienamen als „&amp;“; verglichen wird der lesbare Name oder der Slug.
+			$wanted = self::category_key( $slug );
+			foreach ( (array) ( $data['category_motifs'] ?? array() ) as $name => $motif ) {
+				if ( is_string( $motif ) && '' !== $wanted && ( self::category_key( (string) $name ) === $wanted || self::category_slug( (string) $name ) === $wanted ) ) {
+					return $motif;
+				}
+			}
+			return '';
 		}
 		foreach ( (array) ( $data['posts'] ?? array() ) as $row ) {
 			if ( is_array( $row ) && ( $row['slug'] ?? '' ) === $slug ) {
@@ -79,6 +96,25 @@ final class StarterContent {
 			}
 		}
 		return '';
+	}
+
+	/**
+	 * Vergleichsschlüssel eines Kategorienamens: Entities aufgelöst, Kleinbuchstaben, Leerraum vereinheitlicht.
+	 *
+	 * @param string $name Name.
+	 */
+	private static function category_key( string $name ): string {
+		$name = html_entity_decode( html_entity_decode( $name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		return mb_strtolower( trim( (string) preg_replace( '/\s+/u', ' ', $name ) ) );
+	}
+
+	/**
+	 * Slug, den WordPress aus einem Kategorienamen bildet (z. B. „Hosen & Jeans“ → „hosen-jeans“).
+	 *
+	 * @param string $name Name.
+	 */
+	private static function category_slug( string $name ): string {
+		return sanitize_title( self::category_key( $name ) );
 	}
 
 	/**

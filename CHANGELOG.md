@@ -62,6 +62,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: Startinhalte werden Welt für Welt angelegt (je Welt ein Knopf). Zuerst „Mode & Bekleidung“ mit sechs Beiträgen, die übrigen Welten bleiben Entwürfe, bis sie einzeln angelegt werden.
 
 ### Behoben
+- bid-core: KI-Bilder. Kategorien mit „&“ im Namen (z. B. Taschen & Rucksäcke, Hosen & Jeans) zeigten „Motiv fehlt“, weil WordPress das Zeichen als „&amp;“ speichert und das Standardmotiv nicht gefunden wurde. Jetzt wird der lesbare Name oder der Slug verglichen.
+- bid-core: KI-Bilder. Der Stapel im Hintergrund (WP-Cron) meldete „Für dieses Ziel ist noch kein Motiv hinterlegt“, obwohl ein Standardmotiv angezeigt wurde, weil die Motive nur im Admin geladen wurden. Sie stehen jetzt überall bereit; diese alte Fehlermeldung wird ausgeblendet und der Platz wieder als „Offen“ gezählt, sodass der nächste Stapel ihn neu versucht.
 - Theme 0.1.1: Stylesheet repariert, das bei einem früheren Zusammenführen durcheinandergeraten war. Beitragskarten haben wieder Rahmen und Abstände, die Kategorien im Kopf einer Welt sind lesbar, die neue Versionsnummer umgeht den Browser-Zwischenspeicher.
 - Theme: Kategorien im Kopf einer Produktwelt waren auf dunklem Hintergrund unsichtbar (schwarze Schrift auf Schwarz); jetzt helle Chips.
 

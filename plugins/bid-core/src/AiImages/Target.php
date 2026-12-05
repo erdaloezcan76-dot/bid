@@ -88,7 +88,7 @@ final class Target {
 	 * @param WP_Term $term Kategorie.
 	 */
 	public static function from_term( WP_Term $term ): self {
-		return new self( 'term', $term->term_id, $term->name, $term->slug, __( 'Kategorie', 'bid-core' ) );
+		return new self( 'term', $term->term_id, html_entity_decode( $term->name, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), $term->slug, __( 'Kategorie', 'bid-core' ) );
 	}
 
 	/**
