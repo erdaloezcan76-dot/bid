@@ -67,7 +67,20 @@ def main() -> int:
         words = len(re.sub(r"\[\[[a-z0-9-]+\|([^\]]+)\]\]", r"\1", body).split())
         if s not in {"dunkle-jahreszeit"} and words < 280 and not p.get("previous"):
             errors.append(f"{s}: nur {words} Wörter")
-        for target in re.findall(r"\[\[([a-z0-9-]+)\|", body) + list(p.get("related", [])):
+        links = re.findall(r"\[\[([a-z0-9-]+)\|", body)
+        if len(links) > 3:
+            errors.append(f"{s}: {len(links)} Links im Text (höchstens 3)")
+        if len(set(links)) < len(links):
+            errors.append(f"{s}: dasselbe Ziel mehrfach verlinkt")
+        if not p.get("previous") and not re.search(r"brauch ich (doch|wirklich nicht)", body, re.I):
+            errors.append(f"{s}: Slogan „Brauch ich doch“ fehlt")
+        for faq in p.get("faq", []):
+            if not str(faq.get("q", "")).strip().endswith("?") or len(str(faq.get("a", "")).split()) < 15:
+                errors.append(f"{s}: FAQ unvollständig")
+            hit = FORBIDDEN.search(str(faq.get("q", "")) + " " + str(faq.get("a", "")))
+            if hit:
+                errors.append(f"{s}: verbotenes Wort in FAQ „{hit.group(0)}“")
+        for target in links + list(p.get("related", [])):
             if target not in known:
                 errors.append(f"{s}: Link auf unbekannten Slug {target}")
             if target == s:
