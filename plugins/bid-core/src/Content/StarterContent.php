@@ -614,7 +614,7 @@ final class StarterContent {
 	 * Vorhandene, unbearbeitete Startbeiträge auf den Stand der Datei bringen.
 	 *
 	 * @param list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[]}> $posts  Beiträge aus der Datei.
-	 * @param array{update: int, new: int, skip: int, current: int, skipped: string[]}                                                                                                                                       $report Bericht, wird fortgeschrieben.
+	 * @param array{update: int, new: int, skip: int, current: int, skipped: string[]}                                                                                                                                               $report Bericht, wird fortgeschrieben.
 	 */
 	private function update_existing( array $posts, array &$report ): void {
 		foreach ( $posts as $post ) {
