@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Seiten-Cache)
+- bid-core: Zusammenarbeit mit LiteSpeed Cache (Hostinger), ADR-0009. Grundeinstellung wird beim ersten Admin-Aufruf gespeichert (Seiten-Cache an, Browser-Cache für Dateien, CSS verkleinert, Skripte unangetastet). Immer gesperrt: QUIC.cloud-CDN, Bildoptimierung und CSS-Dienste über fremde Server, Gastmodus, Cache für Angemeldete und REST, Crawler. Seiten mit Amazon-Regalen tragen das Etikett `bid_amazon`, leben höchstens 6 Stunden und werden neu erzeugt, sobald sich Amazon-Daten ändern. Gesetzte KI-Bilder und gespeicherte BrauchIchDoch-Einstellungen leeren den ganzen Cache. Abschaltbar mit `BID_LITESPEED` = false.
+- bid-sources: Hooks `bid_amazon_rendered` (Seite zeigt Amazon-Daten) und `bid_amazon_data_changed` (Regale oder Produktdaten geändert). bid-core: Hook `bid_ai_image_set`.
+- Testumgebung: Der Zugangsschutz sagt LiteSpeed Cache ausdrücklich, dass die Weiterleitung zur Anmeldung nicht zwischengespeichert wird.
+
 ### Behoben
 - bid-sources: Regale in Beiträgen zeigen höchstens 6 Produkte (Textspalte, Layout im Theme).
 - bid-core: Der neue Cookie-Banner fragt alle Besucher einmal neu, damit auch frühere Entscheidungen auf „Alle akzeptieren“ umgestellt werden können.

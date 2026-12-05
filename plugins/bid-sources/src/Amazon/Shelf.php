@@ -143,6 +143,17 @@ final class Shelf {
 	 */
 	public static function set_list( int $term_id, string $key, array $asins ): void {
 		update_term_meta( $term_id, $key, array_slice( self::asin_list( $asins ), 0, self::MAX_STORED ) );
+		self::changed();
+	}
+
+	/**
+	 * Meldet geänderte Amazon-Daten (z. B. an den Seiten-Cache, ADR-0009).
+	 */
+	public static function changed(): void {
+		/**
+		 * Amazon-Regale oder Produktdaten haben sich geändert.
+		 */
+		do_action( 'bid_amazon_data_changed' );
 	}
 
 	/**
@@ -408,6 +419,7 @@ final class Shelf {
 		}
 		update_post_meta( $post_id, self::POST_AUTO, array_slice( $result['asins'], 0, self::MAX_STORED ) );
 		update_post_meta( $post_id, self::POST_FILLED, gmdate( 'c' ) );
+		self::changed();
 		return array(
 			'ok'      => true,
 			'count'   => count( $result['asins'] ),
@@ -766,6 +778,10 @@ final class Shelf {
 			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
 				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-sources' ) . '</button></p>';
 		}
+		/**
+		 * Die Seite zeigt Amazon-Daten (z. B. für Etikett und Laufzeit im Seiten-Cache, ADR-0009).
+		 */
+		do_action( 'bid_amazon_rendered' );
 		$tag   = 'top' === $layout ? 'ol' : 'ul';
 		$html .= '</div><' . $tag . ' class="bid-shelf__list' . ( '' !== $layout ? ' bid-shelf__list--' . esc_attr( $layout ) : '' ) . '">';
 		foreach ( array_values( $rows ) as $position => $row ) {

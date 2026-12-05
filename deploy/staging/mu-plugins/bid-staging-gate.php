@@ -34,6 +34,8 @@ add_action(
 			return;
 		}
 		nocache_headers();
+		// LiteSpeed Cache: die Weiterleitung zur Anmeldung nie zwischenspeichern (ADR-0009).
+		do_action( 'litespeed_control_set_nocache', 'bid staging gate' );
 		wp_safe_redirect( wp_login_url( home_url( add_query_arg( array() ) ) ) );
 		exit;
 	},

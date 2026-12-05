@@ -44,6 +44,7 @@ final class Box {
 		}
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
+		do_action( 'bid_amazon_rendered' );
 		return self::html( $row, $images );
 	}
 
