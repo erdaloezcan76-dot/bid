@@ -23,6 +23,7 @@ $bid_world = brauchichdoch_world_slug( $bid_post );
 ?>
 <!-- wp:html -->
 <aside class="bid-kernsatz<?php echo ' ' . esc_attr( brauchichdoch_tint( $bid_world ) ); ?>" aria-label="<?php esc_attr_e( 'Kurz gesagt', 'brauchichdoch' ); ?>">
+<span class="bid-head__sticker bid-kernsatz__sticker" aria-hidden="true"><span><?php esc_html_e( 'Brauch ich', 'brauchichdoch' ); ?></span><s><?php esc_html_e( 'nicht', 'brauchichdoch' ); ?></s><strong><?php esc_html_e( 'doch!', 'brauchichdoch' ); ?></strong></span>
 <p class="bid-eyebrow"><?php esc_html_e( 'Kurz gesagt', 'brauchichdoch' ); ?></p>
 <p class="bid-kernsatz__quote">
 <?php
