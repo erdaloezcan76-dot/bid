@@ -69,6 +69,19 @@ final class Contact {
 	public const INSERT_ACTION = 'bid_contact_insert';
 
 	/**
+	 * Alter Abschnitt mit Kontaktformular aus dem ersten Impressum-Entwurf.
+	 */
+	public const OLD_FORM_SECTION = '<!-- wp:heading -->' . "\n" . '<h2 class="wp-block-heading">Schnell erreichbar</h2>' . "\n" . '<!-- /wp:heading -->' . "\n\n" . '<!-- wp:paragraph -->' . "\n" . '<p>Neben der E-Mail-Adresse oben erreichst du uns auch über dieses Formular. Die Nachricht landet direkt in unserem Postfach.</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n" . '<!-- wp:shortcode -->' . "\n" . '[bid_kontaktformular]' . "\n" . '<!-- /wp:shortcode -->' . "\n\n";
+
+	/**
+	 * Alter Wortlaut zum Kontaktformular in der Datenschutzerklärung und sein Ersatz.
+	 */
+	public const PRIVACY_FORM_TEXT = array(
+		'<h2 class="wp-block-heading">7. Kontaktformular und E-Mail</h2>' => '<h2 class="wp-block-heading">7. Kontakt per E-Mail</h2>',
+		'<p>Schreibst du uns über das Kontaktformular oder per E-Mail, verarbeiten wir deine Angaben (Name, wenn angegeben, E-Mail-Adresse, Betreff, Nachricht), um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag lit. b. Die Nachricht geht per E-Mail an unser Postfach und wird in der Datenbank der Website nicht gespeichert. Gegen Missbrauch merkt sich die Website für eine Stunde nur eine gekürzte Prüfsumme (Hash) deiner IP-Adresse, nicht die Adresse selbst, um mehr als drei Nachrichten pro Stunde zu bremsen. ' => '<p>Schreibst du uns eine E-Mail (oder rufst du an, falls im Impressum eine Telefonnummer steht), verarbeiten wir deine Angaben (E-Mail-Adresse, Name, wenn angegeben, und den Inhalt deiner Nachricht), um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, bei Anfragen zu einem Vertrag lit. b. Die Website selbst speichert dabei nichts. ',
+	);
+
+	/**
 	 * Alte Platzhalter aus den ersten Seitenentwürfen, die der Knopf ersetzt.
 	 */
 	public const OLD_PLACEHOLDERS = array(
@@ -138,7 +151,7 @@ final class Contact {
 			'ort'            => __( 'PLZ und Ort', 'bid-core' ),
 			'land'           => __( 'Land (optional)', 'bid-core' ),
 			'email'          => __( 'E-Mail-Adresse', 'bid-core' ),
-			'telefon'        => __( 'Telefonnummer (optional)', 'bid-core' ),
+			'telefon'        => __( 'Telefonnummer (empfohlen)', 'bid-core' ),
 			'ustid'          => __( 'Umsatzsteuer-ID (optional)', 'bid-core' ),
 			'mstv_name'      => __( 'Verantwortlich nach § 18 Abs. 2 MStV (optional, sonst der Name oben)', 'bid-core' ),
 			'mstv_anschrift' => __( 'Anschrift der verantwortlichen Person (optional, sonst „Anschrift wie oben“)', 'bid-core' ),
@@ -374,7 +387,7 @@ final class Contact {
 			__( 'Angaben für Impressum und Datenschutzerklärung', 'bid-core' ),
 			static function (): void {
 				echo '<p>' . esc_html__( 'Diese Angaben erscheinen automatisch im Impressum und in der Datenschutzerklärung. Sie werden nur in der Datenbank dieser Website gespeichert. Name, E-Mail-Adresse und Telefonnummer sind für Besucher lesbar und anklickbar, stehen aber nicht im Klartext im Quelltext und lassen sich nicht markieren oder kopieren. Anschrift und Umsatzsteuer-ID erscheinen als normaler Text.', 'bid-core' ) . '</p>';
-				echo '<p>' . esc_html__( 'Pflicht sind Name, Straße, PLZ und Ort sowie E-Mail-Adresse. Als zweiter schneller Kontaktweg dient das Kontaktformular im Impressum; eine Telefonnummer ist deshalb freiwillig. Das Kontaktformular schickt Nachrichten an die E-Mail-Adresse von hier.', 'bid-core' ) . '</p>';
+				echo '<p>' . esc_html__( 'Pflicht sind Name, Straße, PLZ und Ort sowie E-Mail-Adresse. Das Impressum hat kein Kontaktformular. Als zweiter schneller Kontaktweg neben der E-Mail wird deshalb eine Telefonnummer empfohlen.', 'bid-core' ) . '</p>';
 			},
 			self::PAGE
 		);
@@ -466,7 +479,11 @@ final class Contact {
 		} else {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Noch nicht gespeichert:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( array( self::class, 'label' ), $missing ) ) ) . '. ' . esc_html__( 'Nach dem Ausfüllen unten auf „Angaben speichern“ klicken.', 'bid-core' ) . '</p></div>';
 		}
-		$open  = array();
+		if ( array() === $missing && '' === self::data()['telefon'] ) {
+			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Tipp: Ohne Kontaktformular fehlt im Impressum ein zweiter schneller Kontaktweg neben der E-Mail. Gerichte verlangen ihn teils. Eine Telefonnummer schließt die Lücke; sie ist wie die E-Mail gegen Adresssammler geschützt.', 'bid-core' ) . '</p></div>';
+		}
+		$open = array();
+
 		$pages = array(
 			'impressum'   => __( 'Impressum', 'bid-core' ),
 			'datenschutz' => __( 'Datenschutzerklärung', 'bid-core' ),
@@ -483,7 +500,7 @@ final class Contact {
 			}
 			$link  = (string) get_permalink( $page );
 			$draft = 'publish' !== $page->post_status ? ' ' . __( '(noch Entwurf: nur angemeldet sichtbar, vor dem Start veröffentlichen)', 'bid-core' ) : '';
-			if ( self::page_uses_shortcode( (string) $page->post_content ) ) {
+			if ( self::insert_into( $slug, (string) $page->post_content ) === (string) $page->post_content ) {
 				printf(
 					'<p>%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a></p>',
 					/* translators: %s: Seitentitel. */
@@ -498,12 +515,12 @@ final class Contact {
 		if ( array() !== $open ) {
 			echo '<div class="notice notice-warning inline"><p>';
 			/* translators: %s: Liste der Seiten. */
-			echo esc_html( sprintf( __( 'Diese Seiten zeigen die Angaben noch nicht an: %s.', 'bid-core' ), implode( ', ', $open ) ) );
+			echo esc_html( sprintf( __( 'Diese Seiten zeigen die Angaben noch nicht an oder enthalten noch das Kontaktformular: %s.', 'bid-core' ), implode( ', ', $open ) ) );
 			echo '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin:0 0 .8em">';
 			echo '<input type="hidden" name="action" value="' . esc_attr( self::INSERT_ACTION ) . '" />';
 			wp_nonce_field( self::INSERT_ACTION );
 			submit_button( __( 'Angaben in Impressum und Datenschutz einsetzen', 'bid-core' ), 'primary', 'submit', false );
-			echo '</form><p>' . esc_html__( 'Setzt die Platzhalter für Name, Anschrift, E-Mail und Telefon in die Seiten ein. Dein übriger Text bleibt, die alte Fassung liegt unter „Revisionen“.', 'bid-core' ) . '</p></div>';
+			echo '</form><p>' . esc_html__( 'Setzt die Platzhalter für Name, Anschrift, E-Mail und Telefon in die Seiten ein und nimmt das Kontaktformular heraus. Dein übriger Text bleibt, die alte Fassung liegt unter „Revisionen“.', 'bid-core' ) . '</p></div>';
 		}
 		$result = isset( $_GET['bid_eingesetzt'] ) ? sanitize_key( wp_unslash( $_GET['bid_eingesetzt'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
 		if ( 'ok' === $result ) {
@@ -521,13 +538,17 @@ final class Contact {
 		check_admin_referer( self::INSERT_ACTION );
 		foreach ( array( 'impressum', 'datenschutz' ) as $slug ) {
 			$page = get_page_by_path( $slug, OBJECT, 'page' );
-			if ( ! $page instanceof \WP_Post || self::page_uses_shortcode( (string) $page->post_content ) ) {
+			if ( ! $page instanceof \WP_Post ) {
+				continue;
+			}
+			$new = self::insert_into( $slug, (string) $page->post_content );
+			if ( $new === (string) $page->post_content ) {
 				continue;
 			}
 			wp_update_post(
 				array(
 					'ID'           => $page->ID,
-					'post_content' => wp_slash( self::insert_into( $slug, (string) $page->post_content ) ),
+					'post_content' => wp_slash( $new ),
 				)
 			);
 		}
@@ -543,10 +564,13 @@ final class Contact {
 	 * @param string $content Bisheriger Inhalt.
 	 */
 	public static function insert_into( string $slug, string $content ): string {
+		$content = self::strip_contact_form( str_replace( "\r\n", "\n", $content ) );
+		if ( 'datenschutz' === $slug ) {
+			$content = strtr( $content, self::PRIVACY_FORM_TEXT );
+		}
 		if ( self::page_uses_shortcode( $content ) ) {
 			return $content;
 		}
-		$content = str_replace( "\r\n", "\n", $content );
 		if ( 'impressum' === $slug ) {
 			$block = self::imprint_block();
 			$old   = self::OLD_PLACEHOLDERS['impressum'];
@@ -565,6 +589,30 @@ final class Contact {
 			return substr( $content, 0, $end ) . "\n\n" . $para . substr( $content, $end );
 		}
 		return $para . "\n\n" . $content;
+	}
+
+	/**
+	 * Enthält der Inhalt das Kontaktformular?
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function has_contact_form( string $content ): bool {
+		return str_contains( $content, '[' . ContactForm::SHORTCODE );
+	}
+
+	/**
+	 * Entfernt das Kontaktformular samt altem Abschnitt „Schnell erreichbar“ (E, 05.12.2026: kein Formular im Impressum).
+	 *
+	 * @param string $content Inhalt.
+	 */
+	public static function strip_contact_form( string $content ): string {
+		if ( ! self::has_contact_form( $content ) ) {
+			return $content;
+		}
+		$content = str_replace( self::OLD_FORM_SECTION, '', $content );
+		$content = (string) preg_replace( '#<!-- wp:shortcode -->\s*\[' . ContactForm::SHORTCODE . '[^\]]*\]\s*<!-- /wp:shortcode -->\s*#', '', $content );
+		$content = (string) preg_replace( '#\[' . ContactForm::SHORTCODE . '[^\]]*\]#', '', $content );
+		return trim( $content );
 	}
 
 	/**

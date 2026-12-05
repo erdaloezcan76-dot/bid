@@ -16,6 +16,7 @@ use BrauchIchDoch\Affiliate\Domain\LinkPolicy;
 use BrauchIchDoch\Affiliate\Domain\Partner;
 use BrauchIchDoch\Affiliate\Domain\PartnerRules;
 use BrauchIchDoch\Affiliate\Domain\Rate;
+use BrauchIchDoch\Affiliate\Plugin;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -158,5 +159,24 @@ final class PartnerTest extends TestCase {
 		Functions\when( 'get_post_meta' )->alias( static fn( int $id ): mixed => 1 === $id ? array( 'awin' ) : 'kaputt' );
 		$this->assertSame( array( 'awin' ), PageSwitches::disabled( 1 ) );
 		$this->assertSame( array(), PageSwitches::disabled( 2 ) );
+	}
+
+	/**
+	 * Fakten für den Rechtstexte-Generator: nur eingeschaltete Partner, Amazon mit Sonderregeln.
+	 */
+	public function test_legal_facts(): void {
+		Functions\stubTranslationFunctions();
+		$this->assertStringContainsString( 'kein Partnerprogramm', Plugin::partner_facts( array( new Partner( 'awin', 'Awin', 'awin', false, false ) ) )[0] );
+		$facts = Plugin::partner_facts(
+			array(
+				new Partner( 'amazon', 'Amazon', 'amazon', true, false ),
+				new Partner( 'shop', 'Shop X', 'direct', true, true ),
+				new Partner( 'aus', 'Aus', 'awin', false, false ),
+			)
+		);
+		$this->assertCount( 2, $facts );
+		$this->assertStringContainsString( 'nie angezeigt', $facts[0] );
+		$this->assertStringContainsString( 'Shop X', $facts[1] );
+		$this->assertStringContainsString( 'Preise dieses Partners', $facts[1] );
 	}
 }

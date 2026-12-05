@@ -21,6 +21,7 @@ use BrauchIchDoch\Core\Content\StarterContent;
 use BrauchIchDoch\Core\Environment\Indexing;
 use BrauchIchDoch\Core\Legal\Contact;
 use BrauchIchDoch\Core\Legal\ContactForm;
+use BrauchIchDoch\Core\Legal\Generator;
 use BrauchIchDoch\Core\Privacy\Consent;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
 use BrauchIchDoch\Core\Privacy\Hardening;
@@ -46,6 +47,7 @@ final class Plugin {
 		ReferrerPolicy::register();
 		Hardening::register();
 		Contact::hooks();
+		Generator::hooks();
 		ContactForm::hooks();
 		Content\Kernsatz::register();
 		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {
