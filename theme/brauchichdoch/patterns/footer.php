@@ -80,7 +80,7 @@ $bid_links = static function ( array $items ): void {
 <nav class="bid-footer__col" aria-labelledby="bid-footer-legal"><p class="bid-footer__label" id="bid-footer-legal"><?php esc_html_e( 'Rechtliches', 'brauchichdoch' ); ?></p><ul>
 	<?php $bid_links( $bid_legal ); ?>
 	<?php if ( $bid_consent ) : ?>
-<li><button type="button" class="bid-footer__consent" data-bid-consent-open><?php esc_html_e( 'Datenschutz-Einstellungen', 'brauchichdoch' ); ?></button></li>
+<li><button type="button" class="bid-footer__consent" data-bid-consent-open><?php esc_html_e( 'Cookie-Einstellungen', 'brauchichdoch' ); ?></button></li>
 	<?php endif; ?>
 </ul></nav>
 <?php endif; ?>

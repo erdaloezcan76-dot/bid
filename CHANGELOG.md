@@ -9,6 +9,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Theme 0.6.2: Abstand zwischen mehreren Regalen.
 
 ### Geändert
+- bid-core: Cookie-Banner wie bei Kauf bei Jack und Tierstartklar: Titel „Cookies und Datenschutz“, kurzer Text, „Alle akzeptieren“ und „Nur notwendige“ gleichwertig nebeneinander, darunter „Einstellungen“ mit den einzelnen Kategorien (Notwendig immer an, die übrigen nie vorangekreuzt, § 25 TDDDG), Links zu Datenschutzerklärung und Impressum. Amazon-Produktbilder laufen unter „Externe Medien“ und erscheinen nach „Alle akzeptieren“ sofort. Theme: Link im Fuß heißt „Cookie-Einstellungen“ und öffnet die Einstellungen direkt.
+
+### Geändert
 - bid-core: Produktbilder von Amazon und Partnern laden sofort, wenn der Besucher im Einwilligungs-Banner „Produktbilder“ erlaubt (neue Stufe `media`, vor „Statistik“). Der Banner erscheint damit beim ersten Besuch, jede Stufe ist einzeln wählbar (ohne Vorauswahl), dazu „Nur notwendige“, „Auswahl speichern“ und „Alle erlauben“. Kommt eine Stufe dazu, fragt der Banner alle neu. Ohne Erlaubnis bleibt der Platzhalter mit „Bild laden“ für einzelne Bilder; „Bilder immer laden“ entfällt und öffnet stattdessen den Banner. Alte „Bilder immer laden“-Einträge gelten weiter, bis der Besucher im Banner neu wählt. Kurzcode `[bid_bilder_einwilligung]` gibt nichts mehr aus.
 - Seitenentwurf Datenschutz: Abschnitt 5 beschreibt die Einwilligung über den Banner.
 - bid-sources: Hinter „Bei Amazon ansehen“ steht ein hochgestelltes Sternchen, unter jedem Regal der Hinweis „* Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Produktbilder und -angaben stammen von Amazon und können sich ändern. Die Reihenfolge ist keine Bewertung. Mehr zur Werbung“. Einzelne Produktboxen bekommen Sternchen und einen kurzen Hinweis.

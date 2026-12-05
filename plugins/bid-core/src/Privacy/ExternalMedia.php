@@ -14,7 +14,7 @@ use const BrauchIchDoch\Core\VERSION;
 
 /**
  * Statt eines externen Bildes steht zunächst ein Platzhalter. Hat der Besucher im Einwilligungs-Banner
- * „Produktbilder“ erlaubt (Stufe `media`), lädt das Skript alle Bilder sofort. Ohne Einwilligung lädt
+ * „Externe Medien“ erlaubt (Stufe `media`, wie bei Tierstartklar und Kauf bei Jack), lädt das Skript alle Bilder sofort. Ohne Einwilligung lädt
  * ein Klick auf „Bild laden“ nur dieses eine Bild. Die Wahl speichert nur der Browser (localStorage),
  * der Server erfährt davon nichts, und die Seite bleibt zwischenspeicherbar.
  */
@@ -34,7 +34,7 @@ final class ExternalMedia {
 	}
 
 	/**
-	 * Stufe „Produktbilder“ im Einwilligungs-Banner (vor „Statistik“).
+	 * Stufe „Externe Medien“ (Amazon-Produktbilder) im Einwilligungs-Banner (vor „Statistik“).
 	 *
 	 * @param mixed $categories Bisher angemeldete Stufen.
 	 * @return array<mixed>
@@ -43,8 +43,8 @@ final class ExternalMedia {
 		$categories = is_array( $categories ) ? $categories : array();
 		return array(
 			self::CATEGORY => array(
-				'label' => __( 'Produktbilder', 'bid-core' ),
-				'text'  => __( 'Bilder von Amazon und anderen Partnern kommen direkt von deren Servern. Dabei geht deine IP-Adresse dorthin. Ohne Erlaubnis siehst du einen Platzhalter und kannst einzelne Bilder per Klick laden.', 'bid-core' ),
+				'label' => __( 'Externe Medien', 'bid-core' ),
+				'text'  => __( 'Produktbilder von Amazon und anderen Partnern, direkt von deren Servern geladen. Dabei geht deine IP-Adresse dorthin. Ohne Einwilligung siehst du einen Platzhalter.', 'bid-core' ),
 			),
 		) + $categories;
 	}
@@ -88,7 +88,7 @@ final class ExternalMedia {
 			esc_url( $url ),
 			esc_attr( $alt ),
 			esc_html( $load ),
-			esc_html__( 'Produktbilder erlauben', 'bid-core' ),
+			esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-core' ),
 			esc_html( $note )
 		);
 	}

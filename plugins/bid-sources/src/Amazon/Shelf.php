@@ -746,7 +746,7 @@ final class Shelf {
 		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
 		if ( ! $images && '' === $key && function_exists( 'bid_core_external_image' ) ) {
 			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
-				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Produktbilder erlauben', 'bid-sources' ) . '</button></p>';
+				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-sources' ) . '</button></p>';
 		}
 		$html .= '</div><ul class="bid-shelf__list">';
 		foreach ( $rows as $row ) {

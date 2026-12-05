@@ -52,7 +52,7 @@ final class ExternalMediaTest extends TestCase {
 	}
 
 	/**
-	 * Stufe „Produktbilder“ steht vor den übrigen, ohne sie zu überschreiben.
+	 * Stufe „Externe Medien“ steht vor den übrigen, ohne sie zu überschreiben.
 	 */
 	public function test_consent_category(): void {
 		$list = ExternalMedia::consent_category( array( 'statistics' => array( 'label' => 'Statistik' ) ) );
