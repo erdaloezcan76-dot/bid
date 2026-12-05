@@ -363,7 +363,9 @@ final class ProductsPage {
 	 */
 	public static function handle_extras(): void {
 		self::guard( 'extras' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
 		$raw = isset( $_POST['bid_extras'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_extras'] ) ) : array();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_option( Extras::OPTION, Extras::enabled_from( $raw ), false );
 		// Neu eingeschaltete Regale beim nächsten Lauf gleich füllen.
 		delete_metadata( 'term', 0, Extras::META_FILLED, '', true );

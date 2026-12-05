@@ -205,7 +205,7 @@ final class Extras {
 				'meta_key'   => Shelf::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- stündlich im Hintergrund.
 			)
 		);
-		$done = 0;
+		$done  = 0;
 		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
 			$term_id = (int) $term_id;
 			if ( $done >= self::PER_RUN ) {

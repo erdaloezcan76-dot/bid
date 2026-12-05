@@ -714,11 +714,11 @@ final class Shelf {
 	/**
 	 * HTML des Regals.
 	 *
-	 * @param list<array<string, mixed>> $rows   Gültige Zeilen aus dem Speicher.
-	 * @param string                     $name   Name der Kategorie.
-	 * @param bool                       $images Bilder direkt zeigen.
-	 * @param bool                       $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
-	 * @param array{title?: string, note?: string, key?: string} $extra Weiteres Regal: eigene Überschrift, Hinweis und Schlüssel.
+	 * @param list<array<string, mixed>>                         $rows   Gültige Zeilen aus dem Speicher.
+	 * @param string                                             $name   Name der Kategorie.
+	 * @param bool                                               $images Bilder direkt zeigen.
+	 * @param bool                                               $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
+	 * @param array{title?: string, note?: string, key?: string} $extra  Weiteres Regal: eigene Überschrift, Hinweis und Schlüssel.
 	 */
 	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false, array $extra = array() ): string {
 		$key   = (string) preg_replace( '/[^a-z0-9-]/', '', (string) ( $extra['key'] ?? '' ) );
