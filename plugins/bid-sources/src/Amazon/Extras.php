@@ -24,8 +24,7 @@ namespace BrauchIchDoch\Sources\Amazon;
  * Suchen laufen stündlich im Hintergrund für höchstens zwölf Kategorien, jede Kategorie einmal am Tag.
  * Sind danach noch Kategorien offen, folgt der nächste Lauf nach zwei Minuten statt nach einer Stunde.
  *
- * In Beiträgen steht zusätzlich vor der dritten Zwischenüberschrift eine kleine Box mit drei Produkten
- * („gut bewertet“, sonst „neu“), abschaltbar über die Option `bid_amazon_inline_box`.
+ * Produkte im Beitragstext (Highlight, kleine Box, Box unter dem Text) baut InPost.
  */
 final class Extras {
 
@@ -57,7 +56,6 @@ final class Extras {
 		add_action( self::HOOK, array( self::class, 'run' ) );
 		add_action( self::HOOK_SOON, array( self::class, 'run' ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
-		add_filter( 'the_content', array( self::class, 'inline' ), 20 );
 	}
 
 	/**
@@ -106,6 +104,26 @@ final class Extras {
 	 */
 	public static function used(): array {
 		return self::$used;
+	}
+
+	/**
+	 * ASINs als gezeigt merken (Box im Beitrag, Seitenleiste), damit nichts doppelt erscheint.
+	 *
+	 * @param array<int, mixed> $asins ASINs.
+	 */
+	public static function mark( array $asins ): void {
+		self::$used = array_values( array_unique( array_merge( self::$used, array_map( 'strval', $asins ) ) ) );
+	}
+
+	/**
+	 * Gültige Zeilen einer Art für eine Kategorie, ohne schon gezeigte (für Boxen im Beitrag).
+	 *
+	 * @param string $kind    Art.
+	 * @param int    $term_id Kategorie.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function kind_rows( string $kind, int $term_id ): array {
+		return in_array( $kind, self::enabled(), true ) ? self::pick( $kind, self::rows( $kind, array( $term_id ), self::$used ) ) : array();
 	}
 
 	/**
@@ -469,71 +487,5 @@ final class Extras {
 				'hint'   => $hint,
 			)
 		);
-	}
-
-	/**
-	 * Stelle vor der dritten Zwischenüberschrift (h2) finden, sonst null (ohne WordPress testbar).
-	 *
-	 * @param string $content Inhalt.
-	 */
-	public static function inline_offset( string $content ): ?int {
-		if ( preg_match_all( '/<h2[\s>]/i', $content, $matches, PREG_OFFSET_CAPTURE ) < 3 ) {
-			return null;
-		}
-		return (int) $matches[0][2][1];
-	}
-
-	/**
-	 * Kleine Box mit drei Produkten mitten im Beitrag (wie „beliebt“ bei Tierstartklar), nur im Hauptinhalt.
-	 *
-	 * @param mixed $content Inhalt.
-	 */
-	public static function inline( mixed $content ): string {
-		$content = is_string( $content ) ? $content : '';
-		if ( ! self::inline_enabled() || is_feed() || ! is_singular( Shelf::POST_TYPES ) || ! in_the_loop() || ! is_main_query() ) {
-			return $content;
-		}
-		$offset  = self::inline_offset( $content );
-		$post_id = (int) get_the_ID();
-		if ( null === $offset || $post_id <= 0 ) {
-			return $content;
-		}
-		$term_id = Shelf::term_for_post( $post_id );
-		if ( $term_id <= 0 || ! Shelf::enabled( $term_id, $post_id ) ) {
-			return $content;
-		}
-		$on   = self::enabled();
-		$kind = '';
-		$rows = array();
-		foreach ( array( 'bewertet', 'neu' ) as $candidate ) {
-			if ( in_array( $candidate, $on, true ) ) {
-				$rows = self::pick( $candidate, self::rows( $candidate, array( $term_id ), array() ) );
-				$kind = $candidate;
-			}
-			if ( count( $rows ) >= self::INLINE ) {
-				break;
-			}
-		}
-		if ( count( $rows ) < self::INLINE ) {
-			return $content;
-		}
-		$rows       = array_slice( $rows, 0, self::INLINE );
-		self::$used = array_values( array_unique( array_merge( self::$used, array_map( 'strval', array_column( $rows, 'asin' ) ) ) ) );
-		$term       = get_term( $term_id, Shelf::TAXONOMY );
-		$name       = $term instanceof \WP_Term ? $term->name : '';
-		$box        = Shelf::html(
-			$rows,
-			$name,
-			(bool) apply_filters( 'bid_external_images_allowed', false ),
-			false,
-			array(
-				'key'    => 'mitte',
-				'title'  => self::kinds()[ $kind ]['label'],
-				'note'   => self::note( $kind, $name ),
-				'layout' => 'compact',
-				'hint'   => true,
-			)
-		);
-		return substr( $content, 0, $offset ) . $box . substr( $content, $offset );
 	}
 }

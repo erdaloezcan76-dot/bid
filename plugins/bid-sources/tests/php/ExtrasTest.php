@@ -12,6 +12,7 @@ namespace BrauchIchDoch\Sources\Tests;
 use Brain\Monkey;
 use Brain\Monkey\Functions;
 use BrauchIchDoch\Sources\Amazon\Extras;
+use BrauchIchDoch\Sources\Amazon\InPost;
 use BrauchIchDoch\Sources\Amazon\Request;
 use BrauchIchDoch\Sources\Amazon\Shelf;
 use PHPUnit\Framework\TestCase;
@@ -146,12 +147,43 @@ final class ExtrasTest extends TestCase {
 	}
 
 	/**
-	 * Die Box im Beitrag steht vor der dritten h2, mit weniger h2 gar nicht.
+	 * Highlight vor der zweiten h2, kleine Box vor der vierten (bei genau drei vor der dritten).
 	 */
-	public function test_inline_offset(): void {
-		$content = '<p>a</p><h2>1</h2><p>b</p><h2 class="x">2</h2><p>c</p><h2 id="y">3</h2><p>d</p>';
-		$this->assertSame( strpos( $content, '<h2 id="y">' ), Extras::inline_offset( $content ) );
-		$this->assertNull( Extras::inline_offset( '<h2>1</h2><h2>2</h2><header>x</header>' ) );
+	public function test_in_post_slots(): void {
+		$content = '<p>a</p><h2>1</h2><p>b</p><h2 class="x">2</h2><p>c</p><h2 id="y">3</h2><p>d</p><h2>4</h2>';
+		$h2      = InPost::h2_offsets( $content );
+		$this->assertCount( 4, $h2 );
+		$this->assertSame( strpos( $content, '<h2 class="x">' ), $h2[1] );
+		$this->assertSame( array( 'pick' => $h2[1], 'box' => $h2[3] ), InPost::slots( $h2 ) );
+		$three = InPost::h2_offsets( '<h2>1</h2><h2>2</h2><h2>3</h2><header>x</header>' );
+		$this->assertSame( $three[2], InPost::slots( $three )['box'] );
+		$this->assertSame( array( 'pick' => null, 'box' => null ), InPost::slots( array( 5 ) ) );
+	}
+
+	/**
+	 * Highlight: Anzeige, Sternchen, Hinweis, kein Preis, keine Wertung.
+	 */
+	public function test_pick_html(): void {
+		Functions\when( 'esc_attr__' )->returnArg();
+		Functions\when( 'get_page_by_path' )->justReturn( null );
+		$html = InPost::pick_html(
+			array(
+				'asin'       => 'B0ABCDEF12',
+				'title'      => 'Silikondeckel 6er Set',
+				'brand'      => 'Marke',
+				'detail_url' => 'https://www.amazon.de/dp/B0ABCDEF12',
+			),
+			'Kleine Helfer',
+			false
+		);
+		$this->assertStringContainsString( 'class="bid-pick"', $html );
+		$this->assertStringContainsString( 'Anzeige', $html );
+		$this->assertStringContainsString( 'Passend zu „Kleine Helfer“', $html );
+		$this->assertStringContainsString( 'rel="sponsored nofollow noopener"', $html );
+		$this->assertStringContainsString( '<sup class="bid-shelf__mark">*</sup>', $html );
+		$this->assertStringNotContainsString( '€', $html );
+		$this->assertStringNotContainsString( 'Bestseller', $html );
+		$this->assertStringNotContainsString( 'empfehlen', $html );
 	}
 
 	/**
