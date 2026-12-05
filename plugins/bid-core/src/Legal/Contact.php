@@ -447,7 +447,11 @@ final class Contact {
 		} else {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Noch nicht gespeichert:', 'bid-core' ) . ' ' . esc_html( implode( ', ', array_map( array( self::class, 'label' ), $missing ) ) ) . '. ' . esc_html__( 'Nach dem Ausfüllen unten auf „Angaben speichern“ klicken.', 'bid-core' ) . '</p></div>';
 		}
-		foreach ( array( 'impressum' => __( 'Impressum', 'bid-core' ), 'datenschutz' => __( 'Datenschutzerklärung', 'bid-core' ) ) as $slug => $title ) {
+		$pages = array(
+			'impressum'   => __( 'Impressum', 'bid-core' ),
+			'datenschutz' => __( 'Datenschutzerklärung', 'bid-core' ),
+		);
+		foreach ( $pages as $slug => $title ) {
 			$page = get_page_by_path( $slug, OBJECT, 'page' );
 			if ( ! $page instanceof \WP_Post ) {
 				continue;

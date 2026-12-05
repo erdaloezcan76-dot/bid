@@ -42,7 +42,15 @@ final class ContactTest extends TestCase {
 		Functions\when( 'shortcode_atts' )->alias( static fn( array $pairs, array $atts ): array => array_merge( $pairs, array_intersect_key( $atts, $pairs ) ) );
 		Functions\when( 'wp_enqueue_style' )->justReturn( null );
 		Functions\when( 'wp_enqueue_script' )->justReturn( null );
-		Functions\when( 'get_option' )->alias( fn( string $name, $fallback = false ) => Contact::OPTION === $name ? $this->stored : $fallback );
+		$stored = &$this->stored;
+		Functions\when( 'get_option' )->alias(
+			static function ( string $name ) use ( &$stored ) {
+				if ( Contact::OPTION === $name ) {
+					return $stored;
+				}
+				return false;
+			}
+		);
 	}
 
 	/**
