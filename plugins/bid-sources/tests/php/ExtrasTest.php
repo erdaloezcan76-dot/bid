@@ -174,8 +174,9 @@ final class ExtrasTest extends TestCase {
 		$this->assertStringNotContainsString( 'Bestseller', $html );
 		$this->assertStringNotContainsString( '€', $html );
 		$plain = Extras::top_html( $rows, 'Mode', false, false, false );
-		$this->assertStringContainsString( '<ul class="bid-shelf__list bid-shelf__list--top-plain">', $plain );
-		$this->assertStringNotContainsString( 'bid-shelf__rank', $plain );
+		$this->assertStringContainsString( '<ol class="bid-shelf__list bid-shelf__list--top">', $plain );
+		$this->assertStringContainsString( '<span class="bid-shelf__rank" aria-hidden="true">1</span>', $plain );
+		$this->assertStringContainsString( 'je Kategorie nach dem Amazon-Verkaufsrang', $plain );
 		$this->assertSame( '', Extras::top_html( array(), 'Mode', false, true, true ) );
 	}
 }

@@ -384,7 +384,7 @@ final class Extras {
 	 * Top-Liste „Bei Amazon häufig gekauft“: bis zu zehn Produkte nach Amazon-Verkaufsrang.
 	 *
 	 * Bei einer Kategorie in Rangfolge. Bei einer Welt abwechselnd aus den Listen ihrer Kategorien
-	 * (Ränge verschiedener Amazon-Kategorien sind nicht vergleichbar, darum dort ohne Nummern).
+	 * (die Plätze sind dort die Reihenfolge der Liste, der Hinweis sagt „je Kategorie nach Verkaufsrang“).
 	 *
 	 * @param int[] $term_ids Kategorien.
 	 * @return list<array<string, mixed>>
@@ -438,7 +438,7 @@ final class Extras {
 	 * @param list<array<string, mixed>> $rows     Zeilen aus top_rows().
 	 * @param string                     $name     Name der Kategorie oder Welt.
 	 * @param bool                       $images   Bilder direkt zeigen.
-	 * @param bool                       $numbered Nummern zeigen (nur bei einer Kategorie).
+	 * @param bool                       $numbered Eine Kategorie (Hinweis „nach Verkaufsrang“); sonst Welt (je Kategorie). Plätze 1–10 zeigt die Liste immer (Wunsch von E).
 	 * @param bool                       $hint     Hinweis zu Amazon-Bildern zeigen.
 	 */
 	public static function top_html( array $rows, string $name, bool $images, bool $numbered, bool $hint ): string {
@@ -465,7 +465,7 @@ final class Extras {
 				'key'    => 'haeufig',
 				'title'  => self::top_title( count( $rows ) ),
 				'note'   => $note,
-				'layout' => $numbered ? 'top' : 'top-plain',
+				'layout' => 'top',
 				'hint'   => $hint,
 			)
 		);
