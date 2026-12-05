@@ -26,6 +26,7 @@ final class Images {
 	public const META_PROMPT    = 'bid_ai_prompt';
 	public const META_DRAFT_FOR = 'bid_ai_draft_for';
 	public const META_MOTIF     = 'bid_ai_motif';
+	public const META_ERROR     = 'bid_ai_error';
 	public const TERM_IMAGE     = 'bid_category_image';
 	public const TAXONOMY       = 'bid_category';
 
@@ -188,10 +189,57 @@ final class Images {
 			);
 		}
 		$target->set_image( $attachment_id );
+		self::set_error( $target, '' );
 		foreach ( self::drafts( $target ) as $other ) {
 			wp_delete_attachment( $other, true );
 		}
 		return true;
+	}
+
+	/**
+	 * Gibt alle wartenden Entwürfe frei (Sammelfreigabe). Je Ziel wird der neueste Entwurf zum Bild,
+	 * weitere Entwürfe desselben Ziels werden gelöscht. Alt-Text ist der Titel des Ziels.
+	 *
+	 * @return int Anzahl freigegebener Bilder.
+	 */
+	public static function approve_all(): int {
+		$count = 0;
+		foreach ( self::targets() as $target ) {
+			$drafts = self::drafts( $target );
+			if ( array() === $drafts ) {
+				continue;
+			}
+			if ( self::approve( $target, max( $drafts ), $target->title ) ) {
+				++$count;
+			}
+		}
+		return $count;
+	}
+
+	/**
+	 * Zahl der Ziele mit wartendem Entwurf.
+	 */
+	public static function pending_count(): int {
+		return count( array_filter( self::targets(), static fn( Target $target ): bool => array() !== self::drafts( $target ) ) );
+	}
+
+	/**
+	 * Letzter Fehler beim Erzeugen für ein Ziel merken (leer löscht ihn).
+	 *
+	 * @param Target $target  Ziel.
+	 * @param string $message Fehlermeldung.
+	 */
+	public static function set_error( Target $target, string $message ): void {
+		$target->set_meta( self::META_ERROR, mb_substr( sanitize_text_field( $message ), 0, 300 ) );
+	}
+
+	/**
+	 * Letzter Fehler beim Erzeugen eines Ziels.
+	 *
+	 * @param Target $target Ziel.
+	 */
+	public static function error( Target $target ): string {
+		return $target->get_meta( self::META_ERROR );
 	}
 
 	/**

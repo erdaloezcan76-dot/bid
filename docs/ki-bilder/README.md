@@ -46,6 +46,12 @@ Der Schlüssel gehört **nie** ins Repository, in eine E-Mail oder in den Chat.
 
 Oben auf der Seite **„Bilder im Stapel erzeugen“**: Bereich wählen (alle, nur Welten, nur Hauptkategorien), Qualität wählen, dann **„Nächste 10“**, **„Nächste 20“** oder **„Alle offenen“**. Offen heißt: kein Bild, kein wartender Entwurf, Motiv hinterlegt. Der Stapel erzeugt ein Bild nach dem anderen, im Hintergrund über WP-Cron; läuft der auf dem Server nicht, geht es weiter, solange die Seite offen ist. Er hält beim Monatsbudget an und lässt sich jederzeit anhalten. Ohne Haken bei „ohne Prüfung freigeben“ landet jedes Bild als Entwurf und wartet in der Liste auf „Prüfen“.
 
+**Sammelfreigabe** (Wunsch des Inhabers vom 05.12.2026): Warten Entwürfe, steht über der Liste der Knopf **„Alle N Entwürfe freigeben“**. Nach einer Sicherheitsabfrage wird bei jedem Bildplatz der neueste Entwurf zum Bild, weitere Entwürfe desselben Platzes werden gelöscht, Alt-Text ist der Titel. Die Kennzeichnung „KI“ auf der Seite bleibt, sie hängt am Bild. Einzelne Bilder lassen sich danach über „Bild bearbeiten“ ersetzen.
+
+**Fehlschläge:** Der Grund steht in der Liste unter „Fehlgeschlagen“ und oben in der Detailansicht (Meta `bid_ai_error`, wird bei Erfolg oder Freigabe gelöscht). Vorübergehende Fehler (keine Verbindung, Ratenbegrenzung 429, Serverfehler 5xx) stellt der Stapel einmal hinten an, bevor er sie zählt. Eine atomare Sperre (Option `bid_ki_batch_lock` über `add_option`) verhindert, dass Hintergrundaufgabe und offene Seite gleichzeitig ein Bild anfragen. Fehlgeschlagene Plätze bleiben offen und laufen beim nächsten „Alle offenen erzeugen“ wieder mit.
+
+**Standard-Motive** stehen in `plugins/bid-core/data/starter-content.json` (`world_motifs` je Slug, `category_motifs` je Kategoriename) und gelten, solange im Admin kein eigenes Motiv gespeichert ist. Seit 05.12.2026 auch für die intern vorbereiteten Welten Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör, Freizeit & Reisen. Kategorien, die später im Admin angelegt werden, brauchen ein Motiv von Hand.
+
 Abschalten: `define( 'BID_KI_BILDER', false );` in der wp-config.php.
 
 ## Technik
