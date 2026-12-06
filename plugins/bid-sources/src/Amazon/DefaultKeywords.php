@@ -18,7 +18,7 @@ final class DefaultKeywords {
 
 	public const OPTION     = 'bid_sources_shelf_keywords_seeded';
 	public const HOOK_FIRST = 'bid_amazon_shelves_first';
-	public const PER_RUN    = 12;
+	public const PER_RUN    = 4;
 	public const META_TRIED = 'bid_amazon_shelf_tried';
 	public const OPTION_IDX = 'bid_sources_shelf_index_seeded';
 	public const OPTION_PST = 'bid_sources_post_keywords_seeded';
@@ -265,7 +265,7 @@ final class DefaultKeywords {
 	private static function run_job( array $job ): array {
 		$post   = 'post' === $job[0];
 		$result = $post ? Shelf::fill_post( $job[1] ) : Shelf::fill( $job[1] );
-		if ( ! $result['ok'] ) {
+		if ( ! $result['ok'] && ! Client::paused() ) {
 			if ( $post ) {
 				update_post_meta( $job[1], self::META_TRIED, gmdate( 'c' ) );
 			} else {
@@ -296,16 +296,19 @@ final class DefaultKeywords {
 			return;
 		}
 		$jobs = self::unfilled();
-		foreach ( array_slice( $jobs, 0, self::PER_RUN ) as $index => $job ) {
-			if ( $index > 0 ) {
-				usleep( Refresher::PAUSE_MICROS );
+		foreach ( array_slice( $jobs, 0, self::PER_RUN ) as $job ) {
+			$stop = Client::paused();
+			if ( ! $stop ) {
+				$stop = ! self::run_job( $job )['ok'] && Client::paused();
 			}
-			if ( ! self::run_job( $job )['ok'] && Client::paused() ) {
+			if ( $stop ) {
+				// Fenster voll oder Amazon drosselt: im nächsten Fenster weiter.
+				wp_schedule_single_event( time() + Throttle::WINDOW + 30, self::HOOK_FIRST );
 				return;
 			}
 		}
 		if ( count( $jobs ) > self::PER_RUN ) {
-			wp_schedule_single_event( time() + 120, self::HOOK_FIRST );
+			wp_schedule_single_event( time() + 300, self::HOOK_FIRST );
 		}
 	}
 

@@ -21,8 +21,9 @@ namespace BrauchIchDoch\Sources\Amazon;
  *
  * Bewusst nicht: Angebote, Preisgruppen, Rabatte (Preisbezug, Amazon-Preise nie) und „Bestseller“
  * (die API hat keine Bestsellerliste). Jedes Regal ist unter BrauchIchDoch → Produkte abschaltbar.
- * Suchen laufen stündlich im Hintergrund für höchstens zwölf Kategorien, jede Kategorie einmal am Tag.
- * Sind danach noch Kategorien offen, folgt der nächste Lauf nach zwei Minuten statt nach einer Stunde.
+ * Suchen laufen im Hintergrund für höchstens vier Kategorien je Lauf (12 Anfragen), jede Kategorie einmal am Tag.
+ * Sind danach noch Kategorien offen, folgt der nächste Lauf nach fünf Minuten. Alle Anfragen gehen durch die
+ * Drossel (Throttle): ist ihr Fenster voll, geht es im nächsten Fenster weiter.
  *
  * Produkte im Beitragstext (Highlight, kleine Box, Box unter dem Text) baut InPost.
  */
@@ -36,7 +37,7 @@ final class Extras {
 	public const OPTION_INL  = 'bid_amazon_inline_box';
 	public const OPTION_VER  = 'bid_amazon_extras_version';
 	public const VERSION     = '2';
-	public const PER_RUN     = 12;
+	public const PER_RUN     = 4;
 	public const SHOWN       = 4;
 	public const TOP         = 10;
 	public const INLINE      = 3;
@@ -76,7 +77,7 @@ final class Extras {
 	 *
 	 * @param int $delay Sekunden bis zum Lauf.
 	 */
-	public static function soon( int $delay = 120 ): void {
+	public static function soon( int $delay = 300 ): void {
 		if ( ! wp_next_scheduled( self::HOOK_SOON ) ) {
 			wp_schedule_single_event( time() + $delay, self::HOOK_SOON );
 		}
@@ -262,10 +263,14 @@ final class Extras {
 	}
 
 	/**
-	 * Stündlicher Lauf: fällige Kategorien mit Suchbegriffen, höchstens zwölf.
+	 * Lauf: fällige Kategorien mit Suchbegriffen, höchstens vier.
 	 */
 	public static function run(): void {
-		if ( array() === self::enabled() || ! Credentials::configured() || Client::paused() || ! taxonomy_exists( Shelf::TAXONOMY ) ) {
+		if ( array() === self::enabled() || ! Credentials::configured() || ! taxonomy_exists( Shelf::TAXONOMY ) ) {
+			return;
+		}
+		if ( Client::paused() ) {
+			self::soon( Throttle::WINDOW + 30 );
 			return;
 		}
 		$terms = get_terms(
@@ -280,18 +285,16 @@ final class Extras {
 		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
 			$term_id = (int) $term_id;
 			if ( $done >= self::PER_RUN ) {
-				// Noch Kategorien offen: in zwei Minuten weiter statt in einer Stunde.
+				// Noch Kategorien offen: in fünf Minuten weiter.
 				self::soon();
 				return;
 			}
 			if ( '' === Shelf::keywords( $term_id ) || ! self::is_due( get_term_meta( $term_id, self::META_FILLED, true ), time() ) ) {
 				continue;
 			}
-			if ( $done > 0 ) {
-				usleep( Refresher::PAUSE_MICROS );
-			}
 			++$done;
 			if ( ! self::fill( $term_id ) ) {
+				self::soon( Throttle::WINDOW + 30 );
 				return;
 			}
 		}

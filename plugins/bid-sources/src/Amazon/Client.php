@@ -59,9 +59,11 @@ final class Client {
 
 	/**
 	 * Ist der Zugriff nach einer Drosselung pausiert?
+	 *
+	 * @phpstan-impure
 	 */
 	public static function paused(): bool {
-		return false !== get_transient( self::PAUSE_TRANSIENT );
+		return false !== get_transient( self::PAUSE_TRANSIENT ) || Throttle::full();
 	}
 
 	/**
@@ -90,7 +92,7 @@ final class Client {
 		if ( ! Credentials::configured() ) {
 			return self::result( false, __( 'Amazon-Zugangsdaten fehlen in wp-config.php.', 'bid-sources' ) );
 		}
-		if ( self::paused() ) {
+		if ( false !== get_transient( self::PAUSE_TRANSIENT ) ) {
 			return self::result( false, __( 'Amazon drosselt gerade die Abfragen.', 'bid-sources' ) );
 		}
 		$usage = self::usage();
@@ -102,6 +104,9 @@ final class Client {
 			return self::result( false, __( 'Anmeldung bei Amazon fehlgeschlagen. Bitte Zugangsdaten prüfen.', 'bid-sources' ) );
 		}
 
+		if ( ! Throttle::take() ) {
+			return self::result( false, __( 'Für die nächsten Minuten sind genug Amazon-Anfragen gelaufen. Es geht automatisch weiter.', 'bid-sources' ) );
+		}
 		update_option( Usage::OPTION, $usage->increment()->to_array(), false );
 		$response = wp_remote_post(
 			$url,
@@ -121,7 +126,7 @@ final class Client {
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 429 === $code ) {
-			set_transient( self::PAUSE_TRANSIENT, 1, 5 * MINUTE_IN_SECONDS );
+			Throttle::throttled();
 			self::record_error( 'request', 429, '' );
 			return self::result( false, __( 'Amazon drosselt gerade die Abfragen.', 'bid-sources' ) );
 		}
@@ -138,6 +143,7 @@ final class Client {
 			return self::result( false, '' !== $detail ? $message . ' ' . $detail : $message );
 		}
 		update_option( self::LAST_OK, gmdate( 'c' ), false );
+		Throttle::success();
 		return array(
 			'ok'      => true,
 			'items'   => Parser::items( $json ),
