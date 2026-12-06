@@ -366,7 +366,11 @@ final class Rollout {
 	public static function queue( bool $fresh = false ): array {
 		$cached = $fresh ? false : get_transient( self::CACHE );
 		if ( is_array( $cached ) && isset( $cached['ids'] ) ) {
-			/** @var array{ids: list<int>, scores: array<int, int>, released: int, held: int, waiting_world: int, excluded: int} $cached */
+			/**
+			 * Gecachte Warteschlange.
+			 *
+			 * @var array{ids: list<int>, scores: array<int, int>, released: int, held: int, waiting_world: int, excluded: int} $cached
+			 */
 			return $cached;
 		}
 
