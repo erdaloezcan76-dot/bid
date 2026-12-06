@@ -4,6 +4,12 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Amazon-Textlinks im Fließtext, ADR-0017)
+- bid-sources: In Beitrag, Durchblick und Kollektion werden bis zu 3 Wörter im Fließtext zu Amazon-Links, mit Partner-Tag, Sternchen (*) und `rel="sponsored nofollow"`. Ziel ist die Amazon-Suche, darum braucht es keine Schnittstelle: Die Links bleiben, auch wenn Amazon drosselt oder ausfällt. Keine Preise, keine Produktnamen.
+- Die Wörter kommen automatisch aus den Suchbegriffen des Beitrags, seiner Kategorie und den anderen Beiträgen derselben Welt. Nur Hauptwörter in Absätzen und Listen, nie in Überschriften, FAQ, Tabellen oder Boxen, höchstens ein Link je Absatz. Probelauf: 95 % der Startbeiträge bekommen 1 bis 3 Links.
+- BrauchIchDoch → Produkte → „5. Textlinks im Beitrag“: an/aus, Höchstzahl, Wörter, die nie verlinkt werden, Formate ohne Textlinks (Standard: „Brauch ich wirklich nicht“).
+- Editor-Kasten „Amazon-Textlinks“: je Beitrag abschalten oder feste Begriffe eintragen („Wort im Text | Suchbegriff oder ASIN“); zeigt, welche Wörter gerade verlinkt sind.
+
 ### Behoben (interne Notizen öffentlich sichtbar, 06.12.2026)
 - bid-core `Content\InternalNotes`: Arbeitsnotizen wie `[OFFEN: …]`, `[PLATZHALTER: …]`, `[ANNAHME: …]` erscheinen nie mehr auf der Website (Filter auf Inhalt, Blöcke, Kategorietexte und Auszüge). Ein Absatz, der nur aus einer Notiz besteht, verschwindet ganz. Im Editor bleiben sie sichtbar.
 - Rechtstexte-Generator: Die KI soll Offenes nur noch in die Liste „offen“ schreiben. Notizen, die trotzdem im Text stehen, werden beim Einfügen herausgenommen und als offener Punkt angezeigt.

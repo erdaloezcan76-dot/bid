@@ -27,7 +27,7 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats' ) as $action ) {
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats', 'textlinks' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
 	}
@@ -336,6 +336,7 @@ final class ProductsPage {
 		self::render_overview( $groups, $term_id );
 		self::render_extras();
 		self::render_formats();
+		self::render_textlinks();
 		echo '</div>';
 	}
 
@@ -382,6 +383,70 @@ final class ProductsPage {
 		}
 		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
 		echo '</form>';
+	}
+
+	/**
+	 * Textlinks im Beitrag einstellen (ADR-0017).
+	 */
+	private static function render_textlinks(): void {
+		$conf = TextLinkOutput::settings();
+		echo '<h2 id="textlinks">' . esc_html__( '5. Textlinks im Beitrag', 'bid-sources' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Bis zu 3 Wörter im Fließtext eines Beitrags werden zu einem Link auf die Amazon-Suche, mit deinem Partner-Tag und einem Sternchen (*) als Werbekennzeichnung. Das braucht keine Amazon-Anfrage und funktioniert darum auch, wenn die Schnittstelle drosselt oder ausfällt. Die Wörter kommen aus den Suchbegriffen des Beitrags, seiner Kategorie und der anderen Beiträge derselben Welt. Verlinkt werden nur Hauptwörter in Absätzen und Listen, nie in Überschriften, Fragen, Tabellen oder Boxen, höchstens ein Link je Absatz. Je Beitrag abschaltbar oder mit festen Begriffen im Kasten „Amazon-Textlinks“ im Editor.', 'bid-sources' ) . '</p>';
+		if ( '' === Credentials::get( Credentials::TAG ) ) {
+			echo '<p><strong>' . esc_html__( 'Es fehlt BID_AMAZON_PARTNER_TAG in wp-config.php. Ohne Partner-Tag erscheinen keine Textlinks.', 'bid-sources' ) . '</strong></p>';
+		}
+		echo self::form( 'textlinks' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		printf(
+			'<p><label><input type="checkbox" name="bid_tl_enabled" value="1" %1$s /> %2$s</label></p>',
+			checked( $conf['enabled'], true, false ),
+			esc_html__( 'Textlinks einschalten', 'bid-sources' )
+		);
+		echo '<p><label>' . esc_html__( 'Höchstens je Beitrag', 'bid-sources' ) . ' <select name="bid_tl_max">';
+		for ( $i = 1; $i <= TextLinks::MAX_LINKS; $i++ ) {
+			printf( '<option value="%1$d" %2$s>%1$d</option>', (int) $i, selected( $conf['max'], $i, false ) );
+		}
+		echo '</select></label></p>';
+		echo '<p><label for="bid-tl-exclude">' . esc_html__( 'Nie verlinken (Wörter, mit Komma getrennt)', 'bid-sources' ) . '</label><br />';
+		echo '<textarea id="bid-tl-exclude" name="bid_tl_exclude" rows="2" class="large-text">' . esc_textarea( implode( ', ', $conf['exclude'] ) ) . '</textarea></p>';
+		$formats = taxonomy_exists( 'bid_format' ) ? get_terms(
+			array(
+				'taxonomy'   => 'bid_format',
+				'hide_empty' => false,
+			)
+		) : array();
+		if ( is_array( $formats ) && array() !== $formats ) {
+			echo '<p>' . esc_html__( 'Formate ohne Textlinks:', 'bid-sources' ) . '</p>';
+			foreach ( $formats as $format ) {
+				if ( $format instanceof WP_Term ) {
+					printf(
+						'<label style="margin-right:1em"><input type="checkbox" name="bid_tl_formats[]" value="%1$s" %2$s /> %3$s</label>',
+						esc_attr( $format->slug ),
+						checked( in_array( $format->slug, $conf['formats'], true ), true, false ),
+						esc_html( $format->name )
+					);
+				}
+			}
+		}
+		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', true );
+		echo '</form>';
+	}
+
+	/**
+	 * Textlinks speichern.
+	 */
+	public static function handle_textlinks(): void {
+		self::guard( 'textlinks' );
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$conf = array(
+			'enabled' => isset( $_POST['bid_tl_enabled'] ),
+			'max'     => absint( wp_unslash( $_POST['bid_tl_max'] ?? TextLinks::MAX_LINKS ) ),
+			'exclude' => TextLinks::parse_exclude( sanitize_textarea_field( wp_unslash( $_POST['bid_tl_exclude'] ?? '' ) ) ),
+			'formats' => isset( $_POST['bid_tl_formats'] ) ? array_values( array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_tl_formats'] ) ) ) : array(),
+		);
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		update_option( TextLinks::OPTION, TextLinks::settings( $conf ), false );
+		Shelf::changed();
+		self::back( __( 'Gespeichert.', 'bid-sources' ), true, array() );
 	}
 
 	/**
