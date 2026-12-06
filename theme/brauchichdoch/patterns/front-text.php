@@ -12,10 +12,15 @@
 
 $bid_page_id = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
 $bid_page    = $bid_page_id > 0 ? get_post( $bid_page_id ) : null;
-if ( ! $bid_page instanceof WP_Post || '' === trim( $bid_page->post_content ) ) {
+if ( $bid_page instanceof WP_Post && '' !== trim( $bid_page->post_content ) ) {
+	$bid_html = (string) apply_filters( 'the_content', $bid_page->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core-Filter.
+} else {
+	// Ohne eigene Startseite: Text aus BrauchIchDoch → SEO bzw. der eingebaute Starttext (bid-catalog).
+	$bid_html = function_exists( 'bid_catalog_front_text' ) ? bid_catalog_front_text() : '';
+}
+if ( '' === trim( $bid_html ) ) {
 	return;
 }
-$bid_html = (string) apply_filters( 'the_content', $bid_page->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core-Filter.
 ?>
 <!-- wp:html -->
 <section class="bid-band bid-band--last">

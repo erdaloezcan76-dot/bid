@@ -528,6 +528,8 @@ html[data-bid-scheme="auto"] .bid-scheme__icon--auto { display: block; }
 .bid-hero__text { display: flex; flex-direction: column; gap: 22px; }
 .bid-hero__title { margin: 0; font: 700 clamp(36px, 4.6vw, 54px)/1.05 var(--bid-display); letter-spacing: -0.025em; }
 .bid-hero__title span { color: var(--bid-text-3); }
+/* Marke und Thema in der H1 (SEO), als kleine Zeile über dem Slogan. */
+.bid-hero__title .bid-hero__brand { display: block; margin: 0 0 14px; font: 600 15px/1.4 var(--wp--preset--font-family--body); letter-spacing: 0; color: var(--bid-text-2); }
 .bid-hero__lead { max-width: 640px; margin: 0; color: var(--bid-text-2); font-size: 18px; line-height: 1.6; }
 .bid-hero__quick { display: flex; flex-direction: column; gap: 10px; }
 .bid-hero__quick > p { margin: 0; color: var(--bid-muted); font-size: 14px; }

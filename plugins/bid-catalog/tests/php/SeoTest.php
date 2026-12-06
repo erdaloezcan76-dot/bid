@@ -203,6 +203,20 @@ final class SeoTest extends TestCase {
 	}
 
 	/**
+	 * Startseite: feste Vorgaben in den Google-Längen, auch ohne Untertitel.
+	 */
+	public function test_front_defaults(): void {
+		$title = Context::front_title( '', 'Brauch ich doch!', '' );
+		$this->assertSame( 'Brauch ich doch! – Shopping-Magazin für Mode & Alltag', $title );
+		$this->assertSame( 'gut', Text::rating( $title, 50, 60 ) );
+		$this->assertSame( 'Eigener Titel', Context::front_title( 'Eigener Titel', 'Brauch ich doch!', 'x' ) );
+		$this->assertSame( 'Brauch ich doch! – Zeigen statt verkaufen', Context::front_title( '', 'Brauch ich doch!', 'Zeigen statt verkaufen' ) );
+		$this->assertSame( $title, Context::front_title( '', 'Brauch ich doch!', 'Ja' ) );
+		$this->assertSame( 'gut', Text::rating( Context::front_description(), 140, 155 ) );
+		$this->assertSame( '<h2>Hallo</h2>x<p>Text</p>', Settings::merge( array( 'home_text' => '<h2>Hallo</h2><script>x</script><p>Text</p>' ) )['home_text'] );
+	}
+
+	/**
 	 * Filterseiten und Seitenzahlen.
 	 */
 	public function test_context_helpers(): void {

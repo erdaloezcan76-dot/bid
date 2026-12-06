@@ -36,7 +36,7 @@ $bid_all      = $bid_page > 0 ? (string) get_permalink( $bid_page ) : '';
 ?>
 <!-- wp:html -->
 <section class="bid-section" aria-labelledby="bid-latest-title">
-<?php echo brauchichdoch_section_head( 'bid-latest-title', __( 'Neu bei uns', 'brauchichdoch' ), __( 'Frisch erschienen', 'brauchichdoch' ), '', $bid_all, __( 'Alle Beiträge', 'brauchichdoch' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
+<?php echo brauchichdoch_section_head( 'bid-latest-title', __( 'Neu bei uns', 'brauchichdoch' ), __( 'Neue Beiträge: frisch erschienen', 'brauchichdoch' ), '', $bid_all, __( 'Alle Beiträge', 'brauchichdoch' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php echo brauchichdoch_post_list( $bid_posts, $bid_cards, $bid_products ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Beiträge in der Funktion, Produkte im Plugin escapt. ?>
 <?php if ( array() !== $bid_products && function_exists( 'bid_sources_amazon_disclosure_text' ) ) : ?>
 	<?php echo bid_sources_amazon_disclosure_text(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- im Plugin escapt. ?>

@@ -87,6 +87,14 @@ final class Head {
 		if ( '' !== (string) $page['description'] ) {
 			$lines[] = self::meta( 'name', 'description', (string) $page['description'] );
 		}
+		$publisher = (string) ( $page['org']['name'] ?? $page['site'] );
+		if ( '' !== $publisher ) {
+			if ( 'singular' === $page['kind'] || 'front' === $page['kind'] ) {
+				/* translators: %s: Marke. */
+				$lines[] = self::meta( 'name', 'author', sprintf( __( 'Redaktion %s', 'bid-catalog' ), $publisher ) );
+			}
+			$lines[] = self::meta( 'name', 'publisher', $publisher );
+		}
 		if ( '' !== (string) $page['url'] ) {
 			$lines[] = '<link rel="canonical" href="' . esc_url( (string) $page['url'] ) . '" />';
 		}
@@ -113,6 +121,9 @@ final class Head {
 	 */
 	public static function social( array $page, string $twitter ): array {
 		$title = '' !== (string) $page['name'] ? (string) $page['name'] : (string) $page['site'];
+		if ( 'front' === ( $page['kind'] ?? '' ) && '' !== (string) ( $page['title'] ?? '' ) ) {
+			$title = (string) $page['title'];
+		}
 		$lines = array(
 			self::meta( 'property', 'og:locale', 'de_DE' ),
 			self::meta( 'property', 'og:type', (string) $page['og_type'] ),
