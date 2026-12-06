@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Über uns: Feinschliff)
+- Theme 0.12.1: Bühne ohne gleichmäßiges Punkteraster, dafür funkelnde Sterne, eine Sternschnuppe und ein gelb leuchtender Horizont als Abschluss (Bewegung nur ohne „reduzierte Bewegung“).
+- Karten: Ein schmaler Abschnitt, der allein in seiner Reihe stünde, läuft jetzt über die ganze Breite (`brauchichdoch_about_wide()`), egal in welcher Reihenfolge die Abschnitte stehen.
+- Fußzeile: „Über uns“ als Markenkachel mit Mini-Planet und „Warum wir ~~etwas~~ nichts verkaufen“.
+
 ### Behoben (Datenschutz-Scan: Seitenliste)
 - Die Liste „Geprüfte Seiten“ ist jetzt eine Tabelle mit Status, Adresse, Titel der Antwort, Größe und Zahl der Skripte. Antworten ohne Theme und Cookie-Banner (Wartungs- oder Sperrseite) werden als solche markiert und zählen nicht mehr als geprüft. Fehlt auf dem Server die PHP-Erweiterung „dom“, sagt die Seite das.
 

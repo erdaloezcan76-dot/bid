@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.12.0
+Version: 0.12.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -1282,8 +1282,56 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-footer__brand .bid-brand__logo { height: 30px; }
 .bid-footer__brand p { max-width: 300px; margin: 0; color: #cfcbc2; font-size: 15px; line-height: 1.55; }
 .bid-footer__brand .bid-footer__claim { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 6px 12px; border: 1px solid #3a3833; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 600; }
-.bid-footer__about { margin: 0; padding: 0; list-style: none; }
-.bid-footer__about a { color: #fff; font-size: 15px; font-weight: 600; }
+.bid-footer__about { align-self: stretch; max-width: 320px; margin: 6px 0 0; padding: 0; list-style: none; }
+.bid-footer__about-link {
+	position: relative;
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto;
+	gap: 14px;
+	align-items: center;
+	padding: 14px 16px;
+	overflow: hidden;
+	border: 1px solid #3a3833;
+	border-radius: 16px;
+	background:
+		radial-gradient(1.4px 1.4px at 70% 20%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 86% 76%, #fff 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 52% 84%, #fff 50%, transparent 51%),
+		radial-gradient(ellipse 70% 120% at 0% 50%, color-mix(in srgb, var(--bid-signal) 22%, transparent), transparent 70%),
+		#0d0d0f;
+	color: #fff;
+	text-decoration: none;
+	transition: border-color 0.2s;
+}
+.bid-footer__about-link:hover,
+.bid-footer__about-link:focus-visible { border-color: var(--bid-signal); }
+.bid-footer__planet {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	margin-inline: auto;
+	border-radius: 50%;
+	background: radial-gradient(circle at 34% 30%, #fff3a6 0 8%, var(--bid-signal) 36%, #c9a400 80%, #8f7400 100%);
+	box-shadow: 0 0 22px color-mix(in srgb, var(--bid-signal) 50%, transparent);
+}
+.bid-footer__planet::after {
+	position: absolute;
+	top: 50%;
+	left: -30%;
+	width: 160%;
+	height: 28%;
+	border: 2px solid rgb(255 255 255 / 0.6);
+	border-radius: 50%;
+	transform: translateY(-50%) rotate(-16deg);
+	content: "";
+}
+.bid-footer__about-text { display: flex; flex-direction: column; gap: 2px; }
+.bid-footer__about-text strong { font: 800 18px/1.15 var(--bid-display); letter-spacing: -0.01em; }
+.bid-footer__about-text span { color: #cfcbc2; font-size: 13px; line-height: 1.35; }
+.bid-footer__about-text s { text-decoration-color: var(--bid-signal); text-decoration-thickness: 2px; }
+.bid-footer__about-arrow { color: var(--bid-signal); font: 800 20px/1 var(--bid-display); transition: translate 0.2s; }
+.bid-footer__about-link:hover .bid-footer__about-arrow { translate: 4px 0; }
+.bid-footer__about .bid-footer__draft { display: inline-block; margin-top: 6px; }
 .bid-footer ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .bid-footer nav a,
 .bid-footer__consent {
@@ -1550,14 +1598,46 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 		#0d0d0f;
 	color: var(--bid-about-fg);
 }
+/* Zweite Sternenschicht, die sanft funkelt, und eine Sternschnuppe; unten ein gelber Horizont statt Raster. */
 .bid-about-hero::before {
 	position: absolute;
 	inset: 0;
-	background-image: radial-gradient(rgb(255 255 255 / 0.07) 1.2px, transparent 1.4px);
-	background-size: 22px 22px;
-	mask-image: linear-gradient(90deg, transparent, #000 40%);
+	background:
+		radial-gradient(2px 2px at 8% 40%, #fff 50%, transparent 51%),
+		radial-gradient(1.6px 1.6px at 19% 8%, #fff8c8 50%, transparent 51%),
+		radial-gradient(2px 2px at 35% 52%, #fff 50%, transparent 51%),
+		radial-gradient(1.4px 1.4px at 39% 92%, #fff 50%, transparent 51%),
+		radial-gradient(2.2px 2.2px at 52% 26%, #fff8c8 50%, transparent 51%),
+		radial-gradient(1.5px 1.5px at 63% 88%, #fff 50%, transparent 51%),
+		radial-gradient(2px 2px at 81% 6%, #fff 50%, transparent 51%),
+		radial-gradient(1.6px 1.6px at 97% 58%, #fff8c8 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 24% 63%, #fff 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 47% 72%, #fff 50%, transparent 51%);
+	opacity: 0.75;
 	pointer-events: none;
 	content: "";
+}
+.bid-about-hero::after {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 3px;
+	background: linear-gradient(90deg, transparent, var(--bid-signal) 30%, var(--bid-signal) 70%, transparent);
+	box-shadow: 0 0 24px 4px color-mix(in srgb, var(--bid-signal) 45%, transparent);
+	content: "";
+}
+.bid-about-hero__shoot {
+	position: absolute;
+	top: 14%;
+	left: 58%;
+	width: 120px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, #fff, transparent);
+	opacity: 0;
+	transform: rotate(-24deg);
+	pointer-events: none;
 }
 .bid-about-hero__inner {
 	position: relative;
@@ -1680,7 +1760,20 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 	.bid-about-hero__sticker { animation: bid-about-float 6s ease-in-out infinite; }
 	.bid-about-hero__tag--2 { animation: bid-about-float 7s ease-in-out -2s infinite; }
 }
+@media (prefers-reduced-motion: no-preference) {
+	.bid-about-hero::before { animation: bid-about-twinkle 4s ease-in-out infinite alternate; }
+	.bid-about-hero__shoot { animation: bid-about-shoot 9s ease-in 3s infinite; }
+}
 @keyframes bid-about-spin { to { transform: rotate(360deg); } }
+@keyframes bid-about-twinkle {
+	from { opacity: 0.25; }
+	to { opacity: 0.9; }
+}
+@keyframes bid-about-shoot {
+	0% { opacity: 0; translate: 0 0; }
+	3% { opacity: 1; }
+	10%, 100% { opacity: 0; translate: -260px 116px; }
+}
 @keyframes bid-about-float {
 	0%, 100% { translate: 0 0; }
 	50% { translate: 0 -10px; }

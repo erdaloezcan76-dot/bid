@@ -22,6 +22,7 @@ $bid_chips = array(
 ?>
 <!-- wp:html -->
 <section class="bid-about-hero">
+<span class="bid-about-hero__shoot" aria-hidden="true"></span>
 <div class="bid-about-hero__inner">
 <div class="bid-about-hero__text">
 <h1 class="bid-about-hero__eyebrow"><?php echo esc_html( get_the_title() ); ?></h1>
