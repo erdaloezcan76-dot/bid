@@ -63,6 +63,7 @@ final class Plugin {
 		Generator::hooks();
 		ContactForm::hooks();
 		Content\Kernsatz::register();
+		Content\LaunchCleanup::register();
 		Content\InternalNotes::register();
 		Content\Links::register();
 		Content\DefaultCategory::register();

@@ -52,7 +52,7 @@ final class Store {
 	}
 
 	/**
-	 * Gespeicherte Zeile, nur wenn die Inhalte noch gültig sind.
+	 * Gespeicherte Zeile, nur wenn die Inhalte noch gültig sind und nicht mit Werbeversprechen werben.
 	 *
 	 * @param string $asin ASIN.
 	 * @return array<string, mixed>|null
@@ -70,7 +70,11 @@ final class Store {
 			$row   = is_array( $row ) ? $row : array();
 			wp_cache_set( 'amazon_' . $asin, $row, 'bid_sources', 300 );
 		}
-		return Freshness::content_valid( $row, time() ) ? $row : null;
+		if ( ! Freshness::content_valid( $row, time() ) ) {
+			return null;
+		}
+		// Titel mit Testsieg, Rangplatz oder Garantie erscheinen nie (Claims, TEXTREGELN.md).
+		return Claims::blocked( $row ) ? null : $row;
 	}
 
 	/**

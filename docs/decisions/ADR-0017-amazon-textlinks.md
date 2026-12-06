@@ -36,7 +36,7 @@ bid-sources `Amazon\TextLinks` (reine Logik) und `Amazon\TextLinkOutput` (WordPr
 - Erklärung des Sternchens: vorhandener Fuß-Hinweis „* Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.“
 
 ### Steuerung (nie Code)
-- Global: BrauchIchDoch → Produkte → „5. Textlinks im Beitrag“ (Option `bid_amazon_textlinks`): an/aus (Standard an), Höchstzahl 1 bis 3 (Standard 3), Wörter, die nie verlinkt werden, Formate ohne Textlinks (Standard „Brauch ich wirklich nicht“, weil ein Kauflink dort dem Text widerspricht).
+- Global: BrauchIchDoch → Produkte → „6. Textlinks im Beitrag“ (Option `bid_amazon_textlinks`): an/aus (Standard an), Höchstzahl 1 bis 3 (Standard 3), Wörter, die nie verlinkt werden, Formate ohne Textlinks (Standard „Brauch ich wirklich nicht“, weil ein Kauflink dort dem Text widerspricht).
 - Je Beitrag im Editor, Kasten „Amazon-Textlinks“: „Keine Amazon-Textlinks in diesem Beitrag“ (`bid_amazon_textlinks_off`) und feste Begriffe (`bid_amazon_textlinks`, eine Zeile je Link: „Wort im Text | Suchbegriff oder ASIN“), die die Automatik ersetzen. Der Kasten zeigt, welche Wörter gerade verlinkt sind.
 - Nur wenn Amazon als Partner eingeschaltet und für den Beitrag bzw. seine Welt freigegeben ist (`Shelf::enabled`, wie die Regale).
 - Nicht in Feeds, nicht im Admin, nur im Hauptinhalt.

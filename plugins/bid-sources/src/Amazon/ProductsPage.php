@@ -27,7 +27,7 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats', 'textlinks' ) as $action ) {
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats', 'claims', 'textlinks' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
 	}
@@ -336,6 +336,7 @@ final class ProductsPage {
 		self::render_overview( $groups, $term_id );
 		self::render_extras();
 		self::render_formats();
+		self::render_claims();
 		self::render_textlinks();
 		echo '</div>';
 	}
@@ -386,11 +387,23 @@ final class ProductsPage {
 	}
 
 	/**
+	 * Begriffe für Werbeversprechen pflegen.
+	 */
+	private static function render_claims(): void {
+		echo '<h2 id="werbeversprechen">' . esc_html__( '5. Werbeversprechen ausblenden', 'bid-sources' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Amazon-Produkte, deren Titel oder Merkmale einen dieser Begriffe enthalten, erscheinen nirgends auf der Seite. So entsteht kein Eindruck eines Tests oder einer Rangliste, die es bei uns nicht gab. Ein Begriff je Zeile, Groß- und Kleinschreibung egal. „Nr. 1“ findet auch „Nr.1“, aber nicht „Nr. 10“. Leeres Feld speichern stellt die Standardliste wieder her.', 'bid-sources' ) . '</p>';
+		echo self::form( 'claims' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		printf( '<p><textarea name="bid_claim_terms" rows="10" cols="40" class="large-text code">%s</textarea></p>', esc_textarea( implode( "\n", Claims::terms() ) ) );
+		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
+		echo '</form>';
+	}
+
+	/**
 	 * Textlinks im Beitrag einstellen (ADR-0017).
 	 */
 	private static function render_textlinks(): void {
 		$conf = TextLinkOutput::settings();
-		echo '<h2 id="textlinks">' . esc_html__( '5. Textlinks im Beitrag', 'bid-sources' ) . '</h2>';
+		echo '<h2 id="textlinks">' . esc_html__( '6. Textlinks im Beitrag', 'bid-sources' ) . '</h2>';
 		echo '<p>' . esc_html__( 'Bis zu 3 Wörter im Fließtext eines Beitrags werden zu einem Link auf die Amazon-Suche, mit deinem Partner-Tag und einem Sternchen (*) als Werbekennzeichnung. Das braucht keine Amazon-Anfrage und funktioniert darum auch, wenn die Schnittstelle drosselt oder ausfällt. Die Wörter kommen aus den Suchbegriffen des Beitrags, seiner Kategorie und der anderen Beiträge derselben Welt. Verlinkt werden nur Hauptwörter in Absätzen und Listen, nie in Überschriften, Fragen, Tabellen oder Boxen, höchstens ein Link je Absatz. Je Beitrag abschaltbar oder mit festen Begriffen im Kasten „Amazon-Textlinks“ im Editor.', 'bid-sources' ) . '</p>';
 		if ( '' === Credentials::get( Credentials::TAG ) ) {
 			echo '<p><strong>' . esc_html__( 'Es fehlt BID_AMAZON_PARTNER_TAG in wp-config.php. Ohne Partner-Tag erscheinen keine Textlinks.', 'bid-sources' ) . '</strong></p>';
@@ -429,6 +442,23 @@ final class ProductsPage {
 		}
 		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', true );
 		echo '</form>';
+	}
+
+	/**
+	 * Begriffe für Werbeversprechen speichern.
+	 */
+	public static function handle_claims(): void {
+		self::guard( 'claims' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$raw   = sanitize_textarea_field( wp_unslash( (string) ( $_POST['bid_claim_terms'] ?? '' ) ) );
+		$terms = Claims::from( $raw );
+		if ( array() === $terms ) {
+			delete_option( Claims::OPTION );
+		} else {
+			update_option( Claims::OPTION, $terms, false );
+		}
+		Shelf::changed();
+		self::back( __( 'Gespeichert. Betroffene Produkte verschwinden sofort von allen Seiten.', 'bid-sources' ), true, array() );
 	}
 
 	/**

@@ -20,6 +20,7 @@ final class Plugin {
 	public static function boot(): void {
 		add_filter( 'bid_status_items', array( self::class, 'status' ) );
 		add_action( 'admin_init', array( self::class, 'maybe_upgrade' ) );
+		Amazon\Claims::register();
 		Amazon\Refresher::register();
 		Amazon\Box::register();
 		Amazon\Shelf::register();

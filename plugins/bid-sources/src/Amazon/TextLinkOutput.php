@@ -16,7 +16,7 @@ use WP_Term;
  * Setzt bis zu drei Amazon-Textlinks in den Fließtext von Beiträgen, Durchblick und Kollektionen (ADR-0017).
  *
  * - Ohne API-Aufruf: Ziel ist die Amazon-Suche mit dem Partner-Tag aus wp-config.php (`BID_AMAZON_PARTNER_TAG`).
- * - Global abschaltbar und einstellbar unter BrauchIchDoch → Produkte → „5. Textlinks im Beitrag“
+ * - Global abschaltbar und einstellbar unter BrauchIchDoch → Produkte → „6. Textlinks im Beitrag“
  *   (Option `bid_amazon_textlinks`: an/aus, Höchstzahl, ausgeschlossene Wörter, Formate ohne Links).
  * - Je Beitrag im Kasten „Amazon-Textlinks“: abschalten oder feste Begriffe eintragen; dort steht auch,
  *   welche Wörter gerade automatisch verlinkt werden.
@@ -123,7 +123,7 @@ final class TextLinkOutput {
 		);
 		$settings = self::settings();
 		if ( ! $settings['enabled'] ) {
-			return $none( __( 'Textlinks sind unter Produkte → „5. Textlinks im Beitrag“ abgeschaltet.', 'bid-sources' ) );
+			return $none( __( 'Textlinks sind unter Produkte → „6. Textlinks im Beitrag“ abgeschaltet.', 'bid-sources' ) );
 		}
 		if ( '1' === (string) get_post_meta( $post_id, TextLinks::META_OFF, true ) ) {
 			return $none( __( 'Für diesen Beitrag abgeschaltet.', 'bid-sources' ) );
@@ -303,7 +303,7 @@ final class TextLinkOutput {
 			echo '<li>' . esc_html( sprintf( __( '„%1$s“ → Suche „%2$s“', 'bid-sources' ), $link['text'], $link['query'] ) ) . '</li>';
 		}
 		echo '</ul>';
-		echo '<p class="description">' . esc_html__( 'Stand der letzten Speicherung. Passt ein Wort nicht, trag feste Begriffe ein oder schließ es unter Produkte → „5. Textlinks im Beitrag“ aus.', 'bid-sources' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Stand der letzten Speicherung. Passt ein Wort nicht, trag feste Begriffe ein oder schließ es unter Produkte → „6. Textlinks im Beitrag“ aus.', 'bid-sources' ) . '</p>';
 	}
 
 	/**
