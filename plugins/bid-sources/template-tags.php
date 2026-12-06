@@ -77,3 +77,17 @@ if ( ! function_exists( 'bid_sources_amazon_disclosure_text' ) ) {
 		return \BrauchIchDoch\Sources\Amazon\Shelf::disclosure( \BrauchIchDoch\Sources\Amazon\Shelf::ad_page_url() );
 	}
 }
+
+if ( ! function_exists( 'bid_sources_amazon_area_cards' ) ) {
+	/**
+	 * Produktkarten passend zu einem Entdecken-Bereich der Startseite (z. B. `saison`, `neu`, `alltagshelfer`),
+	 * gleiches Markup wie bid_sources_amazon_front_cards(), ohne Preise und ohne Doppelte. Leer ohne Daten.
+	 *
+	 * @param string $slug  Bereich.
+	 * @param int    $count Höchstzahl (1–6).
+	 * @return list<string> HTML je Karte, bereits escaped.
+	 */
+	function bid_sources_amazon_area_cards( string $slug, int $count = 3 ): array {
+		return \BrauchIchDoch\Sources\Amazon\FrontCards::area_cards( $slug, $count );
+	}
+}
