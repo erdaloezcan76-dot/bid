@@ -7,6 +7,15 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ### Geändert (Cookie-Seite übersichtlich)
 - Die Liste auf der Cookie-Seite ist jetzt eine echte Tabelle im Markenlook: dunkle Kopfzeile, Zeilenlinien und Streifen, drei Spalten (Name als Code-Pille mit Art darunter, Zweck mit Anbieter, Dauer). Jede Gruppe hat ein gelbes Etikett („Immer aktiv“, „Nur mit Einwilligung“, „Nie bei deinem Besuch“). Auf dem Handy wird jede Zeile zur Karte.
 
+### Hinzugefügt (Vergleichsformate, ADR-0014)
+- bid-catalog: neues Format „Dies oder das?“ (`dies-oder-das`), auch auf bestehenden Installationen einmal nachgetragen (`Seeder::FORMATS_VERSION`). Theme: Format nutzt das Vergleichs-Symbol.
+- bid-sources: „Dies oder das?“-Beiträge zeigen vor „Häufige Fragen“ je Seite ein kleines Amazon-Regal („Für Team …“), gepflegt im Editor-Kasten „Regale je Seite“ (`Amazon\Duel`).
+- bid-sources: Steckbrief-Vergleich `[bid_amazon_vergleich asins="…"]` für 2–3 Produkte, nur mit Angaben, die Amazon liefert; leere Zeilen fallen weg (`Amazon\Compare`).
+- bid-sources: „Gibt’s bei Amazon in 7 Farben und 5 Größen“ am Produkt-Highlight und im Steckbrief, aus `getVariations` (`Amazon\Variants`). Schema 4 mit `parent_asin` und `specs`.
+- bid-sources: Schalter je Format unter Produkte → „4. Vergleiche“ (Option `bid_amazon_formats`).
+- bid-advisor 0.3.0: Schnellcheck „Brauch ich das?“ (Inhaltstyp `bid_check`, Menü „Schnellchecks“, Kurzcode `[bid_schnellcheck]`), Auswertung nur im Browser. 11 Startchecks.
+- bid-core: 11 Startbeiträge „Dies oder das?“ (je Welt einer, mit Tabelle, Schnellcheck und FAQ) in `data/posts/dies-oder-das.json`; Startbeiträge können Tabellen enthalten (`table:`).
+
 ### Geändert (Über uns: Feinschliff)
 - Theme 0.12.1: Bühne ohne gleichmäßiges Punkteraster, dafür funkelnde Sterne, eine Sternschnuppe und ein gelb leuchtender Horizont als Abschluss (Bewegung nur ohne „reduzierte Bewegung“).
 - Karten: Ein schmaler Abschnitt, der allein in seiner Reihe stünde, läuft jetzt über die ganze Breite (`brauchichdoch_about_wide()`), egal in welcher Reihenfolge die Abschnitte stehen.

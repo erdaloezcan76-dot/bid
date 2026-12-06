@@ -1,0 +1,29 @@
+/* Schnellcheck „Brauch ich das?“ (bid-advisor). Farben über die Theme-Variablen, mit Ersatzwerten für fremde Themes. */
+.bid-check { margin: 40px 0; padding: 24px; border: 2px solid var(--bid-ink, #121212); border-radius: 18px; background: var(--bid-surface, #fff); }
+.bid-check p { margin: 0; }
+.bid-check__eyebrow { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--bid-signal, #ffd400); color: #121212; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.bid-check .bid-check__title { margin: 12px 0 6px; }
+.bid-check__intro { color: var(--bid-muted, #5c5a55); font-size: 14px; }
+.bid-check__questions { margin: 20px 0 0; padding-left: 22px; }
+.bid-check__questions li { margin: 0 0 14px; }
+.bid-check__question { margin: 0; padding: 0; border: 0; }
+.bid-check__question legend { margin-bottom: 6px; padding: 0; font-weight: 600; }
+.bid-check__question label { display: inline-flex; align-items: center; gap: 6px; margin-right: 18px; padding: 6px 12px; border: 1px solid var(--bid-line-strong, #c9c3b8); border-radius: 999px; cursor: pointer; }
+.bid-check__question label:has(input:checked) { border-color: var(--bid-ink, #121212); background: var(--bid-signal, #ffd400); color: #121212; }
+.bid-check__question input { accent-color: var(--bid-ink, #121212); }
+.bid-check__missing { margin-top: 8px !important; color: #b3261e; font-weight: 600; }
+.bid-check__submit, .bid-check__again { margin-top: 8px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--bid-ink, #121212); color: var(--bid-surface, #fff); font: inherit; font-weight: 700; cursor: pointer; }
+.bid-check__again { background: transparent; color: var(--bid-ink, #121212); text-decoration: underline; }
+.bid-check__results { display: grid; gap: 12px; margin-top: 20px; }
+.bid-check__result { padding: 16px; border-radius: 14px; background: var(--wp--preset--color--mist, #efebe3); }
+.bid-check__result:focus { outline: 3px solid var(--bid-signal, #ffd400); outline-offset: 2px; }
+.bid-check__rule { color: var(--bid-muted, #5c5a55); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.bid-check__answer { margin-top: 4px !important; font-size: 20px; font-weight: 800; }
+.bid-check__text { margin-top: 6px !important; }
+.bid-check__more { margin-top: 10px !important; font-weight: 700; }
+/* Mit JavaScript: Ergebnisse erst nach „Auswerten“, ohne Regelzeile. */
+.bid-check.is-ready .bid-check__result { display: none; }
+.bid-check.is-ready .bid-check__result.is-shown { display: block; box-shadow: inset 6px 0 0 var(--bid-signal, #ffd400); }
+.bid-check.is-ready .bid-check__rule { display: none; }
+.bid-check.is-ready .bid-check__results { margin-top: 0; }
+.bid-check.is-done .bid-check__results { margin-top: 20px; }

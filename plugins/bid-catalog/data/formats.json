@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Die zwölf freigegebenen Formate. Werden nur beim ersten Aktivieren angelegt, danach im Admin gepflegt.",
+  "_hinweis": "Die freigegebenen Formate. Fehlende werden je Version (Seeder::FORMATS_VERSION) einmal angelegt, danach im Admin gepflegt.",
   "formats": [
     { "slug": "brauch-ich-doch", "name": "Brauch ich doch!", "description": "Warum sich etwas wirklich lohnt." },
     { "slug": "kennst-du-das-schon", "name": "Kennst du das schon?", "description": "Dinge, die kaum jemand kennt und viele brauchen." },
@@ -12,6 +12,7 @@
     { "slug": "brauch-ich-wirklich-nicht", "name": "Brauch ich wirklich nicht", "description": "Ehrlich: Dinge, für die man sein Geld behält." },
     { "slug": "was-taugt-das", "name": "Was taugt das?", "description": "Einordnung eines Produkts oder Materials." },
     { "slug": "neu-entdeckt", "name": "Neu entdeckt", "description": "Neuheiten, belegt durch die Datenquelle." },
-    { "slug": "jetzt-gerade", "name": "Jetzt gerade", "description": "Passend zur Saison oder zum Anlass." }
+    { "slug": "jetzt-gerade", "name": "Jetzt gerade", "description": "Passend zur Saison oder zum Anlass." },
+    { "slug": "dies-oder-das", "name": "Dies oder das?", "description": "Zwei Dinge, eine Frage: Was passt zu dir? Mit Schnellcheck." }
   ]
 }

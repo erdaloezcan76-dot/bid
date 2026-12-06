@@ -1,0 +1,119 @@
+{
+  "_hinweis": "Regale je Seite für „Dies oder das?“-Beiträge, je Beitrags-Slug. Gilt, solange im Editor (Kasten „Regale je Seite“) nichts gespeichert wurde.",
+  "posts": {
+    "slim-fit-oder-straight-fit": {
+      "a": "Slim Fit",
+      "b": "Straight Fit",
+      "a_keywords": "Slim Fit Jeans",
+      "b_keywords": "Straight Fit Jeans"
+    },
+    "sneaker-leder-oder-canvas": {
+      "a": "Leder",
+      "b": "Canvas",
+      "a_keywords": "Leder Sneaker weiß",
+      "b_keywords": "Canvas Sneaker"
+    },
+    "wanderschuh-oder-trailrunner": {
+      "a": "Wanderschuh",
+      "b": "Trailrunner",
+      "a_keywords": "Wanderschuhe",
+      "b_keywords": "Trailrunning Schuhe"
+    },
+    "nassrasur-oder-elektrorasierer": {
+      "a": "Nassrasur",
+      "b": "Elektrorasierer",
+      "a_keywords": "Nassrasierer Herren",
+      "b_keywords": "Elektrorasierer"
+    },
+    "saugroboter-oder-akkusauger": {
+      "a": "Saugroboter",
+      "b": "Akkusauger",
+      "a_keywords": "Saugroboter",
+      "b_keywords": "Akku Staubsauger kabellos"
+    },
+    "e-reader-oder-tablet": {
+      "a": "E-Reader",
+      "b": "Tablet",
+      "a_keywords": "E-Reader",
+      "b_keywords": "Tablet 10 Zoll"
+    },
+    "kapselmaschine-oder-filtermaschine": {
+      "a": "Kapselmaschine",
+      "b": "Filtermaschine",
+      "a_keywords": "Kapselmaschine",
+      "b_keywords": "Filterkaffeemaschine"
+    },
+    "heissluftfritteuse-oder-backofen": {
+      "a": "Heißluftfritteuse",
+      "b": "Backofen",
+      "a_keywords": "Heißluftfritteuse",
+      "b_keywords": "Backblech Backofen Zubehör"
+    },
+    "daunendecke-oder-synthetikdecke": {
+      "a": "Daune",
+      "b": "Synthetik",
+      "a_keywords": "Daunendecke",
+      "b_keywords": "Bettdecke Mikrofaser waschbar"
+    },
+    "starthilfe-powerbank-oder-kabel": {
+      "a": "Starthilfe-Powerbank",
+      "b": "Starthilfekabel",
+      "a_keywords": "Starthilfe Powerbank",
+      "b_keywords": "Starthilfekabel"
+    },
+    "strandmuschel-oder-sonnenschirm": {
+      "a": "Strandmuschel",
+      "b": "Sonnenschirm",
+      "a_keywords": "Strandmuschel UV Schutz",
+      "b_keywords": "Strandschirm"
+    },
+    "siebtraeger-oder-vollautomat": {
+      "a": "Siebträger",
+      "b": "Vollautomat",
+      "a_keywords": "Siebträgermaschine",
+      "b_keywords": "Kaffeevollautomat"
+    },
+    "daune-oder-kunstfaser": {
+      "a": "Daune",
+      "b": "Kunstfaser",
+      "a_keywords": "Daunenjacke",
+      "b_keywords": "Kunstfaser Steppjacke"
+    },
+    "hartschalenkoffer": {
+      "a": "Hartschale",
+      "b": "Weichgepäck",
+      "a_keywords": "Hartschalenkoffer",
+      "b_keywords": "Weichgepäck Trolley"
+    },
+    "kaltschaum-taschenfederkern": {
+      "a": "Kaltschaum",
+      "b": "Taschenfederkern",
+      "a_keywords": "Kaltschaummatratze",
+      "b_keywords": "Taschenfederkernmatratze"
+    },
+    "folie-oder-rotation": {
+      "a": "Folie",
+      "b": "Rotation",
+      "a_keywords": "Folienrasierer",
+      "b_keywords": "Rotationsrasierer"
+    },
+    "loser-tee-oder-teebeutel": {
+      "a": "Loser Tee",
+      "b": "Teebeutel",
+      "a_keywords": "loser Tee",
+      "b_keywords": "Tee Teebeutel"
+    },
+    "briketts-oder-holzkohle": {
+      "a": "Briketts",
+      "b": "Holzkohle",
+      "a_keywords": "Grillbriketts",
+      "b_keywords": "Grillholzkohle"
+    },
+    "lederjacke-oder-kunstleder": {
+      "a": "Leder",
+      "b": "Kunstleder",
+      "a_keywords": "Lederjacke",
+      "b_keywords": "Kunstlederjacke"
+    }
+  }
+}

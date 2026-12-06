@@ -824,9 +824,8 @@ final class Shelf {
 			$note = (string) $extra['note'];
 		}
 		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
-		if ( ! $images && $hint && function_exists( 'bid_core_external_image' ) ) {
-			$html .= '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
-				. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-sources' ) . '</button></p>';
+		if ( $hint ) {
+			$html .= self::consent_hint( $images );
 		}
 		/**
 		 * Die Seite zeigt Amazon-Daten (z. B. für Etikett und Laufzeit im Seiten-Cache, ADR-0009).
@@ -838,6 +837,19 @@ final class Shelf {
 			$html .= self::item( $row, $images, 'top' === $layout ? $position + 1 : 0 );
 		}
 		return $html . '</' . $tag . '>' . self::disclosure( self::ad_page_url() ) . '</section>';
+	}
+
+	/**
+	 * Hinweis „Produktbilder kommen von Amazon …“ mit Knopf zu den Cookie-Einstellungen, nur ohne Einwilligung.
+	 *
+	 * @param bool $images Bilder werden schon direkt gezeigt.
+	 */
+	public static function consent_hint( bool $images ): string {
+		if ( $images || ! function_exists( 'bid_core_external_image' ) ) {
+			return '';
+		}
+		return '<p class="bid-shelf__consent" data-bid-ext-hint>' . esc_html__( 'Produktbilder kommen von Amazon. Beim Laden geht deine IP-Adresse an Amazon.', 'bid-sources' )
+			. ' <button type="button" class="bid-shelf__load" data-bid-consent-open>' . esc_html__( 'Bilder anzeigen (Cookie-Einstellungen)', 'bid-sources' ) . '</button></p>';
 	}
 
 	/**
@@ -918,7 +930,7 @@ final class Shelf {
 	 * @param bool                 $images   Bild direkt zeigen.
 	 * @param int                  $position Platz in der Top-Liste (0 = ohne Nummer).
 	 */
-	private static function item( array $row, bool $images, int $position = 0 ): string {
+	public static function item( array $row, bool $images, int $position = 0 ): string {
 		$url   = Parser::https_url( $row['detail_url'] ?? '' );
 		$title = (string) ( $row['title'] ?? '' );
 		$brand = (string) ( $row['brand'] ?? '' );

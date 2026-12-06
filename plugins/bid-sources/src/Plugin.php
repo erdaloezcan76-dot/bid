@@ -27,6 +27,9 @@ final class Plugin {
 		Amazon\InPost::register();
 		Amazon\DefaultKeywords::register();
 		Amazon\PostShelf::register();
+		Amazon\Duel::register();
+		Amazon\Compare::register();
+		Amazon\Variants::register();
 		if ( is_admin() ) {
 			Amazon\ProductsPage::register();
 		}
@@ -52,6 +55,8 @@ final class Plugin {
 		Amazon\Shelf::unschedule();
 		Amazon\Extras::unschedule();
 		Amazon\DefaultKeywords::unschedule();
+		Amazon\Duel::unschedule();
+		Amazon\Variants::unschedule();
 		Feeds\Importer::unschedule();
 	}
 

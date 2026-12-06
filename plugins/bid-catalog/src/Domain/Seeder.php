@@ -25,6 +25,14 @@ final class Seeder {
 	 */
 	public const CATEGORIES_VERSION = '2';
 
+	public const OPTION_FORMATS = 'bid_catalog_formats_seeded';
+
+	/**
+	 * Stand von formats.json. Höher setzen, wenn ein Format dazukommt: Fehlende werden einmal nachgetragen,
+	 * vorhandene (auch umbenannte oder abgeschaltete) bleiben unverändert.
+	 */
+	public const FORMATS_VERSION = '2';
+
 	/**
 	 * Konstruktor.
 	 *
@@ -82,6 +90,20 @@ final class Seeder {
 		}
 		update_option( self::OPTION_CATEGORIES, self::CATEGORIES_VERSION, false );
 		wp_cache_delete( 'bid_world_rules', 'bid' );
+	}
+
+	/**
+	 * Neue Formate einmal je Version nachtragen (auch auf bestehenden Installationen).
+	 */
+	public function run_formats(): void {
+		if ( self::FORMATS_VERSION === get_option( self::OPTION_FORMATS ) ) {
+			return;
+		}
+		$formats = $this->read( 'formats.json' );
+		foreach ( (array) ( $formats['formats'] ?? array() ) as $format ) {
+			$this->insert_format( (array) $format );
+		}
+		update_option( self::OPTION_FORMATS, self::FORMATS_VERSION, false );
 	}
 
 	/**
