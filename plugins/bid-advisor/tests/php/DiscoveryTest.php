@@ -153,6 +153,18 @@ final class DiscoveryTest extends TestCase {
 	}
 
 	/**
+	 * Fremde Karten (z. B. Produktkarten) lassen sich je Bereich einstreuen; Nicht-Text fällt weg.
+	 */
+	public function test_area_cards_filter(): void {
+		Monkey\Filters\expectApplied( 'bid_advisor_area_cards' )
+			->once()
+			->andReturnUsing( static fn( array $cards, string $slug ): array => array( $cards[0], '<li class="bid-card bid-card--product">' . $slug . '</li>', 42 ) );
+		$html = Render::area( 'saison', 'Jetzt im Winter', array( array( 'title' => 'Jacke', 'url' => '/jacke/', 'world' => 'mode' ) ) );
+		$this->assertStringContainsString( '<li class="bid-card bid-card--product">saison</li></ul>', $html );
+		$this->assertStringNotContainsString( '42', $html );
+	}
+
+	/**
 	 * Einträge von Plugins: ohne Titel oder mit fremdem Schema fallen weg.
 	 */
 	public function test_clean_items(): void {

@@ -37,10 +37,12 @@
 		} );
 		document.querySelectorAll( '[data-bid-world-list]' ).forEach( ( container ) => {
 			const items = Array.from( container.querySelectorAll( ':scope > [data-bid-world]' ) );
+			// Nur die Plätze der Welt-Karten neu belegen; fremde Einträge (Produktkarten, Hinweise) bleiben stehen.
+			const slots = items.map( ( el ) => el.parentNode.insertBefore( document.createComment( '' ), el ) );
 			items
 				.map( ( el, index ) => ( { el, index, rank: list.indexOf( el.getAttribute( 'data-bid-world' ) ) } ) )
 				.sort( ( a, b ) => ( a.rank < 0 ? 999 : a.rank ) - ( b.rank < 0 ? 999 : b.rank ) || a.index - b.index )
-				.forEach( ( item ) => container.appendChild( item.el ) );
+				.forEach( ( item, i ) => slots[ i ].replaceWith( item.el ) );
 		} );
 		document.documentElement.toggleAttribute( 'data-bid-personal', list.length > 0 );
 	};

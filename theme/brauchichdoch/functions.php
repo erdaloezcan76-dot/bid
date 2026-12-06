@@ -617,3 +617,44 @@ function brauchichdoch_front_copy( string $html ): string {
 		. '<s>' . esc_html__( 'nicht', 'brauchichdoch' ) . '</s><strong>' . esc_html__( 'doch!', 'brauchichdoch' ) . '</strong></div></div>'
 		. '<ol class="bid-copy__grid">' . $cards . '</ol></div>';
 }
+
+/**
+ * Gekennzeichnete Produktkarten (bid-sources) zwischen die Karten eines Entdecken-Bereichs mischen: 2 oder 3,
+ * so dass die Reihen voll werden. Passend zum Bereich, wenn bid-sources das anbietet, sonst aus den Top-Listen.
+ * Ohne Plugin oder Daten bleibt die Liste unverändert. Darunter steht der Amazon-Hinweis.
+ *
+ * @param string[] $cards Fertige Karten (li).
+ * @param string   $slug  Bereich.
+ * @return string[]
+ */
+function brauchichdoch_mix_area_products( array $cards, string $slug ): array {
+	$posts = count( $cards );
+	if ( $posts < 2 ) {
+		return $cards;
+	}
+	// Reihen à 3 auffüllen: Rest 0 → 3 Produkte, Rest 1 → 2, Rest 2 → einen Beitrag weniger und 2.
+	$all  = $cards;
+	$want = array( 3, 2, 2 )[ $posts % 3 ];
+	if ( 2 === $posts % 3 ) {
+		array_pop( $cards );
+	}
+	if ( function_exists( 'bid_sources_amazon_area_cards' ) ) {
+		$products = (array) bid_sources_amazon_area_cards( $slug, $want );
+	} elseif ( function_exists( 'bid_sources_amazon_front_cards' ) ) {
+		$products = (array) bid_sources_amazon_front_cards( $want );
+	} else {
+		$products = array();
+	}
+	$products = array_values( array_filter( $products, 'is_string' ) );
+	if ( array() === $products ) {
+		return $all;
+	}
+	foreach ( $products as $index => $card ) {
+		array_splice( $cards, min( count( $cards ), array( 1, 5, 6 )[ $index ] ?? count( $cards ) ), 0, array( $card ) );
+	}
+	// Amazon-Hinweis direkt unter dem Bereich, über die ganze Breite.
+	if ( function_exists( 'bid_sources_amazon_disclosure_text' ) ) {
+		$cards[] = '<li class="bid-discover__note">' . bid_sources_amazon_disclosure_text() . '</li>';
+	}
+	return $cards;
+}
