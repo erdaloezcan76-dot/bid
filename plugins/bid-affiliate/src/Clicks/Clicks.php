@@ -49,7 +49,7 @@ final class Clicks {
 	public static function consent_category(): array {
 		return array(
 			'label' => __( 'Statistik', 'bid-affiliate' ),
-			'text'  => __( 'Wir zählen Klicks auf Partnerlinks, je Tag, Seite und Partner. Ohne Cookie, ohne Kennung, ohne IP-Adresse in der Zählung. So sehen wir, welche Inhalte wirklich helfen.', 'bid-affiliate' ),
+			'text'  => __( 'Wir zählen Seitenaufrufe und Klicks, nur als Tagessummen: welche Seite, woher (nur Name der Suchmaschine oder Website), welche Geräteklasse (Handy, Tablet, Computer) und welche Bereiche und Produkte angeklickt werden. Ohne Cookie, ohne Kennung, ohne IP-Adresse in der Zählung. So sehen wir, was wirklich hilft, und Listen ordnen sich nach Klicks.', 'bid-affiliate' ),
 		);
 	}
 

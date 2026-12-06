@@ -183,7 +183,7 @@ final class InPost {
 		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="amazon"', esc_url( $url ) );
 		/* translators: %s: Name der Kategorie. */
 		$eyebrow = '' !== $name ? sprintf( __( 'Passend zu „%s“', 'bid-sources' ), $name ) : __( 'Passend zu diesem Beitrag', 'bid-sources' );
-		$html    = '<aside class="bid-pick" data-bid-source="amazon" aria-label="' . esc_attr__( 'Anzeige: Produkt bei Amazon', 'bid-sources' ) . '">';
+		$html    = '<aside class="bid-pick" data-bid-source="amazon" data-bid-box="pick" data-bid-item="' . esc_attr( Popular::key( $row ) ) . '" aria-label="' . esc_attr__( 'Anzeige: Produkt bei Amazon', 'bid-sources' ) . '">';
 		$html   .= '<a class="bid-pick__media"' . $link . ' tabindex="-1" aria-hidden="true">' . Shelf::media( $row, $images, 'bid-pick__image' ) . '</a>';
 		$html   .= '<div class="bid-pick__body">';
 		$html   .= '<p class="bid-pick__top"><span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span> <span class="bid-pick__eyebrow">' . esc_html( $eyebrow ) . '</span></p>';

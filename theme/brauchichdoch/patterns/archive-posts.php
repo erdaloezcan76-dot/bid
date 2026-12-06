@@ -19,7 +19,7 @@ if ( is_tax( 'bid_category' ) ) {
 }
 ?>
 <!-- wp:html -->
-<section class="bid-section bid-archive" aria-label="<?php esc_attr_e( 'Beiträge', 'brauchichdoch' ); ?>">
+<section data-bid-box="posts" class="bid-section bid-archive" aria-label="<?php esc_attr_e( 'Beiträge', 'brauchichdoch' ); ?>">
 <?php if ( '' !== $bid_title && array() !== $bid_posts ) : ?>
 <div class="bid-section__head"><h2><?php echo esc_html( $bid_title ); ?></h2></div>
 <?php endif; ?>

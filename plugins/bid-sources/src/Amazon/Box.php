@@ -84,7 +84,7 @@ final class Box {
 		$image    = $images ? Parser::https_url( $row['image_url'] ?? '' ) : '';
 		$link     = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="amazon" data-bid-no-label', esc_url( $url ) );
 
-		$html  = '<div class="bid-amazon-box" data-bid-source="amazon">';
+		$html  = '<div class="bid-amazon-box" data-bid-source="amazon" data-bid-box="amazon-box" data-bid-item="' . esc_attr( Popular::key( $row ) ) . '">';
 		$html .= '<span class="bid-box__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
 		if ( '' !== $image ) {
 			$html .= '<a class="bid-amazon-box__image"' . $link . '><img src="' . esc_url( $image ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" /></a>';

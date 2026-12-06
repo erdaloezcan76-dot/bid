@@ -805,10 +805,14 @@ final class Shelf {
 		$title  = '' !== $title ? $title : ( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) );
 		$layout = in_array( $extra['layout'] ?? '', array( 'top', 'top-plain', 'compact' ), true ) ? (string) $extra['layout'] : '';
 		$hint   = isset( $extra['hint'] ) ? (bool) $extra['hint'] : '' === $key;
-		$html   = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . ( '' !== $key ? ' bid-shelf--extra bid-shelf--' . esc_attr( $key ) : '' ) . ( '' !== $layout ? ' bid-shelf--' . esc_attr( $layout ) : '' ) . '" data-bid-source="amazon" aria-labelledby="' . esc_attr( $id ) . '">';
-		$html  .= '<div class="bid-shelf__head">';
-		$html  .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
-		$html  .= '<h2 class="bid-shelf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
+		if ( ! $ranked && ! in_array( $layout, array( 'top', 'top-plain' ), true ) ) {
+			// Nur Regale ohne Amazon-Rang und ohne Nummern ordnen sich nach eigenen Klicks (ADR-0015).
+			$rows = Popular::rows( $rows, 'shelves' );
+		}
+		$html  = '<section class="bid-shelf' . ( $ranked ? ' bid-shelf--ranked' : '' ) . ( '' !== $key ? ' bid-shelf--extra bid-shelf--' . esc_attr( $key ) : '' ) . ( '' !== $layout ? ' bid-shelf--' . esc_attr( $layout ) : '' ) . '" data-bid-source="amazon" data-bid-box="' . esc_attr( 'shelf' . ( '' !== $key ? '-' . $key : '' ) ) . '" aria-labelledby="' . esc_attr( $id ) . '">';
+		$html .= '<div class="bid-shelf__head">';
+		$html .= '<span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>';
+		$html .= '<h2 class="bid-shelf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h2>';
 		if ( $ranked ) {
 			$note = '' !== $name
 				/* translators: %s: Name der Kategorie. */
@@ -936,7 +940,7 @@ final class Shelf {
 		$brand = (string) ( $row['brand'] ?? '' );
 		$link  = sprintf( ' href="%s" rel="sponsored nofollow noopener" target="_blank" data-bid-partner="amazon"', esc_url( $url ) );
 		$media = self::media( $row, $images, 'bid-shelf__image' );
-		$html  = '<li class="bid-shelf__item">' . ( $position > 0 ? '<span class="bid-shelf__rank" aria-hidden="true">' . esc_html( (string) $position ) . '</span>' : '' ) . $media;
+		$html  = '<li class="bid-shelf__item" data-bid-item="' . esc_attr( Popular::key( $row ) ) . '">' . ( $position > 0 ? '<span class="bid-shelf__rank" aria-hidden="true">' . esc_html( (string) $position ) . '</span>' : '' ) . $media;
 		$html .= '' !== $brand ? '<span class="bid-shelf__brand">' . esc_html( $brand ) . '</span>' : '';
 		$html .= '<a class="bid-shelf__name"' . $link . '>' . esc_html( $title ) . '</a>';
 		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-shelf__mark">*</sup></a>';

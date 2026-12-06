@@ -53,7 +53,7 @@ if ( array() === $bid_related ) {
 }
 ?>
 <!-- wp:html -->
-<section class="bid-related" aria-labelledby="bid-related-title">
+<section data-bid-box="related" class="bid-related" aria-labelledby="bid-related-title">
 <div class="bid-related__inner">
 <p class="bid-eyebrow" id="bid-related-title"><?php esc_html_e( 'Passt auch dazu', 'brauchichdoch' ); ?></p>
 <ul class="bid-card-grid">

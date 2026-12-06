@@ -80,7 +80,7 @@ final class FrontCardsTest extends TestCase {
 	 */
 	public function test_card(): void {
 		$html = FrontCards::card( $this->row( 'B0ABCDEF12' ) + array( 'brand' => 'Marke' ), 'Mode & Bekleidung', false );
-		$this->assertStringStartsWith( '<li class="bid-card bid-card--product" data-bid-partner="amazon">', $html );
+		$this->assertStringStartsWith( '<li class="bid-card bid-card--product" data-bid-partner="amazon" data-bid-item="aB0ABCDEF12">', $html );
 		$this->assertStringContainsString( 'Anzeige', $html );
 		$this->assertStringContainsString( 'Bei Amazon häufig gekauft · Mode &amp; Bekleidung', $html );
 		$this->assertStringContainsString( 'rel="sponsored nofollow noopener"', $html );

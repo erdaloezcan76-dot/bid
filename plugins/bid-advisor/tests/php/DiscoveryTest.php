@@ -153,6 +153,33 @@ final class DiscoveryTest extends TestCase {
 	}
 
 	/**
+	 * Sortierung nach Beliebtheit über den Filter von bid-affiliate; ohne Filter bleibt die Reihenfolge.
+	 */
+	public function test_by_popularity(): void {
+		$items = array(
+			array( 'id' => 1, 'title' => 'A' ),
+			array( 'id' => 0, 'title' => 'Fremd' ),
+			array( 'id' => 2, 'title' => 'B' ),
+			array( 'id' => 3, 'title' => 'C' ),
+		);
+		$this->assertSame( $items, Render::by_popularity( $items ) );
+		Monkey\Filters\expectApplied( 'bid_popularity_order' )
+			->once()
+			->with( array( 'p1', 'p2', 'p3' ), 'discover' )
+			->andReturn( array( 'p3', 'p1' ) );
+		$this->assertSame( array( 'C', 'A', 'B', 'Fremd' ), array_column( Render::by_popularity( $items ), 'title' ) );
+	}
+
+	/**
+	 * Karten mit Inhalts-ID tragen den Schlüssel für die eigene Statistik, Bereiche ihren Namen.
+	 */
+	public function test_tracking_attributes(): void {
+		$html = Render::area( 'fundstuecke', 'Fundstücke', array( array( 'id' => 12, 'title' => 'Jacke', 'url' => '/jacke/', 'world' => 'mode' ) ) );
+		$this->assertStringContainsString( 'data-bid-box="discover-fundstuecke"', $html );
+		$this->assertStringContainsString( 'data-bid-item="p12"', $html );
+	}
+
+	/**
 	 * Fremde Karten (z. B. Produktkarten) lassen sich je Bereich einstreuen; Nicht-Text fällt weg.
 	 */
 	public function test_area_cards_filter(): void {

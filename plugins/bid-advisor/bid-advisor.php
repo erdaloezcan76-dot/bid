@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BrauchIchDoch Entdecken
  * Description:       Brauch-ich-das-Check, freiwillige Personalisierung ohne Konto (nur im Browser gespeichert) und Vorschläge zum Entdecken.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            BrauchIchDoch.de
@@ -20,7 +20,7 @@ namespace BrauchIchDoch\Advisor;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '0.3.0';
+const VERSION     = '0.4.0';
 const PLUGIN_FILE = __FILE__;
 
 if ( ! class_exists( Plugin::class ) ) {

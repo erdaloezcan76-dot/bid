@@ -24,7 +24,7 @@ if ( ! is_array( $bid_formats ) || array() === $bid_formats ) {
 }
 ?>
 <!-- wp:html -->
-<section class="bid-band" aria-labelledby="bid-formats-title">
+<section data-bid-box="formats" class="bid-band" aria-labelledby="bid-formats-title">
 <div class="bid-section">
 <?php
 echo brauchichdoch_section_head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt.
