@@ -321,7 +321,7 @@ final class Context {
 		$page['description'] = '' !== $custom_d ? Text::shorten( $custom_d, Text::DESCRIPTION_MAX ) : Text::description( array( $excerpt, $kernsatz, $tagline, $content ) );
 		$canonical           = wp_get_canonical_url( $post );
 		$page['url']         = is_string( $canonical ) ? $canonical : (string) get_permalink( $post );
-		$page['noindex']     = Visibility::is_noindex( '1' === (string) get_post_meta( $post->ID, Visibility::META_NOINDEX, true ), '1' === (string) get_post_meta( $post->ID, Visibility::META_THIN, true ) ) || 'publish' !== $post->post_status || post_password_required( $post ) || 'attachment' === $post->post_type;
+		$page['noindex']     = Visibility::is_noindex( '1' === (string) get_post_meta( $post->ID, Visibility::META_NOINDEX, true ), '1' === (string) get_post_meta( $post->ID, Visibility::META_THIN, true ) ) || Rollout::is_held( $post ) || 'publish' !== $post->post_status || post_password_required( $post ) || 'attachment' === $post->post_type;
 		$page['published']   = self::date( $post, 'date' );
 		$page['modified']    = self::date( $post, 'modified' );
 		$page['faq']         = Faq::extract( $content );
