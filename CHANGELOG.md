@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (5 weitere Welten, Durchblick und Kollektionen)
+- Kategorien für Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör und Freizeit & Reisen (je 6, `categories.json`), dazu 900 Startbeiträge (30 je Kategorie) mit FAQ, Links, Produktbox-Suchbegriffen, Bildmotiven und langen Seitentexten.
+- Durchblick-Seiten (2 je Kategorie) und Kollektionen (1 je Kategorie) in `data/posts/<welt>-durchblick.json`.
+- bid-catalog: `Seeder::CATEGORIES_VERSION` trägt neue Kategorien aus `categories.json` einmal nach. bid-sources: `DefaultKeywords::DATA_VERSION` trägt neue Standard-Suchbegriffe und Suchkategorien in leere Felder nach; weitere Amazon-Suchkategorien (Automotive, GroceryAndGourmetFood, ToysAndGames, Appliances, Baby, PetSupplies).
+
 ### Hinzugefügt (FAQ und lange Seitentexte)
 - bid-core: Jeder der 1.120 Startbeiträge hat 3 häufige Fragen (Block „Häufige Fragen“, FAQPage-fähig). Welt- und Kategorieseiten haben neue Texte unten mit 600–900 Wörtern, Zwischenüberschriften, 2–5 internen Links und 4 häufigen Fragen. Eingesetzt per „Startbeiträge aktualisieren“ und „Seitentexte einsetzen“; von Hand geänderte Texte bleiben unberührt.
 

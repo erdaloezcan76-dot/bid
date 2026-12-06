@@ -1,0 +1,796 @@
+{
+ "posts": [
+  {
+   "slug": "smart-home-einstieg-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Smart Home",
+   "format": "",
+   "tags": [],
+   "motif": "a cosy living room with a smart plug, a smart bulb in a lamp and a small hub on a shelf, evening light",
+   "title": "Smart Home für Einsteiger: womit du anfängst und was warten kann",
+   "excerpt": "Licht, Steckdose, Heizung oder Kamera? Wie du ein Smart Home in kleinen Schritten aufbaust, welche Funkstandards zählen und welche Fehler am Anfang viel Nerven kosten.",
+   "kernsatz": "Fang mit einem echten Alltagsproblem an, nicht mit einem Starterset. Der Rest kann warten.",
+   "related": [
+    "smarte-steckdose",
+    "smarte-gluehbirne",
+    "matter-thread-erklaert",
+    "smart-home-ohne-cloud",
+    "smartes-heizkoerperthermostat",
+    "nicht-alles-smart"
+   ],
+   "paragraphs": [
+    "Ein Smart Home klingt nach großem Umbau, nach Kabeln in der Wand und einer App für alles. In Wahrheit beginnt es oft mit einer einzigen Steckdose, die abends die Stehlampe einschaltet. Die Frage ist also nicht, ob du ein Smart Home willst, sondern welches kleine Problem du zuerst lösen möchtest. Hier bekommst du den Überblick: welche Gerätearten es gibt, welche Funkstandards dahinterstecken und in welcher Reihenfolge ein Einstieg für viele Sinn ergibt.",
+    "h2:Erst das Problem, dann das Gerät",
+    "Der häufigste Fehler am Anfang ist ein großes Paket mit Geräten, für die es noch gar keinen Grund gibt. Besser ist eine kurze Liste: Was nervt dich zu Hause? Die Lampe in der Ecke, die du jeden Abend einzeln anknipst. Die Heizung, die läuft, während niemand da ist. Das Gefühl, im Urlaub nicht zu wissen, ob unten alles trocken ist. Jedes dieser Probleme hat eine eigene, oft kleine Lösung. Was du nicht auf die Liste schreiben kannst, braucht auch keine App.",
+    "h2:Die drei typischen Einstiege",
+    "Licht: Smarte Lampen oder Leuchtmittel sind für viele der erste Schritt. Sie lassen sich dimmen, nach Zeitplan schalten und teils in der Farbe ändern. Wie das im Alltag aussieht, steht im Beitrag zu [[smarte-gluehbirne|smarten Glühbirnen für gemütliches Licht]]. Wer nur eine Stehlampe schalten will, kommt auch ohne neue Leuchtmittel aus.",
+    "Steckdose: Eine smarte Zwischensteckdose ist wohl das einfachste Gerät überhaupt. Einstecken, verbinden, fertig. Sie schaltet Lampen, Ventilator oder Lichterkette und kann bei vielen Modellen auch den Stromverbrauch anzeigen. Für den Start ist sie oft der Baustein mit dem geringsten Risiko, etwas falsch zu machen.",
+    "Heizung: Smarte Heizkörperthermostate ersetzen den Drehknopf am Ventil und regeln nach Zeitplan. Sie sind etwas aufwendiger einzurichten, weil Ventil und Adapter passen müssen. Dafür bringen sie im Winter spürbaren Komfort, gerade wenn du tagsüber selten zu Hause bist.",
+    "h2:Funkstandards ohne Kopfschmerzen",
+    "Smarte Geräte reden über verschiedene Wege miteinander. WLAN-Geräte brauchen keine Zentrale, belasten aber bei vielen Geräten das Heimnetz. Bluetooth-Geräte funktionieren oft nur in der Nähe des Handys. Zigbee und Thread sind sparsame Funknetze, die eine Zentrale oder einen Router für das jeweilige Netz brauchen und sich dafür gegenseitig verstärken können. Darüber liegt Matter, ein gemeinsamer Standard, der dafür sorgen soll, dass Geräte verschiedener Hersteller zusammenarbeiten.",
+    "Was das genau bedeutet, ist im Beitrag [[matter-thread-erklaert|Matter und Thread einfach erklärt]] aufgedröselt. Für den Einstieg reicht eine Faustregel: Achte vor dem ersten Gerät darauf, dass auch das zweite und dritte zum selben System passen kann. Sonst landest du bei drei Apps für fünf Lampen.",
+    "h2:Cloud oder lokal",
+    "Viele Geräte laufen über Server des Herstellers. Das ist bequem, weil die Steuerung von unterwegs sofort klappt. Es bedeutet aber auch: Ist der Dienst gestört oder wird er eingestellt, funktioniert das Gerät womöglich nur noch eingeschränkt. Lokale Lösungen mit eigener Zentrale sind unabhängiger, brauchen aber mehr Einarbeitung. Für wen sich das lohnt, beschreibt der Beitrag zum [[smart-home-ohne-cloud|Smart Home ohne Cloud]]. Für den Anfang kannst du dir merken: Je mehr Geräte du planst, desto wichtiger wird diese Frage.",
+    "h2:Was gut warten kann",
+    "Kameras, smarte Schlösser und komplette Alarmsysteme sind keine Einsteigergeräte. Sie berühren Datenschutz, Mietrecht und Sicherheit, und sie brauchen Planung. Auch Sprachassistenten sind kein Muss: Viele Smart Homes laufen gut mit Zeitplänen und Automationen, ohne dass jemand mit einem Lautsprecher spricht. Und manche Geräte werden durch eine App nicht besser, sondern nur komplizierter. Ehrlich betrachtet: Ein Wasserkocher, der sich per Handy einschaltet, aber trotzdem von Hand befüllt werden muss, löst selten ein echtes Problem.",
+    "h2:Typische Fehler",
+    "Alles auf einmal: Zehn Geräte gleichzeitig einzurichten, sorgt oft für Frust, wenn eins zickt. Lieber nacheinander und jedes erst im Alltag ausprobieren. Systeme mischen: Drei Hersteller, drei Apps, keine gemeinsame Automation. Ohne Plan B: Ein Lichtschalter sollte weiter funktionieren, auch wenn das WLAN mal ausfällt. Wer smarte Leuchtmittel nutzt und den Wandschalter ausschaltet, macht das Leuchtmittel stumm. Gast-Unfreundlichkeit: Wenn Besuch das Licht nicht mehr ohne Anleitung anbekommt, ist das Smart Home zu schlau geworden.",
+    "Bei allem, was fest an Strom oder Wasser angeschlossen wird, etwa Unterputz-Schalter oder Rollladenmotoren, gehört die Installation in die Hände einer Elektrofachkraft.",
+    "h2:Kurz gesagt",
+    "Ein guter Einstieg ist klein, konkret und erweiterbar. Eine Steckdose, ein paar Lampen oder ein Thermostat, dazu die Frage nach dem System, bevor das zweite Gerät kommt. Brauch ich doch! gilt hier für alles, was dir jeden Tag einen Handgriff abnimmt. Für alles andere darfst du dir Zeit lassen."
+   ],
+   "faq": [
+    {
+     "q": "Was sollte man als Erstes im Smart Home einrichten?",
+     "a": "Viele starten mit einer smarten Steckdose oder ein paar smarten Lampen, weil beides ohne Werkzeug funktioniert und schnell einen spürbaren Nutzen bringt. Wichtiger als das Gerät ist das Problem dahinter: Was nervt dich zu Hause jeden Tag? Danach richtet sich, womit der Einstieg am meisten Sinn ergibt."
+    },
+    {
+     "q": "Braucht man für ein Smart Home eine Zentrale?",
+     "a": "Nicht unbedingt. WLAN- und Bluetooth-Geräte laufen oft ohne Zentrale. Bei vielen Geräten oder sparsamen Funkstandards wie Zigbee und Thread ist eine Zentrale oder ein Thread-Router aber sinnvoll oder nötig. Sie bündelt Automationen und kann das Heimnetz entlasten. Mit Matter wird die Auswahl zwischen Systemen flexibler."
+    },
+    {
+     "q": "Funktioniert ein Smart Home auch ohne Internet?",
+     "a": "Das hängt vom System ab. Viele Geräte brauchen die Server des Herstellers und sind ohne Internet nur eingeschränkt nutzbar. Lokale Zentralen und manche Matter-Geräte steuern dagegen auch ohne Internetverbindung. Wer Wert auf Unabhängigkeit legt, sollte vor dem Kauf in die Angaben schauen, ob lokale Steuerung möglich ist."
+    }
+   ]
+  },
+  {
+   "slug": "smart-home-sicherheit-ueberblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Smart Home",
+   "format": "was-taugt-das",
+   "tags": [],
+   "motif": "a front door with a video doorbell, a smoke detector on the hallway ceiling and a small water sensor on the floor",
+   "title": "Smarte Sicherheit zu Hause: Kamera, Türklingel, Melder und Schloss im Vergleich",
+   "excerpt": "Kamera, Video-Türklingel, vernetzte Rauchmelder, Wassermelder oder smartes Schloss: Was welches Gerät leisten kann, wo Grenzen liegen und welche Regeln dabei gelten.",
+   "kernsatz": "Ein Rauchmelder rettet mehr als jede Kamera. Smarte Sicherheit beginnt bei den langweiligen Geräten.",
+   "related": [
+    "rauchmelder-vernetzt",
+    "wassermelder-waschmaschine",
+    "video-tuerklingel",
+    "aussenkamera-grundstueck",
+    "smartes-tuerschloss",
+    "innenkamera-haustier"
+   ],
+   "paragraphs": [
+    "Wer an Sicherheit im Smart Home denkt, hat oft zuerst eine Kamera vor Augen. Dabei gehören die wirkungsvollsten Geräte zu den unscheinbarsten: ein Melder an der Decke, ein kleiner Sensor neben der Waschmaschine. Dieser Durchblick ordnet die typischen Gerätearten ein, zeigt, wofür sie gut sind, und wo die Grenzen liegen, technisch wie rechtlich.",
+    "h2:Was heißt hier eigentlich Sicherheit?",
+    "Es lohnt sich, zwei Dinge auseinanderzuhalten. Zum einen Schutz vor Schäden: Feuer, Wasser, Rauch, Feuchtigkeit. Zum anderen Schutz vor Einbruch und das gute Gefühl, zu wissen, was an der Tür los ist. Die erste Gruppe ist oft günstiger, unauffälliger und wirkt im Ernstfall direkt. Die zweite Gruppe ist sichtbarer, braucht mehr Planung und wirft Fragen zum Datenschutz auf.",
+    "h2:Melder: die stillen Helfer",
+    "Rauchmelder sind in Wohnungen in Deutschland vorgeschrieben, welche Räume genau, regeln die Bundesländer. Vernetzte Modelle schlagen gemeinsam Alarm: Brennt es im Keller, piept es auch im Schlafzimmer im Dachgeschoss. Smarte Varianten schicken zusätzlich eine Nachricht aufs Handy. Mehr dazu steht im Beitrag zu [[rauchmelder-vernetzt|vernetzten Rauchmeldern]].",
+    "Wassermelder sind kleine Sensoren, die auf dem Boden liegen und Alarm geben, sobald sie nass werden. Unter Waschmaschine, Spülmaschine oder Boiler können sie einen kleinen Schaden melden, bevor er groß wird. Dazu kommen Sensoren für Temperatur und Luftfeuchte, die vor Schimmel warnen können, und CO-Melder für Räume mit Gastherme oder Kamin. Bei Gas und Kohlenmonoxid gilt: Der Melder ersetzt nie die regelmäßige Wartung durch Fachleute.",
+    "h2:Video-Türklingel und Kamera",
+    "Eine Video-Türklingel zeigt dir aufs Handy, wer klingelt, auch wenn du gerade nicht da bist. Praktisch für Pakete, für die Frage, ob du überhaupt aufmachen willst, und für ein kurzes Gespräch über die Gegensprechfunktion. Wie das im Alltag aussieht, steht im Beitrag zur [[video-tuerklingel|Video-Türklingel für Paket und Pizza]].",
+    "Kameras gibt es für drinnen und draußen. Innen kann eine Kamera zeigen, was das Haustier treibt oder ob in der leeren Wohnung alles ruhig ist. Außen soll sie Haustür, Garten oder Einfahrt im Blick behalten. Hier wird es rechtlich heikel: Öffentlicher Raum, Gehweg und Nachbargrundstück sind grundsätzlich tabu, und Mitbewohner oder Besuch sollten wissen, dass eine Kamera läuft. Die wichtigsten Spielregeln fasst der Beitrag zur [[aussenkamera-grundstueck|Außenkamera am Grundstück]] zusammen. Bei Unsicherheit lohnt eine Rechtsauskunft, etwa über eine Verbraucherzentrale.",
+    "h2:Das smarte Schloss",
+    "Smarte Türschlösser öffnen per Handy, Code oder Fingerabdruck. Viele lassen sich von innen auf den vorhandenen Zylinder setzen, sodass in der Mietwohnung nichts ausgetauscht werden muss. Komfort ist der Hauptgrund: kein Schlüssel suchen, Zugang für Besuch auf Zeit. Ob ein smartes Schloss sicherer ist als ein mechanisches, hängt stark vom Modell, von der Montage und von den Einstellungen ab. Der Versicherungsschutz kann ebenfalls davon berührt sein. Ein kurzer Blick in die Bedingungen der Hausratversicherung oder ein Anruf dort schafft Klarheit.",
+    "h2:Wo landen Bilder und Daten?",
+    "Bei Kameras und Türklingeln lohnt ein Blick darauf, wo Aufnahmen gespeichert werden. Manche Geräte speichern lokal auf einer Speicherkarte oder einer Basisstation, andere in der Cloud des Herstellers, teils nur mit Abo. Lokale Speicherung hält die Bilder im Haus, kann aber mitsamt Gerät gestohlen werden. Cloud-Speicherung ist von überall erreichbar, setzt aber Vertrauen in den Anbieter voraus. Achte auf Angaben zur Verschlüsselung und darauf, wie lange Aufnahmen aufbewahrt werden. Und frag dich ehrlich, wie oft du die Aufnahmen wirklich ansehen würdest. Oft reicht eine Benachrichtigung mit kurzem Clip, statt rund um die Uhr aufzuzeichnen.",
+    "Auch Mikrofone gehören zu dieser Überlegung. Eine Innenkamera mit Ton hört Gespräche mit, die niemanden außerhalb der Wohnung etwas angehen. Viele Modelle lassen sich zeitgesteuert abschalten oder drehen die Linse weg, sobald jemand zu Hause ist. Wie eine Innenkamera fürs Haustier sinnvoll eingesetzt werden kann, beschreibt der Beitrag dazu.",
+    "h2:Typische Fehler",
+    "Kamera vor Melder: Viel Aufmerksamkeit für das Sichtbare, keine für das Wirksame. Zu viele Benachrichtigungen: Wer bei jeder vorbeifliegenden Taube eine Nachricht bekommt, ignoriert irgendwann auch die wichtige. Bewegungszonen und Zeitpläne helfen. Standardpasswörter und alte Software: Smarte Sicherheitsgeräte sind Computer im Netz. Updates und ein eigenes, starkes Passwort gehören dazu. Akkus vergessen: Ein Melder mit leerem Akku meldet nichts. Viele Apps erinnern daran, wenn du die Erinnerung nicht abschaltest.",
+    "h2:Kurz gesagt",
+    "Die Reihenfolge, die für viele Sinn ergibt: erst Rauch- und Wassermelder, dann je nach Wohnsituation Türklingel oder Kamera, ganz zum Schluss das Schloss. Brauch ich doch! trifft hier vor allem auf die unscheinbaren Geräte zu, die nichts tun, bis sie gebraucht werden. Alles mit Kamera und Mikrofon verdient einen zweiten Gedanken, bevor es an die Wand kommt."
+   ],
+   "faq": [
+    {
+     "q": "Darf man eine Kamera an der Haustür aufhängen?",
+     "a": "In vielen Fällen ja, solange sie nur das eigene Grundstück erfasst. Gehweg, Straße und Nachbargrundstücke dürfen in der Regel nicht dauerhaft gefilmt werden. In Mehrfamilienhäusern kommen Regeln für Gemeinschaftsflächen dazu. Bei Unsicherheit helfen Verbraucherzentralen oder eine rechtliche Beratung weiter."
+    },
+    {
+     "q": "Was ist der Vorteil von vernetzten Rauchmeldern?",
+     "a": "Vernetzte Rauchmelder geben gemeinsam Alarm. Bricht in einem Raum ein Feuer aus, warnen auch die Melder in anderen Räumen und Etagen. Das kann wertvolle Zeit bringen, gerade nachts oder in größeren Wohnungen und Häusern. Smarte Modelle schicken zusätzlich eine Nachricht aufs Handy, wenn du unterwegs bist."
+    },
+    {
+     "q": "Ist ein smartes Türschloss sicher?",
+     "a": "Das hängt vom Modell, der Montage und den Einstellungen ab. Wichtig sind verschlüsselte Verbindungen, regelmäßige Updates und ein Plan für leere Batterien. Ein smartes Schloss ersetzt keinen stabilen Zylinder. Ob die Hausratversicherung Einschränkungen macht, klärst du am besten direkt mit der Versicherung."
+    }
+   ]
+  },
+  {
+   "slug": "kollektion-heizsaison-smart",
+   "type": "bid_collection",
+   "world": "gadgets",
+   "category": "Smart Home",
+   "format": "clever-kombiniert",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "a radiator with a smart thermostat, a small hygrometer on the windowsill and frost on the window at dusk",
+   "title": "Smart durch die Heizsaison: kleine Helfer für warme Räume und gute Luft",
+   "excerpt": "Thermostat, Fensterkontakt, Hygrometer, CO2-Messer und Stromzähler-Lesekopf: Eine Sammlung smarter Helfer, die im Winter gut zusammenspielen können.",
+   "kernsatz": "Wärme nach Plan, Lüften nach Messwert. Im Winter spielen kleine smarte Helfer ihre Stärken aus.",
+   "related": [
+    "smartes-heizkoerperthermostat",
+    "fensterkontakt-heizung",
+    "hygrometer-schimmel",
+    "co2-messgeraet-lueften",
+    "stromzaehler-lesekopf"
+   ],
+   "paragraphs": [
+    "Draußen Frost, drinnen die ewige Frage: zu warm, zu kalt, zu feucht oder zu stickig? Im Winter zeigt sich, wo ein paar smarte Geräte im Alltag wirklich etwas abnehmen. Diese Kollektion sammelt Helfer, die einzeln schon nützlich sein können und zusammen noch mehr bringen. Du musst nicht alles haben. Such dir raus, was zu deiner Wohnung passt.",
+    "h2:Wärme nach Zeitplan",
+    "Am Anfang steht oft das smarte Heizkörperthermostat. Es ersetzt den Drehknopf am Ventil und heizt nach Plan: morgens das Bad, abends das Wohnzimmer, nachts weniger. Wie Einbau, Adapter und Funk funktionieren, steht im Beitrag zu [[smartes-heizkoerperthermostat|smarten Heizkörperthermostaten]].",
+    "h2:Lüften, ohne die Straße zu heizen",
+    "Ein Fensterkontakt meldet dem Thermostat, dass gerade gelüftet wird. Die Heizung drosselt sofort, statt gegen die offene Scheibe anzuarbeiten. Das ist eine der Kombinationen, bei denen zwei kleine Geräte zusammen deutlich mehr können als einzeln. Mehr dazu im Beitrag zum [[fensterkontakt-heizung|Fensterkontakt mit mitdenkender Heizung]].",
+    "h2:Feuchtigkeit im Blick",
+    "Beschlagene Fenster am Morgen sind im Winter typisch. Ein Hygrometer zeigt, wie feucht die Raumluft wirklich ist, und hilft, Lüften und Heizen so abzustimmen, dass Schimmel weniger Chancen hat. Smarte Modelle schicken eine Nachricht, wenn ein Wert über eine Grenze steigt. Bei sichtbarem Schimmel lohnt der Blick von Fachleuten oder ein Gespräch mit der Vermietung.",
+    "h2:Wann Lüften dran ist",
+    "Ein CO2-Messgerät zeigt mit Ampelfarben, wann die Luft verbraucht ist. Gerade im Homeoffice oder im Schlafzimmer merkt man das oft erst, wenn der Kopf schon schwer ist. Der Beitrag zum [[co2-messgeraet-lueften|CO2-Messer]] erklärt, wie das funktioniert und wo Grenzen liegen.",
+    "h2:Strom im Blick",
+    "Im Winter laufen Licht, Heizlüfter und Lichterkette länger. Ein Lesekopf am Stromzähler holt den Verbrauch ins Smart Home, sodass du siehst, wann der Grundverbrauch steigt. Für einzelne Geräte reicht oft eine smarte Steckdose mit Messfunktion.",
+    "h2:Licht für dunkle Abende",
+    "Wenn es um halb fünf dunkel wird, hilft Licht, das sich selbst einschaltet. Smarte Glühbirnen und Lichterketten mit Timer machen den Abend gemütlich, ohne dass du jede Lampe einzeln anknipsen musst. Und wer morgens schwer aus dem Bett kommt, schaut sich vielleicht den Lichtwecker aus der Kleinen Technik an. Für den Flur, in dem nachts niemand nach dem Schalter tasten will, kann ein smarter Bewegungsmelder das Licht übernehmen.",
+    "h2:Wenn du über die Feiertage verreist",
+    "Wer zwischen den Jahren wegfährt, kann Thermostate auf Frostschutz stellen und kurz vor der Rückkehr wieder hochheizen lassen. Ein Wassermelder unter der Waschmaschine meldet sich, falls doch etwas tropft. Und Licht nach Zeitplan sorgt dafür, dass die Wohnung abends nicht ganz verlassen wirkt.",
+    "h2:Brauch ich das alles?",
+    "Nein. Brauch ich doch! gilt vor allem für das Thermostat, wenn du tagsüber oft außer Haus bist, und für das Hygrometer, wenn die Fenster morgens nass sind. Alles Weitere ist eine Ergänzung, die sich nach und nach anbietet. Wichtig ist nur, dass die Geräte zum selben System passen, damit sie miteinander reden können."
+   ],
+   "faq": [
+    {
+     "q": "Welche smarten Geräte ergänzen sich im Winter gut?",
+     "a": "Häufig kombiniert werden smarte Heizkörperthermostate mit Fensterkontakten, damit die Heizung beim Lüften drosselt. Dazu passen Hygrometer für die Luftfeuchte und CO2-Messgeräte, die anzeigen, wann Lüften sinnvoll ist. Wichtig ist, dass alle Geräte zum selben System passen oder über einen gemeinsamen Standard wie Matter zusammenarbeiten."
+    },
+    {
+     "q": "Wie oft sollte man im Winter lüften?",
+     "a": "Als Faustregel gilt mehrmals täglich kurz und kräftig lüften, also Stoßlüften für einige Minuten mit weit geöffnetem Fenster statt Kippstellung. Wie oft genau, hängt von Raumgröße, Personenzahl und Aktivitäten wie Kochen oder Duschen ab. Hygrometer und CO2-Messer können dabei eine gute Orientierung geben."
+    },
+    {
+     "q": "Spart ein smartes Thermostat Heizkosten?",
+     "a": "Es kann, muss aber nicht. Wer bisher den ganzen Tag gleichmäßig heizt und oft außer Haus ist, hat eher Einsparpotenzial. Wer die Heizung schon bewusst regelt, merkt weniger Unterschied. Pauschale Prozentangaben sind mit Vorsicht zu genießen, weil Gebäude, Heizung und Gewohnheiten sehr unterschiedlich sind."
+    }
+   ]
+  },
+  {
+   "slug": "kopfhoerer-situationen-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Audio",
+   "format": "",
+   "tags": [],
+   "motif": "different headphones laid out on a wooden table: earbuds, over-ear headphones, a headset with microphone and a soft sleep headband",
+   "title": "Kopfhörer für Pendeln, Sport, Homeoffice und Schlafen: welcher wofür?",
+   "excerpt": "Ein Kopfhörer für alles klappt selten. Welche Art zu welcher Situation passt, worauf es jeweils ankommt und wann ein zweites Paar sinnvoller ist als ein teures Allround-Modell.",
+   "kernsatz": "Nicht der Klang entscheidet zuerst, sondern wo du hörst. Danach sortiert sich der Rest fast von allein.",
+   "related": [
+    "kopfhoerer-bauformen",
+    "kabellose-earbuds",
+    "kopfhoerer-anc",
+    "headset-homeoffice",
+    "schlafkopfhoerer",
+    "open-ear-kopfhoerer"
+   ],
+   "paragraphs": [
+    "Die Suche nach dem perfekten Kopfhörer endet oft in einer langen Liste mit Treibergrößen, Codecs und Akkulaufzeiten. Dabei ist die wichtigste Frage viel einfacher: Wo und wobei willst du eigentlich hören? In der vollen Bahn, beim Laufen, im Videocall oder im Bett ist ein jeweils anderer Kopfhörer im Vorteil. Dieser Durchblick sortiert nach Situationen und verweist auf die Beiträge, die einzelne Arten genauer erklären.",
+    "h2:Pendeln in Bus und Bahn",
+    "Unterwegs zählen Größe, Abschirmung und ein Akku, der bis zum Abend hält. Kabellose In-Ears passen in jede Tasche und sitzen mit passenden Aufsätzen gut im Ohr. Over-Ears schirmen auf langen Strecken oft angenehmer ab, sind aber sperriger. Aktive Geräuschunterdrückung kann Motorbrummen und Stimmengewirr deutlich dämpfen, wie sie funktioniert und wo sie an Grenzen stößt, steht im Beitrag zu [[kopfhoerer-anc|Kopfhörern mit Geräuschunterdrückung]]. Wichtig für den Weg zu Fuß: Ein Transparenzmodus holt Durchsagen und Verkehr zurück ins Ohr, sobald du ihn brauchst.",
+    "h2:Sport und Bewegung",
+    "Beim Sport soll nichts rutschen, nichts drücken und Schweiß nichts ausmachen. Viele greifen zu In-Ears mit Bügel oder Flügel, die zusätzlich in der Ohrmuschel halten. Auf die Angabe zum Schutz gegen Spritzwasser und Schweiß achten, sie steht meist als IP-Klasse in den Daten. Wer draußen läuft oder Rad fährt, möchte oft den Verkehr hören. Hier können Open-Ear-Modelle passen, die den Gehörgang frei lassen. Mehr dazu im Beitrag zu [[open-ear-kopfhoerer|Open-Ear-Kopfhörern]]. Fürs Schwimmen braucht es eigene Lösungen, weil Bluetooth unter Wasser kaum durchkommt. Nach dem Training lohnt es sich, Aufsätze und Gehäuse kurz abzuwischen, damit sich Schweiß und Schmutz nicht festsetzen.",
+    "h2:Homeoffice und Calls",
+    "Im Homeoffice ist das Mikrofon mindestens so wichtig wie der Klang. Earbuds können für kurze Calls reichen, nehmen aber bei Wind oder Tastaturgeklapper schnell Störgeräusche mit. Headsets mit Mikrofonarm sind näher am Mund und klingen für die Gegenseite oft klarer. Bei langen Arbeitstagen zählt außerdem der Tragekomfort: weiche Polster, wenig Anpressdruck, geringes Gewicht. Der Beitrag zum [[headset-homeoffice|Headset fürs Homeoffice]] geht genauer darauf ein. Wer viele Stunden am Schreibtisch hört, wechselt gern zwischen zwei Modellen, damit die Ohren Pausen bekommen. Praktisch ist außerdem Multipoint: Der Kopfhörer bleibt gleichzeitig mit Laptop und Handy verbunden und springt zum Gerät, auf dem gerade ein Anruf kommt. Nicht jedes Modell kann das, ein Blick in die Angaben spart später Fummelei in den Einstellungen.",
+    "h2:Zu Hause auf dem Sofa",
+    "Für Musik am Abend darf es größer und bequemer sein. Over-Ears sitzen über lange Zeit oft angenehmer, weil sie nicht im Ohr stecken. Offene Kopfhörer klingen luftig und räumlich, lassen aber Schall rein und raus. Das passt, wenn niemand neben dir liest. Am Fernseher können Funkkopfhörer helfen, wenn eine Person lauter hören möchte als die anderen. Welche Bauform grundsätzlich wie sitzt, erklärt der Beitrag zu In-Ear, On-Ear und Over-Ear.",
+    "h2:Schlafzimmer und Kinderzimmer",
+    "Normale Earbuds drücken beim Liegen auf der Seite oft unangenehm. Schlafkopfhörer sind deshalb flach gebaut, als Stirnband mit eingenähten Lautsprechern oder als sehr kleine, weiche In-Ears. Sie sind eher für Hörbuch, Podcast oder Rauschen gedacht als für Klangerlebnisse. Wer Ohrgeräusche hat oder schlecht schläft, sollte die Ursache ärztlich abklären lassen, statt sie nur zu übertönen.",
+    "Für Kinder gibt es Kopfhörer mit Lautstärkebegrenzung. Sie sollen verhindern, dass zu laut gehört wird, ersetzen aber nicht den Blick der Eltern auf Dauer und Pausen. Robuste Bügel und ein kurzes, abnehmbares Kabel oder eine einfache Funkverbindung sind im Kinderalltag oft wichtiger als jede Klangfeinheit. Ein Kopfhörer mit Kabel hat bei Kindern übrigens einen unterschätzten Vorteil: Er muss nie geladen werden und funktioniert auch dann, wenn der Akku im Auto längst leer wäre.",
+    "h2:Typische Fehler",
+    "Ein einziges Paar für alles zu suchen, führt oft zu Kompromissen an jeder Stelle. Über-Abschirmung im Straßenverkehr kann gefährlich werden. Zu laut hören ist ein schleichendes Problem: Viele Handys zeigen an, wie lange du wie laut gehört hast, ein Blick in diese Funktion kann sich lohnen. Und wer Kopfhörer nur nach Aussehen auswählt, merkt nach einer Stunde, ob sie wirklich passen. Wenn möglich: im Laden aufsetzen und ein paar Minuten tragen.",
+    "h2:Kurz gesagt",
+    "Erst die Situation, dann die Art, dann die Details. Für viele ergibt ein Paar für unterwegs und eins für zu Hause mehr Sinn als ein Modell, das alles können soll. Brauch ich doch! zwei Kopfhörer? Wenn du viel unterwegs und viel im Homeoffice bist, durchaus. Wenn du nur gelegentlich hörst, reicht oft ein solides Paar, das zu deinem häufigsten Alltag passt."
+   ],
+   "faq": [
+    {
+     "q": "Welche Kopfhörer eignen sich zum Joggen?",
+     "a": "Viele nutzen In-Ears mit Bügeln oder Flügeln, die auch bei Bewegung halten, und achten auf Schutz gegen Schweiß und Spritzwasser. Wer draußen läuft und den Verkehr hören möchte, kann Open-Ear-Modelle in Betracht ziehen. Wichtig ist, dass nichts drückt oder rutscht, das zeigt sich oft erst nach einigen Minuten Bewegung."
+    },
+    {
+     "q": "Sind Earbuds für Videocalls im Homeoffice geeignet?",
+     "a": "Für kurze Calls in ruhiger Umgebung können Earbuds reichen. Weil das Mikrofon weit vom Mund entfernt ist, nehmen sie aber oft Umgebungsgeräusche mit. Headsets mit Mikrofonarm klingen für die Gegenseite meist klarer. Bei langen Arbeitstagen spielt außerdem der Tragekomfort eine große Rolle."
+    },
+    {
+     "q": "Kann man mit Kopfhörern im Bett schlafen?",
+     "a": "Mit normalen Earbuds oder Over-Ears ist das in Seitenlage oft unbequem. Schlafkopfhörer sind flacher gebaut, etwa als Stirnband oder als besonders kleine, weiche In-Ears. Die Lautstärke sollte niedrig bleiben. Bei anhaltenden Schlafproblemen oder Ohrgeräuschen ist eine ärztliche Abklärung sinnvoll."
+    }
+   ]
+  },
+  {
+   "slug": "lautsprecher-arten-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Audio",
+   "format": "was-taugt-das",
+   "tags": [],
+   "motif": "a living room with a soundbar under a TV, a small portable speaker on a side table and bookshelf speakers on a shelf",
+   "title": "Lautsprecher: Bluetooth-Box, Soundbar, Multiroom oder Aktivboxen?",
+   "excerpt": "Mobil im Park, besserer Ton am Fernseher, Musik in jedem Raum oder Klang am Schreibtisch: Welche Lautsprecherart wofür gemacht ist und wo die Grenzen liegen.",
+   "kernsatz": "Ein Lautsprecher kann nicht gleichzeitig in die Jackentasche passen und das Wohnzimmer füllen.",
+   "related": [
+    "bluetooth-lautsprecher-outdoor",
+    "soundbar-fernseher",
+    "multiroom-lautsprecher",
+    "aktivlautsprecher-schreibtisch",
+    "smart-speaker-sprachassistent",
+    "bluetooth-empfaenger-anlage"
+   ],
+   "paragraphs": [
+    "Lautsprecher gibt es in allen Größen, von der Box für den Fahrradlenker bis zur Anlage, die eine Party trägt. Damit du nicht Äpfel mit Birnen vergleichst, hilft eine Einteilung nach Einsatz. Dieser Durchblick stellt die wichtigsten Arten nebeneinander: was sie gut können, was eher nicht, und für wen sie sich lohnen können.",
+    "h2:Die tragbare Bluetooth-Box",
+    "Klein, mit Akku, oft spritzwassergeschützt: Die Bluetooth-Box ist für unterwegs gemacht. Park, Balkon, Badesee oder Dusche, sie verbindet sich direkt mit dem Handy und braucht kein WLAN. Ihre Grenze ist die Physik. Kleine Gehäuse liefern weniger tiefen Bass, und in großen Räumen klingt die Musik schnell dünn. Worauf es bei Akku, Schutzklasse und Lautstärke draußen ankommt, steht im Beitrag zum [[bluetooth-lautsprecher-outdoor|Bluetooth-Lautsprecher für Park, See und Balkon]]. Und bitte: Im Park hören die anderen mit, ob sie wollen oder nicht.",
+    "h2:Die Soundbar am Fernseher",
+    "Flache Fernseher haben wenig Platz für Lautsprecher, Dialoge gehen deshalb oft unter. Eine Soundbar sitzt unter dem Bildschirm und kann Sprache deutlich klarer machen. Viele haben einen eigenen Sprachmodus, manche einen separaten Subwoofer für mehr Tiefe. Angeschlossen wird meist über HDMI mit ARC oder eARC, dann reicht oft die Fernbedienung des Fernsehers. Der Beitrag [[soundbar-fernseher|Im Film versteht man die Dialoge nicht]] geht genauer auf dieses Problem ein. Für reine Musik kann eine Soundbar gut genug sein, ihre Stärke liegt aber beim Fernsehton.",
+    "h2:Multiroom und smarte Lautsprecher",
+    "Multiroom-Lautsprecher hängen im WLAN und lassen sich zu Gruppen zusammenfassen: dieselbe Musik in Küche und Wohnzimmer oder unterschiedliche Musik in jedem Raum. Gesteuert wird per App oder Sprache. Der Vorteil gegenüber Bluetooth: Das Handy muss nicht in der Nähe sein, und Anrufe unterbrechen die Musik nicht. Der Nachteil: Man bindet sich an das System eines Herstellers, und Erweiterungen müssen dazu passen. Smarte Lautsprecher mit Sprachassistent sind oft der Einstieg in diese Welt. Mehr Hintergrund gibt es im Beitrag zu [[multiroom-lautsprecher|Multiroom-Lautsprechern für Musik in jedem Raum]].",
+    "h2:Aktivlautsprecher und die alte Anlage",
+    "Aktivlautsprecher haben den Verstärker schon eingebaut. Du schließt sie an Rechner, Plattenspieler mit Vorverstärker oder Fernseher an, und es geht los. Sie kommen meist als Paar und liefern echtes Stereo, das viele Bluetooth-Boxen nicht hinbekommen. Für Schreibtisch, kleines Wohnzimmer oder als Einstieg in besseren Klang können sie eine gute Mitte sein. Viele haben zusätzlich Bluetooth eingebaut. Wichtig ist die Aufstellung: etwas Abstand zur Wand, Hochtöner ungefähr auf Ohrhöhe, beide Boxen leicht auf den Hörplatz gedreht. Direkt auf einem hohlen Schreibtisch können sie dröhnen, kleine Ständer oder Dämpferfüße helfen oft schon. Wie das im Alltag aussieht, steht im Beitrag zu Aktivlautsprechern für Schreibtisch und kleines Wohnzimmer.",
+    "Wer noch eine Stereoanlage mit guten Boxen hat, muss sie nicht ersetzen, um vom Handy aus Musik zu hören. Ein kleiner Bluetooth- oder WLAN-Empfänger am freien Eingang kann reichen. Das ist oft die günstigste und nachhaltigste Lösung für richtig guten Klang. Plattenspieler, DAB+-Radio und Karaoke-Mikrofon sind übrigens eigene Themen mit eigenen Beiträgen.",
+    "h2:Worauf du bei allen Arten achten kannst",
+    "Unabhängig von der Bauform helfen ein paar Fragen weiter. Wie groß ist der Raum, den der Lautsprecher füllen soll? Ein kleines Arbeitszimmer braucht keine Partyanlage, ein offenes Wohnzimmer mit hoher Decke dagegen mehr als eine Handtaschenbox. Wie willst du Musik abspielen: über das Handy, über einen Streamingdienst im WLAN, vom Fernseher oder vom Plattenspieler? Davon hängen die Anschlüsse ab. Und wie wichtig ist dir, dass das Gerät in einigen Jahren noch Updates bekommt? Bei smarten und WLAN-Lautsprechern ist das ein echtes Thema, bei einer einfachen Bluetooth-Box oder passiven Boxen eher nicht. Wenn du die Möglichkeit hast, hör im Laden mit eigener Musik, die du gut kennst. Das sagt mehr als jede Zahl im Datenblatt.",
+    "h2:Typische Fehler",
+    "Eine kleine Box für ein großes Wohnzimmer zu wählen und sich dann über den Klang zu wundern. Eine Soundbar für Musikpartys einzuplanen, obwohl sie für Dialoge gebaut ist. Mehrere Systeme zu mischen, die nicht miteinander reden. Und zu glauben, teure Kabel würden den Klang retten: An der Aufstellung im Raum lässt sich oft mehr gewinnen. Bei Schutzklassen gilt außerdem, genau zu lesen: spritzwassergeschützt ist nicht dasselbe wie untertauchbar.",
+    "h2:Kurz gesagt",
+    "Unterwegs: Bluetooth-Box. Am Fernseher: Soundbar. Im ganzen Zuhause: Multiroom. Am Schreibtisch oder für echtes Stereo: Aktivlautsprecher. Und wenn die alte Anlage noch steht, erst einmal einen Empfänger anschließen. Brauch ich doch! mehrere Lautsprecher? Wer drinnen und draußen Musik hört, landet oft bei zwei verschiedenen Arten, und das ist vernünftig."
+   ],
+   "faq": [
+    {
+     "q": "Was ist der Unterschied zwischen Bluetooth- und WLAN-Lautsprechern?",
+     "a": "Bluetooth-Lautsprecher verbinden sich direkt mit dem Handy und funktionieren auch ohne Internet, etwa draußen. Die Reichweite ist begrenzt, und Benachrichtigungen können die Musik unterbrechen. WLAN-Lautsprecher spielen über das Heimnetz, lassen sich zu Gruppen in mehreren Räumen verbinden und laufen unabhängig vom Handy weiter."
+    },
+    {
+     "q": "Lohnt sich eine Soundbar auch für Musik?",
+     "a": "Eine Soundbar kann für Musik gut genug sein, besonders mit Subwoofer. Ihre Stärke liegt aber beim Fernsehton und bei klarer Sprache. Wer vor allem Musik hört und echtes Stereo möchte, ist mit einem Paar Aktivlautsprechern oft besser bedient. Manche nutzen beides, je nach Raum und Anlass."
+    },
+    {
+     "q": "Kann man eine alte Stereoanlage mit dem Handy verbinden?",
+     "a": "Ja, meist mit einem kleinen Bluetooth- oder WLAN-Empfänger, der an einen freien Eingang der Anlage angeschlossen wird, etwa per Cinch oder optischem Kabel. So bleiben gute alte Boxen und Verstärker im Einsatz. Wichtig ist, dass die Anlage einen passenden, freien Eingang hat."
+    }
+   ]
+  },
+  {
+   "slug": "kollektion-silvester-sound",
+   "type": "bid_collection",
+   "world": "gadgets",
+   "category": "Audio",
+   "format": "jetzt-gerade",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "a living room prepared for a new year's eve party with a small speaker, a karaoke microphone, string lights and empty glasses on a table",
+   "title": "Silvester und Partyabende: Sound für die Feier zu Hause",
+   "excerpt": "Karaoke, Musik für mehrere Räume, die Box für den Balkon um Mitternacht und Gehörschutz für laute Momente: eine Sammlung für Partyabende zwischen den Jahren.",
+   "kernsatz": "Gute Musik, ein Mikro für die Mutigen und Ohren, die am Neujahrsmorgen nicht pfeifen.",
+   "related": [
+    "karaoke-mikrofon",
+    "bluetooth-lautsprecher-outdoor",
+    "multiroom-lautsprecher",
+    "gehoerschutz-konzert",
+    "plattenspieler-einstieg",
+    "bluetooth-empfaenger-anlage"
+   ],
+   "paragraphs": [
+    "Zwischen Weihnachten und Neujahr wird zu Hause gefeiert: mit Freunden, mit Familie, mit Raclette und einer Playlist, die irgendwann von allen gleichzeitig bearbeitet wird. Diese Kollektion sammelt Audio-Ideen für genau diese Abende. Manches davon hast du vielleicht schon, anderes kann einen Abend deutlich lustiger machen.",
+    "h2:Das Mikrofon für die Mutigen",
+    "Spätestens nach dem Essen kommt die Frage, wer sich zuerst traut. Ein Karaoke-Mikrofon mit eingebautem Lautsprecher braucht nur das Handy mit Liedtexten und ein bisschen Mut. Was die Geräte können und wo der Spaß aufhört, steht im Beitrag zum [[karaoke-mikrofon|Karaoke-Mikrofon für Silvester und Partyabende]].",
+    "h2:Musik in mehreren Räumen",
+    "Wenn in der Küche geschnippelt und im Wohnzimmer getanzt wird, kann Multiroom helfen: dieselbe Playlist in mehreren Räumen, gesteuert von einem Handy. Eine gemeinsame Playlist, an der alle Gäste mitschreiben dürfen, sorgt für Abwechslung, und manchmal für Diskussionen. Wer schon smarte Lautsprecher hat, kann sie oft zu einer Gruppe zusammenfassen. Mehr dazu im Beitrag zu Multiroom-Lautsprechern.",
+    "h2:Die Box für den Balkon um Mitternacht",
+    "Um zwölf geht es nach draußen, und die Musik soll mit. Eine tragbare Bluetooth-Box mit Akku übernimmt den Countdown auf Balkon, Terrasse oder im Hof. Draußen gilt: Feuchtigkeit und Kälte mag kaum ein Akku, deshalb danach wieder rein ins Warme. Worauf es bei solchen Boxen ankommt, steht im Beitrag zum [[bluetooth-lautsprecher-outdoor|Bluetooth-Lautsprecher für draußen]].",
+    "h2:Vinyl für Gäste mit Geduld",
+    "Ein Plattenspieler hat auf Partys einen besonderen Charme: Jemand muss umdrehen, und plötzlich reden alle über Musik. Ein kleiner Stapel Platten neben dem Gerät wird schnell zum Gesprächsthema, gerade bei Gästen, die zu Hause nur streamen. Damit nichts verkratzt, stellst du den Plattenspieler am besten außer Reichweite der Tanzfläche auf. Für den Einstieg in Vinyl gibt es einen eigenen Beitrag, der erklärt, was ein Plattenspieler braucht, damit er klingt.",
+    "h2:Die alte Anlage wieder wecken",
+    "Im Keller steht noch die Stereoanlage mit den großen Boxen? Ein kleiner Bluetooth-Empfänger am freien Eingang macht sie fit fürs Handy. Für Partys ist das oft die lauteste Lösung, die man schon besitzt. Und weil die Boxen ohnehin da sind, bleibt kein neues Gerät übrig, wenn die Party vorbei ist.",
+    "h2:Ohren schützen",
+    "Böller, laute Musik im kleinen Raum, ein Bass, der die Gläser zittern lässt: Silvester ist für die Ohren anstrengend. Gehörschutz mit Filter dämpft die Lautstärke, ohne die Musik dumpf zu machen. Was es damit auf sich hat, erklärt der Beitrag zu [[gehoerschutz-konzert|Gehörschutz mit Filter]]. Wer nach einer Feier anhaltendes Pfeifen oder ein dumpfes Gefühl im Ohr hat, sollte das ärztlich abklären lassen.",
+    "h2:Und am Neujahrsmorgen",
+    "Wenn es wieder ruhig wird, sind Kopfhörer mit Geräuschunterdrückung oder ein leises Radio in der Küche genau richtig. Brauch ich doch! nach der Party vor allem eins: Ruhe, ein großes Glas Wasser und jemanden, der beim Aufräumen hilft. Und eine Playlist, die nicht mehr von allen gleichzeitig bearbeitet wird."
+   ],
+   "faq": [
+    {
+     "q": "Wie laut darf man an Silvester Musik hören?",
+     "a": "Auch an Silvester gelten in Mietshäusern Rücksichtnahme und die Hausordnung. Viele Nachbarn tolerieren rund um Mitternacht mehr, nach der Feier sollte es aber wieder ruhiger werden. Unabhängig von Regeln: Sehr laute Musik in kleinen Räumen kann das Gehör belasten. Pausen und etwas Abstand zu Lautsprechern tun den Ohren gut."
+    },
+    {
+     "q": "Was braucht man für Karaoke zu Hause?",
+     "a": "Im einfachsten Fall ein Karaoke-Mikrofon mit eingebautem Lautsprecher und ein Handy oder Tablet mit Liedtexten. Wer lieber über den Fernseher singt, kann Karaoke-Videos abspielen und ein Mikrofon nutzen, das sich mit der Soundbar oder der Anlage verbinden lässt. Wichtig ist, dass Ton und Text gleichzeitig laufen."
+    },
+    {
+     "q": "Kann man Bluetooth-Lautsprecher bei Kälte draußen nutzen?",
+     "a": "Für kurze Zeit meist ja. Akkus verlieren bei Kälte aber an Leistung, und die Box kann früher ausgehen. Kondenswasser entsteht, wenn ein kaltes Gerät in einen warmen Raum kommt. Am besten lässt du die Box danach langsam auf Zimmertemperatur kommen, bevor du sie lädst."
+    }
+   ]
+  },
+  {
+   "slug": "handy-schuetzen-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Smartphone-Zubehör",
+   "format": "",
+   "tags": [],
+   "motif": "a smartphone lying next to a clear case, a sheet of screen protector glass and a small camera lens protector on a desk",
+   "title": "Handy schützen: Hülle, Schutzglas, Kameraschutz und was davon wirklich nötig ist",
+   "excerpt": "Hülle, Displayschutz, Linsenschutz, Handykette oder wasserdichte Tasche: Welcher Schutz wogegen hilft, was sich überschneidet und wann du dir einen Teil davon sparen kannst.",
+   "kernsatz": "Gegen Stürze hilft die Hülle, gegen Kratzer das Glas, gegen Verlieren die Kette. Alles zugleich braucht kaum jemand.",
+   "related": [
+    "handyhuelle-material",
+    "panzerglas-displayschutz",
+    "kameraschutz-linse",
+    "handykette",
+    "wasserdichte-handyhuelle",
+    "blickschutzfolie"
+   ],
+   "paragraphs": [
+    "Ein neues Handy und schon die erste Frage: Was muss jetzt alles drauf, drum und dran? Im Zubehörregal hängen Hüllen, Gläser, Folien, Linsenschutz, Ketten und Taschen, und jede Packung verspricht Rundumschutz. Dabei schützen die einzelnen Teile vor ganz unterschiedlichen Dingen. Dieser Durchblick sortiert nach Gefahr: Sturz, Kratzer, Wasser, Verlust und neugierige Blicke. So siehst du schnell, was zu deinem Alltag passt und was im Schrank bleiben kann.",
+    "h2:Gegen Stürze: die Hülle",
+    "Fällt das Handy auf den Boden, trifft es oft zuerst eine Ecke oder Kante. Genau dort setzt eine Hülle an. Weiche Materialien wie Silikon und TPU dämpfen den Aufprall, harte Schalen verteilen ihn. Ein leicht erhöhter Rand um Display und Kamera sorgt dafür, dass das Glas nicht direkt aufschlägt, wenn das Handy flach auf dem Gesicht landet. Klapphüllen decken zusätzlich das Display ab, machen das Handy aber dicker und das Fotografieren umständlicher.",
+    "Welches Material sich wie anfühlt und wie es altert, steht im Beitrag zu [[handyhuelle-material|Handyhüllen aus Silikon, TPU, Leder oder als Klapphülle]]. Faustregel: Je öfter dir das Handy aus der Hand rutscht, desto mehr Polster an den Ecken kann sinnvoll sein. Wer vorsichtig ist und das Handy meist in der Tasche trägt, kommt oft mit einer dünnen Hülle aus. Wer dagegen auf Baustellen, im Stall oder mit kleinen Kindern unterwegs ist, kann über eine besonders robuste Outdoor-Hülle nachdenken, die das Handy allerdings deutlich schwerer macht.",
+    "h2:Gegen Kratzer und Sprünge: das Schutzglas",
+    "Ein Displayschutz aus Glas liegt auf dem Bildschirm und fängt Kratzer ab, etwa von Schlüsseln oder Sand in der Hosentasche. Bei einem Sturz kann er im besten Fall selbst springen, während das eigentliche Display heil bleibt. Eine Garantie dafür gibt es nicht, aber der Tausch eines Schutzglases ist deutlich einfacher als eine Displayreparatur. Folien aus Kunststoff schützen eher vor Kratzern als vor Brüchen, sind dafür dünner und passen sich gebogenen Displays oft besser an. Wie das Aufbringen ohne Blasen klappt, steht im Beitrag zum [[panzerglas-displayschutz|Schutzglas fürs Handydisplay]].",
+    "Wichtig: Glas und Hülle müssen zusammenpassen. Ist die Hülle am Rand zu eng, drückt sie das Schutzglas hoch, und es bilden sich Blasen an den Kanten.",
+    "h2:Die Kamera nicht vergessen",
+    "Die Kameralinsen stehen bei vielen Handys deutlich hervor. Auf dem Tisch liegt das Handy dann auf den Linsen, und jeder Krümel kann Spuren hinterlassen. Ein erhöhter Hüllenrand um die Kamera hilft oft schon. Zusätzlich gibt es kleine Schutzgläser oder Ringe, die direkt auf die Linsen kommen. Sie können aber Spiegelungen oder Blendenflecken verursachen, besonders bei Gegenlicht und nachts. Mehr dazu im Beitrag zum [[kameraschutz-linse|Schutz für die Kameralinsen]].",
+    "h2:Gegen Wasser und Sand",
+    "Viele Handys sind heute gegen Spritzwasser und kurzes Untertauchen geschützt, die Angabe steht als IP-Klasse in den technischen Daten. Diese Angaben gelten aber unter Laborbedingungen und für Süßwasser. Salzwasser, Chlor, heiße Dämpfe in der Sauna und ein in die Jahre gekommenes Gerät sind etwas anderes. Für Strand, Pool oder Kanu kann eine wasserdichte Handytasche sinnvoll sein, die das Handy komplett einschließt. Sie schützt zugleich vor Sand, der sich sonst in Lautsprecher und Ladebuchse festsetzt.",
+    "h2:Gegen Verlieren und Mitlesen",
+    "Ein Schutz, an den viele erst spät denken: das Handy gar nicht erst fallen lassen oder liegen lassen. Eine Handykette zum Umhängen hält es am Körper, ein Griff oder Ring auf der Rückseite sorgt für sicheren Halt beim Tippen mit einer Hand. In vollen Bahnen und Wartezimmern kann eine Blickschutzfolie helfen. Sie lässt das Display von der Seite dunkel erscheinen, macht es aber auch für dich etwas dunkler.",
+    "h2:Typische Fehler",
+    "Alles auf einmal kaufen und dann merken, dass Hülle, Glas und Linsenschutz nicht zueinander passen. Eine sehr dicke Hülle wählen, obwohl das Handy kabellos geladen werden soll: Manche Ladepads kommen mit dickem Material nicht gut zurecht. Den Displayschutz auf ein staubiges Display kleben und sich über Bläschen ärgern. Und eine Hülle jahrelang nicht abnehmen: Darunter sammelt sich Staub, der feine Kratzer im Gehäuse verursachen kann. Ab und zu abnehmen, reinigen, wieder drauf. Auch transparente Hüllen können mit der Zeit vergilben, das ist ein optisches Thema und kein Schutzproblem.",
+    "h2:Kurz gesagt",
+    "Für die meisten reicht eine passende Hülle mit erhöhtem Rand und ein Schutzglas. Kameraschutz, Kette, wasserdichte Tasche und Blickschutz sind Extras für bestimmte Situationen. Brauch ich doch! gilt vor allem für das, was den teuersten Schaden verhindern kann. Und das ist bei den meisten Handys das Display."
+   ],
+   "faq": [
+    {
+     "q": "Braucht man Hülle und Schutzglas gleichzeitig?",
+     "a": "Für viele ist die Kombination sinnvoll, weil beide gegen verschiedene Dinge schützen. Die Hülle fängt Stürze auf Ecken und Kanten ab, das Schutzglas schützt das Display vor Kratzern und kann bei einem Sturz selbst springen. Wer das Handy sehr vorsichtig behandelt, entscheidet sich manchmal nur für eins von beidem."
+    },
+    {
+     "q": "Ist ein wasserdichtes Handy auch für den Strand geeignet?",
+     "a": "Die IP-Angaben gelten in der Regel für Süßwasser unter Laborbedingungen. Salzwasser, Sand, Chlor und Hitze können Dichtungen und Anschlüsse belasten, und mit dem Alter kann der Schutz nachlassen. Für Strand und Pool kann eine wasserdichte Handytasche eine zusätzliche Absicherung sein."
+    },
+    {
+     "q": "Verschlechtert ein Linsenschutz die Handyfotos?",
+     "a": "Das kann passieren. Schutzgläser auf den Kameralinsen können bei Gegenlicht oder nachts Spiegelungen und Blendenflecken verursachen. Wie stark, hängt von Qualität, Passform und Sauberkeit ab. Eine Hülle mit erhöhtem Rand um die Kamera ist eine Alternative, die die Linsen beim Ablegen schützt, ohne vor ihnen zu liegen."
+    }
+   ]
+  },
+  {
+   "slug": "handy-videos-ausruestung-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Smartphone-Zubehör",
+   "format": "teuer-oder-guenstig",
+   "tags": [],
+   "motif": "a smartphone on a small tripod with a ring light and a tiny clip-on microphone, arranged on a desk by a window",
+   "title": "Handyvideos besser machen: Stativ, Gimbal, Licht oder Mikrofon zuerst?",
+   "excerpt": "Wackelig, dunkel, schlechter Ton? Welches Zubehör bei Handyvideos welches Problem löst, wo kleines Geld reicht und wann sich mehr lohnen kann.",
+   "kernsatz": "Schlechtes Bild verzeiht das Publikum oft. Schlechten Ton fast nie.",
+   "related": [
+    "ansteckmikrofon-handy",
+    "selfie-stick-stativ",
+    "handy-gimbal",
+    "ringlicht-handy",
+    "bluetooth-ausloeser",
+    "handy-objektiv-aufsatz"
+   ],
+   "paragraphs": [
+    "Die Kamera im Handy kann heute erstaunlich viel. Trotzdem sehen viele Videos aus, als wären sie auf einem Boot im Sturm entstanden: verwackelt, zu dunkel, mit Wind im Mikrofon. Das liegt selten am Handy, sondern an den Bedingungen drumherum. Zubehör kann helfen, aber nur, wenn es das richtige Problem angeht. Dieser Durchblick ordnet die vier großen Baustellen ein: Ton, Ruhe, Licht und Bildausschnitt. Und er zeigt, wo kleines Geld reicht.",
+    "h2:Erst das, was schon im Handy steckt",
+    "Bevor neues Zubehör ins Haus kommt, lohnt ein Blick in die Kamera-App. Wisch die Linse mit einem weichen Tuch ab, ein Fingerabdruck darauf lässt jedes Bild milchig wirken. Leg Auflösung und Bildrate einmal bewusst fest, statt sie dem Zufall zu überlassen. Viele Apps erlauben, Fokus und Belichtung per langem Tippen zu sperren, damit das Bild nicht ständig pumpt, wenn sich jemand bewegt. Und schalte den Flugmodus ein, wenn du ungestört drehen willst: Eine Benachrichtigung mitten in der Aufnahme kann den Ton stören. Diese Handgriffe kosten nichts und bringen oft mehr als das erste Gadget.",
+    "h2:Ton zuerst",
+    "Klingt komisch, ist aber so: Bei Videos mit Sprache fällt schlechter Ton meist stärker auf als ein mittelmäßiges Bild. Das eingebaute Mikrofon sitzt am Handy, also oft weit weg vom Mund, und nimmt den Raum, den Wind und das Klappern im Hintergrund mit. Ein kleines Ansteckmikrofon am Kragen ist nah an der Stimme und kann den Unterschied deutlich hörbar machen. Es gibt kabelgebundene und kabellose Varianten. Mehr dazu im Beitrag zum [[ansteckmikrofon-handy|Ansteckmikrofon fürs Handyvideo]].",
+    "Teuer oder günstig? Gerade beim Mikrofon kann schon ein einfaches Modell viel bringen. Mehr Geld fließt bei Funkmikrofonen in Reichweite, Störsicherheit, zwei Sender für Interviews und eine Aufnahme direkt im Sender als Sicherheitskopie.",
+    "h2:Ruhe ins Bild: Stativ oder Gimbal",
+    "Ein Stativ hält das Handy still, wenn du selbst stillstehst: für Erklärvideos, Kochclips, Gruppenfotos oder Zeitraffer. Ein Selfie-Stick mit ausklappbaren Füßen deckt beides ab und passt in jede Tasche. Wie das im Alltag funktioniert, steht im Beitrag zum [[selfie-stick-stativ|Selfie-Stick, der auch Stativ ist]]. Dazu passt ein Bluetooth-Fernauslöser, damit du nicht zum Handy laufen musst.",
+    "Ein Gimbal stabilisiert dagegen, während du dich bewegst. Motoren gleichen Schritte, Drehungen und Zittern aus, sodass Aufnahmen beim Gehen ruhig wirken. Viele Handys haben inzwischen eine gute eingebaute Bildstabilisierung, die für kurze Clips reicht. Ein Gimbal lohnt sich eher für alle, die regelmäßig Videos in Bewegung drehen, etwa Reisevlogs oder Sportaufnahmen. Für Videos am Schreibtisch ist es schlicht überdimensioniert. Bei Gimbals steckt mehr Geld oft in Akkulaufzeit, Motorkraft für schwere Handys und Funktionen wie automatische Gesichtsverfolgung.",
+    "h2:Licht macht den Unterschied",
+    "Handykameras haben kleine Sensoren. Bei wenig Licht wird das Bild schnell körnig und matschig. Die einfachste Verbesserung kostet nichts: Stell dich mit dem Gesicht zum Fenster, nicht mit dem Rücken. Für Abende und dunkle Räume kann ein Ringlicht oder eine kleine LED-Leuchte helfen. Ringlichter erzeugen ein gleichmäßiges Licht von vorn und die typischen runden Reflexe in den Augen. Für Calls und Videos am Schreibtisch sind sie oft ausreichend. Wer mehr gestalten will, arbeitet mit zwei kleineren Leuchten von schräg vorn. Mehr zur Kombination aus Licht und Halter steht im Beitrag zu [[ringlicht-handy|Ringlicht und Handyhalter für Videos und Calls]].",
+    "h2:Bildausschnitt: Objektive und Aufsätze",
+    "Clip-Objektive zum Aufstecken versprechen Weitwinkel, Makro oder Fischauge. Viele Handys haben aber bereits mehrere Kameras mit verschiedenen Brennweiten eingebaut. Ein Aufsatz kann dann eher schaden als nutzen, weil er vor die falsche Linse gerät oder Randunschärfe erzeugt. Ein Makro-Aufsatz kann bei älteren Handys ohne eigene Makrofunktion trotzdem Spaß machen, etwa für Insekten oder Texturen. Für den Bildausschnitt hilft oft schon ein Schritt nach vorn mehr als jeder digitale Zoom.",
+    "h2:Typische Fehler",
+    "Ein teures Gimbal kaufen, aber weiter mit dem Rücken zum Fenster drehen. Hochkant und quer durcheinander filmen, obwohl die Plattform ein bestimmtes Format erwartet. Das Display als Spiegel benutzen und dabei vergessen, dass die Hauptkamera auf der Rückseite oft die bessere Bildqualität liefert. Und nicht vorher probieren: Ein kurzer Probeclip mit Ton zeigt in zehn Sekunden, ob Mikrofon, Licht und Bildausschnitt stimmen.",
+    "h2:Kurz gesagt",
+    "Die Reihenfolge, die für viele Sinn ergibt: erst ein Mikrofon, dann ein Stativ, dann Licht. Ein Gimbal erst, wenn du regelmäßig in Bewegung filmst. Brauch ich doch! trifft auf das Ansteckmikrofon für viele zu, die mit dem Handy sprechen, erklären oder Interviews führen. Für ein paar Urlaubsclips im Jahr reicht oft das, was im Handy schon steckt."
+   ],
+   "faq": [
+    {
+     "q": "Was verbessert Handyvideos am meisten?",
+     "a": "Bei Videos mit Sprache oft ein externes Mikrofon, weil schlechter Ton stärker auffällt als ein mittelmäßiges Bild. Danach helfen ein ruhiger Stand mit Stativ und gutes Licht, im einfachsten Fall Tageslicht von vorn. Ein Gimbal ist vor allem für Aufnahmen in Bewegung sinnvoll."
+    },
+    {
+     "q": "Braucht man ein Gimbal, wenn das Handy eine Bildstabilisierung hat?",
+     "a": "Für kurze Clips reicht die eingebaute Stabilisierung vieler Handys oft aus. Ein Gimbal kann Bewegungen beim Gehen und Laufen aber deutlich ruhiger machen und ermöglicht gleichmäßige Schwenks. Für Videos am Schreibtisch oder aus dem Stand ist ein Stativ meist die einfachere Lösung."
+    },
+    {
+     "q": "Welches Licht eignet sich für Videos mit dem Handy?",
+     "a": "Tageslicht von vorn ist oft die einfachste und schönste Lösung, etwa mit dem Gesicht zum Fenster. Abends helfen Ringlichter oder kleine LED-Leuchten. Ringlichter geben gleichmäßiges Licht für Calls und Erklärvideos. Wer mehr gestalten möchte, nutzt zwei Leuchten schräg von vorn."
+    }
+   ]
+  },
+  {
+   "slug": "kollektion-handy-auf-reisen",
+   "type": "bid_collection",
+   "world": "gadgets",
+   "category": "Smartphone-Zubehör",
+   "format": "clever-kombiniert",
+   "tags": [],
+   "motif": "an open travel bag with a smartphone, a travel adapter, a small power bank, a waterproof phone pouch and a phone mount for an airplane seat",
+   "title": "Mit dem Handy auf Reisen: kleine Helfer für Flug, Zug und Strand",
+   "excerpt": "Halterung für den Sitz, Bluetooth-Sender fürs Bordprogramm, wasserdichte Tasche, Powerbank, Reiseadapter und Speicher für die Urlaubsfotos: eine Sammlung fürs Reisegepäck.",
+   "kernsatz": "Auf Reisen ist das Handy Ticket, Karte, Kamera und Kino. Ein paar kleine Helfer machen ihm das leichter.",
+   "related": [
+    "handyhalterung-flugzeug",
+    "bluetooth-adapter-flugzeug",
+    "wasserdichte-handyhuelle",
+    "powerbank-flugzeug",
+    "reiseadapter",
+    "usb-c-stick-handy"
+   ],
+   "paragraphs": [
+    "Auf Reisen übernimmt das Handy fast alles: Bordkarte, Landkarte, Übersetzer, Kamera und Kino für die lange Zugfahrt. Umso ärgerlicher, wenn es in der entscheidenden Minute leer ist, ins Wasser fällt oder der Speicher voll ist. Diese Kollektion bündelt kleine Helfer, die im Reisegepäck kaum Platz brauchen und zusammen gut funktionieren können.",
+    "h2:Halterung für Flugzeug und Zug",
+    "Den ganzen Film lang das Handy in der Hand halten? Muss nicht sein. Kleine Halterungen klemmen am Klapptisch oder an der Sitzlehne und halten das Handy auf Augenhöhe. Wie sie befestigt werden und was dabei zu beachten ist, steht im Beitrag zur [[handyhalterung-flugzeug|Handyhalterung für Flugzeug und Zug]].",
+    "h2:Eigene Kopfhörer am Bordbildschirm",
+    "Viele Bordprogramme im Flugzeug haben noch eine Klinkenbuchse, aber kein Bluetooth. Ein kleiner Bluetooth-Sender steckt in der Buchse und schickt den Ton an deine kabellosen Kopfhörer. Mehr dazu im Beitrag zum Bluetooth-Sender fürs Bordprogramm aus der Audio-Ecke.",
+    "h2:Strom unterwegs",
+    "Eine Powerbank gehört für viele ins Handgepäck. Für Flüge gelten aber eigene Regeln: Powerbanks gehören ins Handgepäck, nicht in den Koffer, und ab einer bestimmten Kapazität brauchen sie eine Genehmigung der Airline. Die Details stehen im Beitrag zu den [[powerbank-flugzeug|Regeln für Powerbanks im Flugzeug]]. Ins Ausland kommt außerdem ein Reiseadapter mit, damit das Ladegerät in fremde Steckdosen passt. Ein langes Ladekabel kann im Hotel helfen, wenn die einzige Steckdose weit weg vom Bett ist. Und ein Mehrfachladegerät spart Steckdosen, wenn mehrere Geräte über Nacht laden sollen.",
+    "h2:Wasser, Sand und Sonne",
+    "Am Strand, im Pool oder auf dem Kanu schützt eine wasserdichte Handytasche vor Spritzern und Sand. Viele lassen sich um den Hals tragen und erlauben Fotos durch die Folie. Was sie können und wo die Grenzen liegen, erklärt der Beitrag zur [[wasserdichte-handyhuelle|wasserdichten Handytasche]]. Direkte Sonne dagegen mag kein Handy: Unter dem Handtuch statt auf dem Handtuch ist der bessere Platz.",
+    "h2:Platz für die Urlaubsfotos",
+    "Mitten im Urlaub meldet das Handy: Speicher voll. Ein USB-C-Stick oder eine kleine externe SSD nimmt Fotos und Videos auf, auch ohne WLAN und ohne Cloud-Abo. Wer viel in hoher Auflösung filmt, merkt den Unterschied beim Tempo der SSD. So wird Platz frei, und du hast gleich eine Sicherungskopie.",
+    "h2:Sicher unterwegs",
+    "In Bahnhof, Metro und Menschenmengen sind eine Handykette zum Umhängen und eine Blickschutzfolie unauffällige Helfer. Die Kette erschwert, dass das Handy aus der Hand oder vom Tisch verschwindet. Die Folie hält neugierige Blicke vom Display fern, wenn du Buchungen oder Bankdaten öffnest.",
+    "h2:Brauch ich das alles?",
+    "Nicht für jede Reise. Für einen Wochenendtrip im Inland reichen oft Ladekabel und Powerbank. Bei Flug, Fernreise oder Strandurlaub kommen weitere Helfer dazu. Brauch ich doch! gilt hier für alles, was dafür sorgt, dass das Handy genau dann funktioniert, wenn du es am dringendsten brauchst: beim Einsteigen, beim Umsteigen und beim Foto, das du nie wieder machen kannst."
+   ],
+   "faq": [
+    {
+     "q": "Darf man eine Powerbank mit ins Flugzeug nehmen?",
+     "a": "In der Regel ja, aber nur im Handgepäck, nicht im aufgegebenen Koffer. Ab einer bestimmten Kapazität in Wattstunden ist eine Genehmigung der Airline nötig, und sehr große Akkus sind meist ganz ausgeschlossen. Die genauen Regeln unterscheiden sich je nach Airline, ein Blick auf deren Seite vor dem Flug lohnt sich."
+    },
+    {
+     "q": "Wie kann man eigene Bluetooth-Kopfhörer im Flugzeug nutzen?",
+     "a": "Viele Bordsysteme haben nur eine Klinkenbuchse. Ein kleiner Bluetooth-Sender, der in diese Buchse gesteckt wird, kann den Ton an kabellose Kopfhörer senden. Manche Flugzeuge haben eine Doppelbuchse, dafür gibt es passende Adapter. Alternativ funktionieren Kopfhörer mit Kabel direkt."
+    },
+    {
+     "q": "Wie schützt man das Handy am Strand?",
+     "a": "Eine wasserdichte Handytasche hält Wasser und Sand fern. Zusätzlich hilft es, das Handy im Schatten aufzubewahren, weil Hitze dem Akku schaden kann. Nach einem Kontakt mit Salzwasser sollte das Handy nicht sofort geladen werden. Sand aus Buchsen und Lautsprechern lässt sich vorsichtig mit einem weichen Pinsel entfernen."
+    }
+   ]
+  },
+  {
+   "slug": "powerbank-groesse-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Laden & Strom",
+   "format": "",
+   "tags": [],
+   "motif": "several power banks of different sizes lined up on a table, from a slim pocket model to a large brick with a laptop next to it",
+   "title": "Powerbank: welche Größe für Alltag, Reise, Laptop und Camping?",
+   "excerpt": "Klein für die Jackentasche, magnetisch fürs Handy, kräftig für den Laptop oder als Powerstation fürs Camping: Welche Powerbank wozu passt und was die Zahlen auf der Packung bedeuten.",
+   "kernsatz": "Die größte Powerbank nützt nichts, wenn sie zu schwer ist, um mitzukommen. Erst der Alltag, dann die Kapazität.",
+   "related": [
+    "powerbank-alltag",
+    "magnetische-powerbank",
+    "powerbank-laptop",
+    "powerbank-flugzeug",
+    "faltbares-solarpanel",
+    "solar-powerbank"
+   ],
+   "paragraphs": [
+    "Powerbanks gibt es in jeder Größe, vom flachen Ding für die Hosentasche bis zum Ziegelstein, der einen Laptop mehrfach füllen kann. Auf der Packung stehen Milliamperestunden, Watt und Wattstunden, und irgendwo steht auch, wie oft dein Handy damit geladen werden soll. Dieser Durchblick sortiert nach Einsatz und erklärt die Zahlen so, dass du sie mit deinem Alltag vergleichen kannst.",
+    "h2:Die Zahlen auf der Packung",
+    "Die Kapazität wird meist in Milliamperestunden angegeben, kurz mAh. Diese Zahl bezieht sich auf die Spannung der Akkuzellen im Inneren. Beim Laden wird die Spannung umgewandelt, dabei geht Energie verloren. Deshalb kommt beim Handy weniger an, als die Zahl vermuten lässt. Als grobe Orientierung rechnen viele mit etwa zwei Dritteln der angegebenen Kapazität, die wirklich im Gerät landen. Ehrlicher zum Vergleichen ist die Angabe in Wattstunden (Wh), die auch für Flugreisen entscheidend ist.",
+    "Die zweite wichtige Zahl ist die Leistung in Watt. Sie bestimmt, wie schnell geladen wird und ob die Powerbank überhaupt größere Geräte wie Tablet oder Laptop versorgen kann. Für ein Handy reichen oft 20 Watt, für viele Laptops braucht es deutlich mehr. Mehr Watt schaden dem Handy übrigens nicht, es nimmt sich nur so viel, wie es verträgt. Auch die Powerbank selbst muss wieder voll werden: Mit hoher Eingangsleistung geht das schneller.",
+    "h2:Für den Alltag: klein und leicht",
+    "Wer nur sicherstellen will, dass das Handy bis zum Abend durchhält, braucht keine riesige Powerbank. Ein kompaktes Modell, das das Handy etwa einmal füllen kann, passt in Jacke oder kleine Tasche und kommt deshalb auch wirklich mit. Wie so eine Alltags-Powerbank aussehen kann und worauf du achten kannst, steht im Beitrag zur [[powerbank-alltag|Powerbank für den ganz normalen Alltag]].",
+    "Eine Variante sind magnetische Powerbanks, die hinten am Handy haften und kabellos laden. Praktisch, weil kein Kabel baumelt, allerdings ist kabelloses Laden weniger effizient, und das Handy kann dabei warm werden. Ob das Handy Magnete unterstützt oder einen Ring braucht, erklärt der Beitrag zur [[magnetische-powerbank|Powerbank, die hinten am Handy hält]].",
+    "h2:Für Reise und lange Tage",
+    "Auf Reisen, Festivals oder langen Tagen ohne Steckdose darf es mehr Kapazität sein. Mittelgroße Powerbanks können ein Handy mehrfach laden oder Handy, Kopfhörer und Uhr gleichzeitig versorgen. Zwei oder drei Anschlüsse sind hier praktisch, ebenso eine Anzeige, die den Ladestand in Prozent zeigt statt nur mit vier Leuchtpunkten. Bedenke aber das Gewicht: Mit jeder Stufe mehr Kapazität wird die Powerbank spürbar schwerer, und im Rucksack zählt am Ende jedes Gramm. Wichtig fürs Fliegen: Powerbanks gehören ins Handgepäck, und für größere Modelle gelten Grenzen in Wattstunden. Die Details stehen im Beitrag zu den Regeln für Powerbanks im Flugzeug.",
+    "h2:Für Laptop und Tablet",
+    "Soll auch der Laptop geladen werden, kommt es weniger auf die reine Kapazität an als auf die Leistung am USB-C-Ausgang. Viele Laptops laden über USB-C mit Power Delivery, brauchen dafür aber eine bestimmte Wattzahl. Ist die Powerbank zu schwach, lädt der Laptop nur langsam oder gar nicht, während er läuft. Ein Blick auf das Original-Netzteil des Laptops verrät, wie viel Watt er erwartet. Mehr dazu im Beitrag zur [[powerbank-laptop|Powerbank, die auch den Laptop lädt]].",
+    "h2:Für Camping und Stromausfall: die Powerstation",
+    "Oberhalb der großen Powerbanks beginnt die Welt der Powerstations. Sie haben oft eine eingebaute Steckdose, versorgen Lampen, Kühlboxen oder Router und lassen sich mit einem faltbaren Solarpanel nachladen. Sie sind schwer und eher etwas fürs Auto, den Campingplatz oder als Reserve zu Hause. Kleine Powerbanks mit eingebauter Mini-Solarzelle sind dagegen oft eine Enttäuschung, weil die Fläche viel zu klein ist, um nennenswert zu laden.",
+    "h2:Typische Fehler",
+    "Die größte Powerbank kaufen und sie dann zu Hause liegen lassen, weil sie zu schwer ist. Ein dünnes Billigkabel nutzen, das die Ladeleistung ausbremst. Die Powerbank monatelang leer in der Schublade lagern: Akkus mögen es eher, mit mittlerem Ladestand aufbewahrt zu werden. Und eine aufgeblähte, beschädigte oder stark heiß werdende Powerbank weiter benutzen. Sie gehört nicht in den Hausmüll, sondern in die Sammelstelle, und bis dahin an einen sicheren Ort ohne brennbare Umgebung.",
+    "h2:Kurz gesagt",
+    "Für die Jackentasche reicht eine kleine Powerbank, für Reisen eine mittlere mit mehreren Anschlüssen, für den Laptop zählt die Wattzahl am USB-C-Ausgang, für Camping die Powerstation. Brauch ich doch! eine Powerbank? Wenn dein Handy regelmäßig vor dem Abend schlappmacht, sehr wahrscheinlich. Wenn nicht, ist eine kleine Reserve in der Tasche trotzdem ein beruhigendes Gefühl."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft kann man ein Handy mit einer Powerbank laden?",
+     "a": "Das hängt von der Kapazität der Powerbank und des Handyakkus ab. Weil beim Umwandeln der Spannung Energie verloren geht, kommt meist nur ein Teil der angegebenen Kapazität im Handy an. Viele rechnen grob mit etwa zwei Dritteln. Eine Powerbank mit doppelter Handyakku-Kapazität füllt das Handy also eher gut einmal als zweimal."
+    },
+    {
+     "q": "Was bedeuten mAh und Wh bei Powerbanks?",
+     "a": "Milliamperestunden geben die Ladung bezogen auf die Spannung der Akkuzellen an. Wattstunden beschreiben die gespeicherte Energie und sind besser vergleichbar, weil sie die Spannung berücksichtigen. Für Flugreisen ist die Angabe in Wattstunden entscheidend, weil Airlines ihre Grenzen danach festlegen."
+    },
+    {
+     "q": "Kann jede Powerbank einen Laptop laden?",
+     "a": "Nein. Der Laptop muss über USB-C laden können, und die Powerbank muss genug Leistung in Watt am USB-C-Ausgang liefern. Wie viel nötig ist, steht meist auf dem Original-Netzteil des Laptops. Ist die Powerbank zu schwach, lädt der Laptop nur langsam oder gar nicht, solange er in Betrieb ist."
+    }
+   ]
+  },
+  {
+   "slug": "ladegeraet-watt-usb-c-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Laden & Strom",
+   "format": "teuer-oder-guenstig",
+   "tags": [],
+   "motif": "a compact USB-C charger with two ports, a coiled USB-C cable and a smartphone and laptop on a desk",
+   "title": "Ladegerät und USB-C-Kabel: Watt, Power Delivery und was du wirklich brauchst",
+   "excerpt": "Ein Ladegerät für alles? Was Watt, Power Delivery und unterschiedliche USB-C-Kabel bedeuten, wo sich mehr Geld lohnen kann und warum billige Netzteile ein Sicherheitsthema sind.",
+   "kernsatz": "Gleicher Stecker heißt nicht gleiche Leistung. Bei USB-C entscheidet, was drin steckt.",
+   "related": [
+    "usb-c-kabel-unterschiede",
+    "ladegeraet-billig-sicherheit",
+    "laptop-usb-c-laden",
+    "ladegeraet-fuer-jedes-geraet",
+    "ladestation-drei-in-eins",
+    "kfz-ladegeraet"
+   ],
+   "paragraphs": [
+    "USB-C sollte alles einfacher machen: ein Stecker für Handy, Kopfhörer, Tablet und Laptop. Das klappt auch, solange Ladegerät und Kabel zusammenpassen. In der Praxis liegen aber Netzteile mit unterschiedlicher Wattzahl herum, Kabel, die gleich aussehen und doch verschieden können, und die Frage, warum das Handy am einen Ladegerät in einer Stunde voll ist und am anderen den halben Tag braucht. Dieser Durchblick erklärt die Begriffe und zeigt, worauf du achten kannst.",
+    "h2:Watt und Power Delivery",
+    "Die Wattzahl auf dem Ladegerät gibt an, wie viel Leistung es höchstens liefern kann. Ob das Gerät diese Leistung auch abruft, entscheidet das Gerät selbst. Ein stärkeres Ladegerät schadet einem Handy also in der Regel nicht, es lädt nur nicht schneller, als das Handy erlaubt. Umgekehrt bremst ein schwaches Ladegerät große Geräte aus. Als grobe Orientierung: Kleine Geräte wie Kopfhörer brauchen wenig, Handys laden je nach Modell mit 20 bis 45 Watt schnell, Tablets und Laptops brauchen oft deutlich mehr.",
+    "USB Power Delivery, kurz PD, ist ein Standard, über den Ladegerät und Gerät aushandeln, mit welcher Spannung und Stromstärke geladen wird. Dadurch kann dasselbe Ladegerät ein Handy sanft und einen Laptop kräftig laden. Manche Hersteller nutzen zusätzlich eigene Schnellladeverfahren, die nur mit passendem Zubehör ihre volle Geschwindigkeit erreichen. Mit einem PD-Ladegerät lädt das Gerät dann trotzdem, nur eventuell etwas langsamer. Für die meisten ist ein Ladegerät mit Power Delivery die flexibelste Wahl.",
+    "h2:Kabel ist nicht gleich Kabel",
+    "Ein USB-C-Kabel sieht von außen aus wie das andere. Innen kann es sich deutlich unterscheiden: Manche Kabel übertragen nur bis 60 Watt, andere bis 240 Watt. Manche schaffen schnelle Datenübertragung und Bildsignale, andere nur langsame Daten. Für Laptops mit hoher Ladeleistung braucht es ein Kabel, das dafür ausgelegt ist, oft erkennbar an einer Angabe auf der Verpackung oder einem Aufdruck am Stecker. Mehr dazu im Beitrag [[usb-c-kabel-unterschiede|Warum USB-C-Kabel nicht gleich USB-C-Kabel ist]].",
+    "h2:Ein Ladegerät für mehrere Geräte",
+    "Ladegeräte mit zwei oder drei Anschlüssen können Handy, Uhr und Laptop gleichzeitig versorgen. Dabei teilt sich die Gesamtleistung auf die Anschlüsse auf. Ein 65-Watt-Ladegerät liefert also nicht an jedem Anschluss 65 Watt, sobald mehrere Geräte stecken. In den technischen Daten steht meist, wie die Leistung verteilt wird. Für Reisen kann ein einziges kräftiges Mehrfachladegerät mehrere einzelne ersetzen. Auf dem Nachttisch übernimmt eine Ladestation für Handy, Uhr und Kopfhörer eine ähnliche Rolle, nur eben fest an einem Ort. Wie viel Platz und Kabelsalat das spart, beschreibt der Beitrag [[ladegeraet-fuer-jedes-geraet|Für jedes Gerät ein eigenes Ladegerät]].",
+    "h2:Teuer oder günstig: wo es sich lohnt",
+    "Beim Kabel muss es nicht das teuerste sein, aber es sollte zur Leistung passen und ordentlich verarbeitet sein. Beim Ladegerät dagegen ist Sparen am falschen Ende ein echtes Risiko. Sehr billige Netzteile ohne nachvollziehbare Herkunft können mangelhaft isoliert sein, überhitzen oder Geräte beschädigen. Achte auf eine CE-Kennzeichnung, einen nachvollziehbaren Hersteller mit Anschrift in der EU und auf seriöse Händler. Was das konkret heißt, steht im Beitrag [[ladegeraet-billig-sicherheit|Beim Ladegerät lieber nicht am falschen Ende sparen]]. Mehr Geld fließt sinnvollerweise in Sicherheitsschaltungen, eine stabile Verarbeitung und kompakte, effiziente Technik, die weniger warm wird.",
+    "h2:Kabellos, im Auto und unterwegs",
+    "Neben dem klassischen Netzteil gibt es weitere Wege, Strom ins Handy zu bekommen. Kabelloses Laden ist bequem, weil du das Handy nur ablegst, verliert aber mehr Energie als Wärme und ist meist langsamer. Im Auto übernimmt ein USB-C-Ladegerät für den Zigarettenanzünder, auch hier zählen Power Delivery und Wattzahl, wenn das Handy während der Navigation nicht leerlaufen soll. Und für unterwegs gilt: Ein kompaktes Ladegerät aus moderner Technik ist oft deutlich kleiner als ältere Modelle mit gleicher Leistung, was im Rucksack angenehm auffällt.",
+    "h2:Typische Fehler",
+    "Ein altes Ladegerät mit wenig Leistung am Laptop nutzen und sich wundern, dass der Akku trotzdem sinkt. Ein dünnes Kabel aus der Schublade für das neue Schnellladegerät verwenden. Ladegeräte unter Kissen oder Decken laden lassen, wo sie keine Wärme abgeben können. Und beschädigte Kabel mit Knick oder offener Isolierung weiter benutzen. Ein Kabel ist schnell ersetzt, ein Schaden durch Überhitzung nicht.",
+    "h2:Kurz gesagt",
+    "Ein gutes USB-C-Ladegerät mit Power Delivery und passender Wattzahl, dazu ein paar Kabel, die zur Leistung passen, decken für viele den Alltag ab. Brauch ich doch! ein neues Ladegerät? Wenn dein Laptop am Handy-Netzteil nicht lädt oder noch fünf alte Ladegeräte herumliegen, die zusammen weniger können als ein modernes, wahrscheinlich ja. Alte, funktionierende Ladegeräte dürfen gern weiter Kopfhörer und Uhr versorgen."
+   ],
+   "faq": [
+    {
+     "q": "Kann ein stärkeres Ladegerät dem Handy schaden?",
+     "a": "In der Regel nicht. Das Handy handelt mit dem Ladegerät aus, wie viel Leistung es abruft, und nimmt nur so viel, wie es verträgt. Ein Ladegerät mit mehr Watt lädt also nicht schneller als erlaubt. Wichtig ist, dass Ladegerät und Kabel seriös hergestellt sind und eine CE-Kennzeichnung tragen."
+    },
+    {
+     "q": "Woran erkennt man ein gutes USB-C-Kabel?",
+     "a": "Wichtig ist, dass die angegebene Ladeleistung zum Gerät passt, etwa 60 oder 240 Watt, und dass die Datenübertragung für deinen Zweck reicht. Viele Kabel tragen diese Angaben auf der Verpackung oder als Aufdruck am Stecker. Eine solide Knickschutzhülle an den Enden kann die Lebensdauer verlängern."
+    },
+    {
+     "q": "Was ist USB Power Delivery?",
+     "a": "USB Power Delivery ist ein Standard, über den Ladegerät und Gerät die passende Spannung und Stromstärke aushandeln. So kann dasselbe Ladegerät Handy, Tablet und Laptop jeweils mit der richtigen Leistung versorgen. Viele aktuelle Geräte unterstützen ihn, einige Hersteller nutzen zusätzlich eigene Schnellladeverfahren."
+    }
+   ]
+  },
+  {
+   "slug": "kollektion-stromausfall-vorbereitet",
+   "type": "bid_collection",
+   "world": "gadgets",
+   "category": "Laden & Strom",
+   "format": "kleines-geld",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "a kitchen table at night lit by a rechargeable LED lantern, with a crank radio, a power bank and a box of rechargeable batteries",
+   "title": "Gut vorbereitet auf den Stromausfall: kleine Dinge mit großer Wirkung",
+   "excerpt": "Taschenlampe, Kurbelradio, Powerbank, wiederaufladbare Akkus und eine USV für den Router: Eine Sammlung kleiner Helfer für den Fall, dass plötzlich alles dunkel ist.",
+   "kernsatz": "Wenn das Licht ausgeht, zählt nicht das Gadget im Schrank, sondern das, das du im Dunkeln findest.",
+   "related": [
+    "kurbelradio-notfall",
+    "led-taschenlampe-usb",
+    "powerbank-alltag",
+    "akkus-aa-wiederaufladbar",
+    "usv-router",
+    "faltbares-solarpanel"
+   ],
+   "paragraphs": [
+    "Ein Stromausfall dauert meist nur Minuten. Manchmal aber auch Stunden, gerade im Winter nach einem Sturm oder bei Problemen im Netz. Dann merkst du schnell, wie viel an der Steckdose hängt: Licht, Heizungspumpe, Router, Kühlschrank und das Handy, das ausgerechnet heute nur noch zwanzig Prozent Akku hat. Den Kühlschrank lässt du am besten geschlossen, dann bleibt es darin oft noch eine ganze Weile kalt. Diese Kollektion sammelt kleine Helfer, mit denen du solche Stunden entspannter überstehen kannst. Vieles davon kostet wenig und ist auch im Alltag nützlich.",
+    "h2:Licht zuerst",
+    "Eine aufladbare LED-Taschenlampe gehört an einen festen Platz, an dem du sie auch im Dunkeln findest. Viele Modelle laden über USB-C und haben verschiedene Helligkeitsstufen, die niedrige hält oft viele Stunden. Was solche Lampen können, steht im Beitrag zur [[led-taschenlampe-usb|aufladbaren LED-Taschenlampe]]. Eine Stirnlampe lässt dir zusätzlich die Hände frei, etwa beim Kochen auf dem Gaskocher draußen oder beim Suchen im Sicherungskasten. Kerzen sind gemütlich, aber ein Brandrisiko, wenn Kinder oder Haustiere im Raum sind.",
+    "h2:Informiert bleiben",
+    "Fällt der Strom aus, fällt oft auch das WLAN aus, und im schlimmsten Fall wird das Mobilfunknetz knapp. Ein Kurbelradio empfängt Nachrichten und Warnungen, ganz ohne Steckdose. Viele Modelle haben zusätzlich eine kleine Lampe und einen USB-Ausgang für ein Handy in Not. Mehr dazu im Beitrag zum [[kurbelradio-notfall|Kurbelradio für den Stromausfall]].",
+    "h2:Strom fürs Handy",
+    "Eine geladene Powerbank hält das Handy erreichbar, auch wenn der Stromausfall länger dauert. Wichtig ist, sie regelmäßig nachzuladen, damit sie im Ernstfall nicht selbst leer ist. Eine Erinnerung im Kalender alle paar Monate hilft. Im Stromausfall selbst lohnt es sich, das Handy in den Energiesparmodus zu schalten und Anwendungen zu schließen, die ständig im Hintergrund laufen. Wer mehr Reserve möchte, schaut sich Powerstations an, die sich mit einem faltbaren Solarpanel nachladen lassen.",
+    "h2:Batterien, die nicht auslaufen",
+    "Radio, Taschenlampe, Uhr und Rauchmelder brauchen Batterien. Wiederaufladbare AA- und AAA-Akkus lassen sich vorher voll laden und behalten ihre Ladung bei vielen modernen Modellen auch über Monate recht gut. Der Beitrag zu [[akkus-aa-wiederaufladbar|wiederaufladbaren AA- und AAA-Akkus]] erklärt die Unterschiede.",
+    "h2:Router und Rechner überbrücken",
+    "Für kurze Aussetzer, die nur Sekunden dauern, kann eine kleine USV helfen. Sie hält Router oder Rechner am Laufen, damit nicht jedes Flackern das Internet unterbricht oder ungespeicherte Arbeit kostet. Für Stunden ist sie meist nicht gedacht, aber für den kurzen Schreck reicht sie oft.",
+    "h2:Wärme",
+    "Wenn im Winter die Heizung ausfällt, helfen warme Kleidung in Schichten, Decken und vielleicht ein Akku-Handwärmer für die Hände. Gas- oder Campingkocher und -heizer gehören nie in geschlossene Räume, weil sie gefährliches Kohlenmonoxid erzeugen können.",
+    "h2:Brauch ich das?",
+    "Brauch ich doch! gilt vor allem für Taschenlampe, Radio und eine geladene Powerbank. Das ist kleines Geld für ein gutes Gefühl. Wer weiter vorsorgen möchte, findet bei Behörden für Bevölkerungsschutz Checklisten für Vorräte und Notgepäck. Und das Wichtigste kostet gar nichts: wissen, wo die Taschenlampe liegt."
+   ],
+   "faq": [
+    {
+     "q": "Was braucht man bei einem Stromausfall zu Hause?",
+     "a": "Häufig genannt werden eine Taschenlampe mit vollem Akku oder Batterien, ein batterie- oder kurbelbetriebenes Radio, eine geladene Powerbank, Trinkwasser, haltbare Lebensmittel und warme Kleidung. Behörden für Bevölkerungsschutz bieten ausführliche Checklisten an, die bei der Planung helfen können."
+    },
+    {
+     "q": "Wie lange hält eine Powerbank geladen, wenn man sie nicht benutzt?",
+     "a": "Lithium-Akkus verlieren auch ungenutzt langsam Ladung. Wie schnell, hängt vom Modell, vom Alter und von der Temperatur ab. Viele Powerbanks halten über Monate einen großen Teil ihrer Ladung. Es ist trotzdem sinnvoll, sie alle paar Monate zu prüfen und nachzuladen, damit sie im Notfall bereit ist."
+    },
+    {
+     "q": "Was ist eine USV?",
+     "a": "Eine unterbrechungsfreie Stromversorgung ist ein Gerät mit eingebautem Akku, das zwischen Steckdose und Geräte wie Router oder Rechner geschaltet wird. Fällt der Strom kurz aus, übernimmt die USV sofort. Für kurze Aussetzer oder zum sicheren Herunterfahren reicht sie meist, für stundenlange Ausfälle ist sie in der Regel nicht ausgelegt."
+    }
+   ]
+  },
+  {
+   "slug": "smartwatch-fitnesstracker-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Kleine Technik",
+   "format": "",
+   "tags": [],
+   "motif": "a smartwatch, a slim fitness band and a colourful kids GPS watch lying side by side on a wooden table",
+   "title": "Smartwatch oder Fitnesstracker: was am Handgelenk zu dir passt",
+   "excerpt": "Schritte, Schlaf, Nachrichten, Bezahlen oder Sport mit GPS: Wo sich Smartwatch und Fitnessarmband unterscheiden, was die Messwerte bedeuten und für wen welche Art passen kann.",
+   "kernsatz": "Ein Fitnessarmband will messen, eine Smartwatch will mitreden. Was willst du am Handgelenk?",
+   "related": [
+    "smartwatch-einstieg",
+    "fitnesstracker",
+    "kinder-smartwatch",
+    "ladestation-drei-in-eins",
+    "lichtwecker-winter",
+    "gadget-schublade"
+   ],
+   "paragraphs": [
+    "Am Handgelenk ist es eng geworden: Fitnessarmbänder, Smartwatches, Sportuhren mit GPS, hybride Uhren mit Zeigern und versteckten Sensoren, dazu Uhren für Kinder. Auf den ersten Blick können alle irgendwie dasselbe. Auf den zweiten unterscheiden sie sich stark bei Akku, Bedienung und dem, was sie dir im Alltag abnehmen. Dieser Durchblick ordnet die Arten ein und hilft dir, die Frage zu beantworten, die vor jedem Modell steht: Was soll das Ding für dich tun?",
+    "h2:Fitnessarmband: leicht, lange Laufzeit, wenig Ablenkung",
+    "Ein Fitnessarmband ist schmal, leicht und konzentriert sich aufs Messen: Schritte, Puls, Schlaf, manchmal Sauerstoffsättigung und Stress-Schätzungen. Das Display ist klein, Benachrichtigungen erscheinen kurz und knapp. Der große Vorteil: Der Akku hält oft eine Woche oder länger, sodass du das Band auch nachts trägst, ohne ständig ans Laden zu denken. Mehr dazu im Beitrag zum [[fitnesstracker|Fitnessarmband für Schritte und Schlaf]]. Für alle, die sich mehr bewegen wollen, ohne einen kleinen Computer am Arm zu tragen, kann es genau das Richtige sein.",
+    "h2:Smartwatch: das Handy am Handgelenk",
+    "Eine Smartwatch kann deutlich mehr: Nachrichten lesen und beantworten, Anrufe annehmen, kontaktlos bezahlen, Navigation anzeigen, Musik steuern, Apps installieren. Sie misst ebenfalls Puls und Bewegung, oft mit zusätzlichen Sensoren. Dafür braucht sie mehr Strom, und viele Modelle müssen alle ein bis zwei Tage an die Ladestation. Wichtig vor dem Kauf: Nicht jede Smartwatch arbeitet mit jedem Handy zusammen. Manche Uhren funktionieren nur mit einem bestimmten Betriebssystem. Wie eine Smartwatch den Alltag verändern kann und wo sie nervt, steht im Beitrag [[smartwatch-einstieg|Die Smartwatch im Alltag]].",
+    "h2:Sportuhr und Hybrid: die Spezialisten",
+    "Sportuhren mit GPS richten sich an alle, die regelmäßig laufen, radeln, schwimmen oder wandern. Sie zeichnen Strecke, Tempo und Höhenmeter auf, oft ohne Handy in der Tasche, und haben lange Akkulaufzeiten auch mit GPS. Hybride Uhren sehen aus wie klassische Zeigeruhren, zählen aber Schritte und vibrieren bei Nachrichten. Sie passen zu allen, die eine Uhr wollen, die nicht wie ein Gadget aussieht, und die auf ein großes Display verzichten können.",
+    "Egal welche Art: Ein Blick auf die Größe lohnt. Ein großes Gehäuse wirkt an schmalen Handgelenken schnell klobig und stört beim Schlafen. Viele Modelle gibt es deshalb in zwei Größen, oft mit unterschiedlicher Akkulaufzeit. Auch die Frage nach Wasserdichtigkeit gehört dazu: Für Händewaschen und Regen reicht fast jede Uhr, fürs Schwimmen muss es in den Angaben ausdrücklich stehen. Und weil eine Uhr jahrelang getragen werden kann, lohnt die Frage, wie lange der Hersteller Updates verspricht.",
+    "h2:Uhren für Kinder",
+    "Kinder-Smartwatches mit GPS sollen Eltern zeigen, wo das Kind gerade ist, und einfache Anrufe zu festgelegten Nummern ermöglichen. Sie brauchen meist eine eigene SIM-Karte. Datenschutz und Funktionen wie heimliches Mithören sind hier ein wichtiges Thema, Letzteres ist in Deutschland nicht erlaubt. Schulen haben teils eigene Regeln für solche Uhren. Was dabei zu beachten ist, beschreibt der Beitrag zur [[kinder-smartwatch|GPS-Uhr für Kinder]].",
+    "h2:Was die Messwerte bedeuten",
+    "Schrittzahl, Puls und Schlafphasen am Handgelenk sind Schätzungen. Sie können Trends gut zeigen, etwa ob du diese Woche mehr oder weniger geschlafen hast als letzte. Für einzelne Werte sind sie aber nicht so genau wie medizinische Geräte. Manche Uhren bieten Funktionen wie ein EKG oder Hinweise auf Herzrhythmusstörungen, abhängig von Modell und Land. Solche Hinweise können ein Anlass sein, ärztlichen Rat einzuholen, ersetzen aber keine Untersuchung. Wer gesundheitliche Beschwerden hat, spricht am besten mit einer Ärztin oder einem Arzt, statt sich allein auf die Uhr zu verlassen.",
+    "h2:Typische Fehler",
+    "Eine Smartwatch kaufen, obwohl man eigentlich nur Schritte zählen will, und dann genervt sein vom täglichen Laden. Nicht prüfen, ob die Uhr mit dem eigenen Handy zusammenarbeitet. Sich von Zahlen stressen lassen: Wer jede Nacht seinen Schlafwert prüft, schläft davon nicht unbedingt besser. Und das Armband unterschätzen, obwohl es das Teil ist, das du den ganzen Tag auf der Haut spürst. Ein unbequemes Band führt dazu, dass die Uhr in der Schublade landet. Bei Hautreizungen hilft oft ein anderes Material, bei anhaltenden Beschwerden ein Blick von Fachleuten.",
+    "h2:Kurz gesagt",
+    "Willst du vor allem messen und selten laden: Fitnessarmband. Willst du Nachrichten, Bezahlen und Apps am Handgelenk: Smartwatch. Trainierst du regelmäßig draußen: Sportuhr. Brauch ich doch! eine Uhr, die mehr kann als die Zeit? Wenn sie dir hilft, dich mehr zu bewegen oder das Handy öfter in der Tasche zu lassen, gut möglich. Wenn sie nur eine weitere Quelle für Benachrichtigungen wird, vielleicht nicht."
+   ],
+   "faq": [
+    {
+     "q": "Was ist der Unterschied zwischen Smartwatch und Fitnesstracker?",
+     "a": "Ein Fitnesstracker konzentriert sich auf Bewegung, Puls und Schlaf, ist leicht und hat meist eine lange Akkulaufzeit. Eine Smartwatch kann zusätzlich Nachrichten beantworten, Apps ausführen, bezahlen und navigieren, muss dafür aber häufiger geladen werden. Was besser passt, hängt davon ab, was die Uhr im Alltag leisten soll."
+    },
+    {
+     "q": "Wie genau messen Smartwatches den Puls und den Schlaf?",
+     "a": "Die Sensoren am Handgelenk liefern Schätzungen. Sie zeigen Trends oft gut, einzelne Werte können aber abweichen, etwa bei starker Bewegung oder lockerem Sitz. Für medizinische Fragen sind sie kein Ersatz für ärztliche Untersuchungen. Bei Beschwerden oder auffälligen Hinweisen der Uhr ist ärztlicher Rat sinnvoll."
+    },
+    {
+     "q": "Funktioniert jede Smartwatch mit jedem Handy?",
+     "a": "Nein. Manche Smartwatches arbeiten nur mit Handys eines bestimmten Betriebssystems zusammen, andere sind mit mehreren Systemen kompatibel, teils mit eingeschränkten Funktionen. Vor dem Kauf lohnt sich ein Blick in die Herstellerangaben zur Kompatibilität, damit die Uhr nicht nach dem Auspacken stumm bleibt."
+    }
+   ]
+  },
+  {
+   "slug": "homeoffice-technik-durchblick",
+   "type": "bid_guide",
+   "world": "gadgets",
+   "category": "Kleine Technik",
+   "format": "was-taugt-das",
+   "tags": [],
+   "motif": "a tidy home office desk with a laptop on a stand, an external keyboard and mouse, a small webcam and a USB-C hub, daylight from a window",
+   "title": "Homeoffice-Technik: was am Schreibtisch wirklich hilft und was nicht",
+   "excerpt": "Laptopständer, Maus, Webcam, Headset, USB-C-Hub und Licht: Welche Technik im Homeoffice welches Problem löst, in welcher Reihenfolge sich Anschaffungen anbieten und was du dir sparen kannst.",
+   "kernsatz": "Erst Rücken und Augen, dann Bild und Ton, ganz zum Schluss die Gadgets.",
+   "related": [
+    "laptopstaender",
+    "ergonomische-maus",
+    "webcam-homeoffice",
+    "usb-c-hub-laptop",
+    "headset-homeoffice",
+    "kabelsalat-schreibtisch"
+   ],
+   "paragraphs": [
+    "Der Küchentisch, ein Laptop und ein Stuhl, der eigentlich zum Essen gedacht ist: So beginnt für viele das Homeoffice. Nach ein paar Wochen meldet sich der Nacken, im Videocall sieht man vor allem Nasenlöcher, und die Kollegen fragen, ob du aus einem Tunnel anrufst. Technik kann hier eine Menge verbessern, aber nicht alles auf einmal und nicht alles gleich viel. Dieser Durchblick ordnet die typischen Helfer nach dem, was sie lösen: Haltung, Bild und Ton, Anschlüsse und Ordnung.",
+    "h2:Haltung: Laptopständer, Tastatur und Maus",
+    "Am Laptop schaust du nach unten, weil Bildschirm und Tastatur fest verbunden sind. Über Stunden kann das Nacken und Schultern belasten. Ein Laptopständer hebt den Bildschirm auf Augenhöhe, dazu kommen eine externe Tastatur und eine Maus. Diese drei zusammen verändern die Haltung oft mehr als jedes andere Gadget. Wie ein Ständer im Alltag funktioniert, steht im Beitrag zum [[laptopstaender|Laptopständer für einen geraden Rücken]].",
+    "Bei der Maus lohnt sich ein Blick auf Form und Größe. Vertikale oder ergonomisch geformte Mäuse halten die Hand in einer natürlicheren Position, das empfinden viele als angenehmer. Ob das für dich passt, merkst du oft erst nach ein paar Tagen Gewöhnung. Der Beitrag zur [[ergonomische-maus|Maus, die zur Hand passt]] geht genauer darauf ein. Bei anhaltenden Beschwerden in Hand, Arm oder Rücken ist der Weg zu Ärztin, Arzt oder Physiotherapie sinnvoller als das nächste Zubehör.",
+    "h2:Bild: Webcam und Licht",
+    "Die eingebaute Kamera vieler Laptops ist klein und sitzt ungünstig. Steht der Laptop auf einem Ständer, ist schon der Blickwinkel besser. Eine externe Webcam kann zusätzlich schärfere Bilder und bessere Farben liefern, vor allem bei wenig Licht. Aber auch die beste Kamera kämpft gegen ein Fenster im Rücken. Licht von vorn, etwa durch einen Platz mit Blick zum Fenster oder eine Leuchte hinter dem Bildschirm, bringt oft mehr als eine neue Kamera. Mehr dazu im Beitrag zur Webcam fürs Homeoffice.",
+    "h2:Ton: Headset und Mikrofon",
+    "In Videocalls ist Ton wichtiger als Bild. Eingebaute Laptop-Mikrofone nehmen Raumhall, Tastaturgeklapper und Lüftergeräusche mit. Ein Headset mit Mikrofonarm oder ein USB-Mikrofon sitzt näher am Mund und klingt für die Gegenseite oft deutlich klarer. Wer viele Stunden telefoniert, achtet auf leichtes Gewicht und weiche Polster. Eine Stummschalttaste direkt am Kabel oder am Mikrofonarm ist im Alltag praktischer, als sie klingt. Das Headset fürs Homeoffice hat in der Audio-Ecke einen eigenen Beitrag.",
+    "h2:Anschlüsse und Ordnung",
+    "Moderne Laptops haben oft nur zwei oder drei USB-C-Anschlüsse. Ein USB-C-Hub oder eine Dockingstation bringt HDMI für den zweiten Bildschirm, USB-A für ältere Geräte, Netzwerkkabel und Kartenleser zurück. Mit einem Hub, der Strom durchleitet, reicht oft ein einziges Kabel zum Laptop. Wer abends den Laptop mitnimmt, zieht nur einen Stecker und hat morgens trotzdem Bildschirm, Tastatur und Netzwerk sofort wieder dran. Was dabei zu beachten ist, beschreibt der Beitrag [[usb-c-hub-laptop|Der Laptop hat zu wenig Anschlüsse]]. Gegen Kabelsalat helfen Kabelkanäle unter der Tischplatte, Klettbänder und eine Steckdosenleiste mit Schalter, die abends alles auf einmal ausschaltet.",
+    "h2:Was du dir sparen kannst",
+    "Nicht jedes Homeoffice-Gadget löst ein Problem. Ein zweiter Monitor kann sehr hilfreich sein, ist aber für reine Mail- und Textarbeit kein Muss. Ringlichter sind für Calls oft überdimensioniert, wenn Tageslicht verfügbar ist. Und eine Tastatur mit bunter Beleuchtung ist eine Frage des Geschmacks, nicht der Produktivität. Die Frage ist immer: Was nervt dich jeden Tag? Genau da lohnt es sich anzusetzen. Und manches muss gar nicht gekauft werden: Ein stabiler Bücherstapel kann übergangsweise den Laptopständer ersetzen, eine alte Tastatur aus dem Keller tut es für den Anfang auch. Erst wenn klar ist, dass das Homeoffice bleibt, lohnt sich die dauerhafte Lösung.",
+    "h2:Typische Fehler",
+    "Viel Geld für Kamera und Mikrofon ausgeben, aber weiter auf dem Küchenstuhl mit dem Laptop auf dem Schoß arbeiten. Den Bildschirm zu hoch oder zu tief stellen: Die Oberkante sollte ungefähr auf Augenhöhe liegen. Pausen vergessen, weil der Weg zur Kaffeemaschine kürzer ist als im Büro. Ein kurzer Spaziergang in der Mittagspause tut Augen und Rücken oft gut. Und alles gleichzeitig umstellen. Wer schrittweise vorgeht, merkt besser, was wirklich hilft.",
+    "h2:Kurz gesagt",
+    "Die Reihenfolge, die für viele Sinn ergibt: Laptopständer mit Tastatur und Maus, dann ein Headset, dann Licht und Webcam, dann Hub und Ordnung. Brauch ich doch! gilt im Homeoffice vor allem für alles, was deinem Rücken und deinen Augen hilft. Der Rest darf warten, bis du merkst, dass er dir fehlt."
+   ],
+   "faq": [
+    {
+     "q": "Was braucht man im Homeoffice am dringendsten?",
+     "a": "Für viele ist eine gute Haltung der wichtigste Punkt: Bildschirm auf Augenhöhe, externe Tastatur und Maus, dazu ein passender Stuhl. Danach folgen ein Headset für klaren Ton in Calls und gutes Licht von vorn. Weitere Technik wie Webcam, Hub oder zweiter Monitor hängt von der Arbeit und den Anschlüssen des Laptops ab."
+    },
+    {
+     "q": "Lohnt sich eine externe Webcam?",
+     "a": "Wenn die eingebaute Laptopkamera bei wenig Licht stark rauscht oder ungünstig sitzt, kann eine externe Webcam das Bild verbessern. Oft bringt aber gutes Licht von vorn und ein Bildschirm auf Augenhöhe schon viel. Für gelegentliche Calls reicht die eingebaute Kamera vielen aus."
+    },
+    {
+     "q": "Wie hoch sollte der Bildschirm im Homeoffice stehen?",
+     "a": "Als Orientierung gilt, dass die Oberkante des Bildschirms ungefähr auf Augenhöhe oder etwas darunter liegt und der Abstand etwa einer Armlänge entspricht. So bleibt der Kopf eher aufrecht. Bei anhaltenden Nacken- oder Rückenbeschwerden ist ärztlicher oder physiotherapeutischer Rat sinnvoll."
+    }
+   ]
+  },
+  {
+   "slug": "kollektion-winterabende-technik",
+   "type": "bid_collection",
+   "world": "gadgets",
+   "category": "Kleine Technik",
+   "format": "jetzt-gerade",
+   "tags": [
+    "saison-winter"
+   ],
+   "motif": "a cosy sofa corner on a winter evening with an e-reader on a blanket, a small projector casting light on a wall and a digital photo frame on a shelf",
+   "title": "Lange Winterabende: kleine Technik fürs Sofa und für gemütliche Stunden",
+   "excerpt": "E-Reader, Mini-Beamer, Streaming-Stick, digitaler Bilderrahmen, Sofortbildkamera und Lichtwecker: eine Sammlung kleiner Technik für dunkle Abende und schwere Morgen.",
+   "kernsatz": "Draußen um fünf dunkel, drinnen Kino an der Wand, ein Buch im Bett und Fotos, die man anfassen kann.",
+   "related": [
+    "e-reader",
+    "mini-beamer",
+    "streaming-stick",
+    "digitaler-bilderrahmen",
+    "sofortbildkamera",
+    "lichtwecker-winter"
+   ],
+   "paragraphs": [
+    "Im Winter verschiebt sich das Leben nach drinnen. Es wird früh dunkel, draußen ist es nass und kalt, und das Sofa wird zum wichtigsten Möbelstück der Wohnung. Diese Kollektion sammelt kleine Technik, die solche Abende gemütlicher machen kann und auch morgens hilft, wenn es draußen noch stockdunkel ist. Nicht alles muss neu sein, manches steht vielleicht schon im Schrank und wartet auf seinen Einsatz.",
+    "h2:Lesen im Dunkeln",
+    "Ein E-Reader hat ein Display, das wie Papier wirkt und nicht von hinten leuchtet wie ein Handy. Viele Modelle haben eine regelbare Beleuchtung mit warmem Licht für abends. Der Akku hält oft Wochen. Wer viel liest, spart sich außerdem das Bücherregal, das langsam die Wand hochwächst. Mehr dazu im Beitrag zum [[e-reader|E-Reader für alle, die viel lesen]].",
+    "h2:Kino an der Wand",
+    "Ein Mini-Beamer macht aus einer weißen Wand eine Leinwand, im Wohnzimmer, im Schlafzimmer oder an der Dachschräge. Für helle Räume sind kleine Beamer oft zu schwach, an dunklen Winterabenden spielen sie ihre Stärke aus. Was sie können und wo sie an Grenzen stoßen, steht im Beitrag zum [[mini-beamer|Mini-Beamer fürs Schlafzimmer]].",
+    "h2:Der alte Fernseher wird smart",
+    "Der Fernseher im Gästezimmer oder in der Küche kann nur Antenne? Ein Streaming-Stick am HDMI-Anschluss bringt Mediatheken und Streamingdienste auf den Bildschirm. Das ist oft die einfachste Lösung, um einem älteren Gerät ein zweites Leben zu geben, und der Stick passt nach dem Winter auch mit in den Urlaub an den Fernseher in der Ferienwohnung.",
+    "h2:Fotos, die man ansieht",
+    "Die meisten Fotos verschwinden im Handy und werden nie wieder angesehen. Ein digitaler Bilderrahmen zeigt sie im Wechsel auf dem Regal, und bei vielen Modellen können Familienmitglieder neue Bilder direkt aus der Ferne schicken. Für Großeltern kann das eine schöne Verbindung sein. Wer lieber etwas in der Hand hält, greift zur Sofortbildkamera: Ein Foto vom Spieleabend, das sofort aus dem Gerät kommt, verschwindet nicht so schnell im Speicher-Nirwana.",
+    "h2:Spieleabend und Bastelstunden",
+    "Für ruhige Abende mit Kindern kann eine LCD-Schreibtafel zum Malen, Raten und Rätseln dienen, ganz ohne Papierberge. Und wer Lust hat, die Welt aus der Nähe zu sehen, schließt ein USB-Digitalmikroskop an den Laptop an und schaut sich Schneeflocken, Stoffe oder Blätter an.",
+    "h2:Gegen dunkle Morgen",
+    "Wenn der Wecker klingelt und es draußen noch Nacht ist, fällt das Aufstehen vielen schwer. Ein Lichtwecker wird vor der Weckzeit langsam heller und simuliert so einen Sonnenaufgang. Viele empfinden das als sanfteren Start in den Tag. Wie das funktioniert, steht im Beitrag zum [[lichtwecker-winter|Lichtwecker für dunkle Wintermorgen]]. Wer im Winter über längere Zeit sehr niedergeschlagen ist, sollte das ärztlich abklären lassen.",
+    "h2:Brauch ich das?",
+    "Brauch ich doch! gilt für das, was du an Winterabenden wirklich nutzt: den E-Reader, wenn du viel liest, den Beamer, wenn du gern Filme schaust, den Lichtwecker, wenn dir die dunklen Morgen zusetzen. Eine Decke, Tee und ein gutes Buch auf Papier funktionieren allerdings auch ohne Akku."
+   ],
+   "faq": [
+    {
+     "q": "Ist ein E-Reader abends besser als ein Tablet?",
+     "a": "Viele empfinden E-Reader beim Lesen am Abend als angenehmer, weil das Display nicht von hinten leuchtet und oft auf warmes Licht umgestellt werden kann. Tablets sind vielseitiger, verleiten aber eher zum Wechsel zwischen Apps. Wie sich Bildschirmlicht auf den Schlaf auswirkt, ist individuell verschieden."
+    },
+    {
+     "q": "Reicht ein Mini-Beamer für Filmabende?",
+     "a": "In dunklen Räumen und auf kurze Entfernung kann ein Mini-Beamer für entspannte Filmabende reichen. In hellen Räumen oder auf großen Flächen wird das Bild schnell blass. Auch der eingebaute Lautsprecher ist oft schwach, eine Bluetooth-Box oder Soundbar kann den Ton deutlich verbessern."
+    },
+    {
+     "q": "Was bringt ein Lichtwecker im Winter?",
+     "a": "Ein Lichtwecker wird vor der Weckzeit langsam heller und simuliert einen Sonnenaufgang. Viele empfinden das Aufwachen dadurch als sanfter, gerade an dunklen Wintermorgen. Er ersetzt keine Behandlung bei Schlafstörungen oder anhaltender Niedergeschlagenheit, dann ist ärztlicher Rat der richtige Weg."
+    }
+   ]
+  }
+ ]
+}

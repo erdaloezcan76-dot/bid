@@ -23,6 +23,11 @@ final class DefaultKeywords {
 	public const OPTION_IDX = 'bid_sources_shelf_index_seeded';
 	public const OPTION_PST = 'bid_sources_post_keywords_seeded';
 
+	/**
+	 * Stand von shelf-keywords.json. Höher setzen, wenn neue Kategorien dazukommen: Leere Felder werden dann einmal nachgetragen.
+	 */
+	public const DATA_VERSION = '2';
+
 	private const LOCK      = 'bid_amazon_shelves_first_lock';
 	private const POST_LOCK = 'bid_amazon_post_seed_lock';
 
@@ -61,13 +66,13 @@ final class DefaultKeywords {
 		if ( ! current_user_can( 'manage_options' ) || ! taxonomy_exists( Shelf::TAXONOMY ) ) {
 			return;
 		}
-		if ( ! get_option( self::OPTION ) ) {
+		if ( self::DATA_VERSION !== get_option( self::OPTION ) ) {
 			self::seed( self::file() );
-			update_option( self::OPTION, gmdate( 'c' ), false );
+			update_option( self::OPTION, self::DATA_VERSION, false );
 		}
-		if ( ! get_option( self::OPTION_IDX ) ) {
+		if ( self::DATA_VERSION !== get_option( self::OPTION_IDX ) ) {
 			self::seed_indexes( self::data() );
-			update_option( self::OPTION_IDX, gmdate( 'c' ), false );
+			update_option( self::OPTION_IDX, self::DATA_VERSION, false );
 		}
 	}
 

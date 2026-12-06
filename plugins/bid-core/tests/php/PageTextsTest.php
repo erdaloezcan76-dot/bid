@@ -48,13 +48,13 @@ final class PageTextsTest extends TestCase {
 	}
 
 	/**
-	 * Alle sechs öffentlichen Welten und alle Startkategorien haben Text oben und unten.
+	 * Alle elf öffentlichen Welten und alle Startkategorien haben Text oben und unten.
 	 */
 	public function test_file_covers_worlds_and_categories(): void {
 		$data       = self::data();
 		$worlds     = PageTexts::worlds( $data );
 		$categories = PageTexts::categories( $data );
-		$this->assertSame( array( 'mode', 'schuhe-accessoires', 'outdoor-sport', 'beauty-pflege', 'alltag-haushalt', 'gadgets' ), array_keys( $worlds ) );
+		$this->assertSame( array( 'mode', 'schuhe-accessoires', 'outdoor-sport', 'beauty-pflege', 'alltag-haushalt', 'gadgets', 'kaffee-genuss', 'kueche', 'wohnen-schlafen', 'auto-zubehoer', 'freizeit-reisen' ), array_keys( $worlds ) );
 
 		$catalog = json_decode( (string) file_get_contents( dirname( __DIR__, 3 ) . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
 		foreach ( (array) $catalog['worlds'] as $world ) {

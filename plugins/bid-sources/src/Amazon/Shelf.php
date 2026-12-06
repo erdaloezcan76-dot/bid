@@ -47,7 +47,7 @@ final class Shelf {
 	/**
 	 * Suchkategorien (searchIndex) von amazon.de. „All“ sucht überall, sortiert aber nicht.
 	 */
-	public const INDEXES = array( 'All', 'Fashion', 'Shoes', 'Jewelry', 'Watches', 'Luggage', 'SportsAndOutdoors', 'Beauty', 'HealthPersonalCare', 'HomeAndKitchen', 'ToolsAndHomeImprovement', 'Electronics', 'Computers', 'Lighting', 'GardenAndOutdoor', 'OfficeProducts' );
+	public const INDEXES = array( 'All', 'Fashion', 'Shoes', 'Jewelry', 'Watches', 'Luggage', 'SportsAndOutdoors', 'Beauty', 'HealthPersonalCare', 'HomeAndKitchen', 'ToolsAndHomeImprovement', 'Electronics', 'Computers', 'Lighting', 'GardenAndOutdoor', 'OfficeProducts', 'Automotive', 'GroceryAndGourmetFood', 'ToysAndGames', 'Appliances', 'Baby', 'PetSupplies' );
 
 	/**
 	 * Hooks registrieren.
