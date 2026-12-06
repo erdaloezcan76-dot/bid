@@ -14,7 +14,7 @@ if ( ! function_exists( 'bid_advisor_discovery' ) ) {
 	return;
 }
 // Die Bereiche stehen als H3 unter einer gemeinsamen H2, damit die Gliederung der Startseite stimmt.
-$bid_area_h3   = static fn(): string => 'h3';
+$bid_area_h3 = static fn(): string => 'h3';
 add_filter( 'bid_advisor_area_heading', $bid_area_h3 );
 // Je Bereich 2–3 gekennzeichnete Produktkarten (bid-sources) zwischen die Beiträge, nur hier auf der Startseite.
 add_filter( 'bid_advisor_area_cards', 'brauchichdoch_mix_area_products', 10, 2 );
