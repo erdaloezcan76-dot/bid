@@ -182,7 +182,7 @@ final class FrontCards {
 	 * Auswahl reihum, merken, Karten bauen.
 	 *
 	 * @param list<array{name: string, rows: list<array<string, mixed>>, label: string}> $lists Listen.
-	 * @param int                                                                         $count Höchstzahl.
+	 * @param int                                                                        $count Höchstzahl.
 	 * @return list<string>
 	 */
 	private static function render( array $lists, int $count ): array {
