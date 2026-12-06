@@ -47,9 +47,9 @@ final class Popularity {
 	/**
 	 * Reihenfolge berechnen.
 	 *
-	 * @param string[]                                    $keys     Einträge in redaktioneller Reihenfolge.
-	 * @param array<string, array{seen: float, clicks: float}> $stats Gewichtete Summen je Eintrag.
-	 * @param float                                       $mean     Durchschnittliche Klickrate.
+	 * @param string[]                                                             $keys     Einträge in redaktioneller Reihenfolge.
+	 * @param array<string, array{seen: float, clicks: float}>                     $stats    Gewichtete Summen je Eintrag.
+	 * @param float                                                                $mean     Durchschnittliche Klickrate.
 	 * @param array{prior: int, min_item: int, min_total: int, explore_every: int} $settings Einstellungen.
 	 * @return string[]
 	 */
@@ -85,7 +85,8 @@ final class Popularity {
 		$result = array();
 		$placed = array();
 		$count  = count( $keys );
-		for ( $slot = 1; count( $result ) < $count; $slot++ ) {
+		$filled = 0;
+		for ( $slot = 1; $filled < $count; $slot++ ) {
 			$pool = 0 === $slot % $every ? $fresh : $ranked;
 			$next = null;
 			foreach ( $pool as $key ) {
@@ -107,6 +108,7 @@ final class Popularity {
 			}
 			$placed[ $next ] = true;
 			$result[]        = $next;
+			++$filled;
 		}
 		return $result;
 	}
@@ -123,7 +125,7 @@ final class Popularity {
 	public static function apply( array $rows, array $keys, array $order ): array {
 		$rows   = array_values( $rows );
 		$keys   = array_values( $keys );
-		$by_key  = array();
+		$by_key = array();
 		$rest   = array();
 		foreach ( $rows as $index => $row ) {
 			$key = (string) ( $keys[ $index ] ?? '' );

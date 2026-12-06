@@ -63,9 +63,9 @@ final class Board {
 	/**
 	 * Tabelle mit Balken: Bezeichnung, Anzahl, Anteil.
 	 *
-	 * @param string                      $title Überschrift.
+	 * @param string                               $title Überschrift.
 	 * @param array<int, array{0: string, 1: int}> $rows  Bezeichnung (schon escaped oder Link) und Anzahl.
-	 * @param string                      $empty Text ohne Daten.
+	 * @param string                               $empty Text ohne Daten.
 	 */
 	private static function bars( string $title, array $rows, string $empty = '' ): string {
 		$html  = '<div class="bid-stats__card"><h3>' . esc_html( $title ) . '</h3>';

@@ -396,8 +396,8 @@ final class Tracker {
 	/**
 	 * Gewichtete Sichtungen und Klicks je Eintrag über alle Bereiche.
 	 *
-	 * @param string[]                                $keys     Schlüssel.
-	 * @param array{half_life: int, window: int}      $settings Einstellungen.
+	 * @param string[]                           $keys     Schlüssel.
+	 * @param array{half_life: int, window: int} $settings Einstellungen.
 	 * @return array<string, array{seen: float, clicks: float}>
 	 */
 	public static function decayed( array $keys, array $settings ): array {
@@ -416,7 +416,7 @@ final class Tracker {
 		$since  = gmdate( 'Y-m-d', time() - $settings['window'] * DAY_IN_SECONDS );
 		$marks  = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
 		$params = array_merge( array( $today, (float) $settings['half_life'], $today, (float) $settings['half_life'], self::table( Stats::TABLE_ITEMS ), $since ), $keys );
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Platzhalter für IN werden oben gezählt erzeugt.
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Platzhalter für IN werden oben gezählt erzeugt.
 		$sql = $wpdb->prepare(
 			"SELECT item, SUM(seen * POW(0.5, DATEDIFF(%s, day) / %f)) AS seen, SUM(clicks * POW(0.5, DATEDIFF(%s, day) / %f)) AS clicks FROM %i WHERE day >= %s AND item IN ($marks) GROUP BY item",
 			...$params

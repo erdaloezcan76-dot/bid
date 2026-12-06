@@ -52,8 +52,9 @@ final class Popular {
 		 * @param string[] $keys    Schlüssel in bisheriger Reihenfolge.
 		 * @param string   $context Stelle.
 		 */
-		$order = apply_filters( 'bid_popularity_order', array_keys( $keys ), $context );
-		if ( ! is_array( $order ) ) {
+		$keys  = array_keys( $keys );
+		$order = apply_filters( 'bid_popularity_order', $keys, $context );
+		if ( ! is_array( $order ) || array_values( $order ) === $keys ) {
 			return array();
 		}
 		return array_flip( array_values( array_filter( $order, 'is_string' ) ) );

@@ -59,8 +59,9 @@ final class Render {
 		 * @param string[] $keys    Schlüssel (p + Inhalts-ID) in redaktioneller Reihenfolge.
 		 * @param string   $context Stelle.
 		 */
-		$order = apply_filters( 'bid_popularity_order', array_values( array_filter( $keys ) ), 'discover' );
-		if ( ! is_array( $order ) ) {
+		$known = array_values( array_filter( $keys ) );
+		$order = apply_filters( 'bid_popularity_order', $known, 'discover' );
+		if ( ! is_array( $order ) || array_values( $order ) === $known ) {
 			return $items;
 		}
 		$by_key = array();
