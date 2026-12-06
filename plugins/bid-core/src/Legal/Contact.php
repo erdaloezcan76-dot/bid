@@ -82,6 +82,36 @@ final class Contact {
 	);
 
 	/**
+	 * Platzhalter der ersten Datenschutz-Fassung und die Angaben des Inhabers (06.12.2026).
+	 * Der Knopf „Angaben einsetzen“ tauscht sie auch in Entwürfen, die schon bearbeitet wurden.
+	 */
+	public const PRIVACY_FACTS = array(
+		'<!-- wp:paragraph -->' . "\n" . '<p>[PLATZHALTER: Entwurf. Vor der Veröffentlichung rechtlich prüfen lassen und alle Platzhalter füllen.]</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n" => '',
+		'Hostinger [PLATZHALTER: Firmenname und Anschrift laut Vertrag]. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO [PLATZHALTER: Abschluss bestätigen].' => self::PRIVACY_HOSTING,
+		' [PLATZHALTER: Speicherdauer der Protokolle und ob volle Adressen mit Parametern gespeichert werden, beim Hoster klären.]' => ' ' . self::PRIVACY_LOGS,
+		'zum Beispiel zu Amazon oder über Awin.' => 'zum Beispiel zu Amazon.',
+		'ihre Datenschutzerklärungen gelten. Wir erhalten' => 'ihre Datenschutzerklärungen gelten. Für Amazon ist das die Amazon Europe Core S.à r.l., 38 avenue John F. Kennedy, L-1855 Luxemburg. Wir erhalten',
+		' [PLATZHALTER: E-Mail-Anbieter und wie lange Nachrichten im Postfach bleiben.]' => ' ' . self::PRIVACY_MAIL,
+		'der für uns zuständigen [PLATZHALTER: zuständige Aufsichtsbehörde]. Für alle Anliegen genügt eine Nachricht an die Adresse aus Abschnitt 1.' => 'der für uns zuständigen Behörde: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 31 63, 65021 Wiesbaden. Für alle Anliegen genügt eine Nachricht an die Adresse aus Abschnitt 1. Automatisierte Entscheidungen im Einzelfall oder Profiling (Art. 22 DSGVO) gibt es hier nicht.',
+		'Stand: [PLATZHALTER: Datum der Veröffentlichung]' => 'Stand: Dezember 2026',
+	);
+
+	/**
+	 * Hosting-Angabe in der Datenschutzerklärung.
+	 */
+	public const PRIVACY_HOSTING = 'Hostinger (Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaka, Zypern). Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.';
+
+	/**
+	 * Speicherdauer der Server-Protokolle.
+	 */
+	public const PRIVACY_LOGS = 'Hostinger bewahrt diese Protokolle nach eigener Angabe bis zu 7 Tage auf, danach werden sie gelöscht.';
+
+	/**
+	 * E-Mail-Postfach und Höchstdauer.
+	 */
+	public const PRIVACY_MAIL = 'Das Postfach liegt ebenfalls bei Hostinger (siehe Abschnitt 2, gleicher Vertrag zur Auftragsverarbeitung). Wir löschen deine Nachricht, sobald die Sache erledigt ist, spätestens 12 Monate nach der letzten Nachricht dazu. Länger bleibt eine Nachricht nur, wenn ein Gesetz das verlangt, etwa bei geschäftlichen Schreiben aus steuerlichen Gründen, und dann nur so lange wie vorgeschrieben.';
+
+	/**
 	 * Alte Platzhalter aus den ersten Seitenentwürfen, die der Knopf ersetzt.
 	 */
 	public const OLD_PLACEHOLDERS = array(
@@ -317,15 +347,64 @@ final class Contact {
 	}
 
 	/**
-	 * Schützt E-Mail-Adressen, die direkt im Inhalt stehen (auch als `mailto:`-Link).
+	 * Schützt E-Mail-Adressen (auch als `mailto:`-Link) sowie Name und Telefonnummer aus der Impressum-Maske,
+	 * wenn sie als Klartext im Inhalt stehen. Bots finden im Quelltext dann nur die umgedrehte Fassung.
 	 *
 	 * @param string $content Inhalt.
 	 */
 	public static function protect_content( string $content ): string {
-		if ( ! str_contains( $content, '@' ) ) {
-			return $content;
+		if ( str_contains( $content, '@' ) ) {
+			$content = self::protect_emails( $content );
 		}
-		return self::protect_emails( $content );
+		return self::protect_values( $content, self::data() );
+	}
+
+	/**
+	 * Ersetzt gespeicherten Namen und Telefonnummer im Seitentext durch die geschützte Ausgabe.
+	 * Attribute, Skripte, Formularfelder und Code bleiben unverändert.
+	 *
+	 * @param string                $html HTML.
+	 * @param array<string, string> $data Gespeicherte Angaben.
+	 */
+	public static function protect_values( string $html, array $data ): string {
+		$values = array();
+		foreach ( array( 'name' => 'name', 'mstv_name' => 'name', 'telefon' => 'telefon' ) as $key => $type ) {
+			$value = trim( (string) ( $data[ $key ] ?? '' ) );
+			if ( mb_strlen( $value ) >= 3 ) {
+				$values[ $value ] = $type;
+			}
+		}
+		if ( array() === $values ) {
+			return $html;
+		}
+		// Längere Werte zuerst, damit ein kurzer Wert keinen längeren zerstückelt.
+		uksort( $values, static fn( string $a, string $b ): int => mb_strlen( $b ) <=> mb_strlen( $a ) );
+		$parts = preg_split( '/(<[^>]+>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+		if ( false === $parts ) {
+			return $html;
+		}
+		$skip = 0;
+		foreach ( $parts as $index => $part ) {
+			if ( str_starts_with( $part, '<' ) ) {
+				if ( preg_match( '#^<(script|style|textarea|code|pre)\b#i', $part ) ) {
+					++$skip;
+				} elseif ( preg_match( '#^</(script|style|textarea|code|pre)>#i', $part ) ) {
+					$skip = max( 0, $skip - 1 );
+				}
+				continue;
+			}
+			if ( 0 !== $skip || '' === trim( $part ) ) {
+				continue;
+			}
+			foreach ( $values as $value => $type ) {
+				foreach ( array_unique( array( $value, esc_html( $value ) ) ) as $needle ) {
+					if ( str_contains( $parts[ $index ], $needle ) ) {
+						$parts[ $index ] = str_replace( $needle, self::render( $type, $value ), $parts[ $index ] );
+					}
+				}
+			}
+		}
+		return implode( '', $parts );
 	}
 
 	/**
@@ -565,8 +644,10 @@ final class Contact {
 	 */
 	public static function insert_into( string $slug, string $content ): string {
 		$content = self::strip_contact_form( str_replace( "\r\n", "\n", $content ) );
+		// Klartext-Angaben (z. B. aus dem Rechtstexte-Generator oder von Hand getippt) werden zu Kurzcodes.
+		$content = Generator::to_shortcodes( $content, self::data() );
 		if ( 'datenschutz' === $slug ) {
-			$content = strtr( $content, self::PRIVACY_FORM_TEXT );
+			$content = strtr( $content, self::PRIVACY_FORM_TEXT + self::PRIVACY_FACTS );
 		}
 		if ( self::page_uses_shortcode( $content ) ) {
 			return $content;

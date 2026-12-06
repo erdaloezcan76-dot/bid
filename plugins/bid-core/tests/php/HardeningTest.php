@@ -78,4 +78,23 @@ final class HardeningTest extends TestCase {
 		$this->assertNotFalse( has_action( 'template_redirect', array( Hardening::class, 'redirect_author_archive' ) ) );
 		$this->assertNotFalse( has_filter( 'rest_endpoints', array( Hardening::class, 'filter_rest_endpoints' ) ) );
 	}
+
+	/**
+	 * Feeds und oEmbed verraten keinen Kontonamen.
+	 */
+	public function test_author_name_hidden(): void {
+		Functions\when( 'get_bloginfo' )->justReturn( 'Brauch ich doch!' );
+		Functions\when( 'is_feed' )->justReturn( true );
+		$this->assertSame( 'Brauch ich doch!', Hardening::feed_author( 'Erika Mustermann' ) );
+		Functions\when( 'is_feed' )->justReturn( false );
+		$this->assertSame( 'Erika Mustermann', Hardening::feed_author( 'Erika Mustermann' ) );
+		$data = Hardening::oembed_without_author(
+			array(
+				'title'       => 'X',
+				'author_name' => 'Erika Mustermann',
+				'author_url'  => 'https://example.de/author/erika/',
+			)
+		);
+		$this->assertSame( array( 'title' => 'X' ), $data );
+	}
 }

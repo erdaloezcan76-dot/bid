@@ -50,6 +50,17 @@ final class PageSeederTest extends TestCase {
 		$this->assertStringContainsString( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', $all );
 		$this->assertStringContainsString( 'Preise von Amazon zeigen wir nie', $all );
 		$this->assertDoesNotMatchRegularExpression( '/\bRedaktionsteam\b|\bunser Team\b|Testsieger|Kaufberatung|Kaufempfehlung|wir empfehlen|unsere Empfehlung|jetzt kaufen|\bbeste[nrs]?\b/i', $all );
-		$this->assertStringContainsString( '[PLATZHALTER', $all );
+	}
+
+	/**
+	 * Die Datenschutzerklärung ist ohne Platzhalter und nennt Hoster, Aufsicht und Speicherdauer (Angaben des Inhabers, 06.12.2026).
+	 */
+	public function test_privacy_complete(): void {
+		$privacy = array_column( $this->pages(), 'content', 'slug' )['datenschutz'];
+		$this->assertStringNotContainsString( 'PLATZHALTER', $privacy );
+		$this->assertStringNotContainsString( 'Awin', $privacy );
+		$this->assertStringContainsString( 'Hostinger International Ltd.', $privacy );
+		$this->assertStringContainsString( 'Hessische Beauftragte für Datenschutz', $privacy );
+		$this->assertStringContainsString( 'spätestens 12 Monate', $privacy );
 	}
 }

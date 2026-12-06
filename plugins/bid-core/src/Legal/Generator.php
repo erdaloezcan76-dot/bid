@@ -82,6 +82,11 @@ final class Generator {
 			'' !== $data['mstv_name'] ? __( 'Für § 18 Abs. 2 MStV ist eine eigene verantwortliche Person hinterlegt.', 'bid-core' ) : __( 'Verantwortlich nach § 18 Abs. 2 MStV ist der Betreiber selbst.', 'bid-core' ),
 			__( 'Links zu anderen Websites geben nur die eigene Domain als verweisende Seite weiter (Referrer-Policy strict-origin-when-cross-origin).', 'bid-core' ),
 			__( 'Schriften liegen auf dem eigenen Server. Keine Google Fonts, keine Analysedienste von Drittanbietern, keine Werbenetzwerke.', 'bid-core' ),
+			__( 'Betreiber ist eine Privatperson als Kleinunternehmer (§ 19 UStG), Sitz in Hessen. Zuständige Aufsicht: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 31 63, 65021 Wiesbaden. Kein Datenschutzbeauftragter benannt. Keine automatisierten Entscheidungen oder Profiling.', 'bid-core' ),
+			__( 'Hosting und E-Mail-Postfach: Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaka, Zypern. Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO ist abgeschlossen.', 'bid-core' ),
+			__( 'Server-Protokolle (IP-Adresse, Zeit, Adresse, Browser) hält Hostinger nach eigener Angabe bis zu 7 Tage.', 'bid-core' ),
+			__( 'E-Mails werden gelöscht, sobald die Anfrage erledigt ist, spätestens 12 Monate nach der letzten Nachricht; länger nur bei gesetzlicher Aufbewahrungspflicht und nur so lange wie vorgeschrieben.', 'bid-core' ),
+			__( 'Partnerprogramm: Amazon (Amazon Europe Core S.à r.l., 38 avenue John F. Kennedy, L-1855 Luxemburg).', 'bid-core' ),
 		);
 
 		$categories = Consent::categories();

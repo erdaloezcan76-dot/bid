@@ -235,4 +235,42 @@ final class ContactTest extends TestCase {
 		$this->assertMatchesRegularExpression( '#Verantwortlich</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>\[bid_kontakt feld="name"\]#', $heading );
 		$this->assertStringEndsWith( '<p>Rest</p>', $heading );
 	}
+
+	/**
+	 * Name und Telefonnummer aus der Maske stehen im Seitentext nie im Klartext, Attribute und Code bleiben.
+	 */
+	public function test_protect_values(): void {
+		$this->stored = array(
+			'name'    => 'Erika Mustermann',
+			'telefon' => '+49 170 1234567',
+		);
+		$html = '<p>Betreiberin: Erika Mustermann<br>Telefon: +49 170 1234567</p><input value="Erika Mustermann"><code>Erika Mustermann</code>';
+		$out  = Contact::protect_content( $html );
+		$this->assertStringNotContainsString( '<p>Betreiberin: Erika Mustermann', $out );
+		$this->assertStringNotContainsString( '+49 170 1234567</p>', $out );
+		$this->assertStringContainsString( Contact::encode( 'Erika Mustermann' ), $out );
+		$this->assertStringContainsString( 'value="Erika Mustermann"', $out );
+		$this->assertStringContainsString( '<code>Erika Mustermann</code>', $out );
+		$this->assertSame( '<p>ohne</p>', Contact::protect_content( '<p>ohne</p>' ) );
+	}
+
+	/**
+	 * Knopf „Angaben einsetzen“: Klartext wird Kurzcode, alte Datenschutz-Platzhalter bekommen die Angaben des Inhabers.
+	 */
+	public function test_insert_into_replaces_plain_values_and_facts(): void {
+		$this->stored = array(
+			'name'  => 'Erika Mustermann',
+			'email' => 'erika@example.de',
+		);
+		$imprint = Contact::insert_into( 'impressum', '<p>Erika Mustermann<br>erika@example.de</p>' );
+		$this->assertStringNotContainsString( 'Mustermann', $imprint );
+		$this->assertStringNotContainsString( 'erika@example.de', $imprint );
+		$this->assertStringContainsString( '[bid_kontakt feld="name"]', $imprint );
+
+		$old     = '<p>Verantwortlich: [bid_kontakt feld="name"]</p><p>Die Website liegt bei Hostinger [PLATZHALTER: Firmenname und Anschrift laut Vertrag]. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO [PLATZHALTER: Abschluss bestätigen].</p><p>Stand: [PLATZHALTER: Datum der Veröffentlichung]</p>';
+		$privacy = Contact::insert_into( 'datenschutz', $old );
+		$this->assertStringNotContainsString( 'PLATZHALTER', $privacy );
+		$this->assertStringContainsString( Contact::PRIVACY_HOSTING, $privacy );
+		$this->assertStringContainsString( 'Stand: Dezember 2026', $privacy );
+	}
 }
