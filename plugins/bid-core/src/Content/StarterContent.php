@@ -376,9 +376,10 @@ final class StarterContent {
 			}
 			echo '</div>';
 		}
-		echo '<p data-bid-starter-refresh>';
+		// Ein <div>, kein <p>: Ein <form> in einem <p> schließt der Browser vorher, dann fände das Skript das Formular nicht.
+		echo '<div data-bid-starter-refresh>';
 		self::button( 'refresh', '', __( 'Startbeiträge aktualisieren', 'bid-core' ), 'secondary' );
-		echo ' <span data-bid-starter-status aria-live="polite"></span></p><p class="description">' . esc_html__( 'Ein Klick reicht: Die Seite arbeitet alle Beiträge in kleinen Schritten ab. Lass sie offen, bis die Meldung erscheint.', 'bid-core' ) . '</p><p>';
+		echo ' <span data-bid-starter-status aria-live="polite"></span></div><p class="description">' . esc_html__( 'Ein Klick reicht: Die Seite arbeitet alle Beiträge in kleinen Schritten ab. Lass sie offen, bis die Meldung erscheint.', 'bid-core' ) . '</p><p>';
 		self::button( 'remove', '', __( 'Startinhalte entfernen', 'bid-core' ), 'secondary' );
 		echo '</p>';
 		/**
@@ -401,8 +402,9 @@ final class StarterContent {
 			'done'   => admin_url( 'admin.php?page=' . self::SLUG . '&updated=1' ),
 			'start'  => __( 'Läuft …', 'bid-core' ),
 			'error'  => __( 'Kurze Pause, der Server antwortet nicht. Neuer Versuch in 15 Sekunden …', 'bid-core' ),
+			'failed' => __( 'Abgebrochen, der Server hat 20-mal nicht geantwortet. Bitte später noch einmal klicken.', 'bid-core' ),
 		);
-		$js     = '(function(c){var box=document.querySelector("[data-bid-starter-refresh]");if(!box){return;}var form=box.querySelector("form"),el=box.querySelector("[data-bid-starter-status]"),fails=0;form.addEventListener("submit",function(e){e.preventDefault();var btn=form.querySelector("[type=submit]");btn.disabled=true;el.textContent=c.start;step(0);});function step(o){var b=new FormData();b.append("action",c.action);b.append("_ajax_nonce",c.nonce);b.append("offset",String(o));fetch(c.url,{method:"POST",body:b,credentials:"same-origin"}).then(function(r){return r.json();}).then(function(r){if(!r||!r.success){throw new Error();}fails=0;el.textContent=r.data.text;if(r.data.more){step(r.data.offset);}else{location.href=c.done;}}).catch(function(){if(++fails>20){form.querySelector("[type=submit]").disabled=false;return;}el.textContent=c.error;setTimeout(function(){step(o);},15000);});}})(' . wp_json_encode( $config ) . ');';
+		$js     = '(function(c){var box=document.querySelector("[data-bid-starter-refresh]");if(!box){return;}var form=box.querySelector("form"),el=box.querySelector("[data-bid-starter-status]"),fails=0;form.addEventListener("submit",function(e){e.preventDefault();var btn=form.querySelector("[type=submit]");btn.disabled=true;el.textContent=c.start;step(0);});function step(o){var b=new FormData();b.append("action",c.action);b.append("_ajax_nonce",c.nonce);b.append("offset",String(o));fetch(c.url,{method:"POST",body:b,credentials:"same-origin"}).then(function(r){if(!r.ok){throw new Error("HTTP "+r.status);}return r.json();}).then(function(r){if(!r||!r.success){throw new Error("Antwort ohne Erfolg");}fails=0;el.textContent=r.data.text;if(r.data.more){step(r.data.offset);}else{location.href=c.done;}}).catch(function(err){if(++fails>20){form.querySelector("[type=submit]").disabled=false;el.textContent=c.failed;return;}el.textContent=c.error+" ("+(err&&err.message?err.message:"?")+")";setTimeout(function(){step(o);},15000);});}})(' . wp_json_encode( $config ) . ');';
 		wp_print_inline_script_tag( $js );
 	}
 
