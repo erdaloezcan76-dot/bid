@@ -29,7 +29,7 @@ foreach ( array( 'bid_guide', 'bid_collection' ) as $bid_type ) {
 
 $bid_legal   = array();
 $bid_preview = current_user_can( 'edit_pages' );
-foreach ( array( 'impressum', 'datenschutz', 'werbung-und-partnerlinks', 'so-arbeiten-wir' ) as $bid_slug ) {
+foreach ( array( 'impressum', 'datenschutz', 'cookies', 'werbung-und-partnerlinks', 'so-arbeiten-wir' ) as $bid_slug ) {
 	$bid_page = get_page_by_path( $bid_slug );
 	if ( ! $bid_page instanceof WP_Post ) {
 		continue;

@@ -10,12 +10,14 @@ declare(strict_types=1);
 namespace BrauchIchDoch\Core\Privacy;
 
 /**
- * Schaltet zwei WordPress-Standards ab, die mit dem Projekt nicht zusammenpassen:
+ * Schaltet WordPress-Standards ab, die mit dem Projekt nicht zusammenpassen:
  *
  * - Emoji-Skript: lädt in Browsern ohne Emoji-Unterstützung Grafiken von einem fremden Server (s.w.org).
  *   Das widerspricht „keine externen Ressourcen ohne Einwilligung“.
  * - Autorenseiten und die Benutzerliste der REST-API für nicht angemeldete Aufrufe: verraten den Anmeldenamen der
  *   Redaktion. Es gibt keine Personenprofile auf der Seite, daher leiten Autorenseiten zur Startseite.
+ * - Kommentare, Pingbacks und Gravatar-Bilder: Das Theme zeigt keine Kommentare. Offene Kommentare
+ *   würden Kommentar-Cookies und Bilder von gravatar.com (fremder Server) ermöglichen.
  *
  * Abschaltbar mit dem Filter `bid_privacy_hardening` (false).
  */
@@ -36,6 +38,10 @@ final class Hardening {
 		add_action( 'init', array( self::class, 'remove_emoji' ) );
 		add_action( 'template_redirect', array( self::class, 'redirect_author_archive' ) );
 		add_filter( 'rest_endpoints', array( self::class, 'filter_rest_endpoints' ) );
+		// Keine Kommentare und Pingbacks: Das Theme zeigt keine, also auch keine Kommentar-Cookies oder Gravatar-Bilder.
+		add_filter( 'comments_open', '__return_false', 20 );
+		add_filter( 'pings_open', '__return_false', 20 );
+		add_filter( 'pre_option_show_avatars', '__return_zero' );
 	}
 
 	/**

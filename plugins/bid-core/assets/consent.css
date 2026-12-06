@@ -54,3 +54,10 @@
 @media (max-width: 420px) {
 	.bid-consent__actions { grid-template-columns: 1fr; }
 }
+
+/* Einbettung (Video, Karte …) hinter Einwilligung, bid-core ExternalMedia::frame(). */
+.bid-ext-media--frame { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; width: 100%; aspect-ratio: 16 / 9; padding: 20px; border: 1.5px dashed currentcolor; border-radius: 12px; box-sizing: border-box; }
+.bid-ext-media--frame.is-loaded { padding: 0; border: 0; }
+.bid-ext-media--frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
+.bid-ext-media--frame .bid-ext-media__load,
+.bid-ext-media--frame .bid-ext-media__always { padding: 8px 14px; border: 1.5px solid currentcolor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }

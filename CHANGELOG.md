@@ -4,6 +4,17 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Datenschutz-Scan und Cookie-Seite, ADR-0012)
+- bid-core: automatischer Datenschutz-Scan (BrauchIchDoch → Datenschutz-Scan). Ruft täglich und zwei Minuten nach jeder Plugin- oder Theme-Änderung bis zu 14 eigene Seiten wie ein Besucher ohne Einwilligung ab und sucht Cookies, localStorage-Schlüssel, Skripte mit Speicherzugriff und fremde Server (auch Preconnect, DNS-Prefetch, Preload, CSS). Unbekanntes: rote Admin-Warnung und einmalige E-Mail an die Admin-Adresse. Einordnen per Formular, abschaltbar, Rhythmus und weitere Adressen einstellbar.
+- Neue Seite „Cookies“ (`/cookies/`, Entwurf über „Seitenentwürfe aktualisieren“) mit Kurzcode `[bid_cookie_liste]`: alle Einträge je Stufe mit Anbieter, Zweck und Dauer, Bildserver aus dem letzten Scan, Datum der letzten Prüfung. Link im Seitenfuß unter Rechtliches. Datenschutz-Vorlage verweist darauf.
+- Rechtstexte-Generator bekommt die Befunde als Fakten (`bid_legal_facts`). Technischer Nachweis: `docs/recht/COOKIES.md`.
+- `bid-staging-gate`: Filter `bid_staging_gate_pass`, damit der Scan mit Einmal-Schlüssel die Testseite prüfen kann (ungecacht).
+
+### Geändert (Einwilligung)
+- Eingebettete Inhalte (YouTube, Karten, Social Media, `<iframe>` in HTML-Blöcken) laden erst nach Einwilligung „Externe Medien“ oder Klick; fremde Skripte in Inhalten fallen weg. Der Banner fragt deshalb alle Besucher einmal neu.
+- Der alte Merker „Bilder immer laden“ (`bid_external_media`) gilt nicht mehr als Einwilligung und wird gelöscht.
+- Kommentare, Pingbacks und Gravatar-Bilder abgeschaltet (das Theme zeigt keine).
+
 ### Geändert (Amazon-Abrufe gedrosselt)
 - bid-sources: neue Klasse `Amazon\Throttle`. Höchstens 20 Amazon-Anfragen je 10 Minuten (Option `bid_amazon_window_limit`, 1–60), mindestens 1,1 s Abstand. Ist das Fenster voll, warten alle Läufe automatisch bis zum nächsten.
 - Nach einer Sperre von Amazon (HTTP 429) steigt die Pause stufenweise: 5, 15, 60, 180 Minuten. Ein erfolgreicher Abruf setzt die Stufe zurück.

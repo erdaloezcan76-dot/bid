@@ -27,6 +27,9 @@ use BrauchIchDoch\Core\Privacy\Consent;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
 use BrauchIchDoch\Core\Privacy\Hardening;
 use BrauchIchDoch\Core\Privacy\ReferrerPolicy;
+use BrauchIchDoch\Core\Privacy\Scan\AdminPage as PrivacyScanAdmin;
+use BrauchIchDoch\Core\Privacy\Scan\CookieList;
+use BrauchIchDoch\Core\Privacy\Scan\Scanner as PrivacyScanner;
 
 /**
  * Verdrahtet die Module des Core-Plugins.
@@ -47,6 +50,8 @@ final class Plugin {
 		Consent::register();
 		ReferrerPolicy::register();
 		Hardening::register();
+		PrivacyScanner::register();
+		CookieList::register();
 		LiteSpeed::register();
 		Contact::hooks();
 		Generator::hooks();
@@ -66,6 +71,7 @@ final class Plugin {
 		}
 		if ( is_admin() ) {
 			( new Menu() )->register();
+			PrivacyScanAdmin::register();
 			( new PageSeeder( dirname( __DIR__ ) . '/data/pages.json' ) )->register();
 			( new StarterContent( dirname( __DIR__ ) . '/data/starter-content.json' ) )->register();
 			( new Content\PageTexts( dirname( __DIR__ ) . '/data/page-texts.json' ) )->register();

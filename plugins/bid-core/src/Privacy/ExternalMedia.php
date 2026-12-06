@@ -41,6 +41,95 @@ final class ExternalMedia {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'register_assets' ) );
 		add_filter( 'bid_consent_categories', array( self::class, 'consent_category' ), 5 );
 		add_shortcode( self::SHORTCODE, array( self::class, 'settings_html' ) );
+		// Einbettungen (YouTube, Karten, Social Media, eigenes HTML) erst nach Einwilligung.
+		foreach ( array( 'embed_oembed_html', 'the_content', 'render_block_core/html', 'render_block_core/embed', 'widget_text_content', 'widget_block_content' ) as $hook ) {
+			add_filter( $hook, array( self::class, 'gate_html' ), 99 );
+		}
+	}
+
+	/**
+	 * Fremde Frames durch Platzhalter ersetzen und fremde Skripte entfernen.
+	 *
+	 * Ein `<iframe>` von einem fremden Server lädt erst nach Einwilligung „Externe Medien“ oder
+	 * nach Klick. `<script src>` von fremden Servern (z. B. Einbett-Skripte sozialer Netzwerke)
+	 * fällt weg; der verlinkte Inhalt bleibt als Link stehen.
+	 *
+	 * @param mixed $html HTML.
+	 * @return mixed
+	 */
+	public static function gate_html( mixed $html ): mixed {
+		if ( ! is_string( $html ) || ( false === stripos( $html, '<iframe' ) && false === stripos( $html, '<script' ) ) ) {
+			return $html;
+		}
+		$own = function_exists( 'home_url' ) ? (string) parse_url( home_url( '/' ), PHP_URL_HOST ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- nur Host.
+		return self::gate( $html, $own );
+	}
+
+	/**
+	 * Ersetzung ohne WordPress-Abhängigkeit (für Tests).
+	 *
+	 * @param string $html HTML.
+	 * @param string $own  Eigener Host.
+	 */
+	public static function gate( string $html, string $own ): string {
+		$foreign = static function ( string $url ) use ( $own ): bool {
+			$url  = str_starts_with( $url, '//' ) ? 'https:' . $url : $url;
+			$host = parse_url( html_entity_decode( $url, ENT_QUOTES ), PHP_URL_HOST ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- nur Host.
+			if ( ! is_string( $host ) || '' === $host ) {
+				return false;
+			}
+			$bare = static fn( string $h ): string => (string) preg_replace( '/^www\./', '', strtolower( $h ) );
+			return $bare( $host ) !== $bare( $own );
+		};
+		$html = (string) preg_replace_callback(
+			'#<iframe\b([^>]*)>.*?</iframe>#is',
+			static function ( array $m ) use ( $foreign ): string {
+				if ( 1 !== preg_match( '#\ssrc\s*=\s*(["\'])(.*?)\1#is', $m[1], $src ) || ! $foreign( $src[2] ) ) {
+					return $m[0];
+				}
+				$title = 1 === preg_match( '#\stitle\s*=\s*(["\'])(.*?)\1#is', $m[1], $t ) ? html_entity_decode( $t[2], ENT_QUOTES ) : '';
+				return self::frame( html_entity_decode( $src[2], ENT_QUOTES ), $title );
+			},
+			$html
+		);
+		return (string) preg_replace_callback(
+			'#<script\b([^>]*)>\s*</script>#is',
+			static function ( array $m ) use ( $foreign ): string {
+				return 1 === preg_match( '#\ssrc\s*=\s*(["\'])(.*?)\1#is', $m[1], $src ) && $foreign( $src[2] ) ? '' : $m[0];
+			},
+			$html
+		);
+	}
+
+	/**
+	 * Platzhalter für einen eingebetteten Inhalt (iframe) von einem fremden Server.
+	 *
+	 * @param string $url   Adresse (https).
+	 * @param string $title Titel des Frames.
+	 */
+	public static function frame( string $url, string $title ): string {
+		$url = str_starts_with( $url, '//' ) ? 'https:' . $url : $url;
+		if ( 1 !== preg_match( '#^https://[^\s"\'<>]+$#i', $url ) ) {
+			return '';
+		}
+		self::$needed = true;
+		if ( function_exists( 'wp_enqueue_script' ) && function_exists( 'did_action' ) && did_action( 'wp_enqueue_scripts' ) ) {
+			wp_enqueue_script( self::HANDLE );
+		}
+		$host = (string) parse_url( $url, PHP_URL_HOST ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- nur Host.
+		/* translators: %s: Anbieter (Domain). */
+		$load = sprintf( __( 'Inhalt von %s laden', 'bid-core' ), $host );
+		/* translators: %s: Anbieter (Domain). */
+		$note = sprintf( __( 'Beim Laden geht deine IP-Adresse an %s, der Anbieter kann Cookies setzen.', 'bid-core' ), $host );
+		return sprintf(
+			'<span class="bid-ext-media bid-ext-media--frame" data-bid-ext-frame="%1$s" data-bid-ext-alt="%2$s"><button type="button" class="bid-ext-media__load" data-bid-ext-load>%3$s</button><button type="button" class="bid-ext-media__always" data-bid-consent-open>%4$s</button><small class="bid-ext-media__note">%5$s</small> <a href="%1$s" target="_blank" rel="noopener">%6$s</a></span>',
+			esc_url( $url ),
+			esc_attr( $title ),
+			esc_html( $load ),
+			esc_html__( 'Externe Medien erlauben (Cookie-Einstellungen)', 'bid-core' ),
+			esc_html( $note ),
+			esc_html__( 'direkt beim Anbieter öffnen', 'bid-core' )
+		);
 	}
 
 	/**
@@ -54,7 +143,7 @@ final class ExternalMedia {
 		return array(
 			self::CATEGORY => array(
 				'label' => __( 'Externe Medien', 'bid-core' ),
-				'text'  => __( 'Produktbilder von Amazon und anderen Partnern, direkt von deren Servern geladen. Dabei geht deine IP-Adresse dorthin. Ohne Einwilligung siehst du einen Platzhalter.', 'bid-core' ),
+				'text'  => __( 'Produktbilder von Amazon und anderen Partnern sowie eingebettete Inhalte (etwa Videos), direkt von deren Servern geladen. Dabei geht deine IP-Adresse dorthin, die Anbieter können eigene Cookies setzen. Ohne Einwilligung siehst du einen Platzhalter.', 'bid-core' ),
 			),
 		) + $categories;
 	}
