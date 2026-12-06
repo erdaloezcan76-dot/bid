@@ -217,6 +217,8 @@ final class PrivacyScanTest extends TestCase {
 		$html = CookieList::html( $rows, array( 'necessary' => 'Notwendig', 'media' => 'Externe Medien' ), 1765000000 );
 		$this->assertStringContainsString( '<h3>Notwendig</h3>', $html );
 		$this->assertStringContainsString( '<h3>Externe Medien</h3>', $html );
+		$this->assertStringContainsString( '<th scope="col">Zweck</th>', $html );
+		$this->assertStringContainsString( 'data-label="Dauer"', $html );
 		$this->assertStringContainsString( 'Nur für die Redaktion', $html );
 		$this->assertStringContainsString( 'wordpress_logged_in_*', $html );
 		$this->assertStringContainsString( 'Zuletzt automatisch geprüft', $html );

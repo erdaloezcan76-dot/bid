@@ -78,8 +78,8 @@ final class CookieList {
 					'name'     => $host,
 					'kind'     => self::kind( 'host' ),
 					'provider' => str_contains( $host, 'amazon' ) ? 'Amazon' : $host,
-					'purpose'  => __( 'Produktbilder. Der Server erfährt deine IP-Adresse und Browserangaben. Lädt erst nach Einwilligung oder Klick auf „Bild laden“.', 'bid-core' ),
-					'duration' => __( 'kein Speicher bei uns; Cookies des Anbieters möglich', 'bid-core' ),
+					'purpose'  => __( 'Produktbilder. Der Server erfährt deine IP-Adresse und Browserangaben und kann eigene Cookies setzen. Lädt erst nach Einwilligung oder Klick auf „Bild laden“.', 'bid-core' ),
+					'duration' => __( 'beim Laden', 'bid-core' ),
 					'audience' => 'visitors',
 				);
 			}
@@ -88,8 +88,8 @@ final class CookieList {
 					'name'     => __( 'Bildserver von Amazon und Partnern', 'bid-core' ),
 					'kind'     => self::kind( 'host' ),
 					'provider' => __( 'Amazon, Partner', 'bid-core' ),
-					'purpose'  => __( 'Produktbilder. Der Server erfährt deine IP-Adresse und Browserangaben. Lädt erst nach Einwilligung oder Klick auf „Bild laden“.', 'bid-core' ),
-					'duration' => __( 'kein Speicher bei uns; Cookies des Anbieters möglich', 'bid-core' ),
+					'purpose'  => __( 'Produktbilder. Der Server erfährt deine IP-Adresse und Browserangaben und kann eigene Cookies setzen. Lädt erst nach Einwilligung oder Klick auf „Bild laden“.', 'bid-core' ),
+					'duration' => __( 'beim Laden', 'bid-core' ),
 					'audience' => 'visitors',
 				);
 			}
@@ -139,12 +139,12 @@ final class CookieList {
 			}
 			$html .= '<h3>' . esc_html( $labels[ $category ] ?? $category ) . '</h3>';
 			$html .= 'necessary' === $category
-				? '<p>' . esc_html__( 'Immer aktiv, weil die Seite sonst nicht funktioniert oder weil du die Funktion selbst auswählst.', 'bid-core' ) . '</p>'
-				: '<p>' . esc_html__( 'Nur mit deiner Einwilligung. Standardmäßig aus.', 'bid-core' ) . '</p>';
+				? self::note( __( 'Immer aktiv', 'bid-core' ), __( 'Ohne geht die Seite nicht, oder du hast die Funktion selbst gewählt.', 'bid-core' ) )
+				: self::note( __( 'Nur mit Einwilligung', 'bid-core' ), __( 'Standardmäßig aus. Du schaltest es im Cookie-Banner ein oder aus.', 'bid-core' ) );
 			$html .= self::table( $visible );
 		}
 		if ( array() !== $editors ) {
-			$html .= '<h3>' . esc_html__( 'Nur für die Redaktion', 'bid-core' ) . '</h3><p>' . esc_html__( 'Diese Cookies entstehen nur bei der Anmeldung im Redaktionsbereich, nie bei einem normalen Besuch.', 'bid-core' ) . '</p>';
+			$html .= '<h3>' . esc_html__( 'Nur für die Redaktion', 'bid-core' ) . '</h3>' . self::note( __( 'Nie bei deinem Besuch', 'bid-core' ), __( 'Diese Cookies entstehen nur bei der Anmeldung im Redaktionsbereich.', 'bid-core' ) );
 			$html .= self::table( $editors );
 		}
 		if ( $time > 0 ) {
@@ -155,15 +155,37 @@ final class CookieList {
 	}
 
 	/**
-	 * Tabelle.
+	 * Hinweis unter der Überschrift einer Stufe, mit Etikett.
+	 *
+	 * @param string $badge Etikett.
+	 * @param string $text  Text.
+	 */
+	private static function note( string $badge, string $text ): string {
+		return '<p class="bid-cookie-list__note"><span class="bid-cookie-list__badge">' . esc_html( $badge ) . '</span> ' . esc_html( $text ) . '</p>';
+	}
+
+	/**
+	 * Tabelle: Name (mit Art), Zweck (mit Anbieter), Dauer. Auf dem Handy stapeln sich die Zeilen als Karten.
 	 *
 	 * @param array<int|string, array<string, string>> $items Zeilen.
 	 */
 	private static function table( array $items ): string {
-		$html = '<figure class="wp-block-table"><table><thead><tr><th>' . esc_html__( 'Name', 'bid-core' ) . '</th><th>' . esc_html__( 'Art', 'bid-core' ) . '</th><th>' . esc_html__( 'Anbieter', 'bid-core' ) . '</th><th>' . esc_html__( 'Zweck', 'bid-core' ) . '</th><th>' . esc_html__( 'Dauer', 'bid-core' ) . '</th></tr></thead><tbody>';
+		$name    = __( 'Name', 'bid-core' );
+		$purpose = __( 'Zweck', 'bid-core' );
+		$expires = __( 'Dauer', 'bid-core' );
+		$html    = '<div class="bid-cookie-table"><table><thead><tr><th scope="col">' . esc_html( $name ) . '</th><th scope="col">' . esc_html( $purpose ) . '</th><th scope="col">' . esc_html( $expires ) . '</th></tr></thead><tbody>';
 		foreach ( $items as $row ) {
-			$html .= '<tr><td><code>' . esc_html( $row['name'] ) . '</code></td><td>' . esc_html( $row['kind'] ) . '</td><td>' . esc_html( $row['provider'] ) . '</td><td>' . esc_html( $row['purpose'] ) . '</td><td>' . esc_html( $row['duration'] ) . '</td></tr>';
+			$html .= '<tr>';
+			$html .= '<th scope="row" data-label="' . esc_attr( $name ) . '"><code class="bid-cookie-table__name">' . esc_html( $row['name'] ) . '</code><span class="bid-cookie-table__kind">' . esc_html( $row['kind'] ) . '</span></th>';
+			$html .= '<td data-label="' . esc_attr( $purpose ) . '">' . esc_html( $row['purpose'] );
+			if ( '' !== $row['provider'] ) {
+				/* translators: %s: Anbieter. */
+				$html .= '<span class="bid-cookie-table__provider">' . esc_html( sprintf( __( 'Anbieter: %s', 'bid-core' ), $row['provider'] ) ) . '</span>';
+			}
+			$html .= '</td>';
+			$html .= '<td data-label="' . esc_attr( $expires ) . '" class="bid-cookie-table__duration">' . esc_html( $row['duration'] ) . '</td>';
+			$html .= '</tr>';
 		}
-		return $html . '</tbody></table></figure>';
+		return $html . '</tbody></table></div>';
 	}
 }

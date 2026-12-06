@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Cookie-Seite übersichtlich)
+- Die Liste auf der Cookie-Seite ist jetzt eine echte Tabelle im Markenlook: dunkle Kopfzeile, Zeilenlinien und Streifen, drei Spalten (Name als Code-Pille mit Art darunter, Zweck mit Anbieter, Dauer). Jede Gruppe hat ein gelbes Etikett („Immer aktiv“, „Nur mit Einwilligung“, „Nie bei deinem Besuch“). Auf dem Handy wird jede Zeile zur Karte.
+
 ### Geändert (Über uns: Feinschliff)
 - Theme 0.12.1: Bühne ohne gleichmäßiges Punkteraster, dafür funkelnde Sterne, eine Sternschnuppe und ein gelb leuchtender Horizont als Abschluss (Bewegung nur ohne „reduzierte Bewegung“).
 - Karten: Ein schmaler Abschnitt, der allein in seiner Reihe stünde, läuft jetzt über die ganze Breite (`brauchichdoch_about_wide()`), egal in welcher Reihenfolge die Abschnitte stehen.

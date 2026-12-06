@@ -61,3 +61,39 @@
 .bid-ext-media--frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
 .bid-ext-media--frame .bid-ext-media__load,
 .bid-ext-media--frame .bid-ext-media__always { padding: 8px 14px; border: 1.5px solid currentcolor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* Cookie-Seite: [bid_cookie_liste] (bid-core CookieList). Farben aus dem Theme, mit Rückfallwerten. */
+.bid-cookie-list h3 { margin: 2em 0 0.4em; }
+.bid-cookie-list__note { margin: 0 0 14px; color: var(--bid-muted, #555); font-size: 0.95em; }
+.bid-cookie-list__badge { display: inline-block; margin-right: 6px; padding: 2px 10px; border-radius: 999px; background: var(--bid-signal, #ffd400); color: var(--bid-on-signal, #121212); font-size: 0.8em; font-weight: 700; letter-spacing: 0.02em; vertical-align: 1px; }
+.bid-cookie-table { margin: 0 0 1.5em; overflow-x: auto; border: 1.5px solid var(--bid-line-strong, #d9d4ca); border-radius: var(--bid-radius, 16px); background: var(--bid-surface, #fff); }
+.bid-cookie-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.95em; line-height: 1.5; }
+.bid-cookie-table th,
+.bid-cookie-table td { padding: 14px 16px; border: 0; border-bottom: 1px solid var(--bid-line, #e7e2d8); text-align: left; vertical-align: top; }
+.bid-cookie-table thead th { background: var(--bid-ink, #121212); color: var(--bid-on-ink, #fff); font-size: 0.8em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.bid-cookie-table tbody tr:last-child > * { border-bottom: 0; }
+.bid-cookie-table tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--bid-ink, #121212) 3%, transparent); }
+.bid-cookie-table tbody th { width: 34%; font-weight: 400; }
+.bid-cookie-table__name { display: inline-block; max-width: 100%; padding: 2px 8px; border-radius: 6px; background: var(--bid-ground, #f6f4ef); color: var(--bid-ink, #121212); font-size: 0.9em; font-weight: 600; overflow-wrap: anywhere; }
+.bid-cookie-table__kind,
+.bid-cookie-table__provider { display: block; margin-top: 6px; color: var(--bid-muted, #666); font-size: 0.85em; }
+.bid-cookie-table__duration { width: 18%; white-space: normal; }
+.bid-cookie-list__checked { margin-top: 1em; color: var(--bid-muted, #666); }
+@media (max-width: 640px) {
+	.bid-cookie-table { overflow: visible; border: 0; background: transparent; }
+	.bid-cookie-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.bid-cookie-table table,
+	.bid-cookie-table tbody,
+	.bid-cookie-table tr,
+	.bid-cookie-table th,
+	.bid-cookie-table td { display: block; width: auto; }
+	.bid-cookie-table tr { margin: 0 0 12px; border: 1.5px solid var(--bid-line-strong, #d9d4ca); border-radius: var(--bid-radius, 16px); background: var(--bid-surface, #fff); overflow: hidden; }
+	.bid-cookie-table tbody tr:nth-child(even) > * { background: transparent; }
+	.bid-cookie-table th,
+	.bid-cookie-table td { padding: 10px 14px; }
+	.bid-cookie-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--bid-muted, #666); font-size: 0.75em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+	.bid-cookie-table tbody th,
+	.bid-cookie-table__duration { width: auto; }
+	.bid-cookie-table tbody th { padding-top: 14px; }
+	.bid-cookie-table tr > :last-child { border-bottom: 0; }
+}
