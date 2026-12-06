@@ -152,7 +152,8 @@ final class Analyzer {
 		}
 
 		foreach ( $doc->getElementsByTagName( 'link' ) as $el ) {
-			$rels = preg_split( '/\s+/', strtolower( trim( $el->getAttribute( 'rel' ) ) ) ) ?: array();
+			$rels = preg_split( '/\s+/', strtolower( trim( $el->getAttribute( 'rel' ) ) ) );
+			$rels = false === $rels ? array() : $rels;
 			$href = $el->getAttribute( 'href' );
 			if ( '' === $href || array() === array_intersect( $rels, self::LOADING_RELS ) ) {
 				continue;
@@ -172,7 +173,7 @@ final class Analyzer {
 		// Inline-Stile und <style>: url(…) und @import.
 		$styles = array();
 		foreach ( $doc->getElementsByTagName( 'style' ) as $el ) {
-			$styles[] = (string) $el->textContent;
+			$styles[] = (string) $el->textContent; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM-Eigenschaft.
 		}
 		$xpath = new \DOMXPath( $doc );
 		$nodes = $xpath->query( '//*[@style]' );
@@ -199,7 +200,7 @@ final class Analyzer {
 			if ( '' !== $el->getAttribute( 'src' ) ) {
 				continue;
 			}
-			$found             = self::script( (string) $el->textContent );
+			$found             = self::script( (string) $el->textContent ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM-Eigenschaft.
 			$result['keys']    = array_merge( $result['keys'], $found['keys'] );
 			$result['cookies'] = array_merge( $result['cookies'], $found['cookies'] );
 		}
@@ -220,7 +221,7 @@ final class Analyzer {
 		$urls = array();
 		foreach ( explode( ',', $srcset ) as $part ) {
 			$url = strtok( trim( $part ), " \t\n" );
-			if ( false !== $url && '' !== $url ) {
+			if ( false !== $url ) {
 				$urls[] = $url;
 			}
 		}

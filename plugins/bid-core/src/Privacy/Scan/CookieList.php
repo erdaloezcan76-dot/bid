@@ -160,7 +160,7 @@ final class CookieList {
 	 * @param array<int|string, array<string, string>> $items Zeilen.
 	 */
 	private static function table( array $items ): string {
-		$html  = '<figure class="wp-block-table"><table><thead><tr><th>' . esc_html__( 'Name', 'bid-core' ) . '</th><th>' . esc_html__( 'Art', 'bid-core' ) . '</th><th>' . esc_html__( 'Anbieter', 'bid-core' ) . '</th><th>' . esc_html__( 'Zweck', 'bid-core' ) . '</th><th>' . esc_html__( 'Dauer', 'bid-core' ) . '</th></tr></thead><tbody>';
+		$html = '<figure class="wp-block-table"><table><thead><tr><th>' . esc_html__( 'Name', 'bid-core' ) . '</th><th>' . esc_html__( 'Art', 'bid-core' ) . '</th><th>' . esc_html__( 'Anbieter', 'bid-core' ) . '</th><th>' . esc_html__( 'Zweck', 'bid-core' ) . '</th><th>' . esc_html__( 'Dauer', 'bid-core' ) . '</th></tr></thead><tbody>';
 		foreach ( $items as $row ) {
 			$html .= '<tr><td><code>' . esc_html( $row['name'] ) . '</code></td><td>' . esc_html( $row['kind'] ) . '</td><td>' . esc_html( $row['provider'] ) . '</td><td>' . esc_html( $row['purpose'] ) . '</td><td>' . esc_html( $row['duration'] ) . '</td></tr>';
 		}

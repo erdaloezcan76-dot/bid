@@ -18,6 +18,8 @@ use BrauchIchDoch\Core\Privacy\Scan\Inventory;
 use BrauchIchDoch\Core\Privacy\Scan\Scanner;
 use PHPUnit\Framework\TestCase;
 
+// phpcs:disable WordPress.WP.EnqueuedResources -- Test-HTML mit <script> und <link>, nichts wird ausgegeben.
+
 /**
  * Erkennt fremde Server, Speicherschlüssel und Cookies; teilt in bekannt und unbekannt.
  */
@@ -47,7 +49,7 @@ final class PrivacyScanTest extends TestCase {
 	 * Fremde Server beim Seitenaufruf, auch Preconnect und DNS-Prefetch; Links und Platzhalter nicht.
 	 */
 	public function test_html_finds_foreign_hosts_but_not_links_or_placeholders(): void {
-		$html = '<html><head>'
+		$html  = '<html><head>'
 			. '<link rel="preconnect" href="https://fonts.gstatic.com">'
 			. '<link rel="dns-prefetch" href="//m.media-amazon.com">'
 			. '<link rel="stylesheet" href="https://brauchichdoch.de/wp-content/themes/x/style.css?ver=1">'
@@ -121,11 +123,11 @@ final class PrivacyScanTest extends TestCase {
 	 */
 	public function test_split_known_and_unknown(): void {
 		$findings = array(
-			'storage:bid_consent'           => array(
+			'storage:bid_consent'             => array(
 				'type' => 'storage',
 				'key'  => 'bid_consent',
 			),
-			'cookie:wordpress_logged_in_ab' => array(
+			'cookie:wordpress_logged_in_ab'   => array(
 				'type' => 'cookie',
 				'key'  => 'wordpress_logged_in_ab',
 			),
@@ -137,15 +139,16 @@ final class PrivacyScanTest extends TestCase {
 				'type' => 'consent-host',
 				'key'  => 'm.media-amazon.com',
 			),
-			'cookie:_ga'                    => array(
+			'cookie:_ga'                      => array(
 				'type' => 'cookie',
 				'key'  => '_ga',
 			),
-			'host:fonts.gstatic.com'        => array(
+			'host:fonts.gstatic.com'          => array(
 				'type' => 'host',
 				'key'  => 'fonts.gstatic.com',
 			),
 		);
+
 		$split = Inventory::split( $findings, Inventory::builtin() );
 		$this->assertSame( array( 'cookie:_ga', 'host:fonts.gstatic.com' ), array_keys( $split['unknown'] ) );
 		$this->assertCount( 4, $split['known'] );
@@ -203,7 +206,7 @@ final class PrivacyScanTest extends TestCase {
 	 * Cookie-Seite: Besucher-Einträge je Stufe, Redaktion getrennt, Bildserver unter Externe Medien.
 	 */
 	public function test_cookie_list(): void {
-		$rows = CookieList::rows( Inventory::builtin(), array( 'm.media-amazon.com' ), array( 'necessary', 'media' ) );
+		$rows  = CookieList::rows( Inventory::builtin(), array( 'm.media-amazon.com' ), array( 'necessary', 'media' ) );
 		$names = array_column( $rows['necessary'], 'name' );
 		$this->assertContains( 'bid_consent', $names );
 		$this->assertNotContains( '*/bid-core/assets/consent.js', $names );

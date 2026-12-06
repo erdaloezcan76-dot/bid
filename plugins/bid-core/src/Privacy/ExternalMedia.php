@@ -81,6 +81,7 @@ final class ExternalMedia {
 			$bare = static fn( string $h ): string => (string) preg_replace( '/^www\./', '', strtolower( $h ) );
 			return $bare( $host ) !== $bare( $own );
 		};
+
 		$html = (string) preg_replace_callback(
 			'#<iframe\b([^>]*)>.*?</iframe>#is',
 			static function ( array $m ) use ( $foreign ): string {

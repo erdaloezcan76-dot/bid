@@ -169,6 +169,7 @@ final class AdminPage {
 			'forgotten' => __( 'Bestätigung entfernt.', 'bid-core' ),
 			'invalid'   => __( 'Eintrag ungültig. Was ohne Einwilligung von fremden Servern lädt, lässt sich nur als „Notwendig“ bestätigen.', 'bid-core' ),
 		);
+
 		$msg = isset( $_GET['bid-msg'] ) ? sanitize_key( wp_unslash( $_GET['bid-msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
 
 		echo '<div class="wrap"><h1>' . esc_html__( 'Datenschutz-Scan', 'bid-core' ) . '</h1>';

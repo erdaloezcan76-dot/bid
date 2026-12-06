@@ -51,6 +51,7 @@ final class Inventory {
 			array( 'script', '*/bid-advisor/assets/interests.js', 'necessary', 'visitors', $site, __( 'Lieblingswelten (schreibt bid_interests).', 'bid-core' ), '' ),
 			array( 'script', '*/assets/js/header.js', 'necessary', 'visitors', $site, __( 'Farbschema (schreibt bid_color_scheme).', 'bid-core' ), '' ),
 		);
+
 		$out = array();
 		foreach ( $rows as $row ) {
 			$out[ self::id( $row[0], $row[1] ) ] = array(

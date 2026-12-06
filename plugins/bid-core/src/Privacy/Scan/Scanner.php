@@ -69,7 +69,8 @@ final class Scanner {
 	public static function sanitize_settings( array $raw ): array {
 		$urls = $raw['urls'] ?? array();
 		if ( is_string( $urls ) ) {
-			$urls = preg_split( '/\R/', $urls ) ?: array();
+			$urls = preg_split( '/\R/', $urls );
+			$urls = false === $urls ? array() : $urls;
 		}
 		$clean = array();
 		foreach ( is_array( $urls ) ? $urls : array() as $url ) {
@@ -507,7 +508,7 @@ final class Scanner {
 				}
 			}
 			/* translators: 1: Datum, 2: Anzahl Seiten. */
-			$fact = sprintf( __( 'Letzter Datenschutz-Scan am %1$s über %2$d Seiten.', 'bid-core' ), wp_date( 'd.m.Y', $last['time'] ), $last['checked'] );
+			$fact  = sprintf( __( 'Letzter Datenschutz-Scan am %1$s über %2$d Seiten.', 'bid-core' ), wp_date( 'd.m.Y', $last['time'] ), $last['checked'] );
 			$fact .= ' ' . ( array() === $early
 				? __( 'Ohne Einwilligung lud keine Seite etwas von fremden Servern.', 'bid-core' )
 				/* translators: %s: Hosts. */
