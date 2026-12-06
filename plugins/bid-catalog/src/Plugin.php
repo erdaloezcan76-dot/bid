@@ -19,6 +19,8 @@ use BrauchIchDoch\Catalog\Domain\Seeder;
 use BrauchIchDoch\Catalog\Seo\Fields;
 use BrauchIchDoch\Catalog\Seo\Head;
 use BrauchIchDoch\Catalog\Seo\LegacyPaths;
+use BrauchIchDoch\Catalog\Seo\Rollout;
+use BrauchIchDoch\Catalog\Seo\RolloutPage;
 use BrauchIchDoch\Catalog\Seo\Settings;
 use BrauchIchDoch\Catalog\Seo\Visibility;
 
@@ -42,6 +44,7 @@ final class Plugin {
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		PublishCheckBox::register_guards();
 		Visibility::register();
+		Rollout::register();
 		LegacyPaths::register();
 		Fields::register();
 		Head::register();
@@ -53,6 +56,7 @@ final class Plugin {
 			( new FormatFields() )->register();
 			( new CategoryFields() )->register();
 			( new Settings() )->register();
+			( new RolloutPage() )->register();
 			add_action( 'admin_init', array( self::class, 'seed_categories' ) );
 		}
 	}
