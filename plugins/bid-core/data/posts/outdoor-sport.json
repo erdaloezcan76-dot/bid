@@ -200,9 +200,10 @@
    "excerpt": "Ein kleines Täschchen, das fast nie gebraucht wird und genau dann unbezahlbar ist. Was in ein Erste-Hilfe-Set für Tagestouren gehören kann.",
    "kernsatz": "Das Set wiegt kaum etwas und liegt meist ungenutzt im Rucksack. Bis zu dem einen Tag.",
    "related": [
-    "fernglas-wandern",
+    "erste-huettentour",
     "blasen-beim-wandern",
     "biwaksack",
+    "fernglas-wandern",
     "zecken-nach-der-wanderung",
     "taschenmesser-wandern"
    ],
@@ -248,9 +249,10 @@
    "excerpt": "Es brennt an der Ferse, und noch sind es zehn Kilometer. Warum Blasen entstehen, was vorbeugen kann und was ins Täschchen gehört.",
    "kernsatz": "Eine Blase kündigt sich an. Wer beim ersten Brennen anhält, spart sich oft den Rest des Dramas.",
    "related": [
-    "wanderschuhe-einlaufen",
+    "packliste-tageswanderung",
     "wandersocken",
     "erste-hilfe-set-wandern",
+    "wanderschuhe-einlaufen",
     "laufsocken-blasen"
    ],
    "paragraphs": [
@@ -993,9 +995,10 @@
    "excerpt": "Die Serieneinlage im Wanderschuh ist oft eher flach. Was Wander-Einlegesohlen leisten können, wo ihre Grenzen liegen und wann Fachleute gefragt sind.",
    "kernsatz": "Die Sohle aus dem Karton ist oft nur ein Platzhalter. Eine andere kann den Schuh verändern, ein Wunder ist sie nicht.",
    "related": [
-    "wanderschuhe-kaufen",
+    "erste-huettentour",
     "wanderschuhe-einlaufen",
     "zehen-stossen-bergab",
+    "wanderschuhe-kaufen",
     "skischuhe-passform"
    ],
    "paragraphs": [
@@ -1224,9 +1227,10 @@
    "excerpt": "Ein Notfall in den Bergen bedeutet oft: warten. Ein Biwaksack schützt in dieser Zeit vor Wind, Nässe und Auskühlung. Was er kann und was ihn von der Rettungsdecke unterscheidet.",
    "kernsatz": "Du planst ihn nie zu brauchen. Genau dafür trägst du ihn.",
    "related": [
-    "erste-hilfe-set-wandern",
+    "packliste-tageswanderung",
     "kompass-und-karte",
     "stirnlampe-im-alltag",
+    "erste-hilfe-set-wandern",
     "isolationsjacke"
    ],
    "paragraphs": [
@@ -1463,9 +1467,10 @@
    "excerpt": "Ein Abend auf dem Boden ist romantisch, drei Abende sind Rückenschmerzen. Faltstuhl, Ultraleichtstuhl oder Hochlehner: Welcher Campingstuhl zu welchem Trip passt.",
    "kernsatz": "Nach dem dritten Abend auf dem Boden lernst du eine Rückenlehne zu lieben.",
    "related": [
-    "campingtisch",
+    "festival-camping-wochenende",
     "sitzkissen-wandern",
     "campinglaterne",
+    "campingtisch",
     "strandmuschel"
    ],
    "paragraphs": [
@@ -1511,9 +1516,10 @@
    "excerpt": "Essen auf dem Schoß, Kocher im Gras, Becher kippt um: Ein einfacher Klapp- oder Rolltisch macht aus einer Wiese ein Esszimmer.",
    "kernsatz": "Mit Tisch ist Camping Essen. Ohne Tisch ist es Balancieren.",
    "related": [
-    "campingstuhl",
+    "festival-camping-wochenende",
     "gaskocher-camping",
     "campinglaterne",
+    "campingstuhl",
     "campinggeschirr"
    ],
    "paragraphs": [
@@ -1608,9 +1614,10 @@
    "excerpt": "Die Stirnlampe leuchtet dahin, wo du hinschaust. Die Laterne macht den ganzen Raum hell. Warum beides beim Camping Sinn ergibt.",
    "kernsatz": "Stirnlampe für den Weg, Laterne für den Abend. Zusammen wird das Zelt ein Wohnzimmer.",
    "related": [
-    "stirnlampe-im-alltag",
+    "campingkueche-ausruestung",
     "campingtisch",
     "powerstation-camping",
+    "stirnlampe-im-alltag",
     "tarp"
    ],
    "paragraphs": [
@@ -1891,9 +1898,10 @@
    "excerpt": "Teller, Becher, Besteck, Topf: Zuhause steht es im Schrank, beim Camping muss es in eine Tasche. Welche Materialien sich bewähren und was wirklich nötig ist.",
    "kernsatz": "Ein Satz Geschirr, der ineinander passt, spart Platz und Nerven. Porzellan bleibt zuhause.",
    "related": [
-    "gaskocher-camping",
+    "warm-schlafen-im-zelt",
     "campingtisch",
     "wasserkanister-camping",
+    "gaskocher-camping",
     "kaffee-beim-camping"
    ],
    "paragraphs": [
@@ -2085,9 +2093,10 @@
    "excerpt": "Nachts quer über den Platz zur Sanitärstation? Im Van oder abseits: Eine mobile Toilette macht unabhängiger. Welche Systeme es gibt und was zu beachten ist.",
    "kernsatz": "Nachts um drei über den nassen Campingplatz laufen? Für manche ist das der Grund für eine eigene Toilette.",
    "related": [
-    "cee-adapter-camping",
+    "kinderschlafsack-camping",
     "dachzelt",
     "solardusche",
+    "cee-adapter-camping",
     "wasserkanister-camping"
    ],
    "paragraphs": [
@@ -2476,9 +2485,10 @@
    "excerpt": "Würstchen, Gemüse, Halloumi: Ein tragbarer Grill macht aus dem Campingabend ein Fest. Holzkohle, Gas oder Elektro, und was auf Plätzen erlaubt ist.",
    "kernsatz": "Ohne Grill ist der Campingabend okay. Mit Grill wird er der Abend, von dem alle erzählen.",
    "related": [
-    "gaskocher-camping",
+    "campingkueche-ausruestung",
     "kuehlbox-camping",
     "campingtisch",
+    "gaskocher-camping",
     "cee-adapter-camping"
    ],
    "paragraphs": [
@@ -2572,9 +2582,10 @@
    "excerpt": "Zeltventilator, Mini-Waschmaschine, Survival-Armband: Manche Campinggadgets sehen genial aus und bleiben trotzdem unbenutzt. Eine ehrliche Liste.",
    "kernsatz": "Je mehr Gadgets im Kofferraum, desto weniger Zeit am See. Weniger ist beim Camping oft mehr.",
    "related": [
-    "ultraleicht-ausruestung",
+    "warm-schlafen-im-zelt",
     "campinglaterne",
     "taschenmesser-wandern",
+    "ultraleicht-ausruestung",
     "wurfzelt-festival"
    ],
    "paragraphs": [
@@ -2864,9 +2875,10 @@
    "excerpt": "Carbonplatte, superleichter Schaum, Rekorde: Wettkampfschuhe sind ein Hype. Für wen sie sich lohnen können und wer das Geld besser anders ausgibt.",
    "kernsatz": "Die Platte macht dich nicht zum Marathonläufer. Aber vielleicht ein paar Sekunden schneller, wenn du schon einer bist.",
    "related": [
-    "sprengung-daempfung",
+    "laufen-was-mitnehmen",
     "zweites-paar-laufschuhe",
     "startnummernband",
+    "sprengung-daempfung",
     "laufschuhe-einsteiger"
    ],
    "paragraphs": [
@@ -2959,9 +2971,10 @@
    "excerpt": "Der Pulsmesser am Handgelenk schwankt bei Intervallen? Ein Brustgurt misst elektrisch und kann genauer sein. Wie beides zusammenspielt.",
    "kernsatz": "Die Uhr zeigt die Zahl. Der Gurt sorgt dafür, dass die Zahl auch stimmt.",
    "related": [
-    "laufuhr-gps",
+    "laufschuh-arten",
     "rollentrainer-winter",
     "rudergeraet",
+    "laufuhr-gps",
     "heimtrainer-oder-crosstrainer"
    ],
    "paragraphs": [
@@ -3154,9 +3167,10 @@
    "excerpt": "In-Ear fällt raus, Over-Ear ist zu warm. Sportkopfhörer mit Bügel und Open-Ear-Modelle sitzen besser und lassen den Verkehr hören. Was zu dir passt.",
    "kernsatz": "Musik beim Laufen ist großartig. Das Auto von hinten nicht zu hören, eher nicht.",
    "related": [
-    "kopfhoerer-anc",
+    "schnellschnuersystem",
     "laufguertel-handy",
     "laufen-im-dunkeln",
+    "kopfhoerer-anc",
     "laufband-zuhause"
    ],
    "paragraphs": [
@@ -3249,9 +3263,10 @@
    "excerpt": "Kniehoch, eng, oft knallbunt: Kompressionsstrümpfe sieht man bei vielen Läufen. Was sie können, was nicht belegt ist und wann eher Fachleute gefragt sind.",
    "kernsatz": "Die Strümpfe sehen schnell aus. Ob sie dich schneller machen, ist eine andere Frage.",
    "related": [
-    "kompressionsstruempfe-reise",
+    "laufen-bei-kaelte",
     "laufsocken-blasen",
     "faszienrolle",
+    "kompressionsstruempfe-reise",
     "kinesiotape"
    ],
    "paragraphs": [
@@ -3545,9 +3560,10 @@
    "excerpt": "Nach 25 Kilometern ist plötzlich der Tank leer. Gels, Riegel und Getränke können helfen, die Energie zu halten. Worauf es ankommt und warum man vorher üben sollte.",
    "kernsatz": "Den Mann mit dem Hammer trifft man oft bei Kilometer 30. Mit Verpflegung kommt er vielleicht später.",
    "related": [
-    "trinkweste-trail",
+    "laufen-was-mitnehmen",
     "soft-flask",
     "startnummernband",
+    "trinkweste-trail",
     "laufguertel-handy"
    ],
    "paragraphs": [
@@ -3640,9 +3656,10 @@
    "excerpt": "Laufen mit Kind: Dreirädrige Jogger-Kinderwagen sind dafür gebaut. Ab wann das geht, worauf es bei Sicherheit ankommt und für wen sie sich lohnen können.",
    "kernsatz": "Kein Babysitter? Dann läuft das Kind eben mit. Im passenden Wagen und ab dem passenden Alter.",
    "related": [
-    "kindertrage-wandern",
+    "erster-halbmarathon",
     "laufen-anfangen-ohne-gadgets",
     "laufguertel-handy",
+    "kindertrage-wandern",
     "fahrradanhaenger-kinder"
    ],
    "paragraphs": [
@@ -3884,9 +3901,10 @@
    "excerpt": "Bunte Streifen auf Knie, Wade und Schulter: Kinesiotape sieht man bei vielen Sportlern. Was es kann, was nicht belegt ist und warum Anlegen Fachsache ist.",
    "kernsatz": "Die Streifen sehen nach Profi aus. Ob sie bei dir helfen, gehört in fachkundige Hände.",
    "related": [
-    "kompressionssocken-laufen",
+    "erster-halbmarathon",
     "faszienrolle",
     "scheuern-beim-laufen",
+    "kompressionssocken-laufen",
     "massagepistole"
    ],
    "paragraphs": [
@@ -3982,9 +4000,10 @@
    "excerpt": "Null Sprengung, kaum Dämpfung, viel Bodengefühl: Barfußschuhe haben eine treue Fangemeinde. Was dafür und was dagegen spricht und warum Umstellen Zeit braucht.",
    "kernsatz": "Barfußschuhe sind kein Trick, sondern ein Training. Und Training braucht Geduld.",
    "related": [
-    "sprengung-daempfung",
+    "laufschuh-arten",
     "laufschuhe-einsteiger",
     "zehensocken",
+    "sprengung-daempfung",
     "faszienrolle"
    ],
    "paragraphs": [
@@ -4561,9 +4580,10 @@
    "excerpt": "Satteltasche, Rahmentasche, Lenkerrolle: Beim Bikepacking hängt das Gepäck direkt am Rad, ohne Träger. Warum das leichter und geländetauglicher ist.",
    "kernsatz": "Kein Gepäckträger, keine Packtaschen, trotzdem drei Tage unterwegs. Das ist Bikepacking.",
    "related": [
-    "fahrradtaschen-gepaecktraeger",
+    "fahrradreifen-pannenschutz",
     "packsaecke-wasserdicht",
     "ultraleicht-ausruestung",
+    "fahrradtaschen-gepaecktraeger",
     "tubeless-reifen"
    ],
    "paragraphs": [
@@ -4656,9 +4676,10 @@
    "excerpt": "Tempo, Strecke, Höhenmeter, Navigation, und der Akku hält länger als das Handy: Ein GPS-Radcomputer ist der Begleiter für lange Touren. Was er kann und wann er sich lohnt.",
    "kernsatz": "Das Handy navigiert, bis es überhitzt oder leer ist. Der Radcomputer macht weiter.",
    "related": [
-    "klickpedale",
+    "trinkflasche-fahrrad",
     "handyhalterung-fahrrad",
     "laufuhr-gps",
+    "klickpedale",
     "brustgurt-puls",
     "rollentrainer-winter"
    ],
@@ -4755,9 +4776,10 @@
    "excerpt": "Winterdreck, Streusalz, verklebte Kette: Im Frühling hat das Rad eine Reinigung verdient. Was du dafür brauchst und warum der Hochdruckreiniger besser im Schuppen bleibt.",
    "kernsatz": "Ein sauberes Rad fährt nicht nur schöner. Du siehst auch, wo etwas kaputt ist.",
    "related": [
-    "kette-oelen",
+    "fahrrad-herbst-winter",
     "montagestaender",
     "kettenverschleiss-lehre",
+    "kette-oelen",
     "fahrradpumpe-luftdruck"
    ],
    "paragraphs": [
@@ -4802,9 +4824,10 @@
    "excerpt": "Nach einer halben Stunde kribbeln die Finger, der kleine Finger wird taub. Oft liegt es an Druck auf die Handballen. Was Ergo-Griffe und andere Einstellungen ändern können.",
    "kernsatz": "Taube Finger sind kein Teil des Radfahrens. Meist sind sie ein Zeichen, dass etwas am Rad nicht passt.",
    "related": [
-    "fahrradsattel-bequem",
+    "gepaeck-am-fahrrad",
     "kalte-finger-auf-dem-rad",
     "gelsattelbezug",
+    "fahrradsattel-bequem",
     "handyhalterung-fahrrad"
    ],
    "paragraphs": [
@@ -4994,9 +5017,10 @@
    "excerpt": "Kita, Einkauf, Ausflug: Mit dem Kinderanhänger fährt der Nachwuchs geschützt mit. Was Sicherheit, Federung und Umbausets ausmacht und für wen er sich lohnen kann.",
    "kernsatz": "Zwei Kinder, Wocheneinkauf und Regen. Mit Anhänger bleibt das Auto trotzdem stehen.",
    "related": [
-    "jogger-kinderwagen",
+    "fahrrad-herbst-winter",
     "kindertrage-wandern",
     "fahrradtaschen-gepaecktraeger",
+    "jogger-kinderwagen",
     "fahrradspiegel"
    ],
    "paragraphs": [
@@ -5189,9 +5213,10 @@
    "excerpt": "Kälte drückt die Reichweite, falsches Lagern kann dem Akku schaden. Wie du den E-Bike-Akku durch den Winter bringst und was beim Laden zu beachten ist.",
    "kernsatz": "Der Akku mag es wie du: nicht zu kalt, nicht zu heiß, und am liebsten nicht ganz leer.",
    "related": [
-    "fahrradlicht-stvzo",
+    "fahrradreifen-pannenschutz",
     "fahrradschloss",
     "fahrradtraeger-auto",
+    "fahrradlicht-stvzo",
     "powerstation-camping"
    ],
    "paragraphs": [
@@ -5385,9 +5410,10 @@
    "excerpt": "Rad weg, aber du siehst auf dem Handy, wo es ist: GPS- und Bluetooth-Tracker versprechen das. Was sie können, wo die Grenzen liegen und was rechtlich gilt.",
    "kernsatz": "Ein Tracker verhindert keinen Diebstahl. Er erhöht nur die Chance, dass die Geschichte gut ausgeht.",
    "related": [
-    "fahrradschloss",
+    "gepaeck-am-fahrrad",
     "tracker-am-schluessel",
     "e-bike-akku-winter",
+    "fahrradschloss",
     "fahrradcomputer"
    ],
    "paragraphs": [
@@ -5675,9 +5701,10 @@
    "excerpt": "Eine Schaumstoffrolle, ein bisschen Körpergewicht, viel Gefühl: Faszienrollen sind aus vielen Wohnzimmern nicht mehr wegzudenken. Was sie können und was nicht.",
    "kernsatz": "Rollen tut erst ein bisschen weh und fühlt sich danach oft herrlich an. Wunder sollte man trotzdem nicht erwarten.",
    "related": [
-    "massagepistole",
+    "homeoffice-bewegung",
     "kinesiotape",
     "yogamatte",
+    "massagepistole",
     "kompressionssocken-laufen"
    ],
    "paragraphs": [
@@ -5913,9 +5940,10 @@
    "excerpt": "Kratzer im Parkett, dumpfe Schläge beim Ablegen, Beschwerden von unten: Bodenschutzmatten und Puzzlematten dämpfen und schützen. Was wofür passt.",
    "kernsatz": "Dein Workout ist für dich Training. Für die Nachbarn unten ist es Trommeln.",
    "related": [
-    "fitness-trampolin",
+    "cardio-geraete-zuhause",
     "laufband-zuhause",
     "kurzhanteln-verstellbar",
+    "fitness-trampolin",
     "springseil",
     "rollentrainer-winter"
    ],
@@ -6011,9 +6039,10 @@
    "excerpt": "Ein Rad, zwei Griffe, viel Spannung: Der Bauchroller fordert die ganze Rumpfmuskulatur. Warum er für Einsteiger tückisch sein kann und wie man klug startet.",
    "kernsatz": "Der Bauchroller sieht nach Spielzeug aus. Nach der ersten Wiederholung weißt du, dass er keins ist.",
    "related": [
-    "yogamatte",
+    "home-workout-geraete",
     "ems-bauchguertel",
     "schlingentrainer",
+    "yogamatte",
     "liegestuetzgriffe"
    ],
    "paragraphs": [
@@ -6401,9 +6430,10 @@
    "excerpt": "Auf einem Bein stehen, Zähne putzen, wackeln: Balancekissen trainieren Gleichgewicht und Stabilität. Für wen sie spannend sein können und was realistisch ist.",
    "kernsatz": "Gleichgewicht trainiert man nicht im Sitzen. Ein wackeliges Kissen macht aus Alltag Training.",
    "related": [
-    "skigymnastik",
+    "home-workout-geraete",
     "yogamatte",
     "gymnastikball-buero",
+    "skigymnastik",
     "faszienrolle"
    ],
    "paragraphs": [
@@ -6496,9 +6526,10 @@
    "excerpt": "Springen, wippen, Spaß haben: Mini-Trampoline bringen Bewegung in die Wohnung. Was sie von Gartentrampolinen unterscheidet und worauf es bei Federung und Sicherheit ankommt.",
    "kernsatz": "Kaum ein Training fühlt sich so wenig nach Training an. Danach sind die Beine trotzdem müde.",
    "related": [
-    "springseil",
+    "homeoffice-bewegung",
     "balancekissen",
     "bodenschutzmatte-fitness",
+    "springseil",
     "fitness-vorsatz-januar"
    ],
    "paragraphs": [
@@ -6592,9 +6623,10 @@
    "excerpt": "Umschnallen, Serie schauen, Sixpack bekommen? EMS-Gürtel für zuhause versprechen viel. Warum die Abkürzung meist keine ist und was wirklich hilft.",
    "kernsatz": "Ein Gürtel, der kribbelt, ersetzt keine Bewegung. Das Sofa bleibt das Sofa.",
    "related": [
-    "bauchroller",
+    "cardio-geraete-zuhause",
     "vibrationsplatte",
     "kettlebell",
+    "bauchroller",
     "fitness-vorsatz-januar"
    ],
    "paragraphs": [
@@ -6641,9 +6673,10 @@
    "excerpt": "Im Januar wollen viele mehr Sport machen und kaufen gleich ein Gerät. Wie du mit wenig startest, dranbleibst und erst später gezielt aufrüstest.",
    "kernsatz": "Der beste Vorsatz ist der, der im März noch läuft. Dafür braucht es wenig Ausrüstung und viel Gewohnheit.",
    "related": [
-    "home-gym-ecke",
+    "gewichtsweste",
     "laufen-anfangen-ohne-gadgets",
     "springseil",
+    "home-gym-ecke",
     "ems-bauchguertel"
    ],
    "paragraphs": [
@@ -7381,9 +7414,10 @@
    "excerpt": "Spurgebunden gleiten oder skaten wie auf Inlinern: Langlauf ist ein Ganzkörpertraining in schöner Landschaft. Welche Technik zu dir passt und welche Ski es gibt.",
    "kernsatz": "Kein Lift, keine Schlange, kein Lärm. Nur Spur, Schnee und ein Puls, der weiß, was er tut.",
    "related": [
-    "ski-wachsen-zuhause",
+    "winterspass-mit-kindern",
     "skigymnastik",
     "thermosflasche-wintertour",
+    "ski-wachsen-zuhause",
     "ski-kaufen-oder-leihen"
    ],
    "paragraphs": [
@@ -7481,9 +7515,10 @@
    "excerpt": "Einweg-Wärmepads, Gel zum Knicken oder Akku-Handwärmer: Wärme in der Hosentasche hilft am Lift, beim Winterspaziergang und im Stadion. Was wofür taugt.",
    "kernsatz": "Ein kleines Päckchen Wärme in der Hand, und plötzlich ist der Sessellift halb so kalt.",
    "related": [
-    "skihandschuhe-faeustlinge",
+    "wintersport-ohne-lift",
     "beheizbare-handschuhe",
     "kalte-finger-auf-dem-rad",
+    "skihandschuhe-faeustlinge",
     "thermosflasche-wintertour"
    ],
    "paragraphs": [
@@ -7531,9 +7566,10 @@
    "excerpt": "Akku im Bündchen, Heizdrähte in den Fingern: Beheizbare Handschuhe können bei empfindlichen Händen viel ausmachen. Für wen sie sich lohnen können und was zu beachten ist.",
    "kernsatz": "Kalte Finger sind für manche nur nervig, für andere der Grund, nicht mehr Ski zu fahren.",
    "related": [
-    "skihandschuhe-faeustlinge",
+    "warm-auf-der-piste",
     "handwaermer",
     "beheizbare-jacke",
+    "skihandschuhe-faeustlinge",
     "kalte-finger-auf-dem-rad"
    ],
    "paragraphs": [
@@ -7980,9 +8016,10 @@
    "excerpt": "Ski, Schuhe, Helm, Brille, Protektoren, Spezialjacke, alles neu? Für den ersten Skiurlaub braucht es viel weniger, als die Werbung sagt. Was sich leihen lässt und was eigen sein sollte.",
    "kernsatz": "Für die erste Woche auf Ski reicht weniger, als der Prospekt sagt. Leihen ist dein Freund.",
    "related": [
-    "ski-kaufen-oder-leihen",
+    "wintersport-ohne-lift",
     "skihelm",
     "skijacke",
+    "ski-kaufen-oder-leihen",
     "ski-lernhilfe-kinder"
    ],
    "paragraphs": [
@@ -8030,9 +8067,10 @@
    "excerpt": "Schnee im Garten, Kinder voller Energie: Mit einem Schneeziegelformer entstehen Iglus, Burgen und Mauern. Wie es klappt und was für Sicherheit zu beachten ist.",
    "kernsatz": "Ein Kasten, nasser Schnee und ein Nachmittag. Am Ende steht ein Iglu, und alle sind stolz.",
    "related": [
-    "schlitten",
+    "winterspass-mit-kindern",
     "poporutscher",
     "schneeanzug-kinder",
+    "schlitten",
     "thermosflasche-wintertour"
    ],
    "paragraphs": [
@@ -8131,8 +8169,9 @@
    "kernsatz": "Kein Wintersport für Rekorde. Aber vielleicht der geselligste, den es gibt.",
    "related": [
     "schlittschuhe",
-    "handwaermer",
+    "warm-auf-der-piste",
     "thermosflasche-wintertour",
+    "handwaermer",
     "schlitten"
    ],
    "paragraphs": [

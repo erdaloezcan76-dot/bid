@@ -246,9 +246,10 @@
    "excerpt": "Fenster auf, Heizung runter, ganz von selbst: Fensterkontakte machen smarte Thermostate genauer und erinnern dich ans Schließen. So spielen sie zusammen.",
    "kernsatz": "Lüften, ohne gleichzeitig die Straße zu heizen. Ein kleiner Magnetkontakt macht das möglich.",
    "related": [
-    "smartes-heizkoerperthermostat",
+    "infrarot-fernbedienung-smart",
     "co2-messgeraet-lueften",
     "anwesenheit-simulieren-urlaub",
+    "smartes-heizkoerperthermostat",
     "hygrometer-schimmel"
    ],
    "paragraphs": [
@@ -293,9 +294,10 @@
    "excerpt": "Nachts zum Bad, ohne Lichtschalter zu suchen oder alle zu wecken: Ein kleiner Bewegungsmelder macht Licht genau dann, wenn du es brauchst.",
    "kernsatz": "Nie wieder im Dunkeln nach dem Schalter tasten. Licht kommt, wenn du kommst.",
    "related": [
-    "smarte-gluehbirne",
+    "kollektion-heizsaison-smart",
     "funktaster-ohne-kabel",
     "nachtlicht-bad",
+    "smarte-gluehbirne",
     "anwesenheit-simulieren-urlaub"
    ],
    "paragraphs": [
@@ -432,9 +434,10 @@
    "excerpt": "Eine Außenkamera ist schnell montiert, aber nicht jeder Blickwinkel ist erlaubt. Was du über Technik und Grenzen wissen solltest, bevor die Kamera hängt.",
    "kernsatz": "Dein Grundstück darfst du im Blick haben. Den Gehweg und den Nachbarn eher nicht.",
    "related": [
-    "innenkamera-haustier",
+    "smart-home-einstieg-durchblick",
     "video-tuerklingel",
     "bewegungsmelder-flur",
+    "innenkamera-haustier",
     "smart-home-ohne-cloud"
    ],
    "paragraphs": [
@@ -753,9 +756,10 @@
    "excerpt": "Licht aus und dann im Dunkeln zum Bett tappen? Ein Funktaster lässt sich überall hinkleben, ganz ohne Kabel und Elektriker.",
    "kernsatz": "Der Lichtschalter muss nicht an der Tür bleiben. Kleb ihn einfach dahin, wo du ihn brauchst.",
    "related": [
-    "smarte-gluehbirne",
+    "bewaesserung-balkon",
     "bewegungsmelder-flur",
     "smarte-steckdose",
+    "smarte-gluehbirne",
     "nicht-alles-smart"
    ],
    "paragraphs": [
@@ -801,9 +805,10 @@
    "excerpt": "Dunkle Fenster über Wochen können auffallen. Mit smarten Lampen, Steckdosen und Rollläden wirkt die Wohnung bewohnt, auch wenn du am Strand liegst.",
    "kernsatz": "Ein Haus, in dem abends Licht angeht, sieht nach Leben aus. Auch wenn du gerade am Meer bist.",
    "related": [
-    "smarte-steckdose",
+    "smart-home-einstieg-durchblick",
     "smarte-rollladensteuerung",
     "smarte-gluehbirne",
+    "smarte-steckdose",
     "innenkamera-haustier"
    ],
    "paragraphs": [
@@ -1076,9 +1081,10 @@
    "excerpt": "Babyphone gibt es als einfaches Funkgerät, mit Bildschirm oder als WLAN-Kamera mit App. Welche Variante zu welchem Alltag passen kann und was beim Datenschutz zählt.",
    "kernsatz": "Ein Babyphone soll vor allem eins: zuverlässig Bescheid sagen. Alles andere ist Bonus.",
    "related": [
-    "innenkamera-haustier",
+    "smart-home-sicherheit-ueberblick",
     "mesh-wlan",
     "smart-home-ohne-cloud",
+    "innenkamera-haustier",
     "walkie-talkie-familie"
    ],
    "paragraphs": [
@@ -1217,9 +1223,10 @@
    "excerpt": "Zwei Wochen weg, und die Tomaten auf dem Balkon? Kleine Bewässerungssets mit Pumpe und Timer gießen, auch ohne Wasserhahn draußen.",
    "kernsatz": "Deine Pflanzen müssen nicht leiden, weil du am Meer liegst. Eine kleine Pumpe springt ein.",
    "related": [
-    "anwesenheit-simulieren-urlaub",
+    "smart-home-sicherheit-ueberblick",
     "wassermelder-waschmaschine",
     "faltbares-solarpanel",
+    "anwesenheit-simulieren-urlaub",
     "smarte-steckdose"
    ],
    "paragraphs": [
@@ -1309,9 +1316,10 @@
    "excerpt": "Müde, unkonzentriert, Kopf wie Watte? Oft ist einfach die Luft verbraucht. Ein CO2-Messgerät zeigt, wann das Fenster aufgehen sollte.",
    "kernsatz": "Verbrauchte Luft riechst du nicht. Ein kleines Gerät mit Ampel sieht sie trotzdem.",
    "related": [
-    "fensterkontakt-heizung",
+    "kollektion-heizsaison-smart",
     "hygrometer-schimmel",
     "webcam-homeoffice",
+    "fensterkontakt-heizung",
     "wetterstation-funk"
    ],
    "paragraphs": [
@@ -1446,9 +1454,10 @@
    "excerpt": "Sommer, Picknick, Musik: Ein robuster Bluetooth-Lautsprecher kommt überall mit hin. Was Schutzklasse, Akku und Klang wirklich bedeuten.",
    "kernsatz": "Sand, Spritzer, ein Sturz von der Bank? Ein guter Outdoor-Lautsprecher zuckt da höchstens mit den Schultern.",
    "related": [
-    "duschlautsprecher",
+    "kollektion-silvester-sound",
     "multiroom-lautsprecher",
     "powerbank-alltag",
+    "duschlautsprecher",
     "karaoke-mikrofon"
    ],
    "paragraphs": [
@@ -1815,9 +1824,10 @@
    "excerpt": "Mehr Sender, klarer Klang, kein Rauschen: Digitalradio DAB+ ist für viele die einfachste Art, Radio zu hören. Was du dafür wissen solltest.",
    "kernsatz": "Einschalten, Sender drücken, fertig. Radio ohne App, Konto und Werbung vor dem Stream.",
    "related": [
-    "duschlautsprecher",
+    "kollektion-silvester-sound",
     "kurbelradio-notfall",
     "multiroom-lautsprecher",
+    "duschlautsprecher",
     "plattenspieler-einstieg"
    ],
    "paragraphs": [
@@ -1862,9 +1872,10 @@
    "excerpt": "Die Anlage von früher klingt noch super, kann aber kein Streaming? Ein kleiner Bluetooth-Empfänger verbindet sie mit dem Handy. So einfach geht das.",
    "kernsatz": "Die alte Anlage muss nicht in den Keller. Ein kleines Kästchen holt sie ins Streaming-Zeitalter.",
    "related": [
-    "plattenspieler-einstieg",
+    "lautsprecher-arten-durchblick",
     "bluetooth-codecs",
     "multiroom-lautsprecher",
+    "plattenspieler-einstieg",
     "aktivlautsprecher-schreibtisch"
    ],
    "paragraphs": [
@@ -1909,9 +1920,10 @@
    "excerpt": "Das Bordkino will Kabel, du hast nur kabellose Kopfhörer dabei. Ein kleiner Bluetooth-Sender schließt die Lücke. Was du darüber wissen solltest.",
    "kernsatz": "Bordkino mit deinen eigenen kabellosen Kopfhörern. Ein Stecker, und es klappt.",
    "related": [
-    "kopfhoerer-anc",
+    "kopfhoerer-situationen-durchblick",
     "kabellose-earbuds",
     "powerbank-flugzeug",
+    "kopfhoerer-anc",
     "reiseadapter"
    ],
    "paragraphs": [
@@ -2288,9 +2300,10 @@
    "excerpt": "SBC, AAC, aptX, LDAC, LC3: Auf Kopfhörer-Verpackungen stehen viele Kürzel. Was sie bedeuten und warum das Handy dabei mitentscheidet.",
    "kernsatz": "Der beste Codec nützt nichts, wenn dein Handy ihn nicht spricht. Beide Seiten müssen passen.",
    "related": [
-    "kabellose-earbuds",
+    "lautsprecher-arten-durchblick",
     "kopfhoerer-anc",
     "tv-funkkopfhoerer",
+    "kabellose-earbuds",
     "bluetooth-empfaenger-anlage"
    ],
    "paragraphs": [
@@ -2618,9 +2631,10 @@
    "excerpt": "Laptop-Lautsprecher klingen dünn, die große Anlage braucht zu viel Platz. Aktive Regallautsprecher bringen echten Klang auf den Schreibtisch.",
    "kernsatz": "Zwei kleine Boxen, ein Kabel, und plötzlich klingt der Schreibtisch nach Musik.",
    "related": [
-    "plattenspieler-einstieg",
+    "kopfhoerer-situationen-durchblick",
     "bluetooth-empfaenger-anlage",
     "usb-c-hub-laptop",
+    "plattenspieler-einstieg",
     "teure-audiokabel"
    ],
    "paragraphs": [
@@ -2998,9 +3012,10 @@
    "excerpt": "Bild top, Ton blechern? Bei Handyvideos ist oft der Ton das Problem. Ein kleines Funk-Ansteckmikrofon kann den Unterschied machen.",
    "kernsatz": "Zuschauer verzeihen wackelige Bilder. Schlechten Ton verzeihen sie selten.",
    "related": [
-    "handy-gimbal",
+    "handy-schuetzen-durchblick",
     "ringlicht-handy",
     "usb-mikrofon",
+    "handy-gimbal",
     "selfie-stick-stativ"
    ],
    "paragraphs": [
@@ -3421,9 +3436,10 @@
    "excerpt": "Eine Lupe vor das Handy, und das Bild ist dreimal so groß? Bildschirmvergrößerer klingen verlockend. Ein ehrlicher Blick auf das, was rauskommt.",
    "kernsatz": "Größer heißt hier oft dunkler und unschärfer. Für ein großes Bild gibt es bessere Wege.",
    "related": [
-    "mini-beamer",
+    "handy-schuetzen-durchblick",
     "streaming-stick",
     "tablet-oder-laptop",
+    "mini-beamer",
     "handyhalterung-flugzeug"
    ],
    "paragraphs": [
@@ -3466,9 +3482,10 @@
    "excerpt": "Selbstauslöser, rennen, falsch stehen, nochmal: Ein kleiner Bluetooth-Auslöser macht Gruppenfotos und Selfies vom Stativ entspannt.",
    "kernsatz": "Kein Countdown, kein Sprint. Du drückst, wenn alle lachen.",
    "related": [
-    "selfie-stick-stativ",
+    "handy-videos-ausruestung-durchblick",
     "ringlicht-handy",
     "handystaender-schreibtisch",
+    "selfie-stick-stativ",
     "fotodrucker-handy"
    ],
    "paragraphs": [
@@ -3845,9 +3862,10 @@
    "excerpt": "Volle Bahn, Banking-App offen, und der Sitznachbar schaut rüber? Eine Blickschutzfolie dunkelt das Display seitlich ab. Was sie kann und was sie kostet.",
    "kernsatz": "Was auf deinem Display steht, geht nur dich etwas an. Eine Folie macht das seitliche Mitlesen schwer.",
    "related": [
-    "panzerglas-displayschutz",
+    "handy-videos-ausruestung-durchblick",
     "handyhuelle-material",
     "handy-reinigen",
+    "panzerglas-displayschutz",
     "laptopstaender"
    ],
    "paragraphs": [
@@ -3893,9 +3911,10 @@
    "excerpt": "Tausende Fotos im Handy, keins an der Wand? Kleine Fotodrucker bringen Bilder per Bluetooth aufs Papier. Welche Techniken es gibt und was du wissen solltest.",
    "kernsatz": "Ein Foto in der Hand fühlt sich anders an als eines im Handy. Mini-Drucker bringen es zurück.",
    "related": [
-    "sofortbildkamera",
+    "kollektion-handy-auf-reisen",
     "digitaler-bilderrahmen",
     "usb-c-stick-handy",
+    "sofortbildkamera",
     "technik-wichteln"
    ],
    "paragraphs": [
@@ -3940,9 +3959,10 @@
    "excerpt": "Lange Videos in hoher Qualität sprengen schnell den Handyspeicher. Manche Handys können direkt auf eine externe SSD filmen. Was du dafür wissen solltest.",
    "kernsatz": "Der Handyspeicher ist endlich, deine Videoidee nicht. Eine kleine SSD schafft Platz direkt am Gerät.",
    "related": [
-    "usb-c-stick-handy",
+    "kollektion-handy-auf-reisen",
     "handy-gimbal",
     "backup-festplatte",
+    "usb-c-stick-handy",
     "ansteckmikrofon-handy"
    ],
    "paragraphs": [
@@ -4416,9 +4436,10 @@
    "excerpt": "Solarstrom vom eigenen Balkon: Steckersolargeräte sind in Deutschland deutlich einfacher geworden. Was sie können, was du beachten solltest und wo es haken kann.",
    "kernsatz": "Ein Stück Kraftwerk am Balkongeländer. Klingt groß, ist aber vor allem Grundlastdeckung im Kleinen.",
    "related": [
-    "stromzaehler-lesekopf",
+    "kollektion-stromausfall-vorbereitet",
     "energiekostenmessgeraet",
     "faltbares-solarpanel",
+    "stromzaehler-lesekopf",
     "powerstation-camping"
    ],
    "paragraphs": [
@@ -4512,9 +4533,10 @@
    "excerpt": "Wie viel Strom zieht eigentlich der alte Kühlschrank? Ein kleines Messgerät zwischen Stecker und Steckdose zeigt es. So findest du Stromfresser.",
    "kernsatz": "Raten, was Strom frisst, ist spannend. Messen ist aufschlussreicher.",
    "related": [
-    "smarte-steckdose",
+    "kollektion-stromausfall-vorbereitet",
     "stromzaehler-lesekopf",
     "steckdosenleiste-usb",
+    "smarte-steckdose",
     "ueberspannungsschutz"
    ],
    "paragraphs": [
@@ -4703,9 +4725,10 @@
    "excerpt": "Früher ein ganzer Tag, heute ist um vier Schluss? Akkus altern, aber wie schnell, hängt auch vom Umgang ab. Was du tun kannst und wann ein Tausch sinnvoll ist.",
    "kernsatz": "Akkus altern immer. Wie schnell, hast du zum Teil selbst in der Hand.",
    "related": [
-    "handy-akku-kaelte",
+    "powerbank-groesse-durchblick",
     "kabelloses-laden-qi",
     "powerbank-alltag",
+    "handy-akku-kaelte",
     "akkus-entsorgen"
    ],
    "paragraphs": [
@@ -4753,9 +4776,10 @@
    "excerpt": "Kalte Finger am Weihnachtsmarkt oder auf der Tribüne? Akku-Handwärmer sind wiederaufladbar, manche dienen auch als Powerbank. Worauf du achten kannst.",
    "kernsatz": "Warme Hände auf Knopfdruck, wieder und wieder. Und manchmal lädt das Ding auch noch dein Handy.",
    "related": [
-    "handy-akku-kaelte",
+    "powerbank-groesse-durchblick",
     "powerbank-alltag",
     "kalte-finger-auf-dem-rad",
+    "handy-akku-kaelte",
     "akkus-entsorgen"
    ],
    "paragraphs": [
@@ -5036,9 +5060,10 @@
    "excerpt": "Fernbedienung, Maus, Spielzeug, Lichterkette: Batterien sind ständig leer. Wiederaufladbare Akkus können viele Einwegbatterien ersetzen. Was du wissen solltest.",
    "kernsatz": "Einmal kaufen, viele Male laden. Für viele Geräte im Haushalt reicht das völlig.",
    "related": [
-    "knopfzellen-sicher",
+    "ladegeraet-watt-usb-c-durchblick",
     "akkus-entsorgen",
     "faltbares-solarpanel",
+    "knopfzellen-sicher",
     "led-taschenlampe-usb"
    ],
    "paragraphs": [
@@ -5317,9 +5342,10 @@
    "excerpt": "Schublade voller alter Akkus, Powerbanks und Batterien? In den Restmüll gehören sie nicht. Wo sie hinkommen und warum Klebeband dabei hilft.",
    "kernsatz": "Ein Akku im Restmüll kann im Müllwagen brennen. Die Sammelbox ist nur ein paar Schritte entfernt.",
    "related": [
-    "knopfzellen-sicher",
+    "ladegeraet-watt-usb-c-durchblick",
     "akku-pflege-handy",
     "akkus-aa-wiederaufladbar",
+    "knopfzellen-sicher",
     "gadget-schublade"
    ],
    "paragraphs": [
@@ -5553,9 +5579,10 @@
    "excerpt": "Hunderte Bücher in der Jackentasche, Lesen in der Sonne, Akku für Wochen: E-Reader sind für Vielleser gemacht. Was sie können und was nicht.",
    "kernsatz": "Ein Gerät, viele Bücher, kein blendender Bildschirm. Für Leseratten eine kleine Befreiung.",
    "related": [
-    "tablet-oder-laptop",
+    "feinmechanik-werkzeugset",
     "handysafe-zeitschloss",
     "lichtwecker-winter",
+    "tablet-oder-laptop",
     "schlafkopfhoerer"
    ],
    "paragraphs": [
@@ -5839,9 +5866,10 @@
    "excerpt": "Neue Fotos von den Enkeln, ganz ohne Smartphone: Digitale Bilderrahmen mit App lassen Familien Fotos direkt schicken. Was zu beachten ist.",
    "kernsatz": "Oma hat kein Smartphone, aber jeden Tag neue Fotos. Der Bilderrahmen macht es möglich.",
    "related": [
-    "fotodrucker-handy",
+    "homeoffice-technik-durchblick",
     "smart-display-kueche",
     "technik-wichteln",
+    "fotodrucker-handy",
     "sofortbildkamera"
    ],
    "paragraphs": [
@@ -5933,9 +5961,10 @@
    "excerpt": "Klein, robust, wasserfest: Action-Cams filmen dort, wo das Handy lieber in der Tasche bleibt. Was sie können und wann das Handy reicht.",
    "kernsatz": "Das Handy filmt gut. Die Action-Cam filmt auch dann, wenn es nass, staubig oder wild wird.",
    "related": [
-    "handy-gimbal",
+    "smartwatch-fitnesstracker-durchblick",
     "sofortbildkamera",
     "drohne-einsteiger",
+    "handy-gimbal",
     "ansteckmikrofon-handy"
    ],
    "paragraphs": [
@@ -5980,9 +6009,10 @@
    "excerpt": "Luftaufnahmen vom Urlaub, Landschaft von oben: Mini-Drohnen machen es möglich. Aber es gibt Regeln zu Registrierung, Versicherung und Flugzonen. Ein Überblick.",
    "kernsatz": "Fliegen ist einfach. Wissen, wo du fliegen darfst, ist der eigentliche Lernschritt.",
    "related": [
-    "action-cam",
+    "kollektion-winterabende-technik",
     "walkie-talkie-familie",
     "powerbank-alltag",
+    "action-cam",
     "technik-wichteln"
    ],
    "paragraphs": [
@@ -6215,9 +6245,10 @@
    "excerpt": "Unfall, und keiner will schuld sein? Dashcams zeichnen die Fahrt auf. Was sie können, was rechtlich zu beachten ist und welche Funktionen wichtig sind.",
    "kernsatz": "Eine Dashcam kann im Ernstfall helfen. Dauerhaft alles aufzuzeichnen, ist aber keine gute Idee.",
    "related": [
-    "handyhalterung-auto",
+    "homeoffice-technik-durchblick",
     "kfz-ladegeraet",
     "action-cam",
+    "handyhalterung-auto",
     "aussenkamera-grundstueck"
    ],
    "paragraphs": [
@@ -6260,9 +6291,10 @@
    "excerpt": "Laptop kaputt, Handy geklaut, und mit ihnen alle Fotos? Eine externe Festplatte für Backups ist die einfachste Versicherung. So geht ein Backup ohne Stress.",
    "kernsatz": "Ein Backup brauchst du immer genau einen Tag, bevor du es hast. Besser vorher.",
    "related": [
-    "usb-c-stick-handy",
+    "smartwatch-fitnesstracker-durchblick",
     "externe-ssd-handy",
     "usb-c-hub-laptop",
+    "usb-c-stick-handy",
     "gadget-schublade"
    ],
    "paragraphs": [
@@ -6685,9 +6717,10 @@
    "excerpt": "Blätter, Insekten, Stoffe, Münzen in starker Vergrößerung auf dem Bildschirm: Digitale Mikroskope sind einfache Forscherwerkzeuge für Kinder und Neugierige.",
    "kernsatz": "Ein Blatt, eine Ameise, ein Haar. Auf dem Bildschirm sieht plötzlich alles nach Abenteuer aus.",
    "related": [
-    "handy-objektiv-aufsatz",
+    "kollektion-winterabende-technik",
     "lcd-schreibtafel",
     "tablet-oder-laptop",
+    "handy-objektiv-aufsatz",
     "feinmechanik-werkzeugset"
    ],
    "paragraphs": [
