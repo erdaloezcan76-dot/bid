@@ -116,8 +116,8 @@ final class Claims {
 	 * nicht Teil einer längeren Zahl („Nr. 1“ findet nicht „Nr. 10“), ein kurzer Begriff nur als eigenes
 	 * Wort („im Test“ findet nicht „Schwimm Test“).
 	 *
-	 * @param string       $text  Titel, Merkmale.
-	 * @param list<string> $terms Begriffe.
+	 * @param string   $text  Titel, Merkmale.
+	 * @param string[] $terms Begriffe.
 	 */
 	public static function match( string $text, array $terms ): string {
 		if ( '' === trim( $text ) ) {
