@@ -99,6 +99,23 @@ final class Consent {
 	}
 
 	/**
+	 * Fingerabdruck je Stufe aus Textversion, Schlüssel, Name und Beschreibung. Der Browser merkt sich die
+	 * Entscheidung je Stufe mit diesem Abdruck: Ändert sich eine Stufe (etwa „Statistik“), fragt der Banner
+	 * nur dazu neu, eine schon erteilte Einwilligung für eine unveränderte Stufe („Externe Medien“) gilt weiter.
+	 *
+	 * @param string                                            $version    Textversion.
+	 * @param array<string, array{label: string, text: string}> $categories Stufen.
+	 * @return array<string, string>
+	 */
+	public static function category_hashes( string $version, array $categories ): array {
+		$out = array();
+		foreach ( $categories as $key => $row ) {
+			$out[ $key ] = substr( md5( 'c1|' . $version . '|' . $key . '|' . $row['label'] . '|' . $row['text'] ), 0, 10 );
+		}
+		return $out;
+	}
+
+	/**
 	 * Skript und Stil laden, nur wenn eine Stufe angemeldet ist.
 	 */
 	public static function enqueue(): void {
@@ -125,6 +142,7 @@ final class Consent {
 					'version'    => self::storage_version( self::version(), array_keys( self::categories() ) ),
 					'labels'     => array_map( static fn( array $row ): string => $row['label'], self::categories() ),
 					'categories' => array_keys( self::categories() ),
+					'hashes'     => self::category_hashes( self::version(), self::categories() ),
 				)
 			) . ';',
 			'before'
@@ -153,8 +171,9 @@ final class Consent {
 	}
 
 	/**
-	 * HTML des Banners: kurzer Text, „Alle akzeptieren“ und „Nur notwendige“ gleichwertig, darunter
-	 * „Einstellungen“ mit einzelnen Stufen (nie vorangekreuzt, § 25 TDDDG, EuGH Planet49).
+	 * HTML des Banners: kurzer Text und nur drei Knöpfe, „Alle akzeptieren“ und „Nur notwendige“ gleichwertig,
+	 * dazu „Einstellungen“. Erst dieser Knopf klappt die einzelnen Stufen auf (nie vorangekreuzt, § 25 TDDDG,
+	 * EuGH Planet49), auch wenn der Banner über „Cookie-Einstellungen“ geöffnet wird (Wunsch E, 06.12.2026).
 	 *
 	 * @param array<string, array{label: string, text: string}> $categories Stufen.
 	 * @param string                                            $privacy    Adresse der Datenschutzseite.
@@ -177,9 +196,9 @@ final class Consent {
 		$html .= '<div class="bid-consent__details" id="bid-consent-details" hidden><ul class="bid-consent__list">';
 		$html .= '<li><label class="bid-consent__choice"><input type="checkbox" checked disabled /> <strong>' . esc_html__( 'Notwendig', 'bid-core' ) . '</strong></label>: ' . esc_html__( 'Damit die Seite läuft und sich deine Auswahl merkt. Immer an.', 'bid-core' ) . '</li>';
 		foreach ( $categories as $key => $row ) {
-			$html .= '<li><label class="bid-consent__choice"><input type="checkbox" data-bid-consent-choice="' . esc_attr( $key ) . '" /> <strong>' . esc_html( $row['label'] ) . '</strong></label>';
+			$html .= '<li><label class="bid-consent__choice"><input type="checkbox" autocomplete="off" data-bid-consent-choice="' . esc_attr( $key ) . '" /> <strong>' . esc_html( $row['label'] ) . '</strong></label>';
 			$html .= '' !== $row['text'] ? ': ' . esc_html( $row['text'] ) : '';
-			$html .= ' <span class="bid-consent__state" data-bid-consent-state="' . esc_attr( $key ) . '"></span></li>';
+			$html .= '</li>';
 		}
 		$html .= '</ul><button type="button" class="bid-consent__button bid-consent__button--ghost" data-bid-consent="save">' . esc_html__( 'Auswahl speichern', 'bid-core' ) . '</button></div>';
 		$links = array();
