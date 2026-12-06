@@ -6,6 +6,7 @@
  * Inserter: no
  *
  * Inhalt der statischen Startseite (Einstellungen > Lesen) als Text unten, z. B. Einleitung und häufige Fragen. Im Editor der Seite pflegbar.
+ * Gestaltet als Magazin-Strecke (brauchichdoch_front_copy): Einleitung groß, jeder h3-Abschnitt eine Karte.
  *
  * @package BrauchIchDoch\Theme
  */
@@ -23,9 +24,7 @@ if ( '' === trim( $bid_html ) ) {
 }
 ?>
 <!-- wp:html -->
-<section class="bid-band bid-band--last">
-<div class="bid-section bid-text">
-<?php echo $bid_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Inhalt aus dem Editor, durch the_content gefiltert. ?>
-</div>
+<section class="bid-band bid-band--last bid-band--copy">
+<?php echo brauchichdoch_front_copy( $bid_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Inhalt aus dem Editor bzw. wp_kses_post, gefiltert. ?>
 </section>
 <!-- /wp:html -->

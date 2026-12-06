@@ -5,6 +5,8 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Geändert (Startbeiträge mit einem Klick)
+- Theme 0.10.0: Startseite unten als Magazin-Strecke (`brauchichdoch_front_copy()`): Einleitung groß neben dem „Brauch ich ~~nicht~~ doch!“-Stempel, jeder h3-Abschnitt eine nummerierte Karte, Liste der Produktwelten als breite Karte mit Kacheln, letzter Abschnitt dunkel. „So arbeiten wir“ als gelbe Karte, Formate mit gelbem Hover. Weitere Beiträge unter den Kacheln (Kategorien, Welten, Startseite) als Mini-Kacheln: Format-Symbol auf der Farbe der Welt, Format als Pille, Pfeil-Knopf, gelb beim Darüberfahren, ab 761 px zweispaltig. Fix: Bänder ohne `.bid-text` (z. B. Formate) wurden per `:has()` ausgeblendet.
+- bid-catalog: eingebauter Starttext der Startseite auf rund 650 Wörter ausgebaut (sieben Abschnitte, gleiche H2/H3-Struktur wie ADR-0011).
 - bid-core: „Startbeiträge aktualisieren“ braucht nur noch einen Klick. Die Seite arbeitet die Beiträge per AJAX in Schritten ab (je 150 prüfen, je 40 neu anlegen), zeigt den Fortschritt und lädt am Ende mit dem Bericht neu. Bei Serverfehlern wartet sie 15 Sekunden und versucht es erneut. Ohne JavaScript bleibt der alte Weg (40 je Klick).
 
 ### Hinzugefügt (Seiten-Cache)
