@@ -107,6 +107,41 @@ final class ConsentTest extends TestCase {
 	}
 
 	/**
+	 * Abdruck je Stufe: Änderung an einer Stufe lässt die andere unberührt.
+	 */
+	public function test_category_hashes(): void {
+		$media = array(
+			'label' => 'Externe Medien',
+			'text'  => 'Bilder',
+		);
+
+		$one = Consent::category_hashes(
+			'1',
+			array(
+				'media'      => $media,
+				'statistics' => array(
+					'label' => 'Statistik',
+					'text'  => 'Klicks',
+				),
+			)
+		);
+
+		$two = Consent::category_hashes(
+			'1',
+			array(
+				'media'      => $media,
+				'statistics' => array(
+					'label' => 'Statistik',
+					'text'  => 'Klicks und Aufrufe',
+				),
+			)
+		);
+		$this->assertSame( $one['media'], $two['media'] );
+		$this->assertNotSame( $one['statistics'], $two['statistics'] );
+		$this->assertNotSame( $one['media'], Consent::category_hashes( '2', array( 'media' => $media ) )['media'] );
+	}
+
+	/**
 	 * Jede Stufe einzeln wählbar, ohne Vorauswahl, dazu „Auswahl speichern“.
 	 */
 	public function test_banner_choices(): void {
@@ -128,5 +163,8 @@ final class ConsentTest extends TestCase {
 		$this->assertStringContainsString( 'data-bid-consent="save"', $html );
 		$this->assertDoesNotMatchRegularExpression( '/data-bid-consent-choice="[a-z]+" checked/', $html );
 		$this->assertStringContainsString( 'Externe Medien und Statistik', $html );
+		$this->assertStringContainsString( 'id="bid-consent-details" hidden', $html );
+		$this->assertStringContainsString( 'autocomplete="off"', $html );
+		$this->assertStringNotContainsString( 'data-bid-consent-state', $html );
 	}
 }

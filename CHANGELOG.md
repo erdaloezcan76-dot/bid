@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Cookie-Banner merkt sich „Alle akzeptieren“ zuverlässig)
+- Der Banner zeigt nur noch „Alle akzeptieren“, „Nur notwendige“ und „Einstellungen“. Die einzelnen Stufen klappen erst nach „Einstellungen“ auf, auch wenn der Banner über „Cookie-Einstellungen“ geöffnet wird. Der Zusatz „(erlaubt)“ entfällt.
+- Die Einwilligung gilt jetzt je Stufe (Abdruck aus Name und Beschreibung, `Consent::category_hashes()`). Ändert sich eine Stufe, etwa die Statistik, fragt der Banner nur dazu neu; Produktbilder bleiben erlaubt und laden weiter. Bisher verwarf jede Änderung alle Einwilligungen.
+- Andere offene Tabs und Seiten aus dem Zurück-Speicher übernehmen eine neue Auswahl sofort (Bilder laden, Banner schließt). Häkchen sind gegen das Wiederherstellen durch den Browser geschützt.
+
 ### Geändert (Systemschriften, keine Kommentare, keine Avatare, neutraler Autor, ADR-0016)
 - Theme 0.14.0: keine Webfonts mehr. Archivo und Inter (selbst gehostete WOFF2) sind entfernt, die Seite nutzt die Systemschrift des Geräts: San Francisco auf Apple-Geräten, Roboto auf Android, Segoe UI auf Windows.
 - bid-core: neues Modul `Webfonts` sperrt die Schriftbibliothek von WordPress (keine Sammlung „Google Fonts“), die Ausgabe von `@font-face` und Stylesheets oder Ressourcen-Hinweise zu Schriftdiensten wie Google Fonts.
