@@ -419,12 +419,15 @@ function brauchichdoch_card( WP_Post $post, string $extra = '' ): string {
  * @param WP_Post $post Inhalt.
  */
 function brauchichdoch_row( WP_Post $post ): string {
-	$format = brauchichdoch_format( $post );
-	return '<li class="bid-row"><a href="' . esc_url( (string) get_permalink( $post ) ) . '"><span class="bid-row__text">'
-		. ( '' !== $format ? '<span class="bid-row__format">' . esc_html( $format ) . '</span>' : '' )
+	$format = brauchichdoch_format_term( $post );
+	$icon   = brauchichdoch_icon( null !== $format ? brauchichdoch_format_icon( $format->slug ) : 'spark', 22 );
+	return '<li class="bid-row"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
+		. '<span class="bid-row__badge ' . esc_attr( brauchichdoch_tint( brauchichdoch_world_slug( $post ) ) ) . '" aria-hidden="true">' . $icon . '</span>'
+		. '<span class="bid-row__text">'
+		. ( null !== $format ? '<span class="bid-row__format">' . esc_html( $format->name ) . '</span>' : '' )
 		. '<strong class="bid-row__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
 		. '<span class="bid-row__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
-		. '</span>' . brauchichdoch_icon( 'arrow', 20 ) . '</a></li>';
+		. '</span><span class="bid-row__go">' . brauchichdoch_icon( 'arrow', 18 ) . '</span></a></li>';
 }
 
 /**
@@ -585,3 +588,32 @@ function brauchichdoch_heading_ids( string $content ): string {
 	);
 }
 add_filter( 'the_content', 'brauchichdoch_heading_ids', 30 );
+
+/**
+ * Langer Text unten auf der Startseite als Magazin-Strecke: Einleitung (h2 und erste Absätze) groß neben dem
+ * „Brauch ich nicht doch!“-Stempel, jeder h3-Abschnitt als nummerierte Karte. Abschnitte mit Liste werden breit,
+ * der letzte Abschnitt ist dunkel abgesetzt. Ohne h3 bleibt es beim schlichten Text. Erwartet bereits gefiltertes HTML.
+ *
+ * @param string $html Text (z. B. aus the_content oder wp_kses_post).
+ */
+function brauchichdoch_front_copy( string $html ): string {
+	$parts = preg_split( '/(?=<h3\b)/i', trim( $html ) );
+	if ( ! is_array( $parts ) || count( $parts ) < 2 ) {
+		return '<div class="bid-section bid-text">' . $html . '</div>';
+	}
+	$intro = (string) array_shift( $parts );
+	$last  = count( $parts ) - 1;
+	$cards = '';
+	foreach ( $parts as $index => $part ) {
+		$class  = 'bid-copy__card';
+		$class .= 1 === preg_match( '/<(ul|ol)\b/i', $part ) ? ' bid-copy__card--wide' : '';
+		$class .= $index === $last ? ' bid-copy__card--ink' : '';
+		$cards .= '<li class="' . esc_attr( $class ) . '"><span class="bid-copy__num" aria-hidden="true">' . esc_html( sprintf( '%02d', $index + 1 ) ) . '</span>'
+			. '<div class="bid-copy__body">' . $part . '</div></li>';
+	}
+	return '<div class="bid-section bid-copy">'
+		. '<div class="bid-copy__intro"><div class="bid-copy__lead">' . $intro . '</div>'
+		. '<div class="bid-copy__stamp" aria-hidden="true"><span>' . esc_html__( 'Brauch ich', 'brauchichdoch' ) . '</span>'
+		. '<s>' . esc_html__( 'nicht', 'brauchichdoch' ) . '</s><strong>' . esc_html__( 'doch!', 'brauchichdoch' ) . '</strong></div></div>'
+		. '<ol class="bid-copy__grid">' . $cards . '</ol></div>';
+}
