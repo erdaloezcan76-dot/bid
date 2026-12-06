@@ -30,7 +30,7 @@ if ( ! is_array( $bid_formats ) || array() === $bid_formats ) {
 echo brauchichdoch_section_head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt.
 	'bid-formats-title',
 	__( 'So findest du dich zurecht', 'brauchichdoch' ),
-	__( 'Jeder Beitrag hat ein Format', 'brauchichdoch' ),
+	__( 'Beitragsformate: So erkennst du, was dich erwartet', 'brauchichdoch' ),
 	__( 'Am Format erkennst du sofort, was dich erwartet: eine ehrliche Abwägung, ein kleiner Kauf mit großer Wirkung oder etwas, das du dir einfach mal gönnst.', 'brauchichdoch' )
 );
 ?>

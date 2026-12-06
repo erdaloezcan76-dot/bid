@@ -13,13 +13,18 @@
 if ( ! function_exists( 'bid_advisor_discovery' ) ) {
 	return;
 }
+// Die Bereiche stehen als H3 unter einer gemeinsamen H2, damit die Gliederung der Startseite stimmt.
+$bid_area_h3   = static fn(): string => 'h3';
+add_filter( 'bid_advisor_area_heading', $bid_area_h3 );
 $bid_discovery = bid_advisor_discovery();
+remove_filter( 'bid_advisor_area_heading', $bid_area_h3 );
 if ( '' === $bid_discovery ) {
 	return;
 }
 ?>
 <!-- wp:html -->
 <div class="bid-section bid-discover-wrap" id="entdecken">
+<?php echo brauchichdoch_section_head( 'bid-discover-head', __( 'Entdecken', 'brauchichdoch' ), __( 'Ideen, Fundstücke und Alltagshelfer', 'brauchichdoch' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php echo $bid_discovery; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- bid-advisor escapt jedes Feld. ?>
 </div>
 <!-- /wp:html -->

@@ -53,6 +53,32 @@ final class Context {
 	}
 
 	/**
+	 * Titel der Startseite: gepflegt, sonst „Marke – Untertitel“, wenn das 30–60 Zeichen ergibt, sonst eine feste Vorgabe.
+	 *
+	 * @param string $custom  Gepflegter Titel.
+	 * @param string $site    Marke.
+	 * @param string $tagline Untertitel der Website.
+	 */
+	public static function front_title( string $custom, string $site, string $tagline ): string {
+		if ( '' !== $custom ) {
+			return $custom;
+		}
+		$with = '' !== $tagline ? $site . ' – ' . $tagline : '';
+		if ( '' !== $with && Text::rating( $with, Text::TITLE_MIN, Text::TITLE_MAX ) === 'gut' ) {
+			return $with;
+		}
+		/* translators: %s: Marke. */
+		return sprintf( __( '%s – Shopping-Magazin für Mode & Alltag', 'bid-catalog' ), $site );
+	}
+
+	/**
+	 * Feste Vorgabe für die Beschreibung der Startseite (155 Zeichen).
+	 */
+	public static function front_description(): string {
+		return __( 'Mode, Schuhe, Outdoor, Beauty, Haushalt und Gadgets: Brauch ich doch! zeigt, was im Alltag wirklich zählt, und erklärt Materialien, Unterschiede und Ideen.', 'bid-catalog' );
+	}
+
+	/**
 	 * Wird gerade gefiltert (Filterparameter in der Adresse)?
 	 *
 	 * @param array<string, mixed> $query Abfrageparameter.
@@ -145,11 +171,12 @@ final class Context {
 			$page['kind']        = 'front';
 			$page['key']         = 'home';
 			$page['name']        = $site;
-			$page['title']       = '' !== $settings['home_title'] ? $settings['home_title'] : ( '' !== $tagline ? $site . ' – ' . $tagline : $site );
-			$page['description'] = Text::description( array( $settings['home_description'], $front instanceof \WP_Post ? (string) get_post_meta( $front->ID, self::META_DESCRIPTION, true ) : '', $tagline ) );
+			$page['title']       = self::front_title( $settings['home_title'], $site, $tagline );
+			$page['description'] = Text::description( array( $settings['home_description'], $front instanceof \WP_Post ? (string) get_post_meta( $front->ID, self::META_DESCRIPTION, true ) : '', self::front_description() ) );
 			$page['url']         = self::paged_url( $home, $paged, $pretty );
 			$card['title']       = $site;
-			$card['sub']         = $tagline;
+			$card['sub']         = '' !== $tagline ? $tagline : __( 'Was cool ist, was du brauchst. Und was eher nicht.', 'bid-catalog' );
+			$card['label']       = __( 'Shopping-Magazin', 'bid-catalog' );
 			$card['variant']     = 3;
 		} elseif ( is_home() ) {
 			$posts_page          = (int) get_option( 'page_for_posts' );

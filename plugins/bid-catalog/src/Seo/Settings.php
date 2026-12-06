@@ -25,12 +25,13 @@ final class Settings {
 	/**
 	 * Standardwerte.
 	 *
-	 * @return array{home_title: string, home_description: string, separator: string, archives: array<string, string>, org_name: string, same_as: string, twitter_site: string, default_image: int, prefer_featured: bool, og: bool, schema: bool, cards: bool}
+	 * @return array{home_title: string, home_description: string, home_text: string, separator: string, archives: array<string, string>, org_name: string, same_as: string, twitter_site: string, default_image: int, prefer_featured: bool, og: bool, schema: bool, cards: bool}
 	 */
 	public static function defaults(): array {
 		return array(
 			'home_title'       => '',
 			'home_description' => '',
+			'home_text'        => '',
 			'separator'        => '|',
 			'archives'         => array(),
 			'org_name'         => '',
@@ -47,7 +48,7 @@ final class Settings {
 	/**
 	 * Gespeicherte Einstellungen mit Standardwerten.
 	 *
-	 * @return array{home_title: string, home_description: string, separator: string, archives: array<string, string>, org_name: string, same_as: string, twitter_site: string, default_image: int, prefer_featured: bool, og: bool, schema: bool, cards: bool}
+	 * @return array{home_title: string, home_description: string, home_text: string, separator: string, archives: array<string, string>, org_name: string, same_as: string, twitter_site: string, default_image: int, prefer_featured: bool, og: bool, schema: bool, cards: bool}
 	 */
 	public static function get(): array {
 		$stored = get_option( self::OPTION, array() );
@@ -58,7 +59,7 @@ final class Settings {
 	 * Werte bereinigen und mit Standardwerten zusammenführen.
 	 *
 	 * @param array<string, mixed> $raw Rohwerte.
-	 * @return array{home_title: string, home_description: string, separator: string, archives: array<string, string>, org_name: string, same_as: string, twitter_site: string, default_image: int, prefer_featured: bool, og: bool, schema: bool, cards: bool}
+	 * @return array{home_title: string, home_description: string, home_text: string, separator: string, archives: array<string, string>, org_name: string, same_as: string, twitter_site: string, default_image: int, prefer_featured: bool, og: bool, schema: bool, cards: bool}
 	 */
 	public static function merge( array $raw ): array {
 		$defaults  = self::defaults();
@@ -71,6 +72,7 @@ final class Settings {
 		return array(
 			'home_title'       => Text::plain( (string) ( $raw['home_title'] ?? '' ) ),
 			'home_description' => Text::plain( (string) ( $raw['home_description'] ?? '' ) ),
+			'home_text'        => trim( function_exists( 'wp_kses_post' ) ? wp_kses_post( (string) ( $raw['home_text'] ?? '' ) ) : strip_tags( (string) ( $raw['home_text'] ?? '' ), '<h2><h3><p><a><strong><em><ul><ol><li>' ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- nur ohne WordPress (Tests).
 			'separator'        => in_array( $separator, array( '|', '–', '-', '·', '•', '/' ), true ) ? $separator : $defaults['separator'],
 			'archives'         => $archives,
 			'org_name'         => Text::plain( (string) ( $raw['org_name'] ?? '' ) ),
@@ -168,6 +170,7 @@ final class Settings {
 		echo '<h2>' . esc_html__( 'Startseite', 'bid-catalog' ) . '</h2><table class="form-table" role="presentation">';
 		self::text_row( $name . '[home_title]', __( 'SEO-Titel', 'bid-catalog' ), $s['home_title'], __( 'Leer: „Brauch ich doch! – Untertitel der Website“. Empfohlen 30–60 Zeichen.', 'bid-catalog' ), Text::TITLE_MAX );
 		self::area_row( $name . '[home_description]', __( 'Meta-Beschreibung', 'bid-catalog' ), $s['home_description'], __( 'Leer: Untertitel der Website. Empfohlen 70–155 Zeichen.', 'bid-catalog' ) );
+		echo '<tr><th scope="row"><label for="bid-seo-home-text">' . esc_html__( 'Text unten auf der Startseite', 'bid-catalog' ) . '</label></th><td><textarea class="large-text code" rows="12" id="bid-seo-home-text" name="' . esc_attr( $name ) . '[home_text]">' . esc_textarea( $s['home_text'] ) . '</textarea><p class="description">' . esc_html__( 'HTML erlaubt (h2, h3, p, Listen, Links). Leer: der eingebaute Starttext über Brauch ich doch! und die Produktwelten. Ist eine eigene Startseite mit Inhalt eingestellt, erscheint deren Inhalt.', 'bid-catalog' ) . '</p></td></tr>';
 		echo '<tr><th scope="row"><label for="bid-seo-sep">' . esc_html__( 'Trenner im Titel', 'bid-catalog' ) . '</label></th><td><select id="bid-seo-sep" name="' . esc_attr( $name ) . '[separator]">';
 		foreach ( array( '|', '–', '-', '·', '•', '/' ) as $sep ) {
 			echo '<option value="' . esc_attr( $sep ) . '"' . selected( $s['separator'], $sep, false ) . '>' . esc_html( 'Seite ' . $sep . ' Brauch ich doch!' ) . '</option>';

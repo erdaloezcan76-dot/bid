@@ -45,3 +45,11 @@ Ein eigenes Modul kennt Welten, Kategorien, Kernsätze und Formate und erzeugt d
 - Der erste Aufruf einer Seite zeichnet ihr Bild (rund 50 ms), danach liefert der Webserver die Datei direkt. Nach Designänderungen `OgImage::VERSION` erhöhen oder den Knopf „Alle Vorschaubilder löschen“ nutzen.
 - Speichern unter BrauchIchDoch → SEO leert den Seiten-Cache (ADR-0009, `bid_*`-Optionen).
 - Erweiterbar über `bid_seo_context` (Seitendaten) und `bid_seo_disabled`. Template-Tag `bid_catalog_breadcrumbs()`.
+
+## Nachtrag 06.12.2026: Startseite
+- Ein SEO-Prüfwerkzeug zeigte auf der Startseite nur „Brauch ich doch!“ als Titel und keine Beschreibung. Ursache: Der Untertitel der Website ist leer, und die Vorgaben bauten darauf auf.
+- Neu: Titel ohne Eingabe „Brauch ich doch! – Shopping-Magazin für Mode & Alltag“ (53 Zeichen); „Marke – Untertitel“ nur, wenn das 30–60 Zeichen ergibt. Beschreibung ohne Eingabe: fester Satz mit 155 Zeichen über die sechs Welten. `og:title` der Startseite = SEO-Titel.
+- `meta name="author"` (Redaktion + Marke) auf Startseite und Einzelseiten, `meta name="publisher"` überall. Im Schema bleiben Autor und Herausgeber die Organisation.
+- Überschriften der Startseite: H1 beginnt mit „Brauch ich doch! Das Shopping-Magazin für Mode, Outdoor und Alltag“ (kleine Zeile über dem Slogan), H2 mit Suchbegriffen („Produktwelten: …“, „Neue Beiträge: …“, „Beitragsformate: …“), die Entdecken-Bereiche als H3 unter der H2 „Ideen, Fundstücke und Alltagshelfer“ (Filter `bid_advisor_area_heading`).
+- Text unten auf der Startseite: Inhalt der statischen Startseite, sonst Feld unter BrauchIchDoch → SEO, sonst eingebauter Starttext (`bid-catalog/data/front-text.html`, rund 330 Wörter, Template-Tag `bid_catalog_front_text()`).
+- noindex, nofollow auf der Testseite ist gewollt (ADR-0004) und fällt beim Livegang weg.
