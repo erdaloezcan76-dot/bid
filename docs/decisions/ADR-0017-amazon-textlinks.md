@@ -56,7 +56,7 @@ Die Amazon-Seiten (PartnerNet, Associates Central) sind aus der Cloud gesperrt. 
 | Werbung erkennbar (UWG, DDG) | Sternchen am Link, Hinweis über dem Beitrag, Fuß-Hinweis |
 
 ### Grenzen
-- `[ANNAHME]` Links auf Amazon-Suchergebnisse sind zulässige Sonderlinks (Amazon bietet sie selbst über die SiteStripe-Leiste an). Vor dem Ausbau in PartnerNet → Hilfe → „Linkarten“ bestätigen.
+- Links auf Amazon-Suchergebnisse sind zulässige Sonderlinks: von E am 06.12.2026 in PartnerNet geprüft und bestätigt (Amazon bietet sie auch selbst über die SiteStripe-Leiste an).
 - Amazon zeigt auf der Suchseite Preise und eigene gesponserte Treffer. Das ist Amazons Seite, nicht unsere Aussage. Welche Produkte dort stehen, steuern wir nicht.
 - Ein Kauf zählt nur innerhalb von Amazons Cookie-Laufzeit (in der Regel 24 Stunden). Suchlinks wandeln meist schlechter als Links auf ein bestimmtes Produkt.
 - Eine von Hand eingetragene ASIN kann später nicht mehr lieferbar sein. Die Textlinks prüfen das bewusst nicht (das bräuchte die API). `[OFFEN]` Später kann der Linkprüfer feste ASINs gegen den Store prüfen.
