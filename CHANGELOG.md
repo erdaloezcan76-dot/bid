@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (interne Notizen öffentlich sichtbar, 06.12.2026)
+- bid-core `Content\InternalNotes`: Arbeitsnotizen wie `[OFFEN: …]`, `[PLATZHALTER: …]`, `[ANNAHME: …]` erscheinen nie mehr auf der Website (Filter auf Inhalt, Blöcke, Kategorietexte und Auszüge). Ein Absatz, der nur aus einer Notiz besteht, verschwindet ganz. Im Editor bleiben sie sichtbar.
+- Rechtstexte-Generator: Die KI soll Offenes nur noch in die Liste „offen“ schreiben. Notizen, die trotzdem im Text stehen, werden beim Einfügen herausgenommen und als offener Punkt angezeigt.
+
 ### Behoben (Cookie-Banner merkt sich „Alle akzeptieren“ zuverlässig)
 - Der Banner zeigt nur noch „Alle akzeptieren“, „Nur notwendige“ und „Einstellungen“. Die einzelnen Stufen klappen erst nach „Einstellungen“ auf, auch wenn der Banner über „Cookie-Einstellungen“ geöffnet wird. Der Zusatz „(erlaubt)“ entfällt.
 - Die Einwilligung gilt jetzt je Stufe (Abdruck aus Name und Beschreibung, `Consent::category_hashes()`). Ändert sich eine Stufe, etwa die Statistik, fragt der Banner nur dazu neu; Produktbilder bleiben erlaubt und laden weiter. Bisher verwarf jede Änderung alle Einwilligungen.

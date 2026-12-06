@@ -63,6 +63,7 @@ final class Plugin {
 		Generator::hooks();
 		ContactForm::hooks();
 		Content\Kernsatz::register();
+		Content\InternalNotes::register();
 		Content\Links::register();
 		Content\DefaultCategory::register();
 		if ( ! defined( 'BID_KI_BILDER' ) || false !== constant( 'BID_KI_BILDER' ) ) {
