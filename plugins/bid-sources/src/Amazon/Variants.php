@@ -55,13 +55,13 @@ final class Variants {
 	 * @param array<string, mixed> $row Zeile aus dem Speicher.
 	 */
 	public static function line( array $row ): string {
-		$parent = Parser::asin( $row['parent_asin'] ?? '' );
-		if ( '' === $parent || ! Formats::on( 'variants' ) ) {
+		$parent_asin = Parser::asin( $row['parent_asin'] ?? '' );
+		if ( '' === $parent_asin || ! Formats::on( 'variants' ) ) {
 			return '';
 		}
-		$data = get_transient( self::TRANSIENT . $parent );
+		$data = get_transient( self::TRANSIENT . $parent_asin );
 		if ( false === $data ) {
-			self::enqueue( $parent );
+			self::enqueue( $parent_asin );
 			return '';
 		}
 		return is_array( $data ) ? self::summary( $data ) : '';
@@ -70,14 +70,14 @@ final class Variants {
 	/**
 	 * Elternprodukt vormerken (höchstens 40 in der Schlange).
 	 *
-	 * @param string $parent Eltern-ASIN.
+	 * @param string $parent_asin Eltern-ASIN.
 	 */
-	public static function enqueue( string $parent ): void {
+	public static function enqueue( string $parent_asin ): void {
 		$queue = Shelf::asin_list( get_option( self::QUEUE, array() ) );
-		if ( in_array( $parent, $queue, true ) || count( $queue ) >= self::MAX_QUEUE ) {
+		if ( in_array( $parent_asin, $queue, true ) || count( $queue ) >= self::MAX_QUEUE ) {
 			return;
 		}
-		$queue[] = $parent;
+		$queue[] = $parent_asin;
 		update_option( self::QUEUE, $queue, false );
 	}
 
@@ -90,17 +90,17 @@ final class Variants {
 		}
 		$queue = Shelf::asin_list( get_option( self::QUEUE, array() ) );
 		$done  = array();
-		foreach ( array_slice( $queue, 0, self::PER_RUN ) as $parent ) {
+		foreach ( array_slice( $queue, 0, self::PER_RUN ) as $parent_asin ) {
 			if ( Client::paused() ) {
 				break;
 			}
-			$result = Client::get_variations( $parent );
+			$result = Client::get_variations( $parent_asin );
 			if ( ! $result['ok'] && Client::paused() ) {
 				break;
 			}
 			// Auch ein leeres Ergebnis wird gemerkt, damit dasselbe Produkt nicht stündlich neu fragt.
-			set_transient( self::TRANSIENT . $parent, $result['ok'] ? ( $result['variations'] ?? array() ) : array(), self::LIFETIME );
-			$done[] = $parent;
+			set_transient( self::TRANSIENT . $parent_asin, $result['ok'] ? ( $result['variations'] ?? array() ) : array(), self::LIFETIME );
+			$done[] = $parent_asin;
 		}
 		if ( array() !== $done ) {
 			update_option( self::QUEUE, array_values( array_diff( $queue, $done ) ), false );

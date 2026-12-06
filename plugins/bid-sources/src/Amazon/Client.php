@@ -19,8 +19,8 @@ namespace BrauchIchDoch\Sources\Amazon;
 final class Client {
 
 	public const TOKEN_URL  = 'https://api.amazon.co.uk/auth/o2/token';
-	public const ITEMS_URL  = 'https://creatorsapi.amazon/catalog/v1/getItems';
-	public const SEARCH_URL = 'https://creatorsapi.amazon/catalog/v1/searchItems';
+	public const ITEMS_URL      = 'https://creatorsapi.amazon/catalog/v1/getItems';
+	public const SEARCH_URL     = 'https://creatorsapi.amazon/catalog/v1/searchItems';
 	public const VARIATIONS_URL = 'https://creatorsapi.amazon/catalog/v1/getVariations';
 
 	public const TOKEN_TRANSIENT = 'bid_amazon_token';
@@ -48,15 +48,15 @@ final class Client {
 	/**
 	 * Varianten eines Elternprodukts (Farben, Größen), erste Seite. Ergebnis unter `variations`.
 	 *
-	 * @param string $parent Eltern-ASIN.
+	 * @param string $parent_asin Eltern-ASIN.
 	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
 	 */
-	public static function get_variations( string $parent ): array {
-		$parent = Parser::asin( $parent );
-		if ( '' === $parent ) {
+	public static function get_variations( string $parent_asin ): array {
+		$parent_asin = Parser::asin( $parent_asin );
+		if ( '' === $parent_asin ) {
 			return self::result( false, __( 'Eltern-ASIN fehlt.', 'bid-sources' ) );
 		}
-		return self::request( self::VARIATIONS_URL, Request::variations( $parent, Credentials::get( Credentials::TAG ) ) );
+		return self::request( self::VARIATIONS_URL, Request::variations( $parent_asin, Credentials::get( Credentials::TAG ) ) );
 	}
 
 	/**

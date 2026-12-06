@@ -95,8 +95,8 @@ final class QuickCheckRender {
 	/**
 	 * HTML des Checks (ohne Datenbank testbar).
 	 *
-	 * @param int                                                                                                                                                                                                                 $id    Check.
-	 * @param string                                                                                                                                                                                                              $title Überschrift.
+	 * @param int                                                                                                                                                                                                                    $id    Check.
+	 * @param string                                                                                                                                                                                                                 $title Überschrift.
 	 * @param array{questions: list<string>, threshold: int, yes: array{title: string, text: string, link: string, link_text: string}, no: array{title: string, text: string, link: string, link_text: string}, posts: list<string>} $data  Werte.
 	 */
 	public static function html( int $id, string $title, array $data ): string {

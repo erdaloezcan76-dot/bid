@@ -346,4 +346,3 @@ final class VergleichTest extends TestCase {
 		}
 	}
 }
-

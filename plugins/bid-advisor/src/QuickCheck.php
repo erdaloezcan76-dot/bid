@@ -23,14 +23,14 @@ use WP_Post;
  */
 final class QuickCheck {
 
-	public const TYPE       = 'bid_check';
-	public const META       = 'bid_check';
-	public const MAP        = 'bid_advisor_check_map';
-	public const SEEDED     = 'bid_advisor_checks_seeded';
-	public const NONCE      = 'bid_check_nonce';
-	public const MAX_ASKED  = 7;
-	public const MIN_ASKED  = 2;
-	public const DATA_FILE  = 'checks.json';
+	public const TYPE      = 'bid_check';
+	public const META      = 'bid_check';
+	public const MAP       = 'bid_advisor_check_map';
+	public const SEEDED    = 'bid_advisor_checks_seeded';
+	public const NONCE     = 'bid_check_nonce';
+	public const MAX_ASKED = 7;
+	public const MIN_ASKED = 2;
+	public const DATA_FILE = 'checks.json';
 
 	/**
 	 * Hooks registrieren.
@@ -183,7 +183,7 @@ final class QuickCheck {
 				'post_type'      => self::TYPE,
 				'post_status'    => 'publish',
 				'fields'         => 'ids',
-				'posts_per_page' => 500,
+				'posts_per_page' => 100,
 				'no_found_rows'  => true,
 				'orderby'        => 'ID',
 				'order'          => 'ASC',

@@ -84,13 +84,13 @@ final class Request {
 	/**
 	 * Body für getVariations: Varianten (Farben, Größen) eines Elternprodukts, erste Seite mit zehn Varianten.
 	 *
-	 * @param string $parent Eltern-ASIN.
-	 * @param string $tag    Partner-Tag.
+	 * @param string $parent_asin Eltern-ASIN.
+	 * @param string $tag         Partner-Tag.
 	 * @return array<string, mixed>
 	 */
-	public static function variations( string $parent, string $tag ): array {
+	public static function variations( string $parent_asin, string $tag ): array {
 		return array(
-			'asin'                  => $parent,
+			'asin'                  => $parent_asin,
 			'partnerTag'            => $tag,
 			'marketplace'           => self::MARKETPLACE,
 			'languagesOfPreference' => array( 'de_DE' ),

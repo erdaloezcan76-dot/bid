@@ -171,7 +171,7 @@ final class Duel {
 		}
 		$raw  = isset( $_POST['bid_duel'] ) && is_array( $_POST['bid_duel'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['bid_duel'] ) ) : array();
 		$next = self::clean( $raw );
-		if ( $next === self::config( $post_id ) ) {
+		if ( self::config( $post_id ) === $next ) {
 			return;
 		}
 		// Leere Felder bei einem Startbeitrag mit Vorgabe: ausdrücklich abschalten statt auf die Vorgabe zurückfallen.
@@ -197,7 +197,11 @@ final class Duel {
 		$term  = Shelf::post_term( $post_id );
 		$index = Shelf::search_index( $term );
 		$rank  = Shelf::ORDER_RANK === Shelf::order( $term );
-		foreach ( array( 'a' => self::META_A, 'b' => self::META_B ) as $side => $key ) {
+		$sides = array(
+			'a' => self::META_A,
+			'b' => self::META_B,
+		);
+		foreach ( $sides as $side => $key ) {
 			if ( '' === $config[ $side . '_keywords' ] ) {
 				delete_post_meta( $post_id, $key );
 				continue;
@@ -252,7 +256,7 @@ final class Duel {
 			'post_type'      => Shelf::POST_TYPES,
 			'post_status'    => 'publish',
 			'fields'         => 'ids',
-			'posts_per_page' => 200,
+			'posts_per_page' => 100,
 			'no_found_rows'  => true,
 		);
 		$saved = get_posts( array_merge( $base, array( 'meta_key' => self::META ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- stündlicher Hintergrundlauf.
@@ -317,7 +321,11 @@ final class Duel {
 		$html .= '<h2 class="bid-shelf__title" id="bid-duel-title">' . esc_html( sprintf( __( '%1$s oder %2$s: beides bei Amazon', 'bid-sources' ), $config['a'], $config['b'] ) ) . '</h2>';
 		$html .= '<p class="bid-shelf__note">' . esc_html__( 'Je Seite ein paar Produkte zum Anschauen, ohne Wertung und ohne Test. Entscheiden tust du. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ) . '</p>';
 		$html .= Shelf::consent_hint( $images ) . '</div><div class="bid-duel__sides">';
-		foreach ( array( 'a' => $a, 'b' => $b ) as $side => $rows ) {
+		$sides = array(
+			'a' => $a,
+			'b' => $b,
+		);
+		foreach ( $sides as $side => $rows ) {
 			if ( array() === $rows ) {
 				continue;
 			}
