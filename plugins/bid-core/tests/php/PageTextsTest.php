@@ -73,7 +73,7 @@ final class PageTextsTest extends TestCase {
 	 */
 	public function test_faq_and_links(): void {
 		$slugs = array();
-		foreach ( (array) glob( dirname( __DIR__, 2 ) . '/data/posts/*.json' ) as $file ) {
+		foreach ( array_merge( (array) glob( dirname( __DIR__, 2 ) . '/data/posts/*.json' ), array( dirname( __DIR__, 2 ) . '/data/starter-content.json' ) ) as $file ) {
 			$posts = json_decode( (string) file_get_contents( (string) $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
 			foreach ( (array) ( $posts['posts'] ?? array() ) as $post ) {
 				$slugs[] = (string) $post['slug'];
