@@ -244,7 +244,7 @@ final class PrivacyScanTest extends TestCase {
 	 * Wartungs- oder Sperrseiten zählen nicht als geprüft.
 	 */
 	public function test_page_check(): void {
-		$site        = Scanner::page_check( '<html><head><title>Mode &amp; mehr</title><script src="/wp-content/themes/brauchichdoch/assets/js/header.js"></script></head><body><div id="bid-consent" hidden></div></body></html>' );
+		$site = Scanner::page_check( '<html><head><title>Mode &amp; mehr</title><script src="/wp-content/themes/brauchichdoch/assets/js/header.js"></script></head><body><div id="bid-consent" hidden></div></body></html>' );
 		$this->assertTrue( $site['site'] );
 		$this->assertSame( 'Mode & mehr', $site['title'] );
 		$this->assertSame( 1, $site['scripts'] );
