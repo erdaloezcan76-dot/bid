@@ -53,3 +53,27 @@ if ( ! function_exists( 'bid_sources_amazon_post_more' ) ) {
 		return \BrauchIchDoch\Sources\Amazon\InPost::more( $post_id );
 	}
 }
+
+if ( ! function_exists( 'bid_sources_amazon_front_cards' ) ) {
+	/**
+	 * Produktkarten für die Startseite: reihum aus den Top-Listen „Bei Amazon häufig gekauft“ der
+	 * veröffentlichten Welten mit freigeschaltetem Amazon, ohne Preise, ohne Doppelte. Leer ohne Daten.
+	 *
+	 * @param int $count Höchstzahl (1–6).
+	 * @return list<string> HTML je Karte (li.bid-card.bid-card--product), bereits escaped.
+	 */
+	function bid_sources_amazon_front_cards( int $count = 3 ): array {
+		return \BrauchIchDoch\Sources\Amazon\FrontCards::cards( $count );
+	}
+}
+
+if ( ! function_exists( 'bid_sources_amazon_disclosure_text' ) ) {
+	/**
+	 * Amazon-Hinweis „* Als Amazon-Partner verdiene ich …“ mit Link zur Werbeseite, wie unter jedem Regal.
+	 *
+	 * @return string HTML (p.bid-shelf__disclosure), bereits escaped.
+	 */
+	function bid_sources_amazon_disclosure_text(): string {
+		return \BrauchIchDoch\Sources\Amazon\Shelf::disclosure( \BrauchIchDoch\Sources\Amazon\Shelf::ad_page_url() );
+	}
+}
