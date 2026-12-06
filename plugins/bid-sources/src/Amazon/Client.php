@@ -18,7 +18,7 @@ namespace BrauchIchDoch\Sources\Amazon;
  */
 final class Client {
 
-	public const TOKEN_URL  = 'https://api.amazon.co.uk/auth/o2/token';
+	public const TOKEN_URL      = 'https://api.amazon.co.uk/auth/o2/token';
 	public const ITEMS_URL      = 'https://creatorsapi.amazon/catalog/v1/getItems';
 	public const SEARCH_URL     = 'https://creatorsapi.amazon/catalog/v1/searchItems';
 	public const VARIATIONS_URL = 'https://creatorsapi.amazon/catalog/v1/getVariations';
