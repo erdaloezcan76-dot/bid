@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace BrauchIchDoch\Core\Legal;
 
+use BrauchIchDoch\Core\Content\InternalNotes;
+
 use BrauchIchDoch\Core\Plugin;
 use BrauchIchDoch\Core\Privacy\Consent;
 
@@ -177,7 +179,7 @@ final class Generator {
 		$lines[] = '1. Persönliche Angaben des Betreibers kennst du nicht und schreibst du nie aus. Setze stattdessen genau diese Kurzcodes ein: [bid_kontakt feld="name"], [bid_kontakt feld="anschrift"] (Straße, PLZ/Ort, Land untereinander), [bid_kontakt feld="anschrift" form="zeile"] (in einer Zeile), [bid_kontakt feld="email"], [bid_kontakt feld="telefon" vor="Telefon: "] (erscheint nur, wenn hinterlegt), [bid_kontakt feld="ustid"] (erscheint nur, wenn hinterlegt, mit Satz „Umsatzsteuer-Identifikationsnummer nach § 27a UStG“), [bid_kontakt feld="mstv"] (Verantwortliche Person nach § 18 Abs. 2 MStV mit Anschrift).';
 		$lines[] = '2. Das Impressum muss mindestens [bid_kontakt feld="name"], [bid_kontakt feld="anschrift"] und [bid_kontakt feld="email"] enthalten. Kein Kontaktformular, kein Kurzcode [bid_kontaktformular].';
 		$lines[] = '3. Die Datenschutzerklärung nennt den Verantwortlichen mit [bid_kontakt feld="name"], [bid_kontakt feld="anschrift" form="zeile"] und [bid_kontakt feld="email"]. Die Kurzcodes [bid_einwilligung] und [bid_bilder_einwilligung] am Ende bleiben erhalten, falls sie im bisherigen Text stehen.';
-		$lines[] = '4. Beschreibe nur, was in den Fakten oder im bisherigen Text steht. Nichts erfinden: keine Dienste, Cookies, Speicherdauern oder Firmenanschriften, die nicht belegt sind. Was fehlt oder unklar ist, markierst du sichtbar mit [OFFEN: …].';
+		$lines[] = '4. Beschreibe nur, was in den Fakten oder im bisherigen Text steht. Nichts erfinden: keine Dienste, Cookies, Speicherdauern oder Firmenanschriften, die nicht belegt sind. Was fehlt oder unklar ist, schreibst du nie in den Seitentext, sondern nur in die Liste „offen“. Der Seitentext enthält keine Notizen, Hinweise an den Betreiber oder eckigen Klammern außer den Kurzcodes.';
 		$lines[] = '5. Ansprache der Besucher mit „du“, klar und freundlich, ohne Übertreibung. Keine Superlative, kein Fachchinesisch ohne Erklärung.';
 		$lines[] = '6. Amazon-Hinweis wörtlich übernehmen, falls er vorkommt: „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.“';
 		$lines[] = '7. Format: WordPress-Blockmarkup (<!-- wp:heading --> <h2 class="wp-block-heading">…</h2> <!-- /wp:heading -->, <!-- wp:paragraph --> <p>…</p> <!-- /wp:paragraph -->, <!-- wp:list --> <ul class="wp-block-list"><!-- wp:list-item --><li>…</li><!-- /wp:list-item --></ul> <!-- /wp:list -->). Keine Skripte, keine Bilder, keine Inline-Styles. Die Seitenüberschrift (Titel) nicht wiederholen.';
@@ -299,7 +301,10 @@ final class Generator {
 
 		$data = Contact::data();
 		foreach ( $parsed['pages'] as $slug => $content ) {
-			$prepared = self::prepare( $slug, wp_kses_post( $content ), $data );
+			// Arbeitsnotizen der KI ([OFFEN: …]) gehören in die Liste offener Punkte, nie in den Seitentext.
+			$extracted      = InternalNotes::extract( wp_kses_post( $content ) );
+			$result['open'] = array_merge( (array) $result['open'], $extracted['notes'] );
+			$prepared       = self::prepare( $slug, $extracted['content'], $data );
 			if ( '' !== $prepared['error'] ) {
 				$result['errors'][] = $prepared['error'];
 				continue;
