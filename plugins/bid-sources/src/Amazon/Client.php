@@ -59,6 +59,8 @@ final class Client {
 
 	/**
 	 * Ist der Zugriff nach einer Drosselung pausiert?
+	 *
+	 * @phpstan-impure
 	 */
 	public static function paused(): bool {
 		return false !== get_transient( self::PAUSE_TRANSIENT ) || Throttle::full();

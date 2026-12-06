@@ -89,8 +89,8 @@ final class AmazonBoxTest extends TestCase {
 	 * Ein Vierundzwanzigstel des Aktualisierungsbudgets je Lauf, gedeckelt.
 	 */
 	public function test_requests_per_run(): void {
-		$this->assertSame( 30, Refresher::requests_per_run( 8640, 0.6 ) );
-		$this->assertSame( 20, Refresher::requests_per_run( 1000, 0.5 ) );
+		$this->assertSame( Refresher::MAX_PER_RUN, Refresher::requests_per_run( 8640, 0.6 ) );
+		$this->assertSame( 5, Refresher::requests_per_run( 250, 0.5 ) );
 		$this->assertSame( 0, Refresher::requests_per_run( 0, 0.6 ) );
 	}
 

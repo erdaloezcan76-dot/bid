@@ -297,7 +297,11 @@ final class DefaultKeywords {
 		}
 		$jobs = self::unfilled();
 		foreach ( array_slice( $jobs, 0, self::PER_RUN ) as $job ) {
-			if ( Client::paused() || ! self::run_job( $job )['ok'] && Client::paused() ) {
+			$stop = Client::paused();
+			if ( ! $stop ) {
+				$stop = ! self::run_job( $job )['ok'] && Client::paused();
+			}
+			if ( $stop ) {
 				// Fenster voll oder Amazon drosselt: im nächsten Fenster weiter.
 				wp_schedule_single_event( time() + Throttle::WINDOW + 30, self::HOOK_FIRST );
 				return;
