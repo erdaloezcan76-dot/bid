@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Prüfung nach dem Livegang, 06.12.2026)
+- bid-sources: Amazon-Produkte, deren Titel oder Merkmale mit Testsiegen, Rangplätzen oder Garantien werben („Testsieger“, „Stiftung Warentest“, „Nr. 1“, „Bestseller“, „risikofrei“ usw.), erscheinen nirgends mehr. Amazon-Texte dürfen wir nicht umschreiben, ein solcher Titel würde bei uns aber einen Test vortäuschen (TEXTREGELN.md). Die Begriffe pflegt E unter BrauchIchDoch → Produkte → „5. Werbeversprechen ausblenden“. Nach dem Einspielen wird der Seiten-Cache der Amazon-Seiten einmal geleert.
+- bid-core: einmaliger Lauf nach dem Einspielen (Freigabe von E): löscht die unveränderte englische WordPress-Seite „Privacy Policy“ (Verweis zeigt dann auf /datenschutz/), füllt auf „So arbeiten wir“ den Abschnitt „Wer hier schreibt“ (nur wenn dort noch der Platzhalter steht) und startet den Datenschutz-Scan.
+- `pages.json`: Text „Wer hier schreibt“ statt Platzhalter.
+
 ### Geändert (Systemschriften, keine Kommentare, keine Avatare, neutraler Autor, ADR-0016)
 - Theme 0.14.0: keine Webfonts mehr. Archivo und Inter (selbst gehostete WOFF2) sind entfernt, die Seite nutzt die Systemschrift des Geräts: San Francisco auf Apple-Geräten, Roboto auf Android, Segoe UI auf Windows.
 - bid-core: neues Modul `Webfonts` sperrt die Schriftbibliothek von WordPress (keine Sammlung „Google Fonts“), die Ausgabe von `@font-face` und Stylesheets oder Ressourcen-Hinweise zu Schriftdiensten wie Google Fonts.
