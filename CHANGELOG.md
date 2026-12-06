@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Standardkategorie)
+- Die WordPress-Kategorie „Uncategorized“ heißt jetzt „Magazin“ (einmalig, nur solange sie den WordPress-Namen trägt), ist im Admin ausgeblendet, und /category/… leitet per 301 zur Startseite. Beiträge ordnen sich weiter über die Kategorien der Welten.
+
 ### Geändert (Cookie-Seite übersichtlich)
 - Die Liste auf der Cookie-Seite ist jetzt eine echte Tabelle im Markenlook: dunkle Kopfzeile, Zeilenlinien und Streifen, drei Spalten (Name als Code-Pille mit Art darunter, Zweck mit Anbieter, Dauer). Jede Gruppe hat ein gelbes Etikett („Immer aktiv“, „Nur mit Einwilligung“, „Nie bei deinem Besuch“). Auf dem Handy wird jede Zeile zur Karte.
 
