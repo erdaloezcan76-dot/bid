@@ -45,8 +45,15 @@ final class Render {
 	 * @param list<array<string, mixed>> $items Treffer.
 	 */
 	public static function area( string $slug, string $label, array $items ): string {
-		$id   = 'bid-discover-' . $slug;
-		$html = sprintf( '<section class="bid-discover" data-bid-area="%1$s" aria-labelledby="%2$s"><h2 class="bid-discover__title" id="%2$s">%3$s</h2><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ) );
+		$id = 'bid-discover-' . $slug;
+
+		/**
+		 * Überschriftenebene der Bereiche (h2 oder h3). Das Theme setzt h3, wenn es eine eigene H2 darüber stellt.
+		 *
+		 * @param string $tag Standard h2.
+		 */
+		$tag  = 'h3' === apply_filters( 'bid_advisor_area_heading', 'h2' ) ? 'h3' : 'h2';
+		$html = sprintf( '<section class="bid-discover" data-bid-area="%1$s" aria-labelledby="%2$s"><%4$s class="bid-discover__title" id="%2$s">%3$s</%4$s><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ), $tag );
 		foreach ( $items as $item ) {
 			$html .= self::card( $item );
 		}

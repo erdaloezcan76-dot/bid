@@ -142,3 +142,21 @@ if ( ! function_exists( 'bid_catalog_breadcrumbs' ) ) {
 		return is_array( $crumbs ) ? array_values( $crumbs ) : array();
 	}
 }
+
+if ( ! function_exists( 'bid_catalog_front_text' ) ) {
+	/**
+	 * Text unten auf der Startseite: gepflegt unter BrauchIchDoch → SEO, sonst der eingebaute Starttext.
+	 *
+	 * @return string HTML, bereinigt.
+	 */
+	function bid_catalog_front_text(): string {
+		$text = \BrauchIchDoch\Catalog\Seo\Settings::get()['home_text'];
+		if ( '' === $text ) {
+			$file = dirname( \BrauchIchDoch\Catalog\PLUGIN_FILE ) . '/data/front-text.html';
+			$text = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei im Plugin.
+			$page = get_page_by_path( 'so-arbeiten-wir' );
+			$text = str_replace( '{so-arbeiten-wir}', esc_url( $page instanceof WP_Post ? (string) get_permalink( $page ) : home_url( '/so-arbeiten-wir/' ) ), $text );
+		}
+		return wp_kses_post( $text );
+	}
+}

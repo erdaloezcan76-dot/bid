@@ -23,7 +23,7 @@ $bid_count = count( $bid_worlds );
 echo brauchichdoch_section_head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt.
 	'bid-worlds-title',
 	1 === $bid_count ? __( 'Produktwelt', 'brauchichdoch' ) : sprintf( /* translators: %d: Anzahl. */ __( '%d Produktwelten', 'brauchichdoch' ), $bid_count ),
-	__( 'Wo willst du anfangen?', 'brauchichdoch' ),
+	__( 'Produktwelten: Wo willst du anfangen?', 'brauchichdoch' ),
 	__( 'Jede Welt hat eigene Kategorien, Ideen und passende Produkte. Ohne Konto, ohne Anmeldung.', 'brauchichdoch' )
 );
 ?>
