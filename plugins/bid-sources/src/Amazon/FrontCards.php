@@ -67,8 +67,9 @@ final class FrontCards {
 		$picked = array();
 		$seen   = array_flip( $skip );
 		$pos    = array_fill( 0, $total, 0 );
-		for ( $round = 0; $round < 10 && count( $picked ) < $count; $round++ ) {
-			for ( $i = 0; $i < $total && count( $picked ) < $count; $i++ ) {
+		$found  = 0;
+		for ( $round = 0; $round < 10 && $found < $count; $round++ ) {
+			for ( $i = 0; $i < $total && $found < $count; $i++ ) {
 				$w    = ( $start + $i ) % $total;
 				$rows = $lists[ $w ]['rows'];
 				while ( isset( $rows[ $pos[ $w ] ] ) ) {
@@ -81,6 +82,7 @@ final class FrontCards {
 							'name' => $lists[ $w ]['name'],
 							'row'  => $row,
 						);
+						++$found;
 						break;
 					}
 				}
