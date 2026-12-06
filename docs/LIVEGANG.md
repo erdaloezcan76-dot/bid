@@ -1,11 +1,11 @@
 # Checkliste Livegang
 
-Stand 05.12.2026. Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er auf der Seite selbst geprüft ist. Schritte mit **E** entscheidet oder erledigt der Inhaber; alles, was die Live-Seite ändert, nur mit seiner Freigabe (CLAUDE.md Abschnitt 1).
+Stand 06.12.2026 (Textprüfung aller 2.176 Startinhalte, Seitentexte und FAQs am 06.12.2026 ohne Befund, Prüfskript siehe `docs/redaktion/TEXTREGELN.md`). Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er auf der Seite selbst geprüft ist. Schritte mit **E** entscheidet oder erledigt der Inhaber; alles, was die Live-Seite ändert, nur mit seiner Freigabe (CLAUDE.md Abschnitt 1).
 
 ## A. Muss vor dem Livegang
 
 - [ ] **E:** Impressum vollständig (Name, ladungsfähige Anschrift, E-Mail; bei redaktionellen Inhalten Verantwortlicher nach § 18 Abs. 2 MStV; ggf. USt-ID). Kein `[PLATZHALTER` mehr.
-- [ ] **E:** Testnachricht über das Kontaktformular, Eingang geprüft.
+- [ ] **E:** Zweiter schneller Kontaktweg neben der E-Mail: Telefonnummer in BrauchIchDoch → Impressum eintragen (das Kontaktformular ist seit 05.12.2026 auf Wunsch von E entfernt). Ohne zweiten Weg bleibt ein Abmahnrisiko.
 - [ ] Datenschutzerklärung: vollständiger Entwurf liegt vor (seit 05.12.2026). **E:** Platzhalter füllen (Anschrift, Hoster-Vertrag, Protokolldauer bei Hostinger erfragen, E-Mail-Anbieter, Aufsichtsbehörde) und rechtlich prüfen lassen.
 - [ ] Seite „So arbeiten wir“: Platzhalter „Wer hier schreibt“ füllen (**E**, keine erfundenen Personen).
 - [ ] Alle vier Pflichtseiten veröffentlicht (Impressum, Datenschutz, Werbung und Partnerlinks, So arbeiten wir); Fuß zeigt sie.
@@ -13,6 +13,7 @@ Stand 05.12.2026. Reihenfolge einhalten. Jeder Schritt mit Haken erst, wenn er a
 - [ ] Seitenentwürfe aktualisiert (Knopf „Seitenentwürfe aktualisieren“ auf derselben Seite), damit der neue Datenschutz-Entwurf ankommt.
 - [ ] Nur Welten veröffentlicht, die wirklich Inhalt haben. Leere Kategorien und Formate ohne Beiträge (z. B. „Brauch ich wirklich nicht“) nicht im Menü und nicht verlinkt, oder mit Inhalt füllen. Die Startseite verspricht diesen Bereich.
 - [ ] Amazon: Partner erst einschalten, wenn der Zugang in `wp-config.php` steht und Produkte erscheinen. Pflichtsatz im Fuß sichtbar. Ohne Amazon: kein leeres Regal, kein Pflichtsatz nötig.
+- [ ] Amazon-Box „Bei Amazon gut bewertet“ (Filter „mindestens 4 von 5 Sternen“): vor dem Start mit den Amazon-Richtlinien abgleichen oder ausblenden (`docs/amazon/PRODUKTE.md`, [ANNAHME]).
 - [ ] Einwilligungsbanner im privaten Fenster von Hand durchgeklickt (vier Zustände wie in `docs/recht/ABMAHN-PRUEFUNG.md`).
 - [ ] SEO (ADR-0011): BrauchIchDoch → SEO prüfen (Titel und Beschreibung der Startseite, Profile in sozialen Netzwerken). Eine Welt, eine Kategorie und einen Beitrag im Quelltext ansehen: `<title>`, `description`, `canonical`, `og:image`, `application/ld+json`. Vorschaubild einmal im Browser öffnen.
 - [ ] Freigabe von **E** für den Start.
