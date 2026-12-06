@@ -49,8 +49,8 @@ Keiner der Werte geht an den Server. Kein Ablaufdatum (localStorage kennt keins)
 
 ## Automatischer Scan
 
-Siehe ADR-0012. Admin: BrauchIchDoch → Datenschutz-Scan. Unbekanntes erscheint als rote Warnung und per E-Mail. Grenzen stehen im ADR.
+Siehe ADR-0013. Admin: BrauchIchDoch → Datenschutz-Scan. Unbekanntes erscheint als rote Warnung und per E-Mail. Grenzen stehen im ADR.
 
 ## Bleibt beim Inhaber oder bei der Rechtsprüfung
 
-Rechtsform und Registerangaben, Hostinger (Firma, AV-Vertrag, Serverstandort, Logdauer), E-Mail-Anbieter, Amazon- und Awin-Anschriften, ob Awin schon genutzt wird, Aufsichtsbehörde, Datum, ob ein Nachweis der Einwilligung nur im Browser genügt, Pflicht zum Datenschutzbeauftragten.
+Hoster, Speicherfristen und Aufsichtsbehörde stehen seit PR 78 im Datenschutz-Entwurf. Offen bleibt: ob ein Nachweis der Einwilligung nur im Browser genügt, ob Lieblingswelten ohne Einwilligung gespeichert werden dürfen, Anschrift und Drittlandübermittlung bei Amazon-Bildservern, ob Awin schon genutzt wird, Pflicht zum Datenschutzbeauftragten. Abschließend: Prüfung durch eine Fachperson.

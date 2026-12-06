@@ -1282,6 +1282,8 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-footer__brand .bid-brand__logo { height: 30px; }
 .bid-footer__brand p { max-width: 300px; margin: 0; color: #cfcbc2; font-size: 15px; line-height: 1.55; }
 .bid-footer__brand .bid-footer__claim { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 6px 12px; border: 1px solid #3a3833; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 600; }
+.bid-footer__about { margin: 0; padding: 0; list-style: none; }
+.bid-footer__about a { color: #fff; font-size: 15px; font-weight: 600; }
 .bid-footer ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .bid-footer nav a,
 .bid-footer__consent {

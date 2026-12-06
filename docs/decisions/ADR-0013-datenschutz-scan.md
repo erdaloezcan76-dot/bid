@@ -1,4 +1,4 @@
-# ADR-0012: Automatischer Datenschutz-Scan und Cookie-Seite
+# ADR-0013: Automatischer Datenschutz-Scan und Cookie-Seite
 
 - **Status:** angenommen
 - **Datum:** 06.12.2026

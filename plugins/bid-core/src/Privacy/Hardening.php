@@ -16,6 +16,8 @@ namespace BrauchIchDoch\Core\Privacy;
  *   Das widerspricht „keine externen Ressourcen ohne Einwilligung“.
  * - Autorenseiten und die Benutzerliste der REST-API für nicht angemeldete Aufrufe: verraten den Anmeldenamen der
  *   Redaktion. Es gibt keine Personenprofile auf der Seite, daher leiten Autorenseiten zur Startseite.
+ * - Autorenname in Feeds (dc:creator) und oEmbed-Antworten: Dort stünde sonst der Anzeigename des Kontos, oft der
+ *   Klarname des Inhabers, maschinenlesbar für Bots. Feeds nennen stattdessen den Namen der Website.
  * - Kommentare, Pingbacks und Gravatar-Bilder: Das Theme zeigt keine Kommentare. Offene Kommentare
  *   würden Kommentar-Cookies und Bilder von gravatar.com (fremder Server) ermöglichen.
  *
@@ -42,6 +44,28 @@ final class Hardening {
 		add_filter( 'comments_open', '__return_false', 20 );
 		add_filter( 'pings_open', '__return_false', 20 );
 		add_filter( 'pre_option_show_avatars', '__return_zero' );
+		add_filter( 'the_author', array( self::class, 'feed_author' ) );
+		add_filter( 'oembed_response_data', array( self::class, 'oembed_without_author' ) );
+	}
+
+	/**
+	 * In Feeds steht der Name der Website statt des Kontonamens.
+	 *
+	 * @param string|null $name Anzeigename.
+	 */
+	public static function feed_author( ?string $name ): string {
+		return is_feed() ? (string) get_bloginfo( 'name' ) : (string) $name;
+	}
+
+	/**
+	 * Autorenname und -adresse aus oEmbed-Antworten entfernen.
+	 *
+	 * @param array<string, mixed> $data Antwort.
+	 * @return array<string, mixed>
+	 */
+	public static function oembed_without_author( array $data ): array {
+		unset( $data['author_name'], $data['author_url'] );
+		return $data;
 	}
 
 	/**
