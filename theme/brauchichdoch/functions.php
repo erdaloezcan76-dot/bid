@@ -389,8 +389,11 @@ function brauchichdoch_top_categories( int $world_id ): array {
 function brauchichdoch_meta( WP_Post $post ): string {
 	$category = brauchichdoch_category( $post );
 	$meta     = null !== $category ? array( $category->name ) : array();
-	/* translators: %d: Minuten. */
-	$meta[] = sprintf( __( '%d Min.', 'brauchichdoch' ), brauchichdoch_reading_minutes( $post ) );
+	// Auf der Startseite ohne Lesezeit (Wunsch von E, 06.12.2026).
+	if ( ! is_front_page() ) {
+		/* translators: %d: Minuten. */
+		$meta[] = sprintf( __( '%d Min.', 'brauchichdoch' ), brauchichdoch_reading_minutes( $post ) );
+	}
 	return implode( ' · ', $meta );
 }
 
@@ -429,17 +432,22 @@ function brauchichdoch_row( WP_Post $post ): string {
  *
  * @param WP_Post[] $posts Inhalte.
  * @param int       $cards Anzahl Karten.
+ * @param string[]  $extra Weitere fertige, escapte Karten (li), die zwischen die Beitragskarten kommen.
  */
-function brauchichdoch_post_list( array $posts, int $cards = 3 ): string {
+function brauchichdoch_post_list( array $posts, int $cards = 3, array $extra = array() ): string {
 	if ( array() === $posts ) {
 		return '';
 	}
-	$html = '<ul class="bid-card-grid">';
+	$items = array();
 	foreach ( array_slice( $posts, 0, $cards ) as $post ) {
-		$html .= brauchichdoch_card( $post );
+		$items[] = brauchichdoch_card( $post );
 	}
-	$html .= '</ul>';
-	$rest  = array_slice( $posts, $cards );
+	// Fremde Karten (z. B. Produkt-Kacheln, als Anzeige gekennzeichnet) an versetzten Stellen einstreuen: Mitte der 1. Reihe, rechts in der 2., links in der 3.
+	foreach ( array_values( $extra ) as $index => $card ) {
+		array_splice( $items, min( count( $items ), array( 1, 5, 6, 10 )[ $index ] ?? count( $items ) ), 0, array( $card ) );
+	}
+	$html = '<ul class="bid-card-grid">' . implode( '', $items ) . '</ul>';
+	$rest = array_slice( $posts, $cards );
 	if ( array() !== $rest ) {
 		$html .= '<ul class="bid-rows">';
 		foreach ( $rest as $post ) {

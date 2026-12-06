@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.8.3
+Version: 0.9.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -611,6 +611,27 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-lead-card:hover .bid-lead-card__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .bid-card__excerpt { margin: 0; color: var(--bid-text-2); font-size: 14px; line-height: 1.55; }
 .bid-card__meta { color: var(--bid-muted); font-size: 13px; }
+/* Produkt-Kachel (bid-sources, Amazon) zwischen Beitragskarten: gleiche Form, gelbliche Fläche, „Anzeige“ oben, Produktbild in weißem Feld. */
+.bid-card--product .bid-card__inner { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--bid-line); border-radius: 14px; background: var(--bid-surface); }
+.bid-card--product .bid-card__inner:hover { border-color: var(--bid-line-hover); }
+.bid-tile--product { justify-content: flex-start; gap: 12px; background: var(--wp--preset--color--signal-soft); }
+.bid-tile--product .bid-tile__format { align-self: flex-start; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--bid-ink) 20%, transparent); border-radius: 999px; color: var(--bid-ink); letter-spacing: 0.08em; text-transform: uppercase; }
+.bid-product__image { display: grid; flex: 1 1 auto; place-items: center; min-height: 0; overflow: hidden; border-radius: 10px; background: #fff; }
+.bid-product__image img { width: 100%; height: 100%; object-fit: contain; }
+.bid-product__image .bid-ext-media { display: grid; place-items: center; width: 100%; height: 100%; background: var(--wp--preset--color--mist); }
+.bid-product__image .bid-ext-media.is-loaded { background: #fff; }
+.bid-product__image .bid-ext-media__always,
+.bid-product__image .bid-ext-media__note { display: none; }
+.bid-product__image .bid-ext-media__load { padding: 6px 12px; border: 1px solid var(--bid-line-strong); border-radius: 999px; background: var(--bid-surface); color: var(--bid-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+.bid-card__brand { color: var(--bid-muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.bid-card--product .bid-card__title { display: -webkit-box; overflow: hidden; color: var(--bid-ink); text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bid-card--product .bid-card__title:hover { text-decoration: underline; }
+.bid-card__cta { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-on-signal); font-size: 14px; font-weight: 600; text-decoration: none; }
+.bid-card__cta:hover { background: var(--bid-ink); color: var(--bid-on-ink); }
+.bid-card--product .bid-card__body { flex: 1 1 auto; }
+.bid-product__image--empty { background: var(--wp--preset--color--mist); }
+.bid-section > .bid-shelf__disclosure { margin-top: 16px; }
+.bid-products-note { margin: 16px 0 0; color: var(--bid-muted); font-size: 13px; line-height: 1.5; }
 .bid-lead-card .bid-card__media { aspect-ratio: 4 / 3; }
 .bid-lead-card .bid-card__body { gap: 10px; padding: 22px 24px 24px; }
 .bid-lead-card__title { font: 700 26px/1.15 var(--bid-display); letter-spacing: -0.015em; }
