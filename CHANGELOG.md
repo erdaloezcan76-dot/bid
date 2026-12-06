@@ -9,6 +9,12 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-core: `PageSeeder` übernimmt optionale Felder `seo_title` und `seo_description` aus `pages.json` in die SEO-Felder (`bid_seo_title`, `bid_seo_description`), nur wenn diese leer sind.
 - Theme: Fußzeile zeigt „Über uns“ in der Markenspalte (veröffentlicht für alle, als Entwurf nur für Redakteure).
 
+### Geändert (Rechtsangaben des Inhabers, 06.12.2026)
+- bid-core Datenschutz: alle Platzhalter gefüllt. Hoster Hostinger International Ltd. (Zypern) mit Auftragsverarbeitungsvertrag, Server-Protokolle laut Hostinger bis 7 Tage, E-Mail-Postfach bei Hostinger mit Höchstfrist 12 Monate (länger nur bei gesetzlicher Pflicht), Aufsicht Hessen, Amazon Europe Core als Verantwortlicher beim Partnerlink, Awin raus, keine automatisierten Entscheidungen, Stand Dezember 2026. Der Knopf „Angaben in Impressum und Datenschutz einsetzen“ trägt das auch in schon bearbeitete Seiten ein, solange die alten Platzhalter dort stehen.
+- bid-core Kontaktschutz: Name und Telefonnummer aus der Impressum-Maske werden jetzt wie E-Mail-Adressen überall im Seitentext geschützt ausgegeben (rückwärts im Quelltext), auch wenn sie als Klartext in der Seite stehen. Der Knopf „Angaben einsetzen“ wandelt Klartext-Angaben in Kurzcodes um.
+- bid-core Härtung: Feeds nennen als Autor den Namen der Website statt des Kontonamens, oEmbed-Antworten enthalten keinen Autorennamen mehr.
+- Rechtstexte-Generator: Fakten um Kleinunternehmer, Hessen, Hostinger, Speicherfristen und Amazon ergänzt.
+
 ### Hinzugefügt (Gestaffelte Google-Freigabe, ADR-0012)
 - bid-catalog: neue Seite BrauchIchDoch → Google-Freigabe. Beiträge, Durchblicke und Kollektionen gehen in Chargen an Suchmaschinen (Standard 200 alle 3 Tage, einstellbar). Bis zur Freigabe tragen sie `noindex, follow` und fehlen in der Sitemap; Besucher sehen sie normal. Startseite, Seiten, Welten und Kategorien sind immer freigegeben.
 - Rangfolge nach dokumentierter Punktregel (Typ, interne Links, Umfang, FAQ), reihum je Welt. Fortschritt, Vorschau der nächsten 30, Verlauf, Knopf „Jetzt freigeben“, Staffelung und Automatik einzeln abschaltbar.

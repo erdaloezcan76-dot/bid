@@ -54,6 +54,8 @@ Schutz der persönlichen Daten:
 - `assets/kontakt.js` baut daraus einen `mailto:`- bzw. `tel:`-Link mit unsichtbarem, richtig herum geschriebenem Text für Screenreader.
 - Ohne JavaScript bleibt die Adresse für Menschen sichtbar und abschreibbar. Damit bleibt das Impressum „leicht erkennbar und unmittelbar erreichbar“ (§ 5 DDG). [OFFEN] Rechtliche Prüfung wie beim übrigen Impressum vor dem öffentlichen Start.
 - E-Mail-Adressen, die irgendwo direkt im Text von Seiten oder Beiträgen stehen, auch als `mailto:`-Link, ersetzt der Filter `the_content` durch dieselbe geschützte Ausgabe. Ausgenommen sind Formularwerte, Skripte und Code-Blöcke.
+- Seit 06.12.2026 gilt das auch für Name (und MStV-Name) und Telefonnummer aus der Maske: Stehen sie als Klartext in einer Seite, etwa aus dem Rechtstexte-Generator oder von Hand getippt, gibt `the_content` sie geschützt aus. Der Knopf „Angaben einsetzen“ macht daraus dauerhaft Kurzcodes. Andere Schreibweisen (z. B. Telefonnummer mit anderen Leerzeichen) erkennt der Filter nicht, dann den Kurzcode verwenden.
+- Feeds nennen als Autor den Namen der Website, oEmbed-Antworten haben keinen Autorennamen, Autorenseiten leiten zur Startseite, `/wp/v2/users` ist ohne Anmeldung gesperrt (`Privacy\Hardening`).
 
 ## Grenzen
 
