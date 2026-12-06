@@ -64,6 +64,7 @@ final class Visibility {
 		add_filter( 'wp_sitemaps_post_types', array( self::class, 'filter_post_types' ) );
 		add_filter( 'wp_sitemaps_taxonomies', array( self::class, 'filter_taxonomies' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'filter_posts_query' ) );
+		add_filter( 'wp_sitemaps_posts_query_args', array( Rollout::class, 'filter_sitemap_query' ), 20, 2 );
 		add_filter( 'wp_sitemaps_taxonomies_query_args', array( self::class, 'filter_terms_query' ), 10, 2 );
 		add_filter( 'wp_sitemaps_posts_entry', array( self::class, 'filter_posts_entry' ), 10, 2 );
 		add_filter( 'wp_robots', array( self::class, 'filter_robots' ) );
@@ -159,6 +160,7 @@ final class Visibility {
 
 	/**
 	 * Änderungsdatum (lastmod) je Eintrag, damit Suchmaschinen geänderte Seiten schneller finden.
+	 * Bei gestaffelter Freigabe zählt der Freigabezeitpunkt, falls er später liegt (ADR-0012).
 	 *
 	 * @param array<string, string> $entry Eintrag.
 	 * @param \WP_Post              $post  Inhalt.
@@ -166,8 +168,12 @@ final class Visibility {
 	 */
 	public static function filter_posts_entry( array $entry, \WP_Post $post ): array {
 		$modified = get_post_datetime( $post, 'modified', 'gmt' );
-		if ( false !== $modified ) {
-			$entry['lastmod'] = $modified->format( DATE_ATOM );
+		$stamp    = false !== $modified ? $modified->getTimestamp() : 0;
+		$released = (string) get_post_meta( $post->ID, Rollout::META_RELEASE, true );
+		$released = '' !== $released ? (int) strtotime( $released . ' UTC' ) : 0;
+		$stamp    = max( $stamp, $released );
+		if ( $stamp > 0 ) {
+			$entry['lastmod'] = gmdate( DATE_ATOM, $stamp );
 		}
 		return $entry;
 	}
@@ -242,10 +248,12 @@ final class Visibility {
 	 * @return array<string, bool|string>
 	 */
 	public static function filter_robots( array $robots ): array {
-		$id = is_singular() ? (int) get_queried_object_id() : 0;
-		if ( $id > 0 && self::is_noindex( '1' === (string) get_post_meta( $id, self::META_NOINDEX, true ), '1' === (string) get_post_meta( $id, self::META_THIN, true ) ) ) {
+		$id   = is_singular() ? (int) get_queried_object_id() : 0;
+		$post = $id > 0 ? get_post( $id ) : null;
+		if ( $id > 0 && ( self::is_noindex( '1' === (string) get_post_meta( $id, self::META_NOINDEX, true ), '1' === (string) get_post_meta( $id, self::META_THIN, true ) ) || ( $post instanceof \WP_Post && Rollout::is_held( $post ) ) ) ) {
 			unset( $robots['index'] );
 			$robots['noindex'] = true;
+			$robots['follow']  = true;
 		}
 		return $robots;
 	}
