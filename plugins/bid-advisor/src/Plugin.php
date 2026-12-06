@@ -22,6 +22,8 @@ final class Plugin {
 		add_shortcode( 'bid_interessen', static fn(): string => bid_advisor_interest_picker() );
 		add_shortcode( 'bid_entdecken', static fn(): string => bid_advisor_discovery() );
 		Discovery\Query::register();
+		QuickCheck::register();
+		QuickCheckRender::register();
 		if ( is_admin() ) {
 			Discovery\AdminPage::register();
 		}

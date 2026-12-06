@@ -35,6 +35,8 @@ final class Freshness {
 			'detail_url'         => (string) ( $item['detail_url'] ?? '' ),
 			'sales_rank'         => (int) ( $item['sales_rank'] ?? 0 ),
 			'available'          => true === ( $item['available'] ?? null ) ? 1 : 0,
+			'parent_asin'        => (string) ( $item['parent_asin'] ?? '' ),
+			'specs'              => (string) json_encode( is_array( $item['specs'] ?? null ) ? $item['specs'] : array(), JSON_UNESCAPED_UNICODE ), // phpcs:ignore WordPress.WP.AlternativeFunctions.json_encode_json_encode -- reine Funktion, ohne WordPress testbar.
 			'fetched_at'         => gmdate( 'Y-m-d H:i:s', $now ),
 			'content_expires_at' => gmdate( 'Y-m-d H:i:s', $now + self::CONTENT_SECONDS ),
 			'offer_expires_at'   => gmdate( 'Y-m-d H:i:s', $now + self::OFFER_SECONDS ),
