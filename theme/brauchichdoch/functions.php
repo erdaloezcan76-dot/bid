@@ -631,7 +631,6 @@ function brauchichdoch_about_copy( string $html ): string {
 		return $html;
 	}
 	$intro = trim( (string) array_shift( $parts ) );
-	$parts = array_values( $parts );
 	$last  = count( $parts ) - 1;
 	$wide  = brauchichdoch_about_wide( $parts );
 	$cards = '';
