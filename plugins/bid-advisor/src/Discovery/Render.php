@@ -52,12 +52,22 @@ final class Render {
 		 *
 		 * @param string $tag Standard h2.
 		 */
-		$tag  = 'h3' === apply_filters( 'bid_advisor_area_heading', 'h2' ) ? 'h3' : 'h2';
-		$html = sprintf( '<section class="bid-discover" data-bid-area="%1$s" aria-labelledby="%2$s"><%4$s class="bid-discover__title" id="%2$s">%3$s</%4$s><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ), $tag );
-		foreach ( $items as $item ) {
-			$html .= self::card( $item );
+		$tag   = 'h3' === apply_filters( 'bid_advisor_area_heading', 'h2' ) ? 'h3' : 'h2';
+		$html  = sprintf( '<section class="bid-discover" data-bid-area="%1$s" aria-labelledby="%2$s"><%4$s class="bid-discover__title" id="%2$s">%3$s</%4$s><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ), $tag );
+		$cards = array_map( array( self::class, 'card' ), $items );
+
+		/**
+		 * Karten eines Bereichs vor der Ausgabe, z. B. um gekennzeichnete Produktkarten einzustreuen.
+		 * Jeder Eintrag ist ein fertiges, escaptes li-Element.
+		 *
+		 * @param string[] $cards Karten.
+		 * @param string   $slug  Schlüssel des Bereichs.
+		 */
+		$filtered = apply_filters( 'bid_advisor_area_cards', $cards, $slug );
+		if ( is_array( $filtered ) ) {
+			$cards = array_values( array_filter( $filtered, 'is_string' ) );
 		}
-		return $html . '</ul></section>';
+		return $html . implode( '', $cards ) . '</ul></section>';
 	}
 
 	/**
