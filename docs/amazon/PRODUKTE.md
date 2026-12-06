@@ -66,6 +66,16 @@ Im Editor jedes Beitrags (auch Durchblick und Kollektionen) gibt es rechts den K
 
 Browse Nodes werden erst eingetragen, wenn ihre IDs nach der Freischaltung über die API geprüft sind.
 
+## Abrufe drosseln (Stand 06.12.2026)
+
+Amazon sperrt bei zu vielen Anfragen (HTTP 429). Deshalb holen alle Läufe nur wenig auf einmal:
+
+- `Amazon\Throttle`: höchstens 20 Anfragen je 10 Minuten, 1,1 s Abstand. Volles Fenster heißt: Lauf endet und plant sich nach dem Fenster neu.
+- Sperre durch Amazon: Pause 5, dann 15, 60, 180 Minuten. Erfolg setzt zurück.
+- Regal-Aktualisierung stündlich: 3 fällige Kategorien (älter als ~1 Tag) und 6 fällige Beiträge (älter als 7 Tage), nie befüllte zuerst.
+- Erstbefüllung und weitere Regale: je 4 Aufträge alle 5 Minuten.
+- Last grob: höchstens ~55 Anfragen pro Stunde bei 120 erlaubten. Alle 1.080 Beiträge sind nach etwa einem Tag einmal befüllt.
+
 ## Technik
 
 | Teil | Datei |

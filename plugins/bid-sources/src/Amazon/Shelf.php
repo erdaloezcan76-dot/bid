@@ -15,7 +15,7 @@ use WP_Term;
  * Ein Regal zeigt Amazon-Produkte zu einer Kategorie (`bid_category`) oder zu einem Beitrag.
  *
  * Inhalt eines Regals: fest gewählte Produkte zuerst, danach die Treffer der automatischen Suche
- * (Suchbegriffe je Kategorie oder je Beitrag, täglich neu). Ausgeblendete Produkte kommen nicht wieder.
+ * (Suchbegriffe je Kategorie oder je Beitrag; Kategorien täglich, Beiträge wöchentlich neu, stündlich nur wenige). Ausgeblendete Produkte kommen nicht wieder.
  * Überschrift „Bei Amazon häufig gekauft“ nur mit Datenbeleg: ohne feste Produkte, mit Amazon-Verkaufsrang
  * bei mindestens drei Produkten, geordnet nach diesem Rang (wie Tierstartklar). Sonst „Passende Produkte“.
  * Eigene Vorlage nur für Amazon, ohne Preis, Link direkt zu Amazon (ADR-0003). Ohne gültige Daten
@@ -40,6 +40,10 @@ final class Shelf {
 	public const ORDER_RANK    = 'rank';
 	public const ORDER_MATCH   = 'match';
 	public const MAX_STORED    = 24;
+	public const TERMS_PER_RUN = 3;
+	public const POSTS_PER_RUN = 6;
+	public const TERM_MAX_AGE  = 86100;
+	public const POST_MAX_AGE  = 604800;
 	public const MAX_SHOWN     = 8;
 	public const MAX_IN_POST   = 6;
 	public const MIN_RANKED    = 3;
@@ -62,9 +66,47 @@ final class Shelf {
 	 * Tägliche Suche einplanen.
 	 */
 	public static function schedule(): void {
-		if ( ! wp_next_scheduled( self::HOOK ) ) {
-			wp_schedule_event( time() + 900, 'daily', self::HOOK );
+		// Früher ein großer Tageslauf, jetzt stündlich wenige Regale (Drossel, 06.12.2026).
+		if ( wp_next_scheduled( self::HOOK ) && 'hourly' !== wp_get_schedule( self::HOOK ) ) {
+			wp_clear_scheduled_hook( self::HOOK );
 		}
+		if ( ! wp_next_scheduled( self::HOOK ) ) {
+			wp_schedule_event( time() + 900, 'hourly', self::HOOK );
+		}
+	}
+
+	/**
+	 * Fällige Regale, älteste zuerst (ohne WordPress testbar).
+	 *
+	 * @param array<int, mixed> $stamps  Zeitpunkt der letzten Füllung (oder des letzten Versuchs) je ID.
+	 * @param int               $now     Jetzt (Unix-Zeit).
+	 * @param int               $max_age Höchstalter in Sekunden.
+	 * @param int               $max     Höchstzahl.
+	 * @return list<int>
+	 */
+	public static function due( array $stamps, int $now, int $max_age, int $max ): array {
+		$due = array();
+		foreach ( $stamps as $id => $stamp ) {
+			$time = is_string( $stamp ) && '' !== $stamp ? strtotime( $stamp ) : false;
+			$time = false === $time ? 0 : $time;
+			if ( $now - $time >= $max_age ) {
+				$due[ (int) $id ] = $time;
+			}
+		}
+		asort( $due );
+		return array_slice( array_keys( $due ), 0, max( 0, $max ) );
+	}
+
+	/**
+	 * Letzte Füllung oder letzter Versuch, je nachdem was später war.
+	 *
+	 * @param mixed $filled Gefüllt.
+	 * @param mixed $tried  Versucht.
+	 */
+	private static function stamp( mixed $filled, mixed $tried ): string {
+		$filled = is_string( $filled ) ? $filled : '';
+		$tried  = is_string( $tried ) ? $tried : '';
+		return (int) strtotime( $tried ) > (int) strtotime( $filled ) ? $tried : $filled;
 	}
 
 	/**
@@ -437,7 +479,7 @@ final class Shelf {
 			array(
 				'post_type'   => self::POST_TYPES,
 				'post_status' => array( 'publish', 'draft', 'pending', 'future', 'private' ),
-				'numberposts' => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_numberposts -- nur IDs, im Admin und im Tageslauf.
+				'numberposts' => 3000, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_numberposts -- nur IDs, im Admin und im Hintergrund (über 1.000 Beiträge).
 				'fields'      => 'ids',
 				'meta_key'    => self::POST_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- selten, nur im Admin und im Hintergrund.
 			)
@@ -446,37 +488,44 @@ final class Shelf {
 	}
 
 	/**
-	 * Täglicher Lauf: alle Kategorien mit Suchbegriffen neu suchen.
+	 * Stündlicher Lauf: höchstens 3 fällige Kategorien (älter als ein Tag) und 6 fällige Beiträge (älter als eine Woche), älteste zuerst.
 	 */
 	public static function refresh_all(): void {
-		if ( ! Credentials::configured() || ! taxonomy_exists( self::TAXONOMY ) ) {
+		if ( ! Credentials::configured() || Client::paused() || ! taxonomy_exists( self::TAXONOMY ) ) {
 			return;
 		}
-		$terms = get_terms(
+		$terms  = get_terms(
 			array(
 				'taxonomy'   => self::TAXONOMY,
 				'hide_empty' => false,
 				'fields'     => 'ids',
-				'meta_key'   => self::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- einmal täglich.
+				'meta_key'   => self::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- stündlich im Hintergrund.
 			)
 		);
-		foreach ( is_array( $terms ) ? array_values( $terms ) : array() as $index => $term_id ) {
-			if ( $index > 0 ) {
-				usleep( Refresher::PAUSE_MICROS );
-			}
-			$result = self::fill( (int) $term_id );
+		$stamps = array();
+		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
+			$stamps[ (int) $term_id ] = self::stamp( get_term_meta( (int) $term_id, self::META_FILLED, true ), get_term_meta( (int) $term_id, DefaultKeywords::META_TRIED, true ) );
+		}
+		foreach ( self::due( $stamps, time(), self::TERM_MAX_AGE, self::TERMS_PER_RUN ) as $term_id ) {
+			$result = self::fill( $term_id );
 			if ( ! $result['ok'] && Client::paused() ) {
 				return;
 			}
 		}
-		foreach ( self::posts_with_keywords() as $post_id ) {
-			usleep( Refresher::PAUSE_MICROS );
+		$posts = self::posts_with_keywords();
+		update_postmeta_cache( $posts );
+		$stamps = array();
+		foreach ( $posts as $post_id ) {
+			$stamps[ $post_id ] = self::stamp( get_post_meta( $post_id, self::POST_FILLED, true ), get_post_meta( $post_id, DefaultKeywords::META_TRIED, true ) );
+		}
+		foreach ( self::due( $stamps, time(), self::POST_MAX_AGE, self::POSTS_PER_RUN ) as $post_id ) {
 			$result = self::fill_post( $post_id );
 			if ( ! $result['ok'] && Client::paused() ) {
 				return;
 			}
 		}
 	}
+
 
 	/**
 	 * Kategorie eines Inhalts, deren Regal etwas enthält (sonst die Elternkategorie). 0 ohne Regal.

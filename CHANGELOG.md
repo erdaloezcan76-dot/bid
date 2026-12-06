@@ -4,6 +4,12 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Amazon-Abrufe gedrosselt)
+- bid-sources: neue Klasse `Amazon\Throttle`. Höchstens 20 Amazon-Anfragen je 10 Minuten (Option `bid_amazon_window_limit`, 1–60), mindestens 1,1 s Abstand. Ist das Fenster voll, warten alle Läufe automatisch bis zum nächsten.
+- Nach einer Sperre von Amazon (HTTP 429) steigt die Pause stufenweise: 5, 15, 60, 180 Minuten. Ein erfolgreicher Abruf setzt die Stufe zurück.
+- Kleinere, rollende Läufe: Regal-Aktualisierung stündlich statt täglich, je Lauf 3 Kategorien (Ziel: täglich frisch) und 6 Beiträge (Ziel: wöchentlich frisch), älteste zuerst. Erstbefüllung und weitere Regale je 4 Aufträge alle 5 Minuten, Refresher höchstens 10 Produkte je Lauf.
+- Beiträge mit eigenem Regal: jetzt bis 3.000 statt 500 berücksichtigt.
+
 ### Hinzugefügt (5 weitere Welten, Durchblick und Kollektionen)
 - Kategorien für Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör und Freizeit & Reisen (je 6, `categories.json`), dazu 900 Startbeiträge (30 je Kategorie) mit FAQ, Links, Produktbox-Suchbegriffen, Bildmotiven und langen Seitentexten.
 - Durchblick-Seiten (2 je Kategorie) und Kollektionen (1 je Kategorie) in `data/posts/<welt>-durchblick.json`.
