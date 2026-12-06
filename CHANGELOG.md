@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (FAQ und lange Seitentexte)
+- bid-core: Jeder der 1.120 Startbeiträge hat 3 häufige Fragen (Block „Häufige Fragen“, FAQPage-fähig). Welt- und Kategorieseiten haben neue Texte unten mit 600–900 Wörtern, Zwischenüberschriften, 2–5 internen Links und 4 häufigen Fragen. Eingesetzt per „Startbeiträge aktualisieren“ und „Seitentexte einsetzen“; von Hand geänderte Texte bleiben unberührt.
+
 ### Geändert (Startbeiträge mit einem Klick)
 - Theme 0.11.0 / bid-advisor 0.2.0: Entdecken-Bereiche der Startseite (Neu bei uns, Fundstücke, Alltagshelfer, Jetzt gerade, Gönn ich mir …) mischen je 2–3 gekennzeichnete Produktkarten zwischen die Beiträge, so dass die Reihen voll werden, mit Amazon-Hinweis unter dem Bereich. Neuer Filter `bid_advisor_area_cards`; Quelle `bid_sources_amazon_area_cards( $slug, $count )` (themenpassend, falls vorhanden), sonst `bid_sources_amazon_front_cards()`; keine Dopplungen über Extras::mark. Die lokale Interessen-Sortierung lässt fremde Karten an ihrem Platz.
 - Theme 0.10.0: Startseite unten als Magazin-Strecke (`brauchichdoch_front_copy()`): Einleitung groß neben dem „Brauch ich ~~nicht~~ doch!“-Stempel, jeder h3-Abschnitt eine nummerierte Karte, Liste der Produktwelten als breite Karte mit Kacheln, letzter Abschnitt dunkel. „So arbeiten wir“ als gelbe Karte, Formate mit gelbem Hover. Weitere Beiträge unter den Kacheln (Kategorien, Welten, Startseite) als Mini-Kacheln: Format-Symbol auf der Farbe der Welt, Format als Pille, Pfeil-Knopf, gelb beim Darüberfahren, ab 761 px zweispaltig. Fix: Bänder ohne `.bid-text` (z. B. Formate) wurden per `:has()` ausgeblendet.
