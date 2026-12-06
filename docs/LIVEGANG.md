@@ -27,6 +27,7 @@ Stand 06.12.2026 (Textprüfung aller 2.176 Startinhalte, Seitentexte und FAQs am
 5. LiteSpeed Cache → Werkzeuge → „Alles leeren“ (sonst können Weiterleitungen oder die Wartungsseite aus der Testzeit im Cache liegen, ADR-0009). Danach im Privatfenster prüfen: Antwortkopf `x-litespeed-cache: miss`, beim zweiten Aufruf `hit`.
 6. Prüfen: `/robots.txt` sperrt nicht mehr alles, `/wp-sitemap.xml` erreichbar, Quelltext der Startseite ohne `noindex`.
 7. Google Search Console und Bing Webmaster Tools: Domain bestätigen, Sitemap einreichen (kostenlos).
+8. BrauchIchDoch → Datenschutz-Scan → „Jetzt prüfen“ (ADR-0013). Die Tabelle muss echte Seitentitel zeigen, nicht „Demnächst verfügbar“. Läuft auch von selbst innerhalb einer Stunde, solange der letzte Lauf nur Wartungsseiten sah. Unter „Unbekannt“ darf nichts stehen; unter „Bekannt“ mindestens `bid_consent` und, sobald Produkte da sind, `m.media-amazon.com` (nach Einwilligung). Danach die Cookie-Seite ansehen.
 
 ## C. Erste Woche danach
 

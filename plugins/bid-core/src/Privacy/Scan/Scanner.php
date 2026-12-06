@@ -280,8 +280,17 @@ final class Scanner {
 		return array(
 			'title'   => mb_substr( $title, 0, 120 ),
 			'scripts' => (int) preg_match_all( '#<script\b#i', $body ),
-			'site'    => str_contains( $body, 'id="bid-consent"' ) || str_contains( $body, '/wp-content/themes/brauchichdoch/' ),
+			'site'    => ! self::is_holding_page( $title ) && ( str_contains( $body, 'id="bid-consent"' ) || str_contains( $body, 'wp-site-blocks' ) ),
 		);
+	}
+
+	/**
+	 * Titel typischer Wartungs- und Baustellenseiten (Hostinger „Demnächst verfügbar“, Coming soon, Maintenance).
+	 *
+	 * @param string $title Titel der Antwort.
+	 */
+	public static function is_holding_page( string $title ): bool {
+		return 1 === preg_match( '/demn(ä|ae)chst verf(ü|ue)gbar|coming soon|under construction|maintenance mode|wartungsmodus|wartungsarbeiten/iu', $title );
 	}
 
 	/**
@@ -329,7 +338,7 @@ final class Scanner {
 			}
 			$check = self::page_check( $got['body'] );
 			if ( '' === $note && 200 === $got['code'] && ! $check['site'] ) {
-				$note = __( 'Antwort sieht nicht nach der Website aus (kein Theme, kein Cookie-Banner), vermutlich eine Wartungs- oder Sperrseite. Diese Seite zählt nicht als geprüft.', 'bid-core' );
+				$note = __( 'Wartungs- oder Sperrseite statt der Website (z. B. Hostinger-Wartungsmodus). Zählt nicht als geprüft; der Scan versucht es stündlich neu, bis die echte Seite antwortet.', 'bid-core' );
 			}
 			$pages[] = array(
 				'url'     => $url,
@@ -418,6 +427,10 @@ final class Scanner {
 		);
 		update_option( self::RESULT, $result, false );
 		self::notify( $result );
+		// Nur Wartungs- oder Sperrseiten bekommen: stündlich neu versuchen, damit der erste echte Scan direkt nach dem Livegang läuft.
+		if ( 0 === $checked && array() !== $pages && self::settings()['enabled'] && ! wp_next_scheduled( self::SOON ) ) {
+			wp_schedule_single_event( time() + HOUR_IN_SECONDS, self::SOON );
+		}
 		return $result;
 	}
 
