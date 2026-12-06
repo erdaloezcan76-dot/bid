@@ -21,22 +21,8 @@
 		"typography": {
 			"fluid": true,
 			"fontFamilies": [
-				{
-					"slug": "display",
-					"name": "Archivo",
-					"fontFamily": "Archivo, \"Helvetica Neue\", Arial, sans-serif",
-					"fontFace": [
-						{ "fontFamily": "Archivo", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/archivo-latin-wght.woff2" ] }
-					]
-				},
-				{
-					"slug": "body",
-					"name": "Inter",
-					"fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
-					"fontFace": [
-						{ "fontFamily": "Inter", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap", "src": [ "file:./assets/fonts/inter-latin-wght.woff2" ] }
-					]
-				}
+				{ "slug": "display", "name": "Systemschrift (Überschriften)", "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", Roboto, system-ui, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif" },
+				{ "slug": "body", "name": "Systemschrift", "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"SF Pro Display\", Roboto, system-ui, \"Segoe UI\", \"Helvetica Neue\", Helvetica, Arial, sans-serif" }
 			],
 			"fontSizes": [
 				{ "slug": "small", "name": "Klein", "size": "15px", "fluid": false },

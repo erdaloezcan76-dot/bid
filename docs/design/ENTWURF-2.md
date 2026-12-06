@@ -9,7 +9,7 @@
 - **Beiträge** erscheinen als Textkachel: Format mit Symbol und Kernsatz auf der Flächenfarbe der Welt. Ab der vierten Karte als schlanke Zeile.
 - **Text oben und unten** auf jeder Übersichtsseite, damit Suchmaschinen etwas zu lesen haben. Dazwischen Beiträge und „Passende Produkte“.
 - „Bestseller“ oder „Beliebt“ nur mit Datenbeleg (ADR-0003). Ohne Beleg heißt das Regal „Passende Produkte“.
-- Leicht statt klobig: weiße Flächen, 1px-Linien (#E4E0D8), Rundung 14px, Archivo 700 für Überschriften.
+- Leicht statt klobig: weiße Flächen, 1px-Linien (#E4E0D8), Rundung 14px, kräftige Systemschrift (700/800) für Überschriften (seit ADR-0016 keine Webfonts mehr, vorher Archivo).
 
 ## Wo E die Texte pflegt
 

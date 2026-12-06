@@ -8,6 +8,10 @@ feste Schnitte als TTF heraus (Archivo 800, Inter 500 und 700). Lizenz: SIL OFL,
 
 Das Logo (assets/og/logo.png, 874 × 104) ist theme/brauchichdoch/assets/brand/logo.svg in doppelter
 Größe als PNG mit Transparenz; logo-512.png ist eine Kopie von icon-512.png.
+
+Seit ADR-0016 liefert das Theme keine Schriftdateien mehr aus. Die WOFF2-Quellen liegen nur noch in der
+Git-Geschichte (vor dem Commit „feat(core): disable comments, avatars and webfonts“); für einen Neubau
+vorher nach theme/brauchichdoch/assets/fonts zurückholen. Die TTF-Dateien nutzt nur der Server (GD).
 """
 
 from pathlib import Path

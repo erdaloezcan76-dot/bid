@@ -51,8 +51,10 @@ Keiner der Werte geht an den Server. Kein Ablaufdatum (localStorage kennt keins)
 ## Weitere WordPress-Verbindungen
 
 - Referrer-Policy `strict-origin-when-cross-origin` als Kopfzeile und Meta-Tag (`ReferrerPolicy`). Platzhalter-Iframes setzen sie zusätzlich.
-- Emojis von s.w.org, Kommentare, Pingbacks und Gravatar abgeschaltet (`Hardening`).
-- Schriften lokal (`theme/brauchichdoch/assets/fonts`).
+- Emojis von s.w.org abgeschaltet (`Hardening`).
+- Kommentarfunktion, Pingbacks und Avatare (Gravatar) vollständig abgeschaltet (`Discussion`, ADR-0016).
+- Keine Webfonts: nur Systemschriften (San Francisco, Roboto, Segoe UI …), keine Schriftdateien, auch nicht selbst gehostet. Schriftbibliothek und Schriftdienste gesperrt (`Webfonts`, ADR-0016). Die TTF-Dateien in `bid-catalog/assets/fonts` nutzt nur der Server zum Zeichnen der Vorschaubilder, sie gehen nie an Browser.
+- Autorenname öffentlich „Brauch ich doch! Redaktion“, Anmeldenamen nirgends sichtbar (`UserPrivacy`, ADR-0016).
 - OpenAI: Bilder werden im Admin erzeugt und in die Mediathek geladen. Besucher-Browser sprechen OpenAI nie an, es gehen keine Besucherdaten dorthin.
 - LiteSpeed Cache: setzt `_lscache_vary` nur für angemeldete Nutzer. QUIC.cloud ist aus (ADR-0009).
 
