@@ -69,6 +69,28 @@ final class PageTextsTest extends TestCase {
 	}
 
 	/**
+	 * Jede Seite hat häufige Fragen, und jeder Link zeigt auf einen vorhandenen Startbeitrag.
+	 */
+	public function test_faq_and_links(): void {
+		$slugs = array();
+		foreach ( (array) glob( dirname( __DIR__, 2 ) . '/data/posts/*.json' ) as $file ) {
+			$posts = json_decode( (string) file_get_contents( (string) $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+			foreach ( (array) ( $posts['posts'] ?? array() ) as $post ) {
+				$slugs[] = (string) $post['slug'];
+			}
+		}
+		$data = self::data();
+		foreach ( array_merge( PageTexts::worlds( $data ), PageTexts::categories( $data ) ) as $name => $row ) {
+			$this->assertGreaterThanOrEqual( 3, count( $row['faq'] ), (string) $name );
+			preg_match_all( '/\[\[([a-z0-9\-]+)\|/', implode( ' ', $row['bottom'] ), $found );
+			$this->assertLessThanOrEqual( 5, count( $found[1] ), (string) $name );
+			foreach ( $found[1] as $slug ) {
+				$this->assertContains( $slug, $slugs, (string) $name . ': ' . $slug );
+			}
+		}
+	}
+
+	/**
 	 * Keine Prüfwörter aus der Veröffentlichungsprüfung und keine Baustand-Wörter (TEXTREGELN.md).
 	 */
 	public function test_file_avoids_claims(): void {

@@ -41,7 +41,21 @@
    "previous": [
     "b808f52f4c7d36c526de300dc9af6386"
    ],
-   "kernsatz": "Knötchen machen Pullover alt, bevor sie es sind. Zwei Minuten mit dem Fusselrasierer machen sie wieder jung."
+   "kernsatz": "Knötchen machen Pullover alt, bevor sie es sind. Zwei Minuten mit dem Fusselrasierer machen sie wieder jung.",
+   "faq": [
+    {
+     "q": "Kann ein Fusselrasierer Löcher in den Pullover machen?",
+     "a": "Das kann passieren, vor allem bei feinem Strick, lockerem Gewebe oder zu viel Druck. Der Stoff wird dann ins Gitter gezogen und angeschnitten. Mit leichtem Druck, flach liegendem und gespanntem Stoff und einer ersten Runde an einer unauffälligen Stelle sinkt das Risiko deutlich. Bei sehr empfindlichen Teilen ist ein Fusselkamm die sanftere Wahl."
+    },
+    {
+     "q": "Wie oft darf man einen Pullover mit dem Fusselrasierer behandeln?",
+     "a": "Eine feste Grenze gibt es nicht, aber jede Runde trägt etwas Material ab. Wer nur bei sichtbaren Knötchen und nur an den betroffenen Stellen arbeitet, schont den Stoff. Werden Ärmel oder Achseln mit der Zeit dünn, ist das ein Zeichen, lieber seltener zu rasieren und mehr auf Vorbeugen beim Waschen zu setzen."
+    },
+    {
+     "q": "Für wen lohnt sich ein Fusselrasierer?",
+     "a": "Spannend ist er für alle mit mehreren Strickteilen, Sofadecken oder Mänteln, die eigentlich noch gut sind und nur müde aussehen. Auch auf Polstern kann er Knötchen entfernen, wenn der Hersteller des Möbels das erlaubt. Wer fast nur glatte Baumwollshirts trägt, braucht ihn kaum."
+    }
+   ]
   },
   {
    "slug": "jeans-waschen",
@@ -76,7 +90,21 @@
    "previous": [
     "166673a69438c80a4c71ae9c95f4b521"
    ],
-   "kernsatz": "Deine Jeans verblasst nicht vom Tragen, sondern vom Waschen. Weniger und kälter hilft oft schon."
+   "kernsatz": "Deine Jeans verblasst nicht vom Tragen, sondern vom Waschen. Weniger und kälter hilft oft schon.",
+   "faq": [
+    {
+     "q": "Wie oft sollte man eine Jeans waschen?",
+     "a": "Einen festen Rhythmus gibt es nicht. Viele waschen ihre Jeans erst, wenn sie riecht oder sichtbar schmutzig ist, oft nach mehreren Tagen Tragen. Dazwischen hilft Auslüften. Bei Hitze, Sport oder Arbeit, bei der man schwitzt, darf es natürlich öfter sein. Hygiene geht vor Farbe."
+    },
+    {
+     "q": "Wie bekomme ich eine zu enge Jeans wieder etwas weiter?",
+     "a": "Jeans mit Stretchanteil geben beim Tragen oft von selbst etwas nach. Manche ziehen die Hose leicht feucht an und lassen sie am Körper trocknen, das kann den Stoff etwas dehnen. Bei Jeans ohne Stretch ist der Spielraum gering. Eine Schneiderei kann manchmal am Bund etwas herausholen, wenn Nahtzugabe vorhanden ist."
+    },
+    {
+     "q": "Für wen lohnt sich ein Waschmittel speziell für dunkle Wäsche?",
+     "a": "Für alle mit dunklen Jeans, schwarzen Shirts und farbigen Lieblingsteilen, die möglichst lange satt aussehen sollen. Colorwaschmittel kommen in der Regel ohne Bleichmittel aus und können das Ausbleichen bremsen. Wer vor allem helle und weiße Wäsche hat, kommt mit einem Vollwaschmittel gut zurecht."
+    }
+   ]
   },
   {
    "slug": "zwiebellook",
@@ -112,7 +140,21 @@
    "previous": [
     "6dcf2dfa4685af37f4e0b03a410241ae"
    ],
-   "kernsatz": "Eine dicke Schicht ist morgens zu kalt und mittags zu warm. Drei dünne passen sich dem Tag an."
+   "kernsatz": "Eine dicke Schicht ist morgens zu kalt und mittags zu warm. Drei dünne passen sich dem Tag an.",
+   "faq": [
+    {
+     "q": "Wie viele Schichten sind beim Zwiebellook sinnvoll?",
+     "a": "Für den Alltag reichen meist drei: eine Basisschicht auf der Haut, eine wärmende Mitte und eine schützende Außenschicht. Bei großer Kälte kann eine zusätzliche dünne Lage helfen, bei mildem Wetter genügen oft zwei. Mehr Schichten sind nicht automatisch wärmer, wenn alles zu eng sitzt und das Luftpolster fehlt."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen Fleece und Strick als mittlere Schicht?",
+     "a": "Fleece ist meist aus Kunstfaser, leicht, trocknet schnell und wärmt auch etwas feucht noch. Strick aus Wolle wärmt angenehm, wirkt oft schicker und kann Gerüche weniger annehmen, braucht aber schonendere Pflege. Für Rad und Bewegung ist Fleece oft praktischer, fürs Büro und den Stadtbummel eher Strick."
+    },
+    {
+     "q": "Für wen lohnt sich der Zwiebellook im Alltag?",
+     "a": "Für alle, die zwischen kalten Wegen und warmen Räumen pendeln, etwa mit Bahn, Rad oder zu Fuß ins Büro, in die Uni oder Schule. Du kannst dich mehrmals am Tag anpassen, statt zu frieren oder zu schwitzen. Brauch ich doch, wenn dein Pullover ständig über dem Arm hängt."
+    }
+   ]
   },
   {
    "slug": "regenjacke-oder-schirm",
@@ -147,7 +189,21 @@
    "previous": [
     "566b73d91aebbcd9d93b62b29ba4f259"
    ],
-   "kernsatz": "Schirm oder Jacke? Kommt drauf an, ob du läufst, radelst oder die Hände frei brauchst."
+   "kernsatz": "Schirm oder Jacke? Kommt drauf an, ob du läufst, radelst oder die Hände frei brauchst.",
+   "faq": [
+    {
+     "q": "Wie groß sollte ein Regenschirm für den Alltag sein?",
+     "a": "Ein Taschenschirm passt in fast jede Tasche, schützt aber meist nur Kopf und Schultern. Größere Stockschirme halten mehr Regen ab, auch von Taschen, sind in vollen Bahnen aber unhandlich. Für eine Person mit Rucksack ist ein etwas größerer Taschenschirm oft ein guter Mittelweg."
+    },
+    {
+     "q": "Wie trockne ich eine nasse Regenjacke richtig?",
+     "a": "Am besten auf einem Bügel bei Zimmertemperatur hängen lassen, mit offenem Reißverschluss, damit auch das Innere trocknet. Nicht direkt auf die Heizung legen. Manche Jacken dürfen laut Pflegeetikett kurz in den Trockner, was die Imprägnierung sogar auffrischen kann. Das Etikett gibt vor, was erlaubt ist."
+    },
+    {
+     "q": "Für wen lohnt sich beides, Regenjacke und Schirm?",
+     "a": "Für alle, die oft draußen sind und unterschiedlich unterwegs sind: mal mit Rad, mal zu Fuß im Mantel, mal mit Hund oder Kindern. Die Jacke deckt Wind und Rad ab, der Schirm die kurzen Wege in schicker Kleidung. Wer fast nur Auto fährt, kommt meist mit einem Schirm im Wagen aus."
+    }
+   ]
   },
   {
    "slug": "merinosocken",
@@ -184,7 +240,21 @@
     "afb412dd616f8c4a0171eb3bf1edcbb1",
     "7f7f97b966d2c4d6575c0f952f9f08ec"
    ],
-   "kernsatz": "Kalte Füße sind oft feuchte Füße. Ein Paar Merinosocken kann mehr ausmachen als fünf Paar Baumwolle."
+   "kernsatz": "Kalte Füße sind oft feuchte Füße. Ein Paar Merinosocken kann mehr ausmachen als fünf Paar Baumwolle.",
+   "faq": [
+    {
+     "q": "Kratzen Merinosocken?",
+     "a": "Merinowolle ist deutlich feiner als normale Schafwolle, deshalb empfinden viele sie als weich und nicht kratzig. Wie die Haut reagiert, ist aber individuell. Mischungen mit Polyamid oder Elasthan fühlen sich oft noch glatter an. Wer sehr empfindlich ist oder auf Wolle reagiert, probiert erst ein Paar aus oder bleibt bei anderen Materialien."
+    },
+    {
+     "q": "Kann man Merinosocken mehrere Tage tragen?",
+     "a": "Viele tragen sie öfter als einen Tag, weil sie bei vielen Menschen weniger schnell riechen. Über Nacht auslüften hilft dabei. Wie lange das angenehm bleibt, hängt von Füßen, Schuhen und Aktivität ab. Spätestens wenn sie riechen oder feucht bleiben, gehören sie in die Wäsche."
+    },
+    {
+     "q": "Für wen lohnen sich Merinosocken im Alltag?",
+     "a": "Für alle mit oft kalten oder feuchten Füßen, für Menschen, die lange in geschlossenen Schuhen stehen, und für alle, die viel zu Fuß oder mit dem Rad unterwegs sind. Auch auf Reisen mit wenig Gepäck sind sie praktisch. Wer mit Baumwollsocken glücklich ist, muss nicht umsteigen."
+    }
+   ]
   },
   {
    "slug": "schuhe-impraegnieren",
@@ -222,7 +292,21 @@
     "98e2ddb6997cd37b9e7968e1a940ce02",
     "9216265c037bcf5b26cb782dbd26ab63"
    ],
-   "kernsatz": "Nasse Füße sind oft kein Materialfehler, sondern fehlender Schutz. Imprägnieren dauert Minuten."
+   "kernsatz": "Nasse Füße sind oft kein Materialfehler, sondern fehlender Schutz. Imprägnieren dauert Minuten.",
+   "faq": [
+    {
+     "q": "Wie lange hält eine Imprägnierung bei Schuhen?",
+     "a": "Das hängt von Material, Wetter und wie oft du die Schuhe trägst ab. Bei täglichem Tragen im Herbst kann die Wirkung nach einigen Wochen nachlassen. Ein einfacher Hinweis: Perlen Tropfen nicht mehr ab, sondern ziehen ein, ist es Zeit für eine neue Schicht. Auch nach einer gründlichen Reinigung lohnt sich das Nachimprägnieren."
+    },
+    {
+     "q": "Kann ich Sneaker aus Stoff imprägnieren?",
+     "a": "Ja, für Textil eignet sich ein Imprägnierspray, das ausdrücklich für Stoff gedacht ist. Schuhe vorher reinigen und vollständig trocknen lassen, dann mit Abstand gleichmäßig sprühen. Bei hellen Farben lohnt ein Versuch an einer unauffälligen Stelle. Wirklich wasserdicht wird ein Stoffschuh dadurch aber nicht."
+    },
+    {
+     "q": "Für wen lohnt sich das Imprägnieren von Schuhen?",
+     "a": "Für alle, die ihre Schuhe im Herbst und Winter täglich tragen, mit Wildleder oder hellen Materialien unterwegs sind oder neue Schuhe lange schön halten wollen. Ein paar Minuten Pflege können Wasserränder und Flecken vorbeugen. Brauch ich doch, wenn deine Lieblingsschuhe jeden Regen mitmachen müssen."
+    }
+   ]
   },
   {
    "slug": "stirnlampe-im-alltag",
@@ -259,7 +343,21 @@
     "96964462e1d5631c3f85981969c870fb",
     "a766646eae69e63ca57dba9045de49e0"
    ],
-   "kernsatz": "Gebaut für Berg und Zelt, im Alltag erstaunlich nützlich: zwei freie Hände und Licht, wo du hinschaust."
+   "kernsatz": "Gebaut für Berg und Zelt, im Alltag erstaunlich nützlich: zwei freie Hände und Licht, wo du hinschaust.",
+   "faq": [
+    {
+     "q": "Wie hell sollte eine Stirnlampe für den Alltag sein?",
+     "a": "Für Keller, Mülltonne oder Sicherungskasten reichen oft wenige Dutzend Lumen. Wer im Dunkeln läuft oder auf unbeleuchteten Wegen unterwegs ist, braucht deutlich mehr. Wichtiger als die höchste Stufe ist eine gute Abstufung, damit du nicht dauerhaft mit voller Kraft leuchtest und den Akku schonst."
+    },
+    {
+     "q": "Kann ich die Stirnlampe beim Radfahren statt Fahrradlicht nutzen?",
+     "a": "Nein, als Ersatz für die vorgeschriebene Fahrradbeleuchtung reicht sie nicht. Sie kann zusätzlich helfen, etwa um in Kurven zu sehen oder auf dem Weg etwas zu erkennen. Wichtig ist, sie so zu neigen, dass sie andere nicht blendet. Die Regeln zur Fahrradbeleuchtung stehen in der Straßenverkehrs-Zulassungs-Ordnung."
+    },
+    {
+     "q": "Für wen lohnt sich eine Stirnlampe zu Hause?",
+     "a": "Für alle mit Keller, Hof, Garten, Hund oder Fahrrad und für jeden Haushalt, der für einen Stromausfall vorsorgen will. Beide Hände bleiben frei, ob beim Reifenflicken oder beim Suchen im Schrank. Wer nie im Dunkeln draußen ist, kommt notfalls mit der Handylampe aus."
+    }
+   ]
   },
   {
    "slug": "festes-shampoo",
@@ -293,7 +391,21 @@
    "previous": [
     "c9526054788100fd06e3eb8979681636"
    ],
-   "kernsatz": "Ein Stück statt einer Flasche: weniger Verpackung, wenig Platz im Gepäck, kein Auslaufen."
+   "kernsatz": "Ein Stück statt einer Flasche: weniger Verpackung, wenig Platz im Gepäck, kein Auslaufen.",
+   "faq": [
+    {
+     "q": "Wie lange hält ein Stück festes Shampoo?",
+     "a": "Das hängt von Größe, Haarlänge und wie oft du wäschst ab. Viele Hersteller geben eine ungefähre Zahl an Haarwäschen an. Entscheidend ist, dass das Stück zwischen den Anwendungen gut trocknen kann. Liegt es dauerhaft nass, wird es weich und ist deutlich schneller aufgebraucht."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen festem Shampoo und Haarseife?",
+     "a": "Festes Shampoo enthält meist ähnliche Tenside wie flüssiges Shampoo, nur ohne Wasser. Haarseife ist klassische Seife mit einem anderen pH-Wert und kann sich auf dem Haar anders anfühlen, besonders bei kalkhaltigem Wasser. Wer einfach umsteigen will, ohne die Routine zu ändern, ist mit festem Shampoo in der Regel besser bedient."
+    },
+    {
+     "q": "Für wen lohnt sich festes Shampoo?",
+     "a": "Spannend ist es für alle, die viel reisen, regelmäßig ins Schwimmbad oder Fitnessstudio gehen oder Verpackung sparen wollen. Es läuft nicht aus und braucht wenig Platz im Kulturbeutel. Wer mit seinem flüssigen Shampoo zufrieden ist und es nur zu Hause nutzt, verpasst wenig."
+    }
+   ]
   },
   {
    "slug": "silikondeckel",
@@ -328,7 +440,21 @@
    "previous": [
     "b1bd2ec66cd9c417deb3cc00bf00dd25"
    ],
-   "kernsatz": "Schüssel auf, Deckel drüber, fertig. Folie war gestern."
+   "kernsatz": "Schüssel auf, Deckel drüber, fertig. Folie war gestern.",
+   "faq": [
+    {
+     "q": "Sind Silikondeckel mikrowellengeeignet?",
+     "a": "Viele Silikondeckel vertragen die Mikrowelle, aber nicht alle. Ob und bis zu welcher Temperatur das geht, steht in den Herstellerangaben. Beim Erwärmen den Deckel nicht ganz dicht aufziehen, damit Dampf entweichen kann. Ohne klare Angabe lieber einen Teller als Abdeckung nehmen."
+    },
+    {
+     "q": "Wie lange halten dehnbare Silikondeckel?",
+     "a": "Bei guter Pflege oft lange. Mit der Zeit kann das Silikon an der Kante einreißen, besonders wenn ein Deckel oft auf zu große Gefäße gezogen wird. Scharfe Kanten und Messer in der Nähe meiden. Wird ein Deckel rissig oder klebrig, ist es Zeit für Ersatz."
+    },
+    {
+     "q": "Für wen lohnen sich Silikondeckel?",
+     "a": "Für alle, die oft Reste in Schüsseln, Gläsern oder Dosen aufbewahren und sich über Frischhaltefolie ärgern. Auch für halbe Zitronen, Zwiebeln oder Melonen sind sie praktisch. Wer schon Vorratsdosen mit passenden Deckeln für alles hat, braucht sie eher nicht."
+    }
+   ]
   },
   {
    "slug": "tracker-am-schluessel",
@@ -362,7 +488,21 @@
    "previous": [
     "0406b1605cd98a3815ca94788e51228b"
    ],
-   "kernsatz": "Wo ist der Schlüssel? Ein kleiner Anhänger kann die Antwort aufs Handy schicken."
+   "kernsatz": "Wo ist der Schlüssel? Ein kleiner Anhänger kann die Antwort aufs Handy schicken.",
+   "faq": [
+    {
+     "q": "Wie weit reicht ein Bluetooth-Tracker?",
+     "a": "Per Bluetooth meist nur einige Meter bis wenige Dutzend Meter, je nach Wänden und Umgebung. Für größere Entfernungen nutzen manche Tracker die Suchnetzwerke der Smartphone-Hersteller, dann melden fremde Handys in der Nähe den ungefähren Standort. Wie gut das klappt, hängt davon ab, wie viele passende Geräte unterwegs sind."
+    },
+    {
+     "q": "Wie lange hält die Batterie eines Bluetooth-Trackers?",
+     "a": "Bei vielen Modellen mit Knopfzelle etwa ein Jahr, je nach Nutzung. Manche haben einen Akku zum Laden, andere eine fest verbaute Batterie, mit der irgendwann das ganze Gerät ersetzt werden muss. Die App zeigt meist an, wenn die Batterie schwach wird. Knopfzellen außer Reichweite von Kindern aufbewahren."
+    },
+    {
+     "q": "Für wen lohnt sich ein Bluetooth-Tracker?",
+     "a": "Für alle, die regelmäßig Schlüssel, Rucksack oder Portemonnaie suchen, und für Vielreisende, die wissen wollen, ob der Koffer am gleichen Flughafen gelandet ist. Wichtig ist, dass der Tracker zum eigenen Handy-System passt. Brauch ich doch, wenn die Schlüsselsuche zu deinem Morgen gehört."
+    }
+   ]
   },
   {
    "slug": "gute-winterjacke",
@@ -399,7 +539,21 @@
    "previous": [
     "54a91d097594b92f99b08879a1ecb4ac"
    ],
-   "kernsatz": "Eine Jacke für viele Winter statt jedes Jahr eine neue. Wenn du sie täglich trägst, zählt jedes Detail."
+   "kernsatz": "Eine Jacke für viele Winter statt jedes Jahr eine neue. Wenn du sie täglich trägst, zählt jedes Detail.",
+   "faq": [
+    {
+     "q": "Wie wasche ich eine Daunenjacke?",
+     "a": "Viele Daunenjacken dürfen laut Pflegeetikett in die Maschine, meist im Schon- oder Daunenprogramm mit speziellem Daunenwaschmittel. Danach gründlich im Trockner mit ein paar Tennisbällen trocknen, damit die Daunen nicht verklumpen. Wichtig ist, dass sie wirklich ganz trocken sind, sonst können sie muffig werden."
+    },
+    {
+     "q": "Was ist wärmer, Daune oder synthetische Füllung?",
+     "a": "Daune wärmt im Verhältnis zum Gewicht in der Regel sehr gut und lässt sich klein packen, verliert aber bei Nässe an Wärme. Synthetische Füllungen sind bei gleicher Wärme meist etwas schwerer, wärmen aber auch feucht noch. Für trockene Kälte passt oft Daune, für nasskaltes Wetter oft Synthetik."
+    },
+    {
+     "q": "Für wen lohnt sich eine hochwertige Winterjacke?",
+     "a": "Für alle, die im Winter viel draußen unterwegs sind, etwa mit Rad, Hund oder auf langen Wegen zur Arbeit, und die Jacke jeden Tag tragen. Eine gut verarbeitete Jacke kann viele Winter halten und sich so rechnen. Wer fast nur mit dem Auto fährt, kommt oft mit weniger aus."
+    }
+   ]
   },
   {
    "slug": "mechanische-uhr",
@@ -434,7 +588,21 @@
    "previous": [
     "d90b23eb1618469110e27a8f790f0fd3"
    ],
-   "kernsatz": "Brauchen tut sie niemand. Und genau deshalb ist sie für manche das schönste Teil am Handgelenk."
+   "kernsatz": "Brauchen tut sie niemand. Und genau deshalb ist sie für manche das schönste Teil am Handgelenk.",
+   "faq": [
+    {
+     "q": "Wie oft muss eine mechanische Uhr gewartet werden?",
+     "a": "Viele Hersteller nennen Intervalle von einigen Jahren, oft etwa fünf bis zehn. Dabei wird das Werk gereinigt, geölt und die Wasserdichtigkeit geprüft. Geht die Uhr auffällig ungenau, bleibt öfter stehen oder hat Feuchtigkeit abbekommen, lohnt ein früherer Besuch beim Uhrmacher."
+    },
+    {
+     "q": "Was passiert, wenn eine Automatikuhr stehen bleibt?",
+     "a": "Das ist normal, wenn sie ein paar Tage nicht getragen wurde und die Gangreserve aufgebraucht ist. Du kannst sie meist über die Krone ein paarmal aufziehen, dann Zeit und gegebenenfalls Datum neu stellen. Manche nutzen einen Uhrenbeweger, nötig ist er für die meisten nicht."
+    },
+    {
+     "q": "Für wen lohnt sich eine mechanische Uhr?",
+     "a": "Für alle, die Freude an Handwerk und Mechanik haben, eine Uhr lange tragen oder weitergeben wollen und mit ein paar Sekunden Abweichung am Tag gut leben können. Wer vor allem Genauigkeit, Benachrichtigungen oder Fitnessfunktionen sucht, ist mit Quarzuhr oder Smartwatch besser bedient."
+    }
+   ]
   },
   {
    "slug": "kopfhoerer-anc",
@@ -468,7 +636,21 @@
    "previous": [
     "3903c46943f675a57701e0db72964ef4"
    ],
-   "kernsatz": "Ruhe auf Knopfdruck in Bahn, Büro und Flugzeug. Für Vielpendler oft mehr Lebensqualität als Gadget."
+   "kernsatz": "Ruhe auf Knopfdruck in Bahn, Büro und Flugzeug. Für Vielpendler oft mehr Lebensqualität als Gadget.",
+   "faq": [
+    {
+     "q": "Ist Geräuschunterdrückung schädlich für die Ohren?",
+     "a": "Nach allgemeinem Kenntnisstand gilt aktive Geräuschunterdrückung nicht als schädlich. Manche empfinden einen leichten Druck auf den Ohren, der sich oft abschwächen lässt. Sie kann sogar helfen, weil du Musik leiser hören kannst. Bei Ohrgeräuschen, Schmerzen oder Hörproblemen ist eine HNO-Praxis die richtige Adresse."
+    },
+    {
+     "q": "Wie lange hält der Akku von Kopfhörern mit ANC?",
+     "a": "Das hängt stark von Modell und Bauform ab. Ohrumschließende Kopfhörer schaffen mit eingeschalteter Geräuschunterdrückung oft viele Stunden, In-Ears weniger, haben aber ein Ladecase. Die Herstellerangaben nennen meist Werte mit und ohne ANC. Lautstärke und Kälte können die Laufzeit verkürzen."
+    },
+    {
+     "q": "Für wen lohnen sich Kopfhörer mit Geräuschunterdrückung?",
+     "a": "Für Pendler, Vielflieger und alle, die in lauten Büros oder Großraumbüros arbeiten. Gerade gleichmäßiges Brummen von Zug, Flugzeug oder Klimaanlage wird spürbar leiser. Wer vor allem zu Hause in ruhiger Umgebung hört, achtet besser auf Klang und Tragekomfort statt auf ANC."
+    }
+   ]
   },
   {
    "slug": "wanderschuhe-kaufen",
@@ -512,7 +694,21 @@
     "f8d6d978570d3c3d36fca612fcf1f6fe",
     "163675f411b9eebb77e44fcc613f6a85"
    ],
-   "kernsatz": "Passform vor Marke, Gelände vor Optik. Der richtige Wanderschuh hängt davon ab, wo du gehst."
+   "kernsatz": "Passform vor Marke, Gelände vor Optik. Der richtige Wanderschuh hängt davon ab, wo du gehst.",
+   "faq": [
+    {
+     "q": "Wie lange muss man Wanderschuhe einlaufen?",
+     "a": "Das hängt vom Schuh ab. Leichte Modelle aus Synthetik sind oft nach ein paar kurzen Runden angenehm, feste Lederstiefel brauchen länger. Am besten trägst du neue Schuhe einige Male im Alltag und auf kurzen Strecken, bevor es auf die erste lange Tour geht. So merkst du rechtzeitig, ob etwas drückt."
+    },
+    {
+     "q": "Wie lange halten Wanderschuhe?",
+     "a": "Das hängt von Nutzung, Gelände und Pflege ab. Viele halten mehrere hundert bis über tausend Kilometer. Abgelaufenes Sohlenprofil, eine durchgetretene Dämpfung oder undichte Stellen sind Zeichen für Ersatz. Bei manchen hochwertigen Modellen lässt sich die Sohle erneuern, was die Lebensdauer verlängern kann."
+    },
+    {
+     "q": "Für wen lohnen sich hohe Wanderschuhe statt niedriger?",
+     "a": "Für alle, die in steinigem oder unebenem Gelände wandern, mit schwerem Rucksack unterwegs sind oder schon einmal umgeknickt sind. Der höhere Schaft kann Halt geben und hält Steine und Schnee draußen. Wer vor allem auf gut ausgebauten Waldwegen geht, ist mit niedrigen Schuhen oft beweglicher."
+    }
+   ]
   },
   {
    "slug": "dunkle-jahreszeit",
@@ -542,7 +738,21 @@
     "da44c8370d43a77a1bedd1251221005e",
     "2a6ec0fc49b85125186e1826a40f1af4"
    ],
-   "kernsatz": "Wenn es um fünf dunkel wird, helfen kleine Dinge für Licht, Wärme und trockene Füße."
+   "kernsatz": "Wenn es um fünf dunkel wird, helfen kleine Dinge für Licht, Wärme und trockene Füße.",
+   "faq": [
+    {
+     "q": "Was hilft gegen Müdigkeit in der dunklen Jahreszeit?",
+     "a": "Viele empfinden Tageslicht, regelmäßige Bewegung an der frischen Luft und einen festen Schlafrhythmus als hilfreich. Gerade ein Spaziergang in der Mittagszeit kann guttun. Wer über Wochen niedergeschlagen, antriebslos oder sehr erschöpft ist, sollte das ärztlich abklären lassen, statt es nur auf das Wetter zu schieben."
+    },
+    {
+     "q": "Wie bleibt man im Herbst draußen trocken und warm?",
+     "a": "Bewährt hat sich eine Mischung aus Schichten, die sich an- und ausziehen lassen, wasserabweisenden Schuhen und Socken, die Feuchtigkeit nicht lange festhalten. Dazu eine Jacke, die Wind abhält, und ein Schirm oder eine Kapuze für den Regen. So hängt viel weniger vom Wetter des Tages ab."
+    },
+    {
+     "q": "Für wen lohnen sich kleine Helfer für Herbst und Winter?",
+     "a": "Für alle, die auch bei Dunkelheit und Regen draußen unterwegs sind: Pendler, Hundebesitzer, Radfahrende, Eltern mit Kita-Wegen. Oft machen Kleinigkeiten wie eine Stirnlampe oder gute Socken mehr aus als große Anschaffungen. Brauch ich doch, wenn dein Tag im November schon um fünf dunkel wird."
+    }
+   ]
   },
   {
    "slug": "reiniger-fuer-alles",
@@ -572,7 +782,21 @@
     "h2:Brauch ich wirklich nicht",
     "Für jede Oberfläche einen eigenen Reiniger brauchst du wirklich nicht. Ein Neutralreiniger, ein Kalkreiniger, Spülmittel und gute Tücher decken den Alltag in den meisten Haushalten ab. Was fehlt, kommt dazu, wenn es gebraucht wird."
    ],
-   "kernsatz": "Zehn Flaschen im Putzschrank? Für den normalen Haushalt reichen oft drei."
+   "kernsatz": "Zehn Flaschen im Putzschrank? Für den normalen Haushalt reichen oft drei.",
+   "faq": [
+    {
+     "q": "Was ist der Unterschied zwischen Neutralreiniger und Allzweckreiniger?",
+     "a": "Ein Neutralreiniger hat einen pH-Wert um 7 und ist deshalb für viele empfindliche Flächen geeignet. Allzweckreiniger können leicht alkalisch sein und lösen Fett oft etwas besser. Im Alltag werden die Begriffe teils ähnlich verwendet. Ein Blick aufs Etikett zeigt, für welche Flächen ein Mittel gedacht ist."
+    },
+    {
+     "q": "Kann ich Essig als Allzweckreiniger verwenden?",
+     "a": "Essig löst Kalk, ist aber kein Allzweckmittel. Auf Naturstein, manchen Armaturen, Silikonfugen und Gummidichtungen kann Säure Schäden anrichten. Gegen Fett hilft er kaum. Für Kalk in Bad und Küche kann verdünnter Essig sinnvoll sein, für den Rest sind Neutralreiniger und Spülmittel meist die bessere Wahl."
+    },
+    {
+     "q": "Für wen lohnt sich ein kleiner Putzschrank mit wenigen Mitteln?",
+     "a": "Für alle, die Platz sparen, weniger Verpackung kaufen und beim Putzen nicht lange überlegen wollen, besonders in kleinen Wohnungen und WGs. Ein Neutralreiniger, ein Kalkreiniger, Spülmittel und Mikrofasertücher decken viel ab. Spezialmittel kommen dazu, wenn ein konkretes Problem auftaucht."
+    }
+   ]
   },
   {
    "slug": "zehn-schritte-pflege",
@@ -600,7 +824,21 @@
     "h2:Brauch ich wirklich nicht",
     "Eine Pflegeroutine mit zehn Schritten brauchst du in den meisten Fällen nicht. Reinigung, Feuchtigkeit, Sonnenschutz und bei Bedarf ein gezieltes Extra. Das spart Geld, Platz im Bad und Zeit am Morgen."
    ],
-   "kernsatz": "Zehn Schritte sehen gut aus auf Social Media. Deine Haut kommt oft mit drei aus."
+   "kernsatz": "Zehn Schritte sehen gut aus auf Social Media. Deine Haut kommt oft mit drei aus.",
+   "faq": [
+    {
+     "q": "In welcher Reihenfolge trägt man Hautpflege auf?",
+     "a": "Als Faustregel gilt: von dünn nach dick. Nach der Reinigung kommen leichte, wässrige Produkte wie Seren, danach die Feuchtigkeitscreme. Morgens folgt zum Schluss der Sonnenschutz. Bei Wirkstoffen wie Säuren oder Retinoiden lohnt der Blick in die Anwendungshinweise, bei Unsicherheit hilft eine Hautarztpraxis."
+    },
+    {
+     "q": "Wie lange sind Pflegeprodukte nach dem Öffnen haltbar?",
+     "a": "Das zeigt oft ein kleines Tiegelsymbol mit einer Zahl und einem M auf der Verpackung, etwa 6M oder 12M für sechs oder zwölf Monate. Riecht, verfärbt oder trennt sich ein Produkt, gehört es weg, auch wenn die Zeit noch nicht um ist. Kühl und dunkel lagern kann helfen."
+    },
+    {
+     "q": "Für wen kann eine einfache Pflegeroutine besonders sinnvoll sein?",
+     "a": "Für alle mit empfindlicher oder zu Unreinheiten neigender Haut, für Einsteiger und für alle, denen morgens die Zeit fehlt. Weniger Produkte machen es leichter zu erkennen, was der Haut guttut. Wer Freude an einer längeren Routine hat und sie gut verträgt, darf natürlich dabei bleiben."
+    }
+   ]
   },
   {
    "slug": "ladegeraet-fuer-jedes-geraet",
@@ -630,7 +868,21 @@
     "h2:Brauch ich wirklich nicht",
     "Für jedes Gerät ein eigenes Ladegerät brauchst du wirklich nicht. Ein gutes Netzteil mit ausreichender Leistung und zwei passende Kabel reichen für die meisten Geräte im Alltag, und für unterwegs vielleicht ein kleines zweites."
    ],
-   "kernsatz": "Eine Schublade voller Netzteile? Dank USB-C reichen oft ein oder zwei gute Ladegeräte."
+   "kernsatz": "Eine Schublade voller Netzteile? Dank USB-C reichen oft ein oder zwei gute Ladegeräte.",
+   "faq": [
+    {
+     "q": "Kann ich mein Handy mit einem Laptop-Ladegerät laden?",
+     "a": "In der Regel ja, wenn beide USB-C mit Power Delivery nutzen. Ladegerät und Handy handeln die passende Leistung aus, das Handy nimmt sich nur so viel, wie es verträgt. Wichtig sind ein ordentliches Ladegerät mit CE-Kennzeichnung und ein intaktes Kabel. Ältere Geräte mit anderen Anschlüssen funktionieren so nicht."
+    },
+    {
+     "q": "Wie viele Ladegeräte braucht ein Haushalt?",
+     "a": "Oft weniger, als in der Schublade liegen. Viele kommen mit einem leistungsstarken Netzteil mit mehreren Anschlüssen für zu Hause und einem kleinen zweiten für unterwegs oder das Büro aus. Dazu passende Kabel in den richtigen Längen. Geräte mit Sonderanschlüssen brauchen weiterhin ihr eigenes Ladegerät."
+    },
+    {
+     "q": "Für wen lohnt sich ein Ladegerät mit mehreren Anschlüssen?",
+     "a": "Für alle mit Handy, Kopfhörern, Smartwatch und vielleicht Tablet oder Laptop, die abends alles an einer Stelle laden wollen. Auch auf Reisen spart es Platz und Steckdosen. Brauch ich doch, wenn dein Nachttisch voller Netzteile ist und im Urlaub trotzdem das richtige fehlt."
+    }
+   ]
   },
   {
    "slug": "kleid-im-herbst",
@@ -659,6 +911,20 @@
     "Viskose und Jersey können sich an Strumpfhosen festsaugen und hochrutschen. Ein Unterrock oder ein Antistatik-Spray kann da helfen. Und wer Kleider aus empfindlichem Material im Herbst häufiger trägt, sollte die Pflegehinweise im Blick behalten: Manche Stoffe vertragen nur Handwäsche oder wenig Hitze.",
     "h2:Brauch ich ein extra Herbstkleid?",
     "Nicht unbedingt. Oft reicht es, das zu kombinieren, was schon im Schrank hängt. Wenn du aber merkst, dass du Kleider gern trägst und im Herbst ständig zur Jeans greifst, weil nichts passt: Ein Midikleid aus wärmerem Material ist dann vielleicht kein Luxus. Brauch ich doch, wenn es den Herbst über wirklich getragen wird."
+   ],
+   "faq": [
+    {
+     "q": "Welche Strumpfhose ist im Herbst warm genug?",
+     "a": "Blickdichte Strumpfhosen mit höherer Den-Zahl halten in der Regel wärmer als feine, durchscheinende. Für kalte Tage gibt es Modelle mit Wollanteil oder angerauter Innenseite. Wer schnell friert, kann eine dünne Strumpfhose unter eine dickere ziehen. Wichtig ist, dass sie gut sitzt und nicht rutscht."
+    },
+    {
+     "q": "Wie verhindere ich, dass ein Kleid an der Strumpfhose klebt?",
+     "a": "Das liegt oft an statischer Aufladung, besonders bei Viskose, Jersey und Kunstfasern in trockener Heizungsluft. Ein Unterrock oder Unterkleid kann helfen, ebenso ein Antistatik-Spray. Manche reiben die Strumpfhose leicht mit etwas Handcreme ein. Auch Strumpfhosen mit Baumwoll- oder Wollanteil laden sich oft weniger auf."
+    },
+    {
+     "q": "Für wen lohnt sich ein Kleid aus wärmerem Material für den Herbst?",
+     "a": "Für alle, die Kleider gern tragen und merken, dass sie im Herbst ständig zur Jeans greifen, weil das Sommerkleid zu dünn ist. Ein Midikleid aus Strick, Cord oder dickerem Jersey kann den ganzen Herbst getragen werden. Wer selten Kleider trägt, kombiniert lieber das, was schon da ist."
+    }
    ]
   },
   {
@@ -688,6 +954,20 @@
     "Die meisten Funktionsjacken haben außen eine wasserabweisende Ausrüstung, damit Tropfen abperlen. Lässt sie nach, saugt sich der Oberstoff voll. Die Jacke ist dann oft noch dicht, fühlt sich aber klamm an und atmet schlechter. Waschen nach Pflegeetikett und gelegentliches Nachimprägnieren können die Wirkung auffrischen.",
     "h2:Was taugt das also?",
     "Die Zahlen taugen als Orientierung, nicht als Urteil. Für die Stadt reicht oft eine solide, wasserdichte Jacke mit verklebten Nähten. Für Rad, Berg und lange Regentage lohnt es sich, auf höhere Wassersäule und gute Atmungsaktivität zu achten. Brauch ich doch, wenn du wirklich oft draußen bist. Für drei Regentage im Jahr reicht meist weniger."
+   ],
+   "faq": [
+    {
+     "q": "Welche Wassersäule braucht eine Regenjacke für die Stadt?",
+     "a": "Für Wege zur Bahn, kurze Spaziergänge und den Alltag in der Stadt reicht oft eine mittlere Wassersäule, solange die Nähte abgeklebt sind. Wer viel Rad fährt, lange im Regen unterwegs ist oder Rucksack trägt, profitiert eher von höheren Werten, weil Druck auf Schultern und Sitzflächen entsteht."
+    },
+    {
+     "q": "Wie frische ich die Imprägnierung meiner Funktionsjacke auf?",
+     "a": "Oft hilft zuerst eine Wäsche mit einem Waschmittel für Funktionskleidung, da Schmutz und Hautfett die Wirkung mindern. Manche Jacken dürfen laut Etikett danach kurz in den Trockner, Wärme kann die Ausrüstung reaktivieren. Lässt die Wirkung trotzdem nach, kann ein Imprägnierspray oder ein Einwaschmittel helfen."
+    },
+    {
+     "q": "Für wen lohnt sich eine Jacke mit hoher Atmungsaktivität?",
+     "a": "Für alle, die sich in der Jacke viel bewegen: Radfahrende, Wandernde, Läufer und alle, die bergauf gehen. Dann entsteht innen viel Feuchtigkeit, die nach außen soll. Wer vor allem kurze Wege in der Stadt geht, merkt den Unterschied weniger und kann auf andere Punkte achten."
+    }
    ]
   },
   {
@@ -716,6 +996,20 @@
     "Vergilbte Sohlen entstehen oft durch Alterung des Materials und UV-Licht. Das lässt sich nur begrenzt rückgängig machen. Dunkel und trocken lagern hilft, den Prozess zu verlangsamen.",
     "h2:Brauch ich dafür ein Set?",
     "Eine weiche Bürste, ein Tuch und ein milder Reiniger reichen für den Anfang. Ein Reinigungsset bündelt das in einer Box und kann praktisch sein, wenn du mehrere Paar Sneaker hast oder sie oft trägst. Brauch ich doch, wenn deine weißen Sneaker jeden Tag ran müssen."
+   ],
+   "faq": [
+    {
+     "q": "Wie bekomme ich vergilbte Sohlen bei weißen Sneakern wieder hell?",
+     "a": "Ganz rückgängig machen lässt sich Vergilbung oft nicht, weil das Material selbst altert. Oberflächlicher Schmutz geht mit Bürste, Wasser und mildem Spülmittel ab, am Gummirand helfen manchmal Schmutzradierer. Spezielle Sohlenaufheller gibt es, die Wirkung schwankt aber. Dunkel und trocken lagern kann neues Vergilben bremsen."
+    },
+    {
+     "q": "Wie oft sollte man weiße Sneaker reinigen?",
+     "a": "Am meisten bringt eine kurze Runde nach dem Tragen, wenn sie sichtbar Dreck abbekommen haben: trocken abbürsten, Sohle abwischen. Eine gründliche Reinigung mit Schnürsenkeln und Reiniger reicht für viele alle paar Wochen. Je früher Flecken entfernt werden, desto weniger ziehen sie ein."
+    },
+    {
+     "q": "Für wen lohnt sich ein Reinigungsset für Sneaker?",
+     "a": "Für alle, die mehrere Paar Sneaker haben, sie täglich tragen oder viel in hellen Farben unterwegs sind. Ein Set bündelt Bürste, Reiniger und Tuch an einem Ort. Für den Anfang reichen aber auch eine weiche Bürste, ein Tuch und ein milder Reiniger aus dem Haushalt."
+    }
    ]
   },
   {
@@ -743,6 +1037,20 @@
     "Kork-Fußbetten mögen kein Dauerbaden und keine Heizung. Manche Hersteller empfehlen, den Rand gelegentlich mit Korkversiegelung zu behandeln, damit er nicht bröselt. Lederriemen freuen sich über etwas Lederpflege. Schaumstoff-Sandalen kannst du meist einfach abspülen.",
     "h2:Also teuer oder günstig?",
     "Für Pool und Strand reicht günstig oft völlig. Für den Alltag, den Städtetrip und lange Sommertage auf den Beinen kann sich ein solides Modell mit Korkbett und Leder lohnen, vor allem wenn es reparierbar ist. Brauch ich doch, wenn die Sandalen von Mai bis September deine Hauptschuhe sind."
+   ],
+   "faq": [
+    {
+     "q": "Wie lange dauert es, Sandalen mit Korkfußbett einzulaufen?",
+     "a": "Oft einige Tage bis wenige Wochen. Kork passt sich durch Wärme und Druck nach und nach dem Fuß an. Am Anfang kann es sich hart oder ungewohnt anfühlen. Viele tragen neue Sandalen deshalb zuerst stundenweise zu Hause oder auf kurzen Wegen, bevor es auf den langen Stadtbummel geht."
+    },
+    {
+     "q": "Wie reinige ich ein Fußbett aus Kork oder Leder?",
+     "a": "Ein leicht feuchtes Tuch und etwas milde Seife reichen meist, danach an der Luft trocknen lassen, nicht auf der Heizung oder in der prallen Sonne. Spezielle Reiniger für Fußbetten gibt es ebenfalls. Kork nicht durchnässen, sonst kann er bröseln. Der Rand lässt sich bei manchen Modellen mit Korkversiegelung pflegen."
+    },
+    {
+     "q": "Für wen lohnen sich Sandalen mit ausgeformtem Fußbett?",
+     "a": "Für alle, die im Sommer viel in Sandalen laufen, etwa auf Städtereisen, im Alltag oder bei der Arbeit. Ein Fußbett kann den Fuß führen und Druck verteilen. Wer Fußprobleme hat oder Einlagen trägt, klärt am besten mit Fachleuten, was passt. Für Pool und Strand reichen oft einfache Modelle."
+    }
    ]
   },
   {
@@ -772,6 +1080,20 @@
     "Ein Rucksack fühlt sich leer immer gut an. Wenn möglich, pack ihn mit dem, was du täglich mitnimmst, und lauf ein paar Schritte. Drückt etwas am Rücken oder rutschen die Träger, passt das Modell vielleicht nicht zu deinem Körper.",
     "h2:Brauch ich doch?",
     "Wenn du mit Laptop pendelst, Rad fährst oder morgens oft zwischen zwei Taschen hin und her überlegst: wahrscheinlich ja. Ein Rucksack, der zu deinem Alltag passt, kann ein paar Taschen ersetzen. Brauch ich doch!"
+   ],
+   "faq": [
+    {
+     "q": "Wie stelle ich einen Rucksack richtig ein?",
+     "a": "Der Rucksack sollte eng am Rücken anliegen und nicht zu tief hängen, der Boden etwa auf Höhe der Hüfte oder knapp darüber. Schultergurte so einstellen, dass nichts drückt und der Rucksack nicht schaukelt. Ein Brustgurt hält die Träger an Ort und Stelle. Schwere Dinge möglichst nah am Rücken packen."
+    },
+    {
+     "q": "Wie reinige ich einen Rucksack?",
+     "a": "Viele Rucksäcke lassen sich mit lauwarmem Wasser, milder Seife und einer weichen Bürste von Hand reinigen. Vorher alles ausräumen und Krümel ausschütteln. Ob die Waschmaschine erlaubt ist, steht im Pflegeetikett, bei Laptoppolstern und Beschichtungen oft nicht. Danach offen an der Luft trocknen lassen."
+    },
+    {
+     "q": "Für wen lohnt sich ein Rucksack mit Laptopfach?",
+     "a": "Für Pendler, Studierende und alle, die mit Laptop, Brotdose und Sportsachen unterwegs sind, vor allem mit Rad oder Bahn. Das Gewicht verteilt sich auf beide Schultern, und die Hände bleiben frei. Wer nur ab und zu ein Notizbuch trägt, kommt mit einer kleinen Tasche entspannter aus."
+    }
    ]
   },
   {
@@ -799,6 +1121,20 @@
     "Schmuck trocken und möglichst luftdicht lagern, zum Beispiel in kleinen verschließbaren Beuteln oder in einer Schmuckbox mit Fächern. Anti-Anlauf-Streifen oder Tücher in der Box können Schwefel aus der Luft binden. Beim Duschen, Schwimmen und Sport den Schmuck abnehmen, und Parfum und Creme zuerst auftragen, dann den Schmuck anlegen.",
     "h2:Brauch ich ein Putztuch?",
     "Wenn du Silberschmuck trägst: ja, wahrscheinlich doch. Es kostet wenig Platz, kaum Aufwand und holt die Kette in ein paar Minuten zurück. Brauch ich doch, wenn deine Lieblingsstücke in der Schublade gerade grau werden."
+   ],
+   "faq": [
+    {
+     "q": "Kann ich Silberschmuck mit Natron und Alufolie reinigen?",
+     "a": "Diese Methode wird oft beschrieben und kann bei massivem Silber dunkle Verfärbungen lösen. Für Schmuck mit Steinen, Perlen, Klebestellen oder bewusst geschwärzten Stellen ist sie aber nicht geeignet. Auch vergoldetes oder rhodiniertes Silber kann leiden. Bei wertvollen oder unklaren Stücken lieber bei einem Juwelier nachfragen."
+    },
+    {
+     "q": "Warum läuft Silberschmuck auf der Haut dunkel an?",
+     "a": "Schweiß, Hautfett, Kosmetik und manche Medikamente können Schwefelverbindungen enthalten, die mit Silber reagieren. Bei manchen Menschen läuft Schmuck deshalb schneller an als bei anderen. Regelmäßiges Abwischen nach dem Tragen und Parfum erst auftragen, bevor der Schmuck angelegt wird, kann helfen."
+    },
+    {
+     "q": "Für wen lohnt sich ein Silberputztuch?",
+     "a": "Für alle, die Silberschmuck besitzen, ihn aber nicht täglich tragen, sodass er in der Schublade nachdunkelt. Das Tuch ist klein, einfach zu benutzen und für leichte Verfärbungen gedacht. Brauch ich doch, wenn deine Lieblingskette vor jedem Anlass erst mal grau aussieht."
+    }
    ]
   },
   {
@@ -826,6 +1162,20 @@
     "Größe und Fächer: Passen Karten, Scheine und Münzen so hinein, wie du sie nutzt? Ein schlankes Kartenetui reicht vielen, die fast alles mit Karte oder Handy bezahlen. Material: Glattleder altert anders als Synthetik oder Textil. Verarbeitung: saubere Nähte und Kanten, ein Reißverschluss oder Druckknopf, der nicht nach drei Monaten aufgibt.",
     "h2:Was taugt das also?",
     "RFID-Schutz kann ein sinnvolles Extra sein, ersetzt aber keine Vorsicht mit Karten und PIN. Als alleiniger Grund für den Kauf taugt er eher nicht. Brauch ich doch? Wenn ohnehin eine neue Geldbörse fällig ist und der Schutz dabei ist: nimm ihn mit. Extra deswegen eine neue kaufen musst du nicht."
+   ],
+   "faq": [
+    {
+     "q": "Wie kann ich prüfen, ob mein RFID-Schutz funktioniert?",
+     "a": "Ein einfacher Versuch: Die Karte im geschlossenen Portemonnaie an ein Lesegerät halten, etwa an der Bürotür, am Drehkreuz oder an ein Handy mit NFC-Lese-App. Reagiert das Gerät nicht, schirmt die Hülle offenbar ab. Eine Garantie für jede Situation ist das nicht, aber ein guter Hinweis."
+    },
+    {
+     "q": "Kann RFID-Schutz die Karte beschädigen?",
+     "a": "Nein, die Abschirmung blockiert nur Funksignale und verändert den Chip nicht. Karten funktionieren nach dem Herausnehmen ganz normal. Was Karten eher schaden kann, sind starke Magnete bei alten Magnetstreifen oder Knicke im Portemonnaie. Bei Karten mit Chip ist das meist unkritisch."
+    },
+    {
+     "q": "Für wen kann RFID-Schutz im Portemonnaie sinnvoll sein?",
+     "a": "Für alle, die mehrere kontaktlose Karten zusammen tragen und vermeiden wollen, dass am Drehkreuz die falsche erwischt wird, und für alle, die sich damit einfach wohler fühlen. Er ersetzt aber keine Vorsicht mit PIN und Karte. Extra deswegen ein neues Portemonnaie kaufen musst du nicht."
+    }
    ]
   },
   {
@@ -853,6 +1203,20 @@
     "Selbstaufblasende Matten zu Hause möglichst entrollt und mit offenem Ventil lagern, damit sich der Schaum nicht dauerhaft zusammendrückt. Luftmatten nach der Tour trocknen lassen, bevor sie zurück in den Packsack kommen.",
     "h2:Das hätte ich früher gebraucht",
     "Wer ein paar Mal pro Jahr draußen schläft, für den kann eine Matte mit passendem R-Wert der größte Unterschied zwischen erholt und verfroren sein. Brauch ich doch, und zwar vor dem nächsten Schlafsack."
+   ],
+   "faq": [
+    {
+     "q": "Welchen R-Wert braucht eine Isomatte im Sommer?",
+     "a": "Für warme Sommernächte reicht oft ein R-Wert um 2. Wer leicht friert, in den Bergen oder in der Nähe von Wasser zeltet, wo es nachts abkühlt, fühlt sich mit einem etwas höheren Wert oft wohler. Wie warm du es empfindest, ist individuell. Lieber etwas Reserve als eine Nacht frieren."
+    },
+    {
+     "q": "Wie finde ich ein Loch in der Luftmatte?",
+     "a": "Matte aufpumpen und mit Seifenwasser bestreichen oder abschnittsweise in eine Wanne mit Wasser drücken. Wo Bläschen aufsteigen, ist das Loch. Stelle markieren, trocknen lassen und mit dem Flickset nach Anleitung abdichten. Unterwegs kann man auch hören oder mit der Wange spüren, wo Luft austritt."
+    },
+    {
+     "q": "Für wen lohnt sich eine Isomatte mit hohem R-Wert?",
+     "a": "Für alle, die im Frühjahr, Herbst oder Winter zelten, auf kaltem Boden schlafen oder nachts schnell frieren. Gerade dann kann die Matte mehr ausmachen als der Schlafsack. Wer nur im Hochsommer auf dem Festival campt, kommt mit einer einfacheren Matte meist aus."
+    }
    ]
   },
   {
@@ -882,6 +1246,20 @@
     "Helle Kleidung allein reicht im Dunkeln oft nicht, ist aber in der Dämmerung schon besser als Schwarz. Auf Strecken ohne Gehweg gilt: Eher dem Verkehr entgegen laufen, damit du Autos kommen siehst. Kopfhörer leiser stellen oder ein Ohr frei lassen, damit du hörst, was sich nähert.",
     "h2:Kleines Geld, große Wirkung",
     "Reflektorbänder und ein Clip-Licht sind leicht, klein und kosten wenig im Vergleich zu Laufschuhen oder Jacke. Brauch ich doch, wenn deine Runde in der dunklen Jahreszeit draußen stattfindet. Und das tut sie bei den meisten von Oktober bis März."
+   ],
+   "faq": [
+    {
+     "q": "Welche Farben sind beim Laufen im Dunkeln am besten zu sehen?",
+     "a": "In der Dämmerung fallen Neonfarben wie Gelb oder Orange gut auf. Im richtigen Dunkel hilft Farbe allein aber wenig, dann zählen Reflektoren und eigene Lichter. Am besten kombinierst du helle Kleidung mit reflektierenden Flächen an Knöcheln, Handgelenken und Oberkörper und einem kleinen Licht."
+    },
+    {
+     "q": "Wie weit sind Reflektoren im Scheinwerferlicht sichtbar?",
+     "a": "Gute Reflektoren können im Scheinwerferlicht schon aus größerer Entfernung auffallen, oft deutlich früher als dunkle Kleidung. Wie weit genau, hängt von Material, Größe, Scheinwerfer und Wetter ab. Bei Regen und Nebel sinkt die Sichtbarkeit. Ein eigenes Licht hilft dann zusätzlich, weil es nicht angestrahlt werden muss."
+    },
+    {
+     "q": "Für wen lohnen sich Reflektorbänder und Clip-Lichter?",
+     "a": "Für alle, die in Herbst und Winter abends oder früh morgens laufen, mit dem Hund unterwegs sind oder auf Wegen ohne Beleuchtung gehen. Die kleinen Helfer wiegen fast nichts und sind schnell angelegt. Brauch ich doch, wenn deine Feierabendrunde ab Oktober im Dunkeln stattfindet."
+    }
    ]
   },
   {
@@ -911,6 +1289,20 @@
     "Viele Handschuhe haben Touchscreen-taugliche Fingerkuppen. Das ist praktisch für Navigation, funktioniert aber je nach Modell unterschiedlich gut. Am besten während der Fahrt sowieso nicht tippen.",
     "h2:Brauch ich spezielle Radhandschuhe?",
     "Wer nur im Sommer fährt: nein. Wer auch im Winter mit dem Rad zur Arbeit, Uni oder Schule pendelt: Brauch ich doch! Winddichte Handschuhe sind dann kein Extra, sondern der Unterschied zwischen entspannt und taub ankommen."
+   ],
+   "faq": [
+    {
+     "q": "Ab welcher Temperatur braucht man Winterhandschuhe auf dem Rad?",
+     "a": "Das empfindet jeder anders. Viele greifen schon bei einstelligen Temperaturen zu winddichten Handschuhen, weil der Fahrtwind die Hände zusätzlich auskühlt. Wer längere Strecken fährt oder schnell friert, braucht sie früher. Bei Frost sind gefütterte Handschuhe oder Lenkerstulpen für viele angenehmer."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen Fingerhandschuhen und Lobster-Handschuhen?",
+     "a": "Bei Fingerhandschuhen hat jeder Finger sein eigenes Fach, das gibt das beste Gefühl beim Bremsen und Schalten. Lobster-Handschuhe fassen je zwei Finger zusammen, die sich gegenseitig wärmen, erlauben aber trotzdem sicheres Bremsen. Sie sind meist wärmer, aber etwas weniger feinfühlig."
+    },
+    {
+     "q": "Für wen lohnen sich spezielle Fahrradhandschuhe im Winter?",
+     "a": "Für alle, die auch im Winter mit dem Rad zur Arbeit, Uni oder Schule pendeln. Winddichte Handschuhe halten die Finger beweglich, und das ist auch ein Sicherheitsthema beim Bremsen. Wer nur im Sommer fährt oder im Winter aufs Rad verzichtet, braucht sie nicht."
+    }
    ]
   },
   {
@@ -938,6 +1330,20 @@
     "Einige Übungen reichen schon: Kniebeugen mit Band um die Oberschenkel, Rudern mit Band um einen festen Gegenstand, seitliche Schritte mit Mini-Band, Brustpresse mit Tube. Wer unsicher ist, wie eine Übung sauber aussieht, findet bei Trainerinnen, Trainern und in Physiotherapie-Praxen Hilfe. Bei Beschwerden oder Vorerkrankungen gilt: erst ärztlich abklären.",
     "h2:Brauch ich doch?",
     "Wenn du gern zu Hause trainierst, oft reist oder dir ein Studio gerade nicht passt: ziemlich wahrscheinlich ja. Ein Satz Bänder kostet wenig Platz und macht viele Übungen möglich. Brauch ich doch! Den Rest erledigt die Motivation."
+   ],
+   "faq": [
+    {
+     "q": "Welche Stärke von Widerstandsbändern ist für Anfänger sinnvoll?",
+     "a": "Für den Anfang ist ein Set mit mehreren Stärken praktisch, weil Beine meist mehr Widerstand vertragen als Arme und Schultern. Wähl für jede Übung eine Stärke, mit der du die Bewegung sauber und kontrolliert schaffst. Wird es zu leicht, wechselst du zum nächsten Band. Die Farben sind zwischen Marken nicht einheitlich."
+    },
+    {
+     "q": "Wie lange halten Widerstandsbänder?",
+     "a": "Das hängt von Material, Nutzung und Lagerung ab. Latexbänder können mit der Zeit spröde werden, vor allem in der Sonne. Vor jedem Training kurz auf Risse, dünne Stellen oder Verfärbungen prüfen. Ein beschädigtes Band lieber ersetzen, denn wenn es reißt, kann es schmerzhaft zurückschnellen."
+    },
+    {
+     "q": "Für wen lohnen sich Widerstandsbänder?",
+     "a": "Für alle, die zu Hause oder auf Reisen trainieren wollen, wenig Platz haben oder eine Ergänzung zum Körpergewichtstraining suchen. Auch zum Aufwärmen und für Mobilität sind sie praktisch. Bei Beschwerden oder Vorerkrankungen gilt: Übungen vorher mit Arztpraxis oder Physiotherapie abklären."
+    }
    ]
   },
   {
@@ -967,6 +1373,20 @@
     "Photochrome Scheiben passen ihre Tönung selbst ans Licht an. Das ist bequem, der Wechsel dauert aber etwas, und der Tönungsbereich ist begrenzt. Für extrem helle und sehr schlechte Bedingungen kann eine echte Wechselscheibe flexibler sein.",
     "h2:Brauch ich das?",
     "Wer ein Wochenende im Jahr fährt, kommt oft mit einer Allround-Scheibe aus. Wer öfter auf der Piste ist, bei jedem Wetter fährt oder im Nebel schon mal die Bodenwellen nicht gesehen hat: Brauch ich doch!"
+   ],
+   "faq": [
+    {
+     "q": "Welche Scheibenfarbe ist bei Nebel am besten?",
+     "a": "Bei Nebel, Schneefall und diffusem Licht helfen helle Scheiben in Gelb, Orange oder Rosa mit niedriger Filterkategorie. Sie lassen viel Licht durch und können Kontraste betonen, sodass Bodenwellen besser erkennbar sind. Dunkle oder verspiegelte Scheiben sind dann eher zu dunkel."
+    },
+    {
+     "q": "Was hilft gegen eine beschlagene Skibrille?",
+     "a": "Die Brille nicht auf die Stirn schieben, weil dort Wärme und Feuchtigkeit aufsteigen. Innen nicht mit dem Handschuh wischen, das kann die Antibeschlag-Beschichtung beschädigen. Gute Belüftung im Rahmen und ein Helm, der zur Brille passt, helfen. In der Pause die Brille trocknen lassen."
+    },
+    {
+     "q": "Für wen lohnt sich eine Skibrille mit Wechselscheibe?",
+     "a": "Für alle, die mehrmals im Jahr auf die Piste gehen und bei jedem Wetter fahren, von strahlender Sonne bis Nebel. Mit zwei Scheiben bist du für beides gerüstet. Wer nur ein Wochenende im Jahr bei Sonne fährt, kommt oft mit einer Allround-Scheibe gut zurecht."
+    }
    ]
   },
   {
@@ -996,6 +1416,20 @@
     "Sind die Hände stark gerötet, nässen, jucken heftig oder heilen Risse über Wochen nicht ab, kann mehr dahinterstecken, etwa ein Ekzem. Dann ist ein Besuch in der Hautarztpraxis sinnvoller als die nächste Creme.",
     "h2:Brauch ich eine eigene Handcreme?",
     "Die Gesichtscreme für die Hände? Geht notfalls, ist aber oft leichter und für Handrücken weniger gedacht. Wer im Winter trockene Hände hat: Brauch ich doch! Eine Tube in der Jacke und eine am Waschbecken reicht meistens."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft sollte man die Hände im Winter eincremen?",
+     "a": "Viele cremen nach jedem Händewaschen und abends vor dem Schlafen ein. Bei sehr trockenen Händen kann es auch öfter sein. Eine kleine Tube in Jacke oder Tasche macht das unterwegs leichter. Wichtiger als eine feste Zahl ist, dass die Pflege regelmäßig passiert, bevor die Haut einreißt."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen Handcreme mit Urea und mit Glycerin?",
+     "a": "Beide können Feuchtigkeit in der Haut binden. Urea ist ein Stoff, der auch natürlich in der Haut vorkommt, und wird oft bei sehr trockener Haut eingesetzt. Auf eingerissener Haut kann er kurz brennen. Glycerin gilt als sanft und ist in vielen Cremes enthalten. Was angenehmer ist, ist individuell."
+    },
+    {
+     "q": "Für wen ist eine reichhaltige Handcreme im Winter besonders sinnvoll?",
+     "a": "Für alle, die viel draußen sind, oft Hände waschen oder desinfizieren, etwa in Pflege, Kita, Gastronomie oder Werkstatt. Auch Radfahrende und alle mit trockener Haut spüren den Unterschied. Bei Rötungen, Juckreiz oder Rissen, die nicht heilen, ist eine Hautarztpraxis die richtige Adresse."
+    }
    ]
   },
   {
@@ -1023,6 +1457,20 @@
     "Wenn du gern aufwendige Augen-Make-ups machst, mit vielen Farben arbeitest oder Make-up als Hobby liebst, können spezielle Pinsel für Details, Lidstrich oder Lippen ein echter Gewinn sein. Dann aber am besten gezielt einzeln ergänzen, statt ein Set mit vielen Doppelungen zu kaufen.",
     "h2:Brauch ich wirklich nicht",
     "Ein riesiges Pinselset für das tägliche Make-up brauchst du wirklich nicht. Drei bis fünf gute Pinsel, die du kennst und regelmäßig reinigst, reichen für die meisten Looks. Den Platz im Badezimmer nimmst du gern zurück."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft sollte man Make-up-Pinsel reinigen?",
+     "a": "Viele reinigen Pinsel für flüssige Produkte wie Foundation etwa einmal pro Woche, Puder- und Lidschattenpinsel etwas seltener. Bei unreiner oder empfindlicher Haut kann öfter sinnvoll sein. Lauwarmes Wasser und milde Seife oder Pinselreiniger reichen, danach liegend trocknen lassen."
+    },
+    {
+     "q": "Was ist besser, Make-up-Pinsel oder Schwamm?",
+     "a": "Ein Pinsel verteilt Foundation oft gleichmäßig und schnell, ein feuchter Schwamm kann ein besonders natürliches, getupftes Ergebnis geben und Produkt gut einarbeiten. Schwämme saugen etwas Produkt auf und müssen häufiger gereinigt und ersetzt werden. Was dir besser gefällt, hängt von Produkt und Hauttyp ab."
+    },
+    {
+     "q": "Für wen lohnen sich mehr als fünf Make-up-Pinsel?",
+     "a": "Für alle, die aufwendige Augen-Make-ups lieben, gern mit vielen Farben arbeiten oder Make-up als Hobby sehen. Dann können spezielle Pinsel für Details, Lidstrich oder Lippen viel Freude machen. Am besten gezielt einzeln ergänzen, statt ein großes Set mit vielen Doppelungen zu kaufen."
+    }
    ]
   },
   {
@@ -1050,6 +1498,20 @@
     "Auf gut eingecremte Haut sprühen, denn auf trockener Haut verfliegt Duft oft schneller. Pulsstellen wie Handgelenke und Hals sind beliebt. Nicht verreiben, das kann den Duftverlauf verändern. Und die Flasche kühl und dunkel lagern, nicht im Badezimmer auf der Fensterbank.",
     "h2:Was taugt das also?",
     "Eau de Parfum taugt für alle, die einen Duft den ganzen Tag spüren wollen. Eau de Toilette eher für alle, die es leichter mögen oder häufiger nachsprühen. Brauch ich doch? Wenn du deinen Lieblingsduft gefunden hast, ist die richtige Konzentration der kleine Unterschied, der zählt."
+   ],
+   "faq": [
+    {
+     "q": "Wie lange ist Parfum haltbar?",
+     "a": "Ungeöffnet und richtig gelagert halten viele Düfte mehrere Jahre. Nach dem Öffnen kann sich der Duft mit der Zeit verändern, vor allem durch Licht, Wärme und Luft. Riecht ein Parfum plötzlich säuerlich, metallisch oder deutlich anders, hat es vermutlich gelitten. Kühl und dunkel lagern, nicht im Bad."
+    },
+    {
+     "q": "Wohin sprüht man Parfum am besten?",
+     "a": "Viele sprühen auf Pulsstellen wie Handgelenke, Halsseiten oder hinter die Ohren, weil die Haut dort warm ist. Auf gut eingecremter Haut hält Duft oft länger. Nicht verreiben, das kann den Duftverlauf verändern. Auf Kleidung kann Parfum Flecken hinterlassen, besonders auf Seide und hellen Stoffen."
+    },
+    {
+     "q": "Für wen lohnt sich ein Eau de Parfum statt Eau de Toilette?",
+     "a": "Für alle, die einen Duft den ganzen Tag spüren möchten und nicht ständig nachsprühen wollen. Ein Eau de Parfum wirkt oft intensiver und hält länger. Wer es leichter mag, im Büro dezent bleiben will oder im Sommer einen frischen Duft sucht, greift eher zu Eau de Toilette."
+    }
    ]
   },
   {
@@ -1077,6 +1539,20 @@
     "Egal womit: Bart oder Haare mit warmem Wasser vorbereiten, Rasierschaum, Gel oder Seife verwenden, mit dem Wuchs rasieren und danach kalt abspülen. Eine scharfe Klinge ist bei beiden wichtiger als die Marke.",
     "h2:Also teuer oder günstig?",
     "Wer sich selten rasiert und es einfach mag, fährt mit einem Systemrasierer gut. Wer oft rasiert, Lust auf ein bisschen Technik hat und langfristig sparen will, für den kann sich der Hobel lohnen. Brauch ich doch, wenn dich die Klingenkosten ohnehin nerven."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft sollte man die Klinge im Rasierhobel wechseln?",
+     "a": "Viele wechseln nach einigen Rasuren, oft nach drei bis sieben, je nach Bartstärke und Klinge. Spätestens wenn die Rasur zieht, rupft oder die Haut stärker gereizt ist, ist die Klinge stumpf. Gebrauchte Klingen sicher in einer kleinen Dose sammeln, damit sich niemand beim Entsorgen schneidet."
+    },
+    {
+     "q": "Ist ein Rasierhobel für Frauen geeignet?",
+     "a": "Ja, ein Rasierhobel funktioniert für Beine, Achseln und andere Körperstellen genauso. Wichtig sind wenig Druck, ein flacher Winkel und etwas Übung, besonders an Knien und Knöcheln. Manche Hobel haben einen längeren Griff, der beim Rasieren der Beine angenehmer sein kann."
+    },
+    {
+     "q": "Für wen lohnt sich ein Rasierhobel?",
+     "a": "Für alle, die sich oft rasieren, die Klingenkosten eines Systemrasierers nervig finden und Lust auf ein bisschen Technik haben. Auch wer weniger Plastikmüll möchte, findet hier eine Alternative. Wer sich selten rasiert und es schnell und einfach mag, bleibt mit dem Systemrasierer gut bedient."
+    }
    ]
   },
   {
@@ -1104,6 +1580,20 @@
     "Manche nutzen Netze auch zum Sortieren: ein Netz pro Person in der WG oder Familie, oder ein Netz für Socken, die so paarweise zusammenbleiben. Nach der Wäsche ist dann direkt klar, was wohin gehört.",
     "h2:Kleines Geld, große Wirkung",
     "Ein Set Wäschenetze kostet wenig und hält meist lange. Wenn du feine Wäsche, BHs mit Bügeln oder einen Sockenfresser in der Maschine hast: Brauch ich doch! Und ehrlich, schon die erste gerettete Socke fühlt sich wie ein kleiner Sieg an."
+   ],
+   "faq": [
+    {
+     "q": "Welche Wäsche gehört ins Wäschenetz?",
+     "a": "Typisch sind BHs mit Bügeln, Spitze, feine Strickteile, Strumpfhosen, kleine Socken, Masken und Kleidung mit langen Kordeln oder Häkchen. Auch Teile mit Pailletten oder Applikationen sind im Netz oft besser aufgehoben. Robuste Handtücher, Jeans oder Bettwäsche brauchen in der Regel kein Netz."
+    },
+    {
+     "q": "Kann man Wäschenetze in den Trockner geben?",
+     "a": "Viele Wäschenetze vertragen den Trockner, sofern die Kleidung darin trocknergeeignet ist. Im Netz trocknet Wäsche aber oft langsamer, weil sie zusammengedrückt liegt. Für feine Teile wie BHs ist Lufttrocknen meist ohnehin die schonendere Wahl. Das Pflegeetikett der Kleidung geht vor."
+    },
+    {
+     "q": "Für wen lohnen sich Wäschenetze?",
+     "a": "Für alle mit feiner Wäsche, BHs mit Bügeln oder kleinen Teilen, die in der Maschine verschwinden, und für Familien oder WGs, die Wäsche nach Person sortieren wollen. Netze schützen Kleidung und Maschine. Brauch ich doch, wenn deine Waschmaschine regelmäßig Socken frisst."
+    }
    ]
   },
   {
@@ -1132,6 +1622,20 @@
     "Der Saisonwechsel ist der perfekte Moment, um auszumisten. Was du die ganze Saison nicht getragen hast, kann vielleicht weg: verkaufen, verschenken, spenden.",
     "h2:Brauch ich doch?",
     "Wenn dein Schrank voll ist und die Winterjacke im Juli im Weg hängt: Brauch ich doch! Ein paar Beutel und Boxen machen aus zwei Jahreszeiten im Schrank eine. Und der Rest wartet ordentlich auf seinen Auftritt."
+   ],
+   "faq": [
+    {
+     "q": "Wie lange kann Kleidung im Vakuumbeutel bleiben?",
+     "a": "Synthetische Kleidung, Bettwäsche und Handtücher vertragen eine Saison im Vakuumbeutel in der Regel gut. Bei Daunen und Wolle raten viele Hersteller eher zu lockerer Lagerung, weil die Füllung zu lange zusammengepresst schlechter aufbauscht. Vor dem Einpacken muss alles sauber und ganz trocken sein."
+    },
+    {
+     "q": "Was hilft gegen Motten in eingelagerter Kleidung?",
+     "a": "Am wichtigsten ist, nur saubere Kleidung einzulagern, weil Motten Schweiß und Hautfett mögen. Gut schließende Boxen oder Beutel erschweren den Zugang. Lavendel oder Zedernholz werden oft genannt, können Befall aber nicht sicher verhindern. Regelmäßig nachschauen und bei Befall alles gründlich waschen und reinigen."
+    },
+    {
+     "q": "Für wen lohnt sich ein Saisonwechsel im Kleiderschrank?",
+     "a": "Für alle mit vollem Schrank, kleiner Wohnung oder WG-Zimmer, in dem Sommer- und Wintersachen gleichzeitig keinen Platz haben. Zweimal im Jahr umräumen schafft Überblick und ist ein guter Anlass zum Aussortieren. Wer einen großen Schrank mit genug Platz hat, kann sich die Arbeit sparen."
+    }
    ]
   },
   {
@@ -1159,6 +1663,20 @@
     "Lockere Türgriffe, das Fahrradschutzblech, die Batterieklappe am Kinderspielzeug, Steckdosenabdeckungen beim Streichen: Wer einen Schrauber hat, merkt schnell, wie oft er gebraucht wird. Aber Arbeiten an der Elektroinstallation gehören in die Hände von Fachleuten.",
     "h2:Brauch ich doch?",
     "In der ersten Wohnung: ziemlich sicher. Ein kleiner Akkuschrauber mit Bitset nimmt kaum Platz weg und spart beim Aufbau Stunden. Brauch ich doch! Und beim nächsten Umzug sowieso."
+   ],
+   "faq": [
+    {
+     "q": "Wie viel Drehmoment braucht ein Akkuschrauber für Möbel?",
+     "a": "Für Möbelaufbau, Regale und kleine Reparaturen reicht ein geringes Drehmoment meist völlig aus. Wichtiger ist ein einstellbarer Drehmomentregler, damit Schrauben in Spanplatten nicht überdreht werden. Wer auch in Holz bohren oder größere Schrauben setzen will, braucht einen kräftigeren Bohrschrauber."
+    },
+    {
+     "q": "Kann ich mit einem kleinen Akkuschrauber Löcher in die Wand bohren?",
+     "a": "In weiches Holz oder Gipskarton geht das je nach Modell, in Beton oder Mauerwerk meist nicht. Dafür braucht es eine Schlagbohrmaschine oder einen Bohrhammer. Vor dem Bohren in Wände prüfen, ob dort Leitungen verlaufen, etwa mit einem Leitungssucher. Im Zweifel hilft jemand mit Erfahrung oder eine Fachkraft."
+    },
+    {
+     "q": "Für wen lohnt sich ein kleiner Akkuschrauber?",
+     "a": "Für alle, die gerade in die erste Wohnung ziehen, viele Möbel aus dem Karton aufbauen oder öfter kleine Reparaturen machen. Er spart Zeit und schont die Handgelenke. Brauch ich doch, wenn du gerade vor fünf Kartons mit Inbusschlüsseln sitzt."
+    }
    ]
   },
   {
@@ -1186,6 +1704,20 @@
     "Auch der Duschkopf verkalkt, die Düsen spritzen dann schief. Viele Duschköpfe haben Gumminoppen, die sich mit dem Finger freirubbeln lassen. Bei stärkerem Kalk den Duschkopf abschrauben und in Entkalkerlösung legen, sofern der Hersteller das erlaubt.",
     "h2:Brauch ich einen Abzieher?",
     "Wenn du eine Glasdusche hast und hartes Wasser: Brauch ich doch! Er kostet wenig, braucht kaum Platz und spart dir das große Kalk-Schrubben am Wochenende. Kleines Ritual, große Wirkung."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft sollte man die Dusche entkalken?",
+     "a": "Das hängt von der Wasserhärte ab. Wer nach jedem Duschen abzieht, braucht oft nur alle paar Wochen eine gründliche Runde mit Kalkreiniger. Bei sehr hartem Wasser und ohne Abzieher kann es wöchentlich nötig sein. Die Wasserhärte in deiner Region kannst du beim örtlichen Wasserversorger nachlesen."
+    },
+    {
+     "q": "Wie entkalke ich einen Duschkopf?",
+     "a": "Viele Duschköpfe haben Gumminoppen, die sich mit dem Finger freirubbeln lassen. Bei stärkerem Kalk den Duschkopf abschrauben und in Entkalkerlösung oder verdünnte Zitronensäure legen, sofern der Hersteller das erlaubt. Danach gründlich mit Wasser spülen. Verchromte Teile nicht zu lange einweichen."
+    },
+    {
+     "q": "Für wen lohnt sich ein Duschabzieher?",
+     "a": "Für alle mit Glasdusche oder Duschwand in Regionen mit hartem Wasser. Eine halbe Minute nach dem Duschen kann das große Schrubben am Wochenende ersparen. Ein Haken an der Wand hält ihn griffbereit. Wer einen Duschvorhang hat, braucht eher einen, der sich gut waschen lässt."
+    }
    ]
   },
   {
@@ -1213,6 +1745,20 @@
     "Viele Steckdosen laufen über eine Cloud des Herstellers. Das heißt: Daten über dein Schaltverhalten liegen auf fremden Servern. Ein Blick in die Datenschutzhinweise und regelmäßige Updates lohnen sich. Manche Modelle lassen sich auch lokal steuern. Und wie bei jedem Elektrogerät: auf CE-Kennzeichnung und nachvollziehbare Anbieter achten.",
     "h2:Was taugt das also?",
     "Eine smarte Steckdose taugt als einfacher, günstiger Einstieg ins Smart Home und als Stromdetektiv für den eigenen Haushalt. Brauch ich doch, wenn du Lampen automatisieren oder Stromfresser finden willst. Und wenn nicht: auch okay, der Lichtschalter funktioniert ja auch noch."
+   ],
+   "faq": [
+    {
+     "q": "Wie viel Strom verbraucht eine smarte Steckdose selbst?",
+     "a": "Eine smarte Steckdose braucht im Betrieb etwas Strom für Funk und Elektronik, bei vielen Modellen deutlich unter einem Watt. Die genaue Angabe steht oft in den technischen Daten. Bei einzelnen Steckdosen fällt das kaum ins Gewicht, bei vielen kann es sich summieren."
+    },
+    {
+     "q": "Funktioniert eine smarte Steckdose ohne Internet?",
+     "a": "Das hängt vom Modell ab. Manche WLAN-Steckdosen brauchen die Cloud des Herstellers und lassen sich ohne Internet nur noch per Knopf schalten. Modelle mit Zigbee, Thread oder Matter arbeiten oft lokal über eine Zentrale weiter. Zeitpläne laufen bei manchen Geräten direkt in der Steckdose."
+    },
+    {
+     "q": "Für wen lohnt sich eine smarte Steckdose?",
+     "a": "Für alle, die Lampen, Lichterketten oder Ventilatoren automatisch schalten oder herausfinden wollen, welches Gerät viel Strom zieht. Sie ist ein einfacher Einstieg ins Smart Home ohne Verkabelung. Wer mit Lichtschalter und Steckerleiste zufrieden ist, braucht sie nicht."
+    }
    ]
   },
   {
@@ -1240,6 +1786,20 @@
     "Ein Handy am Körper ist für Taschendiebe schwerer zu greifen als eins in der Gesäßtasche. Ganz ausgeschlossen ist ein schneller Griff aber nicht, und ein Handy offen vor dem Körper lädt in vollen Bahnen eher zum Hinschauen ein. Im Gedränge also lieber eine Hand drauf.",
     "h2:Brauch ich das?",
     "Wenn du oft mit vollen Händen unterwegs bist, viel fotografierst oder dein Handy gern mal irgendwo liegen lässt: Brauch ich doch! Und nebenbei sieht es auch noch gut aus."
+   ],
+   "faq": [
+    {
+     "q": "Wie lang sollte eine Handykette zum Umhängen sein?",
+     "a": "Viele empfinden es als angenehm, wenn das Handy etwa auf Hüfthöhe hängt. Dann schlägt es beim Gehen nicht gegen die Beine und ist schnell griffbereit. Verstellbare Bänder passen sich an verschiedene Jacken und Körpergrößen an. Für kurze Wege reicht auch eine Handschlaufe am Handgelenk."
+    },
+    {
+     "q": "Stört das Plättchen einer Handykette das kabellose Laden?",
+     "a": "Ein dünnes Einlegeplättchen zwischen Handy und Hülle stört kabelloses Laden meist nicht, weil es unten an der Ladeöffnung sitzt. Bei dicken Hüllen oder Plättchen aus Metall kann es aber Probleme geben. Hüllen mit eigenen Ösen sind eine Alternative, bei der nichts zwischen Handy und Hülle liegt."
+    },
+    {
+     "q": "Für wen lohnt sich eine Handykette?",
+     "a": "Für alle, die oft mit vollen Händen unterwegs sind, etwa auf Festivals, Märkten, Städtetrips oder mit Kind an der Hand, und für alle, die ihr Handy gern irgendwo liegen lassen. Es bleibt griffbereit für Ticket, Karte und Foto. Brauch ich doch, wenn dein Handy ständig in der falschen Tasche steckt."
+    }
    ]
   }
  ],
