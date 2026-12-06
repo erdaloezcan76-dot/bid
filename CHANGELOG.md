@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Prüfung nach dem Livegang, 06.12.2026)
+- bid-sources: Amazon-Produkte, deren Titel oder Merkmale mit Testsiegen, Rangplätzen oder Garantien werben („Testsieger“, „Stiftung Warentest“, „Nr. 1“, „Bestseller“, „risikofrei“ usw.), erscheinen nirgends mehr. Amazon-Texte dürfen wir nicht umschreiben, ein solcher Titel würde bei uns aber einen Test vortäuschen (TEXTREGELN.md). Die Begriffe pflegt E unter BrauchIchDoch → Produkte → „5. Werbeversprechen ausblenden“. Nach dem Einspielen wird der Seiten-Cache der Amazon-Seiten einmal geleert.
+- bid-core: einmaliger Lauf nach dem Einspielen (Freigabe von E): löscht die unveränderte englische WordPress-Seite „Privacy Policy“ (Verweis zeigt dann auf /datenschutz/), füllt auf „So arbeiten wir“ den Abschnitt „Wer hier schreibt“ (nur wenn dort noch der Platzhalter steht) und startet den Datenschutz-Scan.
+- `pages.json`: Text „Wer hier schreibt“ statt Platzhalter.
+
 ### Behoben (interne Notizen öffentlich sichtbar, 06.12.2026)
 - bid-core `Content\InternalNotes`: Arbeitsnotizen wie `[OFFEN: …]`, `[PLATZHALTER: …]`, `[ANNAHME: …]` erscheinen nie mehr auf der Website (Filter auf Inhalt, Blöcke, Kategorietexte und Auszüge). Ein Absatz, der nur aus einer Notiz besteht, verschwindet ganz. Im Editor bleiben sie sichtbar.
 - Rechtstexte-Generator: Die KI soll Offenes nur noch in die Liste „offen“ schreiben. Notizen, die trotzdem im Text stehen, werden beim Einfügen herausgenommen und als offener Punkt angezeigt.
