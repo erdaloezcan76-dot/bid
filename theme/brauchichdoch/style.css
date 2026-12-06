@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.12.0
+Version: 0.13.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -1282,8 +1282,56 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-footer__brand .bid-brand__logo { height: 30px; }
 .bid-footer__brand p { max-width: 300px; margin: 0; color: #cfcbc2; font-size: 15px; line-height: 1.55; }
 .bid-footer__brand .bid-footer__claim { display: inline-block; align-self: flex-start; margin-top: 4px; padding: 6px 12px; border: 1px solid #3a3833; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 600; }
-.bid-footer__about { margin: 0; padding: 0; list-style: none; }
-.bid-footer__about a { color: #fff; font-size: 15px; font-weight: 600; }
+.bid-footer__about { align-self: stretch; max-width: 320px; margin: 6px 0 0; padding: 0; list-style: none; }
+.bid-footer__about-link {
+	position: relative;
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto;
+	gap: 14px;
+	align-items: center;
+	padding: 14px 16px;
+	overflow: hidden;
+	border: 1px solid #3a3833;
+	border-radius: 16px;
+	background:
+		radial-gradient(1.4px 1.4px at 70% 20%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 86% 76%, #fff 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 52% 84%, #fff 50%, transparent 51%),
+		radial-gradient(ellipse 70% 120% at 0% 50%, color-mix(in srgb, var(--bid-signal) 22%, transparent), transparent 70%),
+		#0d0d0f;
+	color: #fff;
+	text-decoration: none;
+	transition: border-color 0.2s;
+}
+.bid-footer__about-link:hover,
+.bid-footer__about-link:focus-visible { border-color: var(--bid-signal); }
+.bid-footer__planet {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	margin-inline: auto;
+	border-radius: 50%;
+	background: radial-gradient(circle at 34% 30%, #fff3a6 0 8%, var(--bid-signal) 36%, #c9a400 80%, #8f7400 100%);
+	box-shadow: 0 0 22px color-mix(in srgb, var(--bid-signal) 50%, transparent);
+}
+.bid-footer__planet::after {
+	position: absolute;
+	top: 50%;
+	left: -30%;
+	width: 160%;
+	height: 28%;
+	border: 2px solid rgb(255 255 255 / 0.6);
+	border-radius: 50%;
+	transform: translateY(-50%) rotate(-16deg);
+	content: "";
+}
+.bid-footer__about-text { display: flex; flex-direction: column; gap: 2px; }
+.bid-footer__about-text strong { font: 800 18px/1.15 var(--bid-display); letter-spacing: -0.01em; }
+.bid-footer__about-text span { color: #cfcbc2; font-size: 13px; line-height: 1.35; }
+.bid-footer__about-text s { text-decoration-color: var(--bid-signal); text-decoration-thickness: 2px; }
+.bid-footer__about-arrow { color: var(--bid-signal); font: 800 20px/1 var(--bid-display); transition: translate 0.2s; }
+.bid-footer__about-link:hover .bid-footer__about-arrow { translate: 4px 0; }
+.bid-footer__about .bid-footer__draft { display: inline-block; margin-top: 6px; }
 .bid-footer ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .bid-footer nav a,
 .bid-footer__consent {
@@ -1526,3 +1574,241 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-kontaktformular__meldung { padding: 12px 16px; border-radius: 12px; background: var(--wp--preset--color--signal-soft, #fff6c2); }
 .bid-kontaktformular__meldung.is-fehler { background: var(--bid-error-soft); }
 .bid-kontaktformular__meldung ul { margin: 0; padding-left: 1.1rem; }
+
+/* Seiten (page.html): Kopf und Text als Lesespalte mittig statt linksbündig (Rechtsseiten, Cookies, So arbeiten wir). */
+.bid-page .bid-article-hero,
+.bid-page .bid-article-layout { justify-content: center; }
+
+/* Über uns (templates/page-ueber-uns.html): dunkle Bühne mit Markenuniversum, darunter Magazin-Karten. */
+.bid-about-hero {
+	--bid-about-fg: #f5f3ee;
+	--bid-about-dim: #bdb8ad;
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(1.2px 1.2px at 12% 22%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 28% 78%, #fff 50%, transparent 51%),
+		radial-gradient(1.4px 1.4px at 44% 14%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 58% 64%, #fff 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 71% 30%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 86% 84%, #fff 50%, transparent 51%),
+		radial-gradient(1.3px 1.3px at 93% 12%, #fff 50%, transparent 51%),
+		radial-gradient(1px 1px at 6% 90%, #fff 50%, transparent 51%),
+		radial-gradient(ellipse 60% 70% at 78% 50%, color-mix(in srgb, var(--bid-signal) 18%, transparent), transparent 70%),
+		#0d0d0f;
+	color: var(--bid-about-fg);
+}
+/* Zweite Sternenschicht, die sanft funkelt, und eine Sternschnuppe; unten ein gelber Horizont statt Raster. */
+.bid-about-hero::before {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(2px 2px at 8% 40%, #fff 50%, transparent 51%),
+		radial-gradient(1.6px 1.6px at 19% 8%, #fff8c8 50%, transparent 51%),
+		radial-gradient(2px 2px at 35% 52%, #fff 50%, transparent 51%),
+		radial-gradient(1.4px 1.4px at 39% 92%, #fff 50%, transparent 51%),
+		radial-gradient(2.2px 2.2px at 52% 26%, #fff8c8 50%, transparent 51%),
+		radial-gradient(1.5px 1.5px at 63% 88%, #fff 50%, transparent 51%),
+		radial-gradient(2px 2px at 81% 6%, #fff 50%, transparent 51%),
+		radial-gradient(1.6px 1.6px at 97% 58%, #fff8c8 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 24% 63%, #fff 50%, transparent 51%),
+		radial-gradient(1.2px 1.2px at 47% 72%, #fff 50%, transparent 51%);
+	opacity: 0.75;
+	pointer-events: none;
+	content: "";
+}
+.bid-about-hero::after {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 3px;
+	background: linear-gradient(90deg, transparent, var(--bid-signal) 30%, var(--bid-signal) 70%, transparent);
+	box-shadow: 0 0 24px 4px color-mix(in srgb, var(--bid-signal) 45%, transparent);
+	content: "";
+}
+.bid-about-hero__shoot {
+	position: absolute;
+	top: 14%;
+	left: 58%;
+	width: 120px;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, #fff, transparent);
+	opacity: 0;
+	transform: rotate(-24deg);
+	pointer-events: none;
+}
+.bid-about-hero__inner {
+	position: relative;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+	gap: clamp(32px, 5vw, 72px);
+	align-items: center;
+	max-width: var(--bid-wrap);
+	margin-inline: auto;
+	padding: clamp(48px, 7vw, 96px) var(--bid-gutter);
+}
+.bid-about-hero__text { display: flex; flex-direction: column; gap: 22px; }
+.bid-about-hero__eyebrow {
+	align-self: flex-start;
+	margin: 0;
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: var(--bid-signal);
+	color: #121212;
+	font: 700 14px/1.2 var(--bid-display);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.bid-about-hero__title {
+	margin: 0;
+	color: var(--bid-about-fg);
+	font: 800 clamp(38px, 5.6vw, 76px)/0.98 var(--bid-display);
+	letter-spacing: -0.04em;
+}
+.bid-about-hero__accent { display: block; margin-top: 14px; color: var(--bid-signal); font-size: 0.62em; line-height: 1.08; letter-spacing: -0.025em; }
+.bid-about-hero__accent s { color: var(--bid-about-dim); text-decoration-color: var(--bid-signal); text-decoration-thickness: 0.12em; }
+.bid-about-hero__lead { max-width: 52ch; margin: 0; color: var(--bid-about-dim); font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; }
+.bid-about-hero__chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.bid-about-hero__chips li {
+	padding: 8px 14px;
+	border: 1px solid rgb(255 255 255 / 0.22);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 0.04);
+	color: var(--bid-about-fg);
+	font-size: 14px;
+	font-weight: 600;
+}
+.bid-about-hero__chips li::before { margin-right: 8px; color: var(--bid-signal); content: "✕"; }
+.bid-about-hero__chips li:last-child::before { content: "✓"; }
+
+/* Das kleine Universum: Planet, zwei Umlaufbahnen mit Monden, Sticker und schwebende Etiketten. */
+.bid-about-hero__space { position: relative; justify-self: center; width: min(100%, 460px); aspect-ratio: 1; }
+.bid-about-hero__planet {
+	position: absolute;
+	inset: 27%;
+	border-radius: 50%;
+	background: radial-gradient(circle at 34% 30%, #fff3a6 0 8%, var(--bid-signal) 34%, #c9a400 78%, #8f7400 100%);
+	box-shadow: 0 0 80px color-mix(in srgb, var(--bid-signal) 45%, transparent), inset -18px -22px 40px rgb(0 0 0 / 0.25);
+}
+.bid-about-hero__planet::after {
+	position: absolute;
+	top: 50%;
+	left: -32%;
+	width: 164%;
+	height: 26%;
+	border: 3px solid rgb(255 255 255 / 0.55);
+	border-radius: 50%;
+	transform: translateY(-50%) rotate(-16deg);
+	content: "";
+}
+.bid-about-hero__orbit { position: absolute; border: 1px dashed rgb(255 255 255 / 0.2); border-radius: 50%; }
+.bid-about-hero__orbit--outer { inset: 0; }
+.bid-about-hero__orbit--inner { inset: 13%; border-style: solid; border-color: rgb(255 255 255 / 0.1); }
+.bid-about-hero__moon {
+	position: absolute;
+	top: -9px;
+	left: calc(50% - 9px);
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #f5f3ee;
+	box-shadow: 0 0 18px rgb(255 255 255 / 0.6);
+}
+.bid-about-hero__moon--small { top: -6px; left: calc(50% - 6px); width: 12px; height: 12px; background: var(--bid-signal); }
+.bid-about-hero__sticker {
+	position: absolute;
+	top: 2%;
+	right: 0;
+	z-index: 2;
+	display: grid;
+	place-content: center;
+	width: clamp(112px, 30%, 150px);
+	aspect-ratio: 1;
+	border: 3px solid #121212;
+	border-radius: 50%;
+	background: #f5f3ee;
+	box-shadow: 0 14px 30px rgb(0 0 0 / 0.4);
+	color: #121212;
+	font-family: var(--bid-display);
+	line-height: 1;
+	text-align: center;
+	transform: rotate(12deg);
+}
+.bid-about-hero__sticker span { font-size: clamp(13px, 1.2vw, 16px); font-weight: 700; }
+.bid-about-hero__sticker s { margin: 3px 0 2px; font-size: clamp(12px, 1.1vw, 14px); font-weight: 600; opacity: 0.75; text-decoration-color: #c9a400; text-decoration-thickness: 3px; }
+.bid-about-hero__sticker strong { font-size: clamp(28px, 2.8vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
+.bid-about-hero__tag {
+	position: absolute;
+	z-index: 2;
+	padding: 7px 12px;
+	border-radius: 10px;
+	background: rgb(18 18 18 / 0.85);
+	box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+	color: #f5f3ee;
+	font: 700 13px/1.2 var(--bid-display);
+	white-space: nowrap;
+}
+.bid-about-hero__tag--1 { bottom: 14%; left: -4%; transform: rotate(-6deg); }
+.bid-about-hero__tag--2 { top: 40%; left: -8%; background: var(--bid-signal); box-shadow: none; color: #121212; transform: rotate(4deg); }
+.bid-about-hero__tag--3 { right: 2%; bottom: 4%; transform: rotate(5deg); }
+@media (prefers-reduced-motion: no-preference) {
+	.bid-about-hero__orbit--outer { animation: bid-about-spin 38s linear infinite; }
+	.bid-about-hero__orbit--inner { animation: bid-about-spin 22s linear infinite reverse; }
+	.bid-about-hero__sticker { animation: bid-about-float 6s ease-in-out infinite; }
+	.bid-about-hero__tag--2 { animation: bid-about-float 7s ease-in-out -2s infinite; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.bid-about-hero::before { animation: bid-about-twinkle 4s ease-in-out infinite alternate; }
+	.bid-about-hero__shoot { animation: bid-about-shoot 9s ease-in 3s infinite; }
+}
+@keyframes bid-about-spin { to { transform: rotate(360deg); } }
+@keyframes bid-about-twinkle {
+	from { opacity: 0.25; }
+	to { opacity: 0.9; }
+}
+@keyframes bid-about-shoot {
+	0% { opacity: 0; translate: 0 0; }
+	3% { opacity: 1; }
+	10%, 100% { opacity: 0; translate: -260px 116px; }
+}
+@keyframes bid-about-float {
+	0%, 100% { translate: 0 0; }
+	50% { translate: 0 -10px; }
+}
+
+/* Text unter der Bühne: Einleitung groß, Karten wie auf der Startseite. */
+.bid-about__wrap { box-sizing: border-box; max-width: var(--bid-wrap); margin-inline: auto; padding: clamp(40px, 5vw, 64px) var(--bid-gutter) 80px; }
+.bid-about-copy__lead { max-width: var(--bid-read); }
+.bid-about-copy__lead p { font-size: clamp(19px, 1.7vw, 22px); font-weight: 500; line-height: 1.55; }
+.bid-about-copy__lead .bid-strike,
+.bid-about-copy .bid-copy__body .bid-strike { text-decoration-color: var(--bid-signal); }
+.bid-about-copy .bid-copy__body h2 { margin: 8px 0 12px; font: 700 clamp(22px, 2vw, 28px)/1.15 var(--bid-display); letter-spacing: -0.015em; }
+.bid-about-copy .bid-copy__card--ink h2 { color: var(--bid-surface); }
+.bid-about-copy .bid-copy__body ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bid-about-copy .bid-copy__card--ink { position: relative; overflow: hidden; }
+.bid-about-copy .bid-copy__card--ink::after {
+	position: absolute;
+	right: -60px;
+	bottom: -90px;
+	width: 240px;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--bid-signal) 40%, transparent);
+	pointer-events: none;
+	content: "";
+}
+.bid-about-copy .bid-copy__card--ink > * { position: relative; z-index: 1; }
+@media (max-width: 960px) {
+	.bid-about-hero__inner { grid-template-columns: minmax(0, 1fr); }
+	.bid-about-hero__space { width: min(100%, 360px); }
+}
+@media (max-width: 680px) {
+	.bid-about-copy .bid-copy__body ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+	.bid-about-hero__tag--2 { left: 0; }
+	.bid-about-hero__tag--1 { left: 0; }
+}

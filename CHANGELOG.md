@@ -7,11 +7,27 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ### Hinzugefügt (Eigene Statistik und Sortierung nach Beliebtheit, ADR-0014)
 - bid-affiliate 0.2.0: neue Seite BrauchIchDoch → Statistik. Zählt nach Einwilligung „Statistik“ und nur als Tagessummen: Seitenaufrufe je Seite, Herkunft (direkt, Suchmaschine, KI-Assistent, soziales Netzwerk, andere Website, Kampagne mit utm-Werten, intern) mit Name der Suchmaschine bzw. Domain, Geräteklasse (Handy, Tablet, Computer) und Bildschirmstufe, dazu je Box und Eintrag (Beitrag, Welt, Amazon-Produkt) gesehen und geklickt. Auswertung für 7, 30, 90 oder 365 Tage: Kennzahlen, Verlauf, Herkunft, Geräte, Seiten mit Suchmaschinen- und Handy-Anteil, Klickrate je Box, meistgeklickte Einträge. Keine IP-Adresse, keine Uhrzeit, keine Kennung, kein Cookie, kein Fremddienst. Löschung nach 400 Tagen.
 - Sortierung nach Beliebtheit (Filter `bid_popularity_order`): geglättete Klickrate mit Zeitverfall (Halbwertszeit 7 Tage), Mindestdatenmenge je Liste und jedem 4. Platz für Neues. Greift für Aufmacher der Startseite, Reihenfolge der Produktwelten, Beiträge in Entdecken (nicht „Neu“, nicht „Häufig geklickt“), Produktkarten und Regale ohne Rangnummern. Alles einzeln abschaltbar und einstellbar. Listen nach Amazon-Verkaufsrang und Top-Listen bleiben unverändert, es erscheint nie „beliebt“ oder „Bestseller“.
-- Theme 0.12.0, bid-advisor 0.3.0, bid-sources: Boxen und Karten tragen `data-bid-box` und `data-bid-item`; „Neu bei uns“ lässt den Aufmacher aus, statt immer den ersten Beitrag.
+- Theme 0.13.0, bid-advisor 0.3.0, bid-sources: Boxen und Karten tragen `data-bid-box` und `data-bid-item`; „Neu bei uns“ lässt den Aufmacher aus, statt immer den ersten Beitrag.
 
 ### Geändert (Einwilligung und Datenschutz)
 - Stufe „Statistik“ beschreibt jetzt die eigene Statistik; der Banner fragt deshalb alle einmal neu („b4“).
 - Cookie-Seite, Scan-Fakten für den Rechtstexte-Generator und Abschnitt 4 der Datenschutz-Vorlage („Eigene Statistik nach Einwilligung“). Der Knopf „Angaben in Impressum und Datenschutz einsetzen“ tauscht den alten Abschnitt 4 auch in der veröffentlichten Seite. Wer den Datenschutz mit dem Rechtstexte-Generator ersetzt hat, lässt ihn neu laufen.
+
+### Geändert (Über uns: Feinschliff)
+- Theme 0.12.1: Bühne ohne gleichmäßiges Punkteraster, dafür funkelnde Sterne, eine Sternschnuppe und ein gelb leuchtender Horizont als Abschluss (Bewegung nur ohne „reduzierte Bewegung“).
+- Karten: Ein schmaler Abschnitt, der allein in seiner Reihe stünde, läuft jetzt über die ganze Breite (`brauchichdoch_about_wide()`), egal in welcher Reihenfolge die Abschnitte stehen.
+- Fußzeile: „Über uns“ als Markenkachel mit Mini-Planet und „Warum wir ~~etwas~~ nichts verkaufen“.
+
+### Behoben (Datenschutz-Scan erkennt die Hostinger-Wartungsseite)
+- „Demnächst verfügbar“, „Coming soon“, „Maintenance“ und ähnliche Titel gelten als Wartungsseite, auch wenn sie das Favicon aus dem Theme laden. Sieht ein Lauf nur Wartungsseiten, versucht der Scan es stündlich neu, so dass der erste echte Scan direkt nach dem Livegang läuft (LIVEGANG.md, Schritt B8).
+
+### Behoben (Datenschutz-Scan: Seitenliste)
+- Die Liste „Geprüfte Seiten“ ist jetzt eine Tabelle mit Status, Adresse, Titel der Antwort, Größe und Zahl der Skripte. Antworten ohne Theme und Cookie-Banner (Wartungs- oder Sperrseite) werden als solche markiert und zählen nicht mehr als geprüft. Fehlt auf dem Server die PHP-Erweiterung „dom“, sagt die Seite das.
+
+### Geändert (Seiten mittig, „Über uns“ mit Bühne)
+- Theme 0.12.0: Seiten (Rechtsseiten, Cookies, So arbeiten wir) stehen als Lesespalte mittig statt linksbündig (Klasse `bid-page` in `templates/page.html`).
+- Theme: eigene Vorlage `templates/page-ueber-uns.html` mit dunkler Bühne (Pattern `about-hero`: Ansage „Wir verkaufen nichts.“, Planet mit Umlaufbahnen, Sticker „Brauch ich ~~nicht~~ doch!“, Etiketten; reines CSS, Bewegung nur ohne „reduzierte Bewegung“). Text darunter als Magazin-Karten (`brauchichdoch_about_copy()`, je h2 eine Karte, Listen und letzter Abschnitt breit).
+- bid-core: „Über uns“ neu sortiert (Geld-Abschnitt direkt nach „Wir verkaufen nichts“), Kontaktweg verweist aufs Impressum statt auf das entfernte Kontaktformular.
 
 ### Hinzugefügt (Datenschutz-Scan und Cookie-Seite, ADR-0013)
 - bid-core: automatischer Datenschutz-Scan (BrauchIchDoch → Datenschutz-Scan). Ruft täglich und zwei Minuten nach jeder Plugin- oder Theme-Änderung bis zu 14 eigene Seiten wie ein Besucher ohne Einwilligung ab und sucht Cookies, localStorage-Schlüssel, Skripte mit Speicherzugriff und fremde Server (auch Preconnect, DNS-Prefetch, Preload, CSS). Unbekanntes: rote Admin-Warnung und einmalige E-Mail an die Admin-Adresse. Einordnen per Formular, abschaltbar, Rhythmus und weitere Adressen einstellbar.

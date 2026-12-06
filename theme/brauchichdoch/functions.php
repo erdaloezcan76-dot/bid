@@ -672,6 +672,79 @@ function brauchichdoch_front_copy( string $html ): string {
 }
 
 /**
+ * Seite „Über uns“ als Magazin-Strecke: Einleitung groß, jeder h2-Abschnitt eine nummerierte Karte.
+ * Abschnitte mit Liste und der letzte Abschnitt laufen über die ganze Breite, der letzte ist dunkel.
+ * Ohne h2 bleibt der Text, wie er ist. Erwartet bereits gefiltertes HTML.
+ *
+ * @param string $html Text aus the_content.
+ */
+function brauchichdoch_about_copy( string $html ): string {
+	$parts = preg_split( '/(?=<h2\b)/i', trim( $html ) );
+	if ( ! is_array( $parts ) || count( $parts ) < 2 ) {
+		return $html;
+	}
+	$intro = trim( (string) array_shift( $parts ) );
+	$last  = count( $parts ) - 1;
+	$wide  = brauchichdoch_about_wide( $parts );
+	$cards = '';
+	foreach ( $parts as $index => $part ) {
+		$class  = 'bid-copy__card';
+		$class .= $wide[ $index ] ? ' bid-copy__card--wide' : '';
+		$class .= $index === $last ? ' bid-copy__card--ink' : '';
+		$cards .= '<li class="' . esc_attr( $class ) . '"><span class="bid-copy__num" aria-hidden="true">' . esc_html( sprintf( '%02d', $index + 1 ) ) . '</span>'
+			. '<div class="bid-copy__body">' . $part . '</div></li>';
+	}
+	$lead = '' !== $intro ? '<div class="bid-copy__lead bid-about-copy__lead">' . $intro . '</div>' : '';
+	return '<div class="bid-copy bid-about-copy">' . $lead . '<ol class="bid-copy__grid">' . $cards . '</ol></div>';
+}
+
+/**
+ * Welche Karten der Über-uns-Strecke über die ganze Breite laufen: Abschnitte mit Liste, der letzte Abschnitt
+ * und ein schmaler Abschnitt, der sonst allein in seiner Reihe stünde (ungerade Folge schmaler Karten).
+ * So bleibt rechts nie eine leere halbe Reihe, egal in welcher Reihenfolge die Abschnitte im Editor stehen.
+ *
+ * @param string[] $parts Abschnitte (je ab einer h2).
+ * @return bool[] Je Abschnitt: breit oder nicht.
+ */
+function brauchichdoch_about_wide( array $parts ): array {
+	$last = count( $parts ) - 1;
+	$wide = array();
+	foreach ( array_values( $parts ) as $index => $part ) {
+		$wide[] = $index === $last || 1 === preg_match( '/<(ul|ol)\b/i', $part );
+	}
+	$run = array();
+	foreach ( $wide as $index => $is_wide ) {
+		if ( ! $is_wide ) {
+			$run[] = $index;
+		}
+		if ( ( $is_wide || $index === $last ) && array() !== $run ) {
+			if ( 1 === count( $run ) % 2 ) {
+				$wide[ (int) end( $run ) ] = true;
+			}
+			$run = array();
+		}
+	}
+	return $wide;
+}
+
+add_filter(
+	'render_block_core/post-content',
+	static function ( string $html, array $block ): string {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( ! str_contains( $class, 'bid-about__body' ) ) {
+			return $html;
+		}
+		// Inhalt im Container umbauen, der Container (mit Klasse) bleibt.
+		if ( 1 !== preg_match( '/^(\s*<div\b[^>]*>)(.*)(<\/div>\s*)$/is', $html, $found ) ) {
+			return $html;
+		}
+		return $found[1] . brauchichdoch_about_copy( $found[2] ) . $found[3];
+	},
+	20,
+	2
+);
+
+/**
  * Gekennzeichnete Produktkarten (bid-sources) zwischen die Karten eines Entdecken-Bereichs mischen: 2 oder 3,
  * so dass die Reihen voll werden. Passend zum Bereich, wenn bid-sources das anbietet, sonst aus den Top-Listen.
  * Ohne Plugin oder Daten bleibt die Liste unverändert. Darunter steht der Amazon-Hinweis.
