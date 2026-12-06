@@ -89,4 +89,25 @@ final class FrontCardsTest extends TestCase {
 		$this->assertStringNotContainsString( '€', $html );
 		$this->assertStringNotContainsString( 'Bestseller', $html );
 	}
+
+	/**
+	 * Jahreszeit je Monat und Abgleich mit Kategorienamen.
+	 */
+	public function test_season(): void {
+		$this->assertSame( 'winter', FrontCards::season( 12 ) );
+		$this->assertSame( 'spring', FrontCards::season( 4 ) );
+		$this->assertSame( 'summer', FrontCards::season( 7 ) );
+		$this->assertSame( 'autumn', FrontCards::season( 10 ) );
+		$this->assertTrue( FrontCards::in_season( 'Mützen & Schals muetzen-schals', 'winter' ) );
+		$this->assertFalse( FrontCards::in_season( 'Kleine Helfer kleine-helfer', 'winter' ) );
+		$this->assertArrayHasKey( 'goenn-ich-mir', FrontCards::AREAS );
+	}
+
+	/**
+	 * Beschriftung nennt die Datenquelle.
+	 */
+	public function test_card_label(): void {
+		$html = FrontCards::card( $this->row( 'B0ABCDEF12' ), 'Gadgets', false, 'Neu bei Amazon' );
+		$this->assertStringContainsString( 'Neu bei Amazon · Gadgets', $html );
+	}
 }
