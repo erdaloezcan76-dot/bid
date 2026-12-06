@@ -65,13 +65,13 @@ final class Board {
 	 *
 	 * @param string                               $title Überschrift.
 	 * @param array<int, array{0: string, 1: int}> $rows  Bezeichnung (schon escaped oder Link) und Anzahl.
-	 * @param string                               $empty Text ohne Daten.
+	 * @param string                               $none  Text ohne Daten.
 	 */
-	private static function bars( string $title, array $rows, string $empty = '' ): string {
+	private static function bars( string $title, array $rows, string $none = '' ): string {
 		$html  = '<div class="bid-stats__card"><h3>' . esc_html( $title ) . '</h3>';
 		$total = array_sum( array_map( static fn( array $row ): int => $row[1], $rows ) );
 		if ( 0 === $total ) {
-			return $html . '<p class="description">' . esc_html( '' !== $empty ? $empty : __( 'Noch keine Daten.', 'bid-affiliate' ) ) . '</p></div>';
+			return $html . '<p class="description">' . esc_html( '' !== $none ? $none : __( 'Noch keine Daten.', 'bid-affiliate' ) ) . '</p></div>';
 		}
 		$html .= '<table class="widefat striped bid-stats__bars"><tbody>';
 		foreach ( $rows as $row ) {
@@ -235,7 +235,7 @@ final class Board {
 		/* translators: 1: Halbwertszeit in Tagen, 2: Durchschnitt in Prozent. */
 		echo esc_html( sprintf( __( 'Wert für die Sortierung = geglättete Klickrate mit Halbwertszeit %1$d Tage. Durchschnitt aller Einträge: %2$s %%.', 'bid-affiliate' ), $settings['half_life'], number_format_i18n( 100 * $mean, 2 ) ) );
 		echo '</p><table class="widefat striped" style="max-width:960px"><thead><tr><th>' . esc_html__( 'Eintrag', 'bid-affiliate' ) . '</th><th class="num">' . esc_html__( 'gesehen', 'bid-affiliate' ) . '</th><th class="num">' . esc_html__( 'Klicks', 'bid-affiliate' ) . '</th><th class="num">' . esc_html__( 'Klickrate', 'bid-affiliate' ) . '</th><th class="num">' . esc_html__( 'Wert', 'bid-affiliate' ) . '</th></tr></thead><tbody>';
-		$top = self::rows( $wpdb->prepare( "SELECT item, SUM(seen) AS seen, SUM(clicks) AS clicks FROM %i WHERE day >= %s AND item <> '' GROUP BY item ORDER BY clicks DESC, seen DESC LIMIT 40", $items, $since ) );
+		$top     = self::rows( $wpdb->prepare( "SELECT item, SUM(seen) AS seen, SUM(clicks) AS clicks FROM %i WHERE day >= %s AND item <> '' GROUP BY item ORDER BY clicks DESC, seen DESC LIMIT 40", $items, $since ) );
 		$keys    = array_map( static fn( array $row ): string => (string) $row['item'], $top );
 		$decayed = array() !== $keys ? Tracker::decayed( $keys, $settings ) : array();
 		foreach ( $top as $row ) {
