@@ -22,6 +22,14 @@ final class PageSeeder {
 	public const RESULTS = 'bid_pages_refresh_result';
 
 	/**
+	 * SEO-Felder aus bid-catalog (Seo\Context). Nur gesetzt, wenn sie leer sind.
+	 */
+	public const SEO_META = array(
+		'seo_title'       => 'bid_seo_title',
+		'seo_description' => 'bid_seo_description',
+	);
+
+	/**
 	 * Konstruktor.
 	 *
 	 * @param string $file Pfad zu pages.json.
@@ -56,7 +64,7 @@ final class PageSeeder {
 	/**
 	 * Eine Seite als Entwurf anlegen und den Stand der Vorlage merken.
 	 *
-	 * @param array{slug: string, title: string, content: string} $page Seite.
+	 * @param array{slug: string, title: string, content: string, seo_title: string, seo_description: string} $page Seite.
 	 */
 	private static function insert( array $page ): void {
 		$content = wp_kses_post( $page['content'] );
@@ -71,6 +79,22 @@ final class PageSeeder {
 		);
 		if ( is_int( $id ) && $id > 0 ) {
 			update_post_meta( $id, self::META, md5( $content ) );
+			self::seo( $id, $page );
+		}
+	}
+
+	/**
+	 * SEO-Titel und -Beschreibung aus der Vorlage setzen, aber nur in leere Felder.
+	 *
+	 * @param int                                                                                             $id   Seite.
+	 * @param array{slug: string, title: string, content: string, seo_title: string, seo_description: string} $page Seite aus der Vorlage.
+	 */
+	private static function seo( int $id, array $page ): void {
+		foreach ( self::SEO_META as $field => $key ) {
+			$value = sanitize_text_field( $page[ $field ] );
+			if ( '' !== $value && '' === (string) get_post_meta( $id, $key, true ) ) {
+				update_post_meta( $id, $key, $value );
+			}
 		}
 	}
 
@@ -130,6 +154,9 @@ final class PageSeeder {
 				);
 				update_post_meta( $post->ID, self::META, md5( $template ) );
 			}
+			if ( 'published' !== $action && 'edited' !== $action ) {
+				self::seo( $post->ID, $page );
+			}
 			$results[ $post->post_title ] = $action;
 		}
 		return $results;
@@ -150,7 +177,7 @@ final class PageSeeder {
 			'edited'    => __( 'von Hand bearbeitet, nicht angetastet', 'bid-core' ),
 		);
 		echo '<h2>' . esc_html__( 'Seitenentwürfe', 'bid-core' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Bringt „So arbeiten wir“, „Werbung und Partnerlinks“, Impressum und Datenschutz auf den neuen Stand der Vorlage. Nur Entwürfe, die niemand bearbeitet hat. Veröffentlichte oder von Hand geänderte Seiten bleiben, wie sie sind.', 'bid-core' ) . '</p>';
+		echo '<p>' . esc_html__( 'Bringt „Über uns“, „So arbeiten wir“, „Werbung und Partnerlinks“, Impressum und Datenschutz auf den neuen Stand der Vorlage. Nur Entwürfe, die niemand bearbeitet hat. Veröffentlichte oder von Hand geänderte Seiten bleiben, wie sie sind.', 'bid-core' ) . '</p>';
 		$results = get_transient( self::RESULTS );
 		if ( is_array( $results ) ) {
 			echo '<ul>';
@@ -184,7 +211,7 @@ final class PageSeeder {
 	 * Gültige Seiten aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt von pages.json.
-	 * @return list<array{slug: string, title: string, content: string}>
+	 * @return list<array{slug: string, title: string, content: string, seo_title: string, seo_description: string}>
 	 */
 	public static function pages( array $data ): array {
 		$pages = array();
@@ -198,9 +225,11 @@ final class PageSeeder {
 				continue;
 			}
 			$pages[] = array(
-				'slug'    => $slug,
-				'title'   => $title,
-				'content' => (string) ( $row['content'] ?? '' ),
+				'slug'            => $slug,
+				'title'           => $title,
+				'content'         => (string) ( $row['content'] ?? '' ),
+				'seo_title'       => trim( (string) ( $row['seo_title'] ?? '' ) ),
+				'seo_description' => trim( (string) ( $row['seo_description'] ?? '' ) ),
 			);
 		}
 		return $pages;

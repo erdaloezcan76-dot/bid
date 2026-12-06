@@ -4,7 +4,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
-### Hinzugefügt (Vergleichsformate, ADR-0013)
+### Hinzugefügt (Vergleichsformate, ADR-0014)
 - bid-catalog: neues Format „Dies oder das?“ (`dies-oder-das`), auch auf bestehenden Installationen einmal nachgetragen (`Seeder::FORMATS_VERSION`). Theme: Format nutzt das Vergleichs-Symbol.
 - bid-sources: „Dies oder das?“-Beiträge zeigen vor „Häufige Fragen“ je Seite ein kleines Amazon-Regal („Für Team …“), gepflegt im Editor-Kasten „Regale je Seite“ (`Amazon\Duel`).
 - bid-sources: Steckbrief-Vergleich `[bid_amazon_vergleich asins="…"]` für 2–3 Produkte, nur mit Angaben, die Amazon liefert; leere Zeilen fallen weg (`Amazon\Compare`).
@@ -12,6 +12,28 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - bid-sources: Schalter je Format unter Produkte → „4. Vergleiche“ (Option `bid_amazon_formats`).
 - bid-advisor 0.3.0: Schnellcheck „Brauch ich das?“ (Inhaltstyp `bid_check`, Menü „Schnellchecks“, Kurzcode `[bid_schnellcheck]`), Auswertung nur im Browser. 11 Startchecks.
 - bid-core: 11 Startbeiträge „Dies oder das?“ (je Welt einer, mit Tabelle, Schnellcheck und FAQ) in `data/posts/dies-oder-das.json`; Startbeiträge können Tabellen enthalten (`table:`).
+
+### Hinzugefügt (Datenschutz-Scan und Cookie-Seite, ADR-0013)
+- bid-core: automatischer Datenschutz-Scan (BrauchIchDoch → Datenschutz-Scan). Ruft täglich und zwei Minuten nach jeder Plugin- oder Theme-Änderung bis zu 14 eigene Seiten wie ein Besucher ohne Einwilligung ab und sucht Cookies, localStorage-Schlüssel, Skripte mit Speicherzugriff und fremde Server (auch Preconnect, DNS-Prefetch, Preload, CSS). Unbekanntes: rote Admin-Warnung und einmalige E-Mail an die Admin-Adresse. Einordnen per Formular, abschaltbar, Rhythmus und weitere Adressen einstellbar.
+- Neue Seite „Cookies“ (`/cookies/`, Entwurf über „Seitenentwürfe aktualisieren“) mit Kurzcode `[bid_cookie_liste]`: alle Einträge je Stufe mit Anbieter, Zweck und Dauer, Bildserver aus dem letzten Scan, Datum der letzten Prüfung. Link im Seitenfuß unter Rechtliches. Datenschutz-Vorlage verweist darauf.
+- Rechtstexte-Generator bekommt die Befunde als Fakten (`bid_legal_facts`). Technischer Nachweis: `docs/recht/COOKIES.md`.
+- `bid-staging-gate`: Filter `bid_staging_gate_pass`, damit der Scan mit Einmal-Schlüssel die Testseite prüfen kann (ungecacht).
+
+### Geändert (Einwilligung)
+- Eingebettete Inhalte (YouTube, Karten, Social Media, `<iframe>` in HTML-Blöcken) laden erst nach Einwilligung „Externe Medien“ oder Klick; fremde Skripte in Inhalten fallen weg. Der Banner fragt deshalb alle Besucher einmal neu.
+- Der alte Merker „Bilder immer laden“ (`bid_external_media`) gilt nicht mehr als Einwilligung und wird gelöscht.
+- Kommentare, Pingbacks und Gravatar-Bilder abgeschaltet (das Theme zeigt keine).
+
+### Hinzugefügt (Seite „Über uns“)
+- bid-core: neue Startseite „Über uns“ (`ueber-uns`) in `data/pages.json`, im Markenton: kein Shop, keine Kasse, wir suchen Produkte und erklären, wofür sie taugen; Partnerlinks und Provision offen erklärt, Verweise auf „So arbeiten wir“, „Werbung und Partnerlinks“ und Impressum. Keine erfundenen Personen, Tests oder Zahlen. Wird per „Seitenentwürfe aktualisieren“ als Entwurf angelegt.
+- bid-core: `PageSeeder` übernimmt optionale Felder `seo_title` und `seo_description` aus `pages.json` in die SEO-Felder (`bid_seo_title`, `bid_seo_description`), nur wenn diese leer sind.
+- Theme: Fußzeile zeigt „Über uns“ in der Markenspalte (veröffentlicht für alle, als Entwurf nur für Redakteure).
+
+### Geändert (Rechtsangaben des Inhabers, 06.12.2026)
+- bid-core Datenschutz: alle Platzhalter gefüllt. Hoster Hostinger International Ltd. (Zypern) mit Auftragsverarbeitungsvertrag, Server-Protokolle laut Hostinger bis 7 Tage, E-Mail-Postfach bei Hostinger mit Höchstfrist 12 Monate (länger nur bei gesetzlicher Pflicht), Aufsicht Hessen, Amazon Europe Core als Verantwortlicher beim Partnerlink, Awin raus, keine automatisierten Entscheidungen, Stand Dezember 2026. Der Knopf „Angaben in Impressum und Datenschutz einsetzen“ trägt das auch in schon bearbeitete Seiten ein, solange die alten Platzhalter dort stehen.
+- bid-core Kontaktschutz: Name und Telefonnummer aus der Impressum-Maske werden jetzt wie E-Mail-Adressen überall im Seitentext geschützt ausgegeben (rückwärts im Quelltext), auch wenn sie als Klartext in der Seite stehen. Der Knopf „Angaben einsetzen“ wandelt Klartext-Angaben in Kurzcodes um.
+- bid-core Härtung: Feeds nennen als Autor den Namen der Website statt des Kontonamens, oEmbed-Antworten enthalten keinen Autorennamen mehr.
+- Rechtstexte-Generator: Fakten um Kleinunternehmer, Hessen, Hostinger, Speicherfristen und Amazon ergänzt.
 
 ### Hinzugefügt (Gestaffelte Google-Freigabe, ADR-0012)
 - bid-catalog: neue Seite BrauchIchDoch → Google-Freigabe. Beiträge, Durchblicke und Kollektionen gehen in Chargen an Suchmaschinen (Standard 200 alle 3 Tage, einstellbar). Bis zur Freigabe tragen sie `noindex, follow` und fehlen in der Sitemap; Besucher sehen sie normal. Startseite, Seiten, Welten und Kategorien sind immer freigegeben.

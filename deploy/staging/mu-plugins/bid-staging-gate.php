@@ -33,6 +33,10 @@ add_action(
 		if ( is_robots() || is_favicon() || is_user_logged_in() ) {
 			return;
 		}
+		// Datenschutz-Scan aus bid-core: Einmal-Schlüssel, 10 Minuten gültig, Aufruf wird nicht zwischengespeichert.
+		if ( apply_filters( 'bid_staging_gate_pass', false ) ) {
+			return;
+		}
 		nocache_headers();
 		// LiteSpeed Cache: die Weiterleitung zur Anmeldung nie zwischenspeichern (ADR-0009).
 		do_action( 'litespeed_control_set_nocache', 'bid staging gate' );

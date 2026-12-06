@@ -5,7 +5,7 @@
  * Categories: footer
  * Inserter: no
  *
- * Marke, Welten, Bereiche, Rechtliches (Impressum, Datenschutz, Werbung, Einstellungen) und Werbehinweis.
+ * Marke (mit „Über uns“), Welten, Bereiche, Rechtliches (Impressum, Datenschutz, Werbung, Einstellungen) und Werbehinweis.
  * Rechtliche Seiten erscheinen, sobald sie veröffentlicht sind. Angemeldete Redakteure sehen Entwürfe
  * mit dem Zusatz „Entwurf“, damit auf der Testseite sichtbar bleibt, was vor dem Start noch fehlt.
  *
@@ -27,22 +27,27 @@ foreach ( array( 'bid_guide', 'bid_collection' ) as $bid_type ) {
 	}
 }
 
-$bid_legal   = array();
 $bid_preview = current_user_can( 'edit_pages' );
-foreach ( array( 'impressum', 'datenschutz', 'werbung-und-partnerlinks', 'so-arbeiten-wir' ) as $bid_slug ) {
-	$bid_page = get_page_by_path( $bid_slug );
-	if ( ! $bid_page instanceof WP_Post ) {
-		continue;
+$bid_pages   = static function ( array $slugs ) use ( $bid_preview ): array {
+	$items = array();
+	foreach ( $slugs as $bid_slug ) {
+		$bid_page = get_page_by_path( $bid_slug );
+		if ( ! $bid_page instanceof WP_Post ) {
+			continue;
+		}
+		$bid_published = 'publish' === $bid_page->post_status;
+		if ( $bid_published || ( $bid_preview && in_array( $bid_page->post_status, array( 'draft', 'pending', 'private' ), true ) ) ) {
+			$items[] = array(
+				'url'   => $bid_published ? (string) get_permalink( $bid_page ) : (string) get_preview_post_link( $bid_page ),
+				'label' => get_the_title( $bid_page ),
+				'draft' => ! $bid_published,
+			);
+		}
 	}
-	$bid_published = 'publish' === $bid_page->post_status;
-	if ( $bid_published || ( $bid_preview && in_array( $bid_page->post_status, array( 'draft', 'pending', 'private' ), true ) ) ) {
-		$bid_legal[] = array(
-			'url'   => $bid_published ? (string) get_permalink( $bid_page ) : (string) get_preview_post_link( $bid_page ),
-			'label' => get_the_title( $bid_page ),
-			'draft' => ! $bid_published,
-		);
-	}
-}
+	return $items;
+};
+$bid_about   = $bid_pages( array( 'ueber-uns' ) );
+$bid_legal   = $bid_pages( array( 'impressum', 'datenschutz', 'cookies', 'werbung-und-partnerlinks', 'so-arbeiten-wir' ) );
 $bid_consent = function_exists( 'bid_core_consent_active' ) && bid_core_consent_active();
 
 $bid_links = static function ( array $items ): void {
@@ -63,6 +68,9 @@ $bid_links = static function ( array $items ): void {
 <a class="bid-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><img class="bid-brand__logo" src="<?php echo esc_url( get_theme_file_uri( 'assets/brand/logo-dark.svg' ) ); ?>" width="437" height="52" alt="<?php esc_attr_e( 'Brauch ich doch! – zur Startseite', 'brauchichdoch' ); ?>" /></a>
 <p><?php esc_html_e( 'Das Shopping-Magazin für Dinge, die sich lohnen.', 'brauchichdoch' ); ?></p>
 <p class="bid-footer__claim"><?php esc_html_e( 'Kein Shop. Keine Kasse. Nur Durchblick.', 'brauchichdoch' ); ?></p>
+<?php if ( array() !== $bid_about ) : ?>
+<ul class="bid-footer__about"><?php $bid_links( $bid_about ); ?></ul>
+<?php endif; ?>
 </div>
 <?php if ( array() !== $bid_worlds ) : ?>
 <nav class="bid-footer__col" aria-labelledby="bid-footer-worlds"><p class="bid-footer__label" id="bid-footer-worlds"><?php esc_html_e( 'Welten', 'brauchichdoch' ); ?></p><ul>

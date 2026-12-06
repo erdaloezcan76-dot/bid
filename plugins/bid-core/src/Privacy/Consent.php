@@ -94,8 +94,8 @@ final class Consent {
 	 */
 	public static function storage_version( string $version, array $keys ): string {
 		sort( $keys );
-		// „b2“: neuer Banner (05.12.2026), alle Besucher einmal neu fragen.
-		return $version . '.' . substr( md5( 'b2|' . implode( ',', $keys ) ), 0, 8 );
+		// „b3“: Externe Medien umfassen jetzt auch Einbettungen (06.12.2026), alle Besucher einmal neu fragen.
+		return $version . '.' . substr( md5( 'b3|' . implode( ',', $keys ) ), 0, 8 );
 	}
 
 	/**

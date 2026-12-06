@@ -1,4 +1,4 @@
-# ADR-0013: Vergleichsformate mit Amazon-Daten
+# ADR-0014: Vergleichsformate mit Amazon-Daten
 
 | Feld | Inhalt |
 |---|---|

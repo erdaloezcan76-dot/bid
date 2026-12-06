@@ -60,7 +60,7 @@ Wunsch von E: alles nutzen, was die Creators API hergibt, und eine 10er-Box wie 
 - Bewusst nicht: Angebote, Rabatte, Preisgruppen (Preisbezug, Amazon-Preise nie, REGELN „keine Deals“). `[OFFEN]` Marken-Regale (`brand`-Filter) und Zubehör (`getVariations`) brauchen gepflegte Marken bzw. feste Produkte, später.
 - `[ANNAHME]` Der Hinweis „nur Produkte mit im Schnitt mindestens 4 von 5 Sternen bei Amazon“ beschreibt den Suchfilter, nicht eine von uns geprüfte Bewertung. Vor dem öffentlichen Start mit den Amazon-Richtlinien abgleichen.
 
-## Vergleiche (Stand 06.12.2026, ADR-0013)
+## Vergleiche (Stand 06.12.2026, ADR-0014)
 
 Die Creators API hat keine Vergleichsfunktion. Vier Formate bauen darauf auf, jedes einzeln abschaltbar unter **BrauchIchDoch → Produkte → „4. Vergleiche“**:
 
