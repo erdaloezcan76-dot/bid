@@ -18,7 +18,7 @@ if ( array() === $bid_categories ) {
 $bid_slug = (string) get_post_field( 'post_name', $bid_world_id );
 ?>
 <!-- wp:html -->
-<section class="bid-band" aria-labelledby="bid-world-categories-title">
+<section data-bid-box="categories" class="bid-band" aria-labelledby="bid-world-categories-title">
 <div class="bid-section">
 <?php
 echo brauchichdoch_section_head( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt.

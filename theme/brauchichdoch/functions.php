@@ -318,7 +318,7 @@ function brauchichdoch_lead_card( WP_Post $post, string $eyebrow, bool $image = 
 		$media = '<span class="bid-card__media bid-card__media--photo">' . wp_kses_post( $media ) . '</span>';
 	}
 	$label = trim( $eyebrow . ( '' !== brauchichdoch_format( $post ) ? ' · ' . brauchichdoch_format( $post ) : '' ) );
-	return '<a class="bid-lead-card" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $media
+	return '<a class="bid-lead-card" data-bid-item="p' . (int) $post->ID . '" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $media
 		. '<span class="bid-card__body">'
 		. '<span class="bid-eyebrow bid-eyebrow--ink">' . esc_html( $label ) . '</span>'
 		. '<strong class="bid-lead-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
@@ -404,7 +404,7 @@ function brauchichdoch_meta( WP_Post $post ): string {
  * @param string  $extra Zusätzliche Klasse.
  */
 function brauchichdoch_card( WP_Post $post, string $extra = '' ): string {
-	return '<li class="' . esc_attr( trim( 'bid-card ' . $extra ) ) . '" data-bid-world="' . esc_attr( brauchichdoch_world_slug( $post ) ) . '"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
+	return '<li class="' . esc_attr( trim( 'bid-card ' . $extra ) ) . '" data-bid-world="' . esc_attr( brauchichdoch_world_slug( $post ) ) . '" data-bid-item="p' . (int) $post->ID . '"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
 		. brauchichdoch_tile( $post, 'bid-card__media' )
 		. '<span class="bid-card__body">'
 		. '<strong class="bid-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
@@ -421,7 +421,7 @@ function brauchichdoch_card( WP_Post $post, string $extra = '' ): string {
 function brauchichdoch_row( WP_Post $post ): string {
 	$format = brauchichdoch_format_term( $post );
 	$icon   = brauchichdoch_icon( null !== $format ? brauchichdoch_format_icon( $format->slug ) : 'spark', 22 );
-	return '<li class="bid-row"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
+	return '<li class="bid-row" data-bid-item="p' . (int) $post->ID . '"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
 		. '<span class="bid-row__badge ' . esc_attr( brauchichdoch_tint( brauchichdoch_world_slug( $post ) ) ) . '" aria-hidden="true">' . $icon . '</span>'
 		. '<span class="bid-row__text">'
 		. ( null !== $format ? '<span class="bid-row__format">' . esc_html( $format->name ) . '</span>' : '' )
@@ -459,6 +459,59 @@ function brauchichdoch_post_list( array $posts, int $cards = 3, array $extra = a
 		$html .= '</ul>';
 	}
 	return $html;
+}
+
+/**
+ * Inhalte nach Beliebtheit ordnen, wenn bid-affiliate das anbietet (Filter `bid_popularity_order`, ADR-0014).
+ * Ohne Plugin, ohne Daten oder abgeschaltet bleibt die Reihenfolge unverändert.
+ *
+ * @param WP_Post[] $posts   Inhalte in redaktioneller Reihenfolge.
+ * @param string    $context Stelle, z. B. hero.
+ * @return WP_Post[]
+ */
+function brauchichdoch_by_popularity( array $posts, string $context ): array {
+	$by_key = array();
+	foreach ( $posts as $post ) {
+		$by_key[ 'p' . $post->ID ] = $post;
+	}
+	$order = apply_filters( 'bid_popularity_order', array_keys( $by_key ), $context );
+	if ( ! is_array( $order ) ) {
+		return array_values( $posts );
+	}
+	$sorted = array();
+	foreach ( $order as $key ) {
+		if ( is_string( $key ) && isset( $by_key[ $key ] ) ) {
+			$sorted[] = $by_key[ $key ];
+			unset( $by_key[ $key ] );
+		}
+	}
+	return array_merge( $sorted, array_values( $by_key ) );
+}
+
+/**
+ * Aufmacher der Startseite: der neueste Inhalt oder, wenn die Sortierung nach Beliebtheit dafür an ist und genug
+ * Daten da sind, der meistgeklickte der 12 neuesten. „Neu bei uns“ lässt ihn aus.
+ */
+function brauchichdoch_front_lead(): ?WP_Post {
+	static $lead = false;
+	if ( false !== $lead ) {
+		return $lead;
+	}
+	$candidates = array_values(
+		array_filter(
+			get_posts(
+				array(
+					'post_type'        => brauchichdoch_content_types(),
+					'numberposts'      => 12,
+					'suppress_filters' => false,
+				)
+			),
+			'brauchichdoch_is_listable'
+		)
+	);
+	$candidates = brauchichdoch_by_popularity( $candidates, 'hero' );
+	$lead       = $candidates[0] ?? null;
+	return $lead;
 }
 
 /**

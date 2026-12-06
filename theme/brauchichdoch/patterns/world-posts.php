@@ -35,7 +35,7 @@ if ( array() === $bid_posts ) {
 $bid_lead = array_shift( $bid_posts );
 ?>
 <!-- wp:html -->
-<section class="bid-section bid-split bid-split--lead" aria-label="<?php esc_attr_e( 'Beiträge', 'brauchichdoch' ); ?>">
+<section data-bid-box="posts" class="bid-section bid-split bid-split--lead" aria-label="<?php esc_attr_e( 'Beiträge', 'brauchichdoch' ); ?>">
 <?php echo brauchichdoch_lead_card( $bid_lead, __( 'Aufmacher', 'brauchichdoch' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php if ( array() !== $bid_posts ) : ?>
 <div>

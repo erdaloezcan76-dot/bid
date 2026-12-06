@@ -9,6 +9,7 @@ Stand 29.11.2026. Grundlage: Programmrichtlinien (Stand 14.04.2026), Betriebsver
 | Links direkt, keine zwischengeschaltete Seite | Richtlinien TV 2(b), Vergütungskatalog 2(e) | kein `/go/`, Klicksignal per `sendBeacon` |
 | Daten höchstens 24 h, Bilder nie speichern | Lizenz 2(c)(viii) | Texte 23 h, Verfügbarkeit 1 h, Bilder per Link nach Einwilligung |
 | Keine Analyse oder Umfunktionierung ohne Zustimmung | Lizenz 2(c)(v) | keine externe KI, nur feste Regeln |
+| Reihenfolge nach eigenen Klicks (ADR-0014) | Lizenz 2(c)(v) | nur eigene Zählung je ASIN (gesehen, geklickt), keine Amazon-Daten in der Formel, Inhalte unverändert, Listen nach Verkaufsrang und Top-Listen bleiben; kein Wort wie „beliebt“; `[OFFEN]` mit der Lizenzklausel bestätigen |
 | Keine irreführenden Aussagen | Richtlinien TV 2(b) | „Beliebt bei Amazon“ nur aus Verkaufsrang, keine „Deals“ |
 | Bilder nur auf der eigenen Website, Seitenverhältnis erhalten | Lizenz 1(a) | nicht in Newsletter, Pinterest, Social |
 | Pflichthinweis wörtlich | Vereinbarung §5 | „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen“ |

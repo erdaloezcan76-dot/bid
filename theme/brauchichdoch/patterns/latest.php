@@ -22,8 +22,9 @@ $bid_posts = array_values(
 		'brauchichdoch_is_listable'
 	)
 );
-// Der erste steht schon als Aufmacher oben.
-$bid_posts = array_slice( $bid_posts, 1, 10 );
+// Der Aufmacher steht schon oben; die Liste bleibt nach Datum (sie heißt „frisch erschienen“).
+$bid_lead  = brauchichdoch_front_lead();
+$bid_posts = array_slice( array_values( array_filter( $bid_posts, static fn( WP_Post $bid_p ): bool => null === $bid_lead || $bid_p->ID !== $bid_lead->ID ) ), 0, 10 );
 if ( array() === $bid_posts ) {
 	return;
 }
@@ -35,7 +36,7 @@ $bid_page     = (int) get_option( 'page_for_posts' );
 $bid_all      = $bid_page > 0 ? (string) get_permalink( $bid_page ) : '';
 ?>
 <!-- wp:html -->
-<section class="bid-section" aria-labelledby="bid-latest-title">
+<section class="bid-section" aria-labelledby="bid-latest-title" data-bid-box="latest">
 <?php echo brauchichdoch_section_head( 'bid-latest-title', __( 'Neu bei uns', 'brauchichdoch' ), __( 'Neue Beiträge: frisch erschienen', 'brauchichdoch' ), '', $bid_all, __( 'Alle Beiträge', 'brauchichdoch' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in der Funktion escapt. ?>
 <?php echo brauchichdoch_post_list( $bid_posts, $bid_cards, $bid_products ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Beiträge in der Funktion, Produkte im Plugin escapt. ?>
 <?php if ( array() !== $bid_products && function_exists( 'bid_sources_amazon_disclosure_text' ) ) : ?>

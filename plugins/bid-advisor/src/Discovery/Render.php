@@ -32,9 +32,54 @@ final class Render {
 			if ( count( $items ) < (int) $area['min'] ) {
 				continue; // Zu wenig belegte Treffer: Bereich erscheint nicht.
 			}
+			if ( ! in_array( $area['criterion'] ?? '', array( 'latest', 'clicks' ), true ) ) {
+				$items = self::by_popularity( $items );
+			}
 			$html .= self::area( (string) $area['slug'], (string) ( $result['label'] ?? $area['label'] ), $items );
 		}
 		return $html;
+	}
+
+	/**
+	 * Treffer nach Beliebtheit ordnen, wenn bid-affiliate das anbietet (Filter `bid_popularity_order`, ADR-0014).
+	 * „Neu“ bleibt nach Datum und „Häufig geklickt“ nach Klicks geordnet; ohne Daten bleibt alles, wie es ist.
+	 *
+	 * @param list<array<string, mixed>> $items Treffer.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function by_popularity( array $items ): array {
+		$keys = array();
+		foreach ( $items as $index => $item ) {
+			$id             = (int) ( $item['id'] ?? 0 );
+			$keys[ $index ] = $id > 0 ? 'p' . $id : '';
+		}
+		/**
+		 * Schlüssel nach Beliebtheit ordnen.
+		 *
+		 * @param string[] $keys    Schlüssel (p + Inhalts-ID) in redaktioneller Reihenfolge.
+		 * @param string   $context Stelle.
+		 */
+		$order = apply_filters( 'bid_popularity_order', array_values( array_filter( $keys ) ), 'discover' );
+		if ( ! is_array( $order ) ) {
+			return $items;
+		}
+		$by_key = array();
+		$rest   = array();
+		foreach ( $items as $index => $item ) {
+			if ( '' === $keys[ $index ] || isset( $by_key[ $keys[ $index ] ] ) ) {
+				$rest[] = $item;
+			} else {
+				$by_key[ $keys[ $index ] ] = $item;
+			}
+		}
+		$sorted = array();
+		foreach ( $order as $key ) {
+			if ( is_string( $key ) && isset( $by_key[ $key ] ) ) {
+				$sorted[] = $by_key[ $key ];
+				unset( $by_key[ $key ] );
+			}
+		}
+		return array_merge( $sorted, array_values( $by_key ), $rest );
 	}
 
 	/**
@@ -53,7 +98,7 @@ final class Render {
 		 * @param string $tag Standard h2.
 		 */
 		$tag   = 'h3' === apply_filters( 'bid_advisor_area_heading', 'h2' ) ? 'h3' : 'h2';
-		$html  = sprintf( '<section class="bid-discover" data-bid-area="%1$s" aria-labelledby="%2$s"><%4$s class="bid-discover__title" id="%2$s">%3$s</%4$s><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ), $tag );
+		$html  = sprintf( '<section class="bid-discover" data-bid-area="%1$s" data-bid-box="discover-%1$s" aria-labelledby="%2$s"><%4$s class="bid-discover__title" id="%2$s">%3$s</%4$s><ul class="bid-discover__list" data-bid-world-list>', esc_attr( $slug ), esc_attr( $id ), esc_html( $label ), $tag );
 		$cards = array_map( array( self::class, 'card' ), $items );
 
 		/**
@@ -89,13 +134,14 @@ final class Render {
 		$format  = (string) ( $item['format'] ?? '' );
 		$excerpt = (string) ( $item['excerpt'] ?? '' );
 		return sprintf(
-			'<li class="bid-card" data-bid-world="%1$s"><a href="%2$s">%6$s%3$s<strong class="bid-card__title">%4$s</strong>%5$s</a></li>',
+			'<li class="bid-card" data-bid-world="%1$s"%7$s><a href="%2$s">%6$s%3$s<strong class="bid-card__title">%4$s</strong>%5$s</a></li>',
 			esc_attr( (string) ( $item['world'] ?? '' ) ),
 			esc_url( (string) ( $item['url'] ?? '' ) ),
 			'' === $format ? '' : '<span class="bid-card__format">' . esc_html( $format ) . '</span>',
 			esc_html( (string) ( $item['title'] ?? '' ) ),
 			'' === $excerpt ? '' : '<span class="bid-card__excerpt">' . esc_html( $excerpt ) . '</span>',
-			self::media( (int) ( $item['id'] ?? 0 ) )
+			self::media( (int) ( $item['id'] ?? 0 ) ),
+			(int) ( $item['id'] ?? 0 ) > 0 ? ' data-bid-item="p' . (int) $item['id'] . '"' : ''
 		);
 	}
 
