@@ -51,6 +51,8 @@ Technik: Der interne Schlüssel `bid_guide` bleibt. Alte Adressen `/kaufberatung
 
 ## Prüfmechanik
 
+0. **Skript über alle Startinhalte:** `python3 scripts/check-claims.py` (mit `--alle` auch weiche Funde zum Gegenlesen). Harte Funde (Test-Eindruck, erfundene Erfahrung, Beliebtheit ohne Beleg, Preise, Kaufdruck, „Kaufberatung“/„wir empfehlen“) beenden mit Fehlercode. Vor jedem PR mit neuen Texten laufen lassen. Stand 06.12.2026: 0 harte Funde in 2.176 Startinhalten, Seitentexten und FAQs.
+
 1. **Automatisch beim Speichern:** bid-catalog prüft jeden Inhalt (Kasten „Veröffentlichungsprüfung“ rechts im Editor) und warnt bei Begriffen aus der Liste unter BrauchIchDoch → Prüfung (Standard seit 05.12.2026 erweitert um „getestet“, „im Test“, „Testurteil“, „Vergleichssieger“, „Preis-Leistungs-Sieger“, „Kundenliebling“, „haben wir ausprobiert“, „unsere Erfahrung“, „bewiesen“, „klinisch“, „zertifiziert“, „100 %“, ebenfalls 05.12. um die Kauf- und Empfehlungswörter aus „Zeigen statt verkaufen“). Ist die Liste im Admin schon einmal gespeichert worden, gelten die gespeicherten Begriffe: dann die neuen dort von Hand ergänzen.
 2. **Von Hand vor dem Veröffentlichen:** die „Nie“-Liste oben einmal durchgehen, vor allem „wir“-Sätze (erfundene Erfahrung) und Mengenwörter („immer“, „nie“, „meistens“).
 3. **Monatlich:** Stichprobe von fünf Inhalten gegen diese Datei und `docs/recht/ABMAHN-PRUEFUNG.md`.
