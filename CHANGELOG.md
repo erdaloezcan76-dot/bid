@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Datenschutz-Scan: Seitenliste)
+- Die Liste „Geprüfte Seiten“ ist jetzt eine Tabelle mit Status, Adresse, Titel der Antwort, Größe und Zahl der Skripte. Antworten ohne Theme und Cookie-Banner (Wartungs- oder Sperrseite) werden als solche markiert und zählen nicht mehr als geprüft. Fehlt auf dem Server die PHP-Erweiterung „dom“, sagt die Seite das.
+
 ### Hinzugefügt (Datenschutz-Scan und Cookie-Seite, ADR-0013)
 - bid-core: automatischer Datenschutz-Scan (BrauchIchDoch → Datenschutz-Scan). Ruft täglich und zwei Minuten nach jeder Plugin- oder Theme-Änderung bis zu 14 eigene Seiten wie ein Besucher ohne Einwilligung ab und sucht Cookies, localStorage-Schlüssel, Skripte mit Speicherzugriff und fremde Server (auch Preconnect, DNS-Prefetch, Preload, CSS). Unbekanntes: rote Admin-Warnung und einmalige E-Mail an die Admin-Adresse. Einordnen per Formular, abschaltbar, Rhythmus und weitere Adressen einstellbar.
 - Neue Seite „Cookies“ (`/cookies/`, Entwurf über „Seitenentwürfe aktualisieren“) mit Kurzcode `[bid_cookie_liste]`: alle Einträge je Stufe mit Anbieter, Zweck und Dauer, Bildserver aus dem letzten Scan, Datum der letzten Prüfung. Link im Seitenfuß unter Rechtliches. Datenschutz-Vorlage verweist darauf.

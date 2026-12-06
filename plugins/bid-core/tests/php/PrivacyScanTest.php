@@ -239,4 +239,18 @@ final class PrivacyScanTest extends TestCase {
 		$this->assertStringContainsString( '<script src="/wp-content/x.js"></script>', $out );
 		$this->assertSame( array(), Analyzer::html( $out, array( 'brauchichdoch.de' ) )['loaded'] );
 	}
+
+	/**
+	 * Wartungs- oder Sperrseiten zählen nicht als geprüft.
+	 */
+	public function test_page_check(): void {
+		$site = Scanner::page_check( '<html><head><title>Mode &amp; mehr</title><script src="/wp-content/themes/brauchichdoch/assets/js/header.js"></script></head><body><div id="bid-consent" hidden></div></body></html>' );
+		$this->assertTrue( $site['site'] );
+		$this->assertSame( 'Mode & mehr', $site['title'] );
+		$this->assertSame( 1, $site['scripts'] );
+
+		$maintenance = Scanner::page_check( '<html><head><title>Coming soon</title></head><body>Wartung</body></html>' );
+		$this->assertFalse( $maintenance['site'] );
+		$this->assertSame( 0, $maintenance['scripts'] );
+	}
 }
