@@ -1,0 +1,292 @@
+{
+  "_hinweis": "Startchecks „Brauch ich das?“. Werden je version einmal angelegt, vorhandene bleiben. „Ja“ zählt für Ergebnis yes ab threshold.",
+  "version": "1",
+  "checks": [
+    {
+      "slug": "schnellcheck-slim-fit-oder-straight-fit",
+      "title": "Schnellcheck: Slim Fit oder Straight Fit?",
+      "questions": [
+        "Trägst du vor allem schmale Sneaker oder Loafer?",
+        "Magst du es, wenn die Hose am Bein anliegt?",
+        "Krempelst du deine Jeans gern hoch?",
+        "Sitzt du tagsüber eher wenig?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Slim Fit.",
+        "text": "Schmal, aufgeräumt, gut zu schlanken Schuhen. Etwas Stretch macht den Unterschied beim Sitzen.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Slim Fit"
+      },
+      "no": {
+        "title": "Klingt nach Team Straight Fit.",
+        "text": "Gerades Bein, mehr Bewegungsfreiheit und gut über Boots. Auch für lange Tage im Sitzen.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Straight Fit"
+      },
+      "posts": [
+        "slim-fit-oder-straight-fit"
+      ]
+    },
+    {
+      "slug": "schnellcheck-sneaker-leder-oder-canvas",
+      "title": "Schnellcheck: Leder oder Canvas?",
+      "questions": [
+        "Willst du den Sneaker auch im Herbst und bei Nieselregen tragen?",
+        "Wischst du Flecken lieber ab, als den Schuh zu waschen?",
+        "Kombinierst du Sneaker auch mal zu Stoffhose oder Blazer?",
+        "Ist dir ein leichter, luftiger Schuh im Sommer eher egal?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Leder.",
+        "text": "Ganzjährig, pflegeleicht beim Abwischen und etwas schicker. Ab und zu Pflege nicht vergessen.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Leder"
+      },
+      "no": {
+        "title": "Klingt nach Team Canvas.",
+        "text": "Leicht, luftig und sommerlich. Darf auch gebraucht aussehen, oft sogar waschbar.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Canvas"
+      },
+      "posts": [
+        "sneaker-leder-oder-canvas"
+      ]
+    },
+    {
+      "slug": "schnellcheck-wanderschuh-oder-trailrunner",
+      "title": "Schnellcheck: Wanderschuh oder Trailrunner?",
+      "questions": [
+        "Bist du oft auf Geröll, Fels oder steilen Bergwegen unterwegs?",
+        "Trägst du häufig einen schweren Rucksack oder gehst mehrere Tage?",
+        "Knickst du leicht mit dem Knöchel um?",
+        "Ist dir Halt wichtiger als ein leichter Schuh?"
+      ],
+      "threshold": 2,
+      "yes": {
+        "title": "Klingt nach Team Wanderschuh.",
+        "text": "Stabil, mit Halt und Schutz für ruppiges Gelände und schweres Gepäck. Vorher gut einlaufen.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Wanderschuh"
+      },
+      "no": {
+        "title": "Klingt nach Team Trailrunner.",
+        "text": "Leicht und flink für Tagestouren auf Wald- und Wanderwegen. Auf ein griffiges Profil achten.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Trailrunner"
+      },
+      "posts": [
+        "wanderschuh-oder-trailrunner"
+      ]
+    },
+    {
+      "slug": "schnellcheck-nassrasur-oder-elektrorasierer",
+      "title": "Schnellcheck: Nassrasur oder Elektrorasierer?",
+      "questions": [
+        "Willst du ein möglichst glattes Ergebnis?",
+        "Hast du morgens ein paar Minuten Ruhe im Bad?",
+        "Verträgt deine Haut die Klinge meist gut?",
+        "Rasierst du dich eher zu Hause als unterwegs?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Nassrasur.",
+        "text": "Sehr glatt und ein kleines Ritual am Morgen. Scharfe Klingen und Rasur in Wuchsrichtung schonen die Haut.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Nassrasur"
+      },
+      "no": {
+        "title": "Klingt nach Team Elektrorasierer.",
+        "text": "Schnell, auch trocken und unterwegs. Viele mit empfindlicher Haut kommen damit gut klar.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Elektrorasierer"
+      },
+      "posts": [
+        "nassrasur-oder-elektrorasierer"
+      ]
+    },
+    {
+      "slug": "schnellcheck-saugroboter-oder-akkusauger",
+      "title": "Schnellcheck: Saugroboter oder Akkusauger?",
+      "questions": [
+        "Möchtest du, dass der Boden jeden Tag sauber ist, ohne dass du saugst?",
+        "Ist deine Wohnung überwiegend ebenerdig ohne Treppen?",
+        "Liegen bei dir selten Kabel, Socken oder Spielzeug auf dem Boden?",
+        "Verlieren Haustiere bei dir viele Haare?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Saugroboter.",
+        "text": "Hält jeden Tag sauber, während du etwas anderes machst. Ecken und Polster bleiben Handarbeit.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Saugroboter"
+      },
+      "no": {
+        "title": "Klingt nach Team Akkusauger.",
+        "text": "Schnell zur Hand für Treppe, Sofa, Auto und Krümel. Du führst, er saugt.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Akkusauger"
+      },
+      "posts": [
+        "saugroboter-oder-akkusauger"
+      ]
+    },
+    {
+      "slug": "schnellcheck-e-reader-oder-tablet",
+      "title": "Schnellcheck: E-Reader oder Tablet?",
+      "questions": [
+        "Liest du vor allem Romane und Sachbücher?",
+        "Liest du gern draußen, im Park oder am Strand?",
+        "Nervt dich Ablenkung durch Nachrichten beim Lesen?",
+        "Brauchst du keine Farbe für Comics oder Magazine?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team E-Reader.",
+        "text": "Papierähnliches Lesen, langer Akku, kaum Ablenkung. Für Vielleser gemacht.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team E-Reader"
+      },
+      "no": {
+        "title": "Klingt nach Team Tablet.",
+        "text": "Bücher, Magazine, Comics, Serien und Rezepte auf einem Gerät. Bunter, aber auch ablenkender.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Tablet"
+      },
+      "posts": [
+        "e-reader-oder-tablet"
+      ]
+    },
+    {
+      "slug": "schnellcheck-kapselmaschine-oder-filtermaschine",
+      "title": "Schnellcheck: Kapselmaschine oder Filtermaschine?",
+      "questions": [
+        "Trinkst du Kaffee eher tassenweise über den Tag verteilt?",
+        "Lebst du allein oder zu zweit?",
+        "Ist dir Bequemlichkeit wichtiger als der Preis pro Tasse?",
+        "Willst du keine Filter und keine Kanne spülen?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Kapselmaschine.",
+        "text": "Eine frische Tasse auf Knopfdruck, wenig Aufwand. Kapseln kosten pro Tasse meist mehr.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Kapselmaschine"
+      },
+      "no": {
+        "title": "Klingt nach Team Filtermaschine.",
+        "text": "Ganze Kanne für alle, freie Kaffeewahl, günstig pro Tasse. Thermoskanne gegen bitteren Kaffee.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Filtermaschine"
+      },
+      "posts": [
+        "kapselmaschine-oder-filtermaschine"
+      ]
+    },
+    {
+      "slug": "schnellcheck-heissluftfritteuse-oder-backofen",
+      "title": "Schnellcheck: Heißluftfritteuse oder Backofen?",
+      "questions": [
+        "Kochst du meistens für eine oder zwei Personen?",
+        "Machst du öfter Pommes, Gemüse oder Reste knusprig?",
+        "Hast du auf der Arbeitsfläche noch freien Platz?",
+        "Nervt dich das lange Vorheizen des Backofens?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Heißluftfritteuse.",
+        "text": "Schnell heiß, knusprig bei kleinen Portionen. Braucht aber einen festen Platz auf der Arbeitsfläche.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Heißluftfritteuse"
+      },
+      "no": {
+        "title": "Klingt nach Team Backofen.",
+        "text": "Der Ofen kann das meiste schon, mit Umluft und Lochblech auch knusprig. Kein neues Gerät nötig.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Backofen"
+      },
+      "posts": [
+        "heissluftfritteuse-oder-backofen"
+      ]
+    },
+    {
+      "slug": "schnellcheck-daunendecke-oder-synthetikdecke",
+      "title": "Schnellcheck: Daune oder Synthetik?",
+      "questions": [
+        "Magst du eine leichte Decke, die trotzdem warm hält?",
+        "Ist dein Schlafzimmer eher kühl?",
+        "Reicht es dir, die Decke selten zu waschen?",
+        "Sind tierische Materialien für dich in Ordnung?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Daune.",
+        "text": "Leicht, anschmiegsam und warm. Beim Waschen und Trocknen braucht sie etwas mehr Sorgfalt.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Daune"
+      },
+      "no": {
+        "title": "Klingt nach Team Synthetik.",
+        "text": "Pflegeleicht, oft heiß waschbar und ohne tierische Materialien. Bei gleicher Wärme etwas schwerer.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Synthetik"
+      },
+      "posts": [
+        "daunendecke-oder-synthetikdecke"
+      ]
+    },
+    {
+      "slug": "schnellcheck-starthilfe-powerbank-oder-kabel",
+      "title": "Schnellcheck: Starthilfe-Powerbank oder Starthilfekabel?",
+      "questions": [
+        "Bist du oft allein mit dem Auto unterwegs?",
+        "Parkst du häufig dort, wo kaum andere Autos stehen?",
+        "Steht dein Auto manchmal länger ungenutzt herum?",
+        "Denkst du daran, einen Akku regelmäßig zu laden?"
+      ],
+      "threshold": 3,
+      "yes": {
+        "title": "Klingt nach Team Starthilfe-Powerbank.",
+        "text": "Starten ohne zweites Auto. Regelmäßig laden und auf die passende Motorgröße achten.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Starthilfe-Powerbank"
+      },
+      "no": {
+        "title": "Klingt nach Team Starthilfekabel.",
+        "text": "Günstig, muss nie geladen werden und liegt jahrelang im Kofferraum. Braucht aber ein Spenderauto.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Starthilfekabel"
+      },
+      "posts": [
+        "starthilfe-powerbank-oder-kabel"
+      ]
+    },
+    {
+      "slug": "schnellcheck-strandmuschel-oder-sonnenschirm",
+      "title": "Schnellcheck: Strandmuschel oder Sonnenschirm?",
+      "questions": [
+        "Bist du oft an windigen Stränden wie Nord- oder Ostsee?",
+        "Sind kleine Kinder mit am Strand?",
+        "Hättest du gern einen Rückzugsort mit etwas Sichtschutz?",
+        "Stört es dich nicht, ein paar Minuten aufzubauen?"
+      ],
+      "threshold": 2,
+      "yes": {
+        "title": "Klingt nach Team Strandmuschel.",
+        "text": "Windschutz, Schatten und ein Rückzugsort, auch für ein Nickerchen. Gut befestigen.",
+        "link": "#bid-duel-a",
+        "link_text": "Zu den Produkten für Team Strandmuschel"
+      },
+      "no": {
+        "title": "Klingt nach Team Sonnenschirm.",
+        "text": "Luftig, schnell aufgestellt und freie Sicht aufs Wasser. Bei Wind gut verankern oder zuklappen.",
+        "link": "#bid-duel-b",
+        "link_text": "Zu den Produkten für Team Sonnenschirm"
+      },
+      "posts": [
+        "strandmuschel-oder-sonnenschirm"
+      ]
+    }
+  ]
+}

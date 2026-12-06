@@ -39,7 +39,7 @@ Keiner der Werte geht an den Server. Kein Ablaufdatum (localStorage kennt keins)
 - Vor jedem `sendBeacon` prüft `clicks.js` die Einwilligung neu. Nach Widerruf geht nichts mehr raus.
 - Der Aufruf von `/wp-json/bid/v1/…` steht wie jeder Aufruf im Server-Protokoll des Hosters. Eine Verknüpfung passiert in WordPress nicht.
 
-## Eigene Statistik (`bid-affiliate` `Stats`, ADR-0014)
+## Eigene Statistik (`bid-affiliate` `Stats`, ADR-0015)
 
 - Gleiche Stufe „Statistik“ wie die Klickzählung; die Stufe erscheint, solange Statistik oder Klickzählung im Admin an ist. Seit 06.12.2026 Banner-Version „b4“ (alle werden einmal neu gefragt).
 - `stats.js` (alle öffentlichen Seiten, nicht für Angemeldete) schickt per `sendBeacon` an `/wp-json/bid/v1/stats`: Seitenschlüssel (vom Server), Hostname der vorherigen Seite (ohne Pfad), `utm_source`/`utm_medium`/`utm_campaign`, Fenster- und Bildschirmbreite als Zahl. Der Server speichert daraus nur Klassen.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Besucherstatistik in WordPress: Tabellen, REST-Endpunkt, Skript, Aufräumen, Beliebtheit (ADR-0014).
+ * Besucherstatistik in WordPress: Tabellen, REST-Endpunkt, Skript, Aufräumen, Beliebtheit (ADR-0015).
  *
  * @package BrauchIchDoch\Affiliate
  */

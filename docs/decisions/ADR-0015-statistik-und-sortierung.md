@@ -1,4 +1,4 @@
-# ADR-0014: Eigene Statistik und Sortierung nach Beliebtheit
+# ADR-0015: Eigene Statistik und Sortierung nach Beliebtheit
 
 - **Status:** angenommen, [OFFEN] rechtliche Prüfung zusammen mit der Datenschutzerklärung (wie ADR-0007)
 - **Datum:** 06.12.2026

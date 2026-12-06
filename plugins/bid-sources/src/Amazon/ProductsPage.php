@@ -27,7 +27,7 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras' ) as $action ) {
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
 	}
@@ -335,6 +335,7 @@ final class ProductsPage {
 		}
 		self::render_overview( $groups, $term_id );
 		self::render_extras();
+		self::render_formats();
 		echo '</div>';
 	}
 
@@ -361,6 +362,38 @@ final class ProductsPage {
 		);
 		submit_button( __( 'Speichern und jetzt füllen', 'bid-sources' ), 'secondary', 'submit', false );
 		echo '</form>';
+	}
+
+	/**
+	 * Vergleichsformate an- und abschalten.
+	 */
+	private static function render_formats(): void {
+		echo '<h2 id="vergleiche">' . esc_html__( '4. Vergleiche', 'bid-sources' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Die Schnittstelle hat keine fertige Vergleichsfunktion. Diese Formate bauen darauf auf, zeigen nur Angaben, die Amazon wirklich liefert, und lassen leere Felder weg. Nie Preise, nie Sterne, nie ein Sieger. Den Steckbrief-Vergleich setzt du mit [bid_amazon_vergleich asins="ASIN1,ASIN2,ASIN3"] in einen Beitrag (ASINs per „Kopieren“ aus der Suche oben). „Dies oder das?“ pflegst du im Editor im Kasten „Regale je Seite“.', 'bid-sources' ) . '</p>';
+		echo self::form( 'formats' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		$on = Formats::from( get_option( Formats::OPTION, null ) );
+		foreach ( Formats::all() as $key => $label ) {
+			printf(
+				'<p><label><input type="checkbox" name="bid_formats[]" value="%1$s" %2$s /> %3$s</label></p>',
+				esc_attr( $key ),
+				checked( in_array( $key, $on, true ), true, false ),
+				esc_html( $label )
+			);
+		}
+		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
+		echo '</form>';
+	}
+
+	/**
+	 * Vergleichsformate speichern.
+	 */
+	public static function handle_formats(): void {
+		self::guard( 'formats' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$raw = isset( $_POST['bid_formats'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_formats'] ) ) : array();
+		update_option( Formats::OPTION, Formats::from( $raw ), false );
+		Shelf::changed();
+		self::back( __( 'Gespeichert.', 'bid-sources' ), true, array() );
 	}
 
 	/**

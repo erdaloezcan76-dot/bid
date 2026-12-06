@@ -1,6 +1,6 @@
 <?php
 /**
- * Eigene Besucherstatistik ohne Personenbezug (ADR-0014): reine Logik ohne Datenbank.
+ * Eigene Besucherstatistik ohne Personenbezug (ADR-0015): reine Logik ohne Datenbank.
  *
  * @package BrauchIchDoch\Affiliate
  */

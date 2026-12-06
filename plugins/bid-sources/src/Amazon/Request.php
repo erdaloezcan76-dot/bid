@@ -37,6 +37,18 @@ final class Request {
 		'images.primary.large',
 		'offersV2.listings.availability',
 		'browseNodeInfo.websiteSalesRank',
+		// Steckbrief-Vergleich (06.12.2026): Farbe, Größe, Maße, Modell, Garantie, Energieeffizienz. Kostet keine Anfrage mehr.
+		'itemInfo.productInfo',
+		'itemInfo.manufactureInfo',
+		'itemInfo.technicalInfo',
+	);
+
+	/**
+	 * Daten für getVariations („Gibt's auch in …“). [ANNAHME] Namen wie in der PA-API 5, in camelCase.
+	 */
+	public const VARIATION_RESOURCES = array(
+		'variationSummary.variationDimension',
+		'itemInfo.title',
 	);
 
 	/**
@@ -66,6 +78,25 @@ final class Request {
 			'marketplace'           => self::MARKETPLACE,
 			'languagesOfPreference' => array( 'de_DE' ),
 			'resources'             => array_merge( self::resources(), array( 'parentASIN' ) ),
+		);
+	}
+
+	/**
+	 * Body für getVariations: Varianten (Farben, Größen) eines Elternprodukts, erste Seite mit zehn Varianten.
+	 *
+	 * @param string $parent_asin Eltern-ASIN.
+	 * @param string $tag         Partner-Tag.
+	 * @return array<string, mixed>
+	 */
+	public static function variations( string $parent_asin, string $tag ): array {
+		return array(
+			'asin'                  => $parent_asin,
+			'partnerTag'            => $tag,
+			'marketplace'           => self::MARKETPLACE,
+			'languagesOfPreference' => array( 'de_DE' ),
+			'variationCount'        => self::MAX_ITEMS,
+			'variationPage'         => 1,
+			'resources'             => self::VARIATION_RESOURCES,
 		);
 	}
 

@@ -41,7 +41,7 @@ final class Render {
 	}
 
 	/**
-	 * Treffer nach Beliebtheit ordnen, wenn bid-affiliate das anbietet (Filter `bid_popularity_order`, ADR-0014).
+	 * Treffer nach Beliebtheit ordnen, wenn bid-affiliate das anbietet (Filter `bid_popularity_order`, ADR-0015).
 	 * „Neu“ bleibt nach Datum und „Häufig geklickt“ nach Klicks geordnet; ohne Daten bleibt alles, wie es ist.
 	 *
 	 * @param list<array<string, mixed>> $items Treffer.

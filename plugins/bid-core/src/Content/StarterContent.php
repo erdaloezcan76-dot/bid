@@ -221,7 +221,8 @@ final class StarterContent {
 	}
 
 	/**
-	 * Absätze und Zwischenüberschriften („h2:“) als Blöcke.
+	 * Absätze, Zwischenüberschriften („h2:“) und Tabellen („table:“, Zeilen per Zeilenumbruch, Zellen per „|“,
+	 * erste Zeile = Kopf) als Blöcke.
 	 *
 	 * @param string[] $paragraphs Absätze.
 	 */
@@ -232,13 +233,46 @@ final class StarterContent {
 			if ( '' === $paragraph ) {
 				continue;
 			}
-			if ( str_starts_with( $paragraph, 'h2:' ) ) {
+			if ( str_starts_with( $paragraph, 'table:' ) ) {
+				$table = self::table( substr( $paragraph, 6 ) );
+				if ( '' !== $table ) {
+					$html[] = $table;
+				}
+			} elseif ( str_starts_with( $paragraph, 'h2:' ) ) {
 				$html[] = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( trim( substr( $paragraph, 3 ) ) ) . "</h2>\n<!-- /wp:heading -->";
 			} else {
 				$html[] = "<!-- wp:paragraph -->\n<p>" . Links::markup( esc_html( $paragraph ) ) . "</p>\n<!-- /wp:paragraph -->";
 			}
 		}
 		return implode( "\n\n", $html );
+	}
+
+	/**
+	 * Tabellen-Block aus „Kopf A|Kopf B\nZelle|Zelle“. Leer, wenn es keinen Kopf und mindestens eine Zeile gibt.
+	 *
+	 * @param string $spec Tabelle als Text.
+	 */
+	public static function table( string $spec ): string {
+		$rows = array();
+		foreach ( (array) preg_split( '/\R/u', trim( $spec ) ) as $line ) {
+			$cells = array_map( 'trim', explode( '|', (string) $line ) );
+			if ( count( $cells ) > 1 ) {
+				$rows[] = $cells;
+			}
+		}
+		if ( count( $rows ) < 2 ) {
+			return '';
+		}
+		$head  = array_shift( $rows );
+		$cols  = count( $head );
+		$cell  = static fn( string $tag, string $text ): string => '<' . $tag . '>' . esc_html( $text ) . '</' . $tag . '>';
+		$html  = "<!-- wp:table -->\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr>";
+		$html .= implode( '', array_map( static fn( string $text ): string => $cell( 'th', $text ), $head ) ) . '</tr></thead><tbody>';
+		foreach ( $rows as $row ) {
+			$row   = array_slice( array_pad( $row, $cols, '' ), 0, $cols );
+			$html .= '<tr>' . implode( '', array_map( static fn( string $text ): string => $cell( 'td', $text ), $row ) ) . '</tr>';
+		}
+		return $html . "</tbody></table></figure>\n<!-- /wp:table -->";
 	}
 
 	/**

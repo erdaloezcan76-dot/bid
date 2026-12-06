@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests für die Sortierung der Amazon-Karten nach eigenen Klicks (ADR-0014).
+ * Tests für die Sortierung der Amazon-Karten nach eigenen Klicks (ADR-0015).
  *
  * @package BrauchIchDoch\Sources\Tests
  */

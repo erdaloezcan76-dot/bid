@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests für die eigene Statistik und die Sortierung nach Beliebtheit (ADR-0014).
+ * Tests für die eigene Statistik und die Sortierung nach Beliebtheit (ADR-0015).
  *
  * @package BrauchIchDoch\Affiliate\Tests
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin-Seite „Statistik“: Auswertung und Einstellungen (ADR-0014).
+ * Admin-Seite „Statistik“: Auswertung und Einstellungen (ADR-0015).
  *
  * @package BrauchIchDoch\Affiliate
  */

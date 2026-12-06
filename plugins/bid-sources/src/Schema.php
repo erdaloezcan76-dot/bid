@@ -14,7 +14,7 @@ namespace BrauchIchDoch\Sources;
  */
 final class Schema {
 
-	public const VERSION = '3';
+	public const VERSION = '4';
 
 	public const AMAZON = 'bid_amazon_items';
 	public const FEED   = 'bid_feed_items';
@@ -42,6 +42,8 @@ final class Schema {
   detail_url varchar(500) NULL,
   sales_rank int unsigned NULL,
   available tinyint(1) NOT NULL DEFAULT 0,
+  parent_asin varchar(16) NULL,
+  specs longtext NULL,
   fetched_at datetime NULL,
   content_expires_at datetime NULL,
   offer_expires_at datetime NULL,

@@ -110,7 +110,7 @@ final class StartConditionsTest extends TestCase {
 	}
 
 	/**
-	 * Startdaten: sechs gleichberechtigte Welten, vorbereitete Welten gekennzeichnet, zwölf Formate.
+	 * Startdaten: sechs gleichberechtigte Welten, vorbereitete Welten gekennzeichnet, zwölf Formate plus „Dies oder das?“ (06.12.2026).
 	 */
 	public function test_seed_data_matches_decisions(): void {
 		$dir     = dirname( __DIR__, 2 ) . '/data';
@@ -118,7 +118,8 @@ final class StartConditionsTest extends TestCase {
 		$formats = json_decode( (string) file_get_contents( $dir . '/formats.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$main    = array_filter( $worlds['worlds'], static fn( array $w ): bool => ! $w['prepared'] );
 		$this->assertCount( 6, $main );
-		$this->assertCount( 12, $formats['formats'] );
+		$this->assertCount( 13, $formats['formats'] );
+		$this->assertContains( 'dies-oder-das', array_column( $formats['formats'], 'slug' ) );
 		$slugs = array_column( $worlds['worlds'], 'slug' );
 		$this->assertSame( count( $slugs ), count( array_unique( $slugs ) ) );
 	}

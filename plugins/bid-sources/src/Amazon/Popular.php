@@ -1,6 +1,6 @@
 <?php
 /**
- * Amazon-Produkte nach eigenen Klicks ordnen (ADR-0014).
+ * Amazon-Produkte nach eigenen Klicks ordnen (ADR-0015).
  *
  * @package BrauchIchDoch\Sources
  */

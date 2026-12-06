@@ -99,7 +99,7 @@ final class Contact {
 	// phpcs:enable WordPress.Arrays.MultipleStatementAlignment
 
 	/**
-	 * Abschnitt 4 der Datenschutz-Vorlage: alte Klickzählung und neue eigene Statistik (ADR-0014, 06.12.2026).
+	 * Abschnitt 4 der Datenschutz-Vorlage: alte Klickzählung und neue eigene Statistik (ADR-0015, 06.12.2026).
 	 * Der Knopf „Angaben einsetzen“ tauscht ihn auch in schon veröffentlichten Seiten, solange der alte Wortlaut dort steht.
 	 */
 	// phpcs:disable WordPress.Arrays.MultipleStatementAlignment -- Lange Textschlüssel.

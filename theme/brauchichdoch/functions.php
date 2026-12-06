@@ -198,6 +198,7 @@ function brauchichdoch_format_icon( string $slug ): string {
 		'was-taugt-das'             => 'search',
 		'neu-entdeckt'              => 'spark',
 		'jetzt-gerade'              => 'season',
+		'dies-oder-das'             => 'compare',
 	);
 	return $map[ $slug ] ?? 'list';
 }
@@ -462,7 +463,7 @@ function brauchichdoch_post_list( array $posts, int $cards = 3, array $extra = a
 }
 
 /**
- * Inhalte nach Beliebtheit ordnen, wenn bid-affiliate das anbietet (Filter `bid_popularity_order`, ADR-0014).
+ * Inhalte nach Beliebtheit ordnen, wenn bid-affiliate das anbietet (Filter `bid_popularity_order`, ADR-0015).
  * Ohne Plugin, ohne Daten oder abgeschaltet bleibt die Reihenfolge unverändert.
  *
  * @param WP_Post[] $posts   Inhalte in redaktioneller Reihenfolge.

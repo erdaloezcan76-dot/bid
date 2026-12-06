@@ -15,7 +15,7 @@ if ( array() === $bid_worlds ) {
 	return;
 }
 $bid_count = count( $bid_worlds );
-// Reihenfolge nach Beliebtheit, wenn bid-affiliate genug Klickdaten hat (ADR-0014); die Lieblingswelten sortiert interests.js im Browser zusätzlich nach vorn.
+// Reihenfolge nach Beliebtheit, wenn bid-affiliate genug Klickdaten hat (ADR-0015); die Lieblingswelten sortiert interests.js im Browser zusätzlich nach vorn.
 $bid_order = apply_filters( 'bid_popularity_order', array_map( static fn( array $bid_w ): string => 'p' . (int) $bid_w['id'], $bid_worlds ), 'worlds' );
 if ( is_array( $bid_order ) ) {
 	$bid_rank = array_flip( array_values( array_filter( $bid_order, 'is_string' ) ) );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Sortierung nach Beliebtheit (ADR-0014): reine Logik ohne Datenbank.
+ * Sortierung nach Beliebtheit (ADR-0015): reine Logik ohne Datenbank.
  *
  * @package BrauchIchDoch\Affiliate
  */

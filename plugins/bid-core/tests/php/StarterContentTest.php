@@ -176,6 +176,33 @@ final class StarterContentTest extends TestCase {
 	}
 
 	/**
+	 * Tabellen aus „table:“: Kopf, Zeilen, fehlende Zellen aufgefüllt, Text escaped; ohne Zeilen nichts.
+	 */
+	public function test_table(): void {
+		$html = StarterContent::blocks( array( "table:Was|A|B\nGewicht|leicht|<schwer>\nNur eine Zelle|x" ) );
+		$this->assertStringContainsString( '<!-- wp:table -->', $html );
+		$this->assertStringContainsString( '<thead><tr><th>Was</th><th>A</th><th>B</th></tr></thead>', $html );
+		$this->assertStringContainsString( '<td>&lt;schwer&gt;</td>', $html );
+		$this->assertStringContainsString( '<tr><td>Nur eine Zelle</td><td>x</td><td></td></tr>', $html );
+		$this->assertSame( '', StarterContent::table( 'Nur|Kopf' ) );
+		$this->assertSame( '', StarterContent::blocks( array( 'table:ohne Trenner' ) ) );
+	}
+
+	/**
+	 * „Dies oder das?“-Startbeiträge: Format gesetzt, Tabelle und beide „Nimm …, wenn“-Abschnitte vorhanden.
+	 */
+	public function test_duel_posts(): void {
+		$posts = array_values( array_filter( StarterContent::posts( StarterContent::load( dirname( __DIR__, 2 ) . '/data/starter-content.json' ) ), static fn( array $post ): bool => 'dies-oder-das' === $post['format'] ) );
+		$this->assertGreaterThanOrEqual( 11, count( $posts ) );
+		$this->assertCount( 11, array_unique( array_column( $posts, 'world' ) ) );
+		foreach ( $posts as $post ) {
+			$this->assertStringContainsString( '<!-- wp:table -->', $post['content'], $post['slug'] );
+			$this->assertSame( 2, preg_match_all( '/<h2 class="wp-block-heading">Nimm /', $post['content'] ), $post['slug'] );
+			$this->assertDoesNotMatchRegularExpression( '/Vergleichssieger|getestet|im Test|empfehl/i', $post['content'], $post['slug'] );
+		}
+	}
+
+	/**
 	 * Links per Slug und FAQ-Blöcke.
 	 */
 	public function test_links_and_faq(): void {

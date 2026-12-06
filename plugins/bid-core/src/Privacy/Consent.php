@@ -94,7 +94,7 @@ final class Consent {
 	 */
 	public static function storage_version( string $version, array $keys ): string {
 		sort( $keys );
-		// „b4“: Statistik umfasst jetzt Aufrufe, Herkunft, Geräteklasse und Bereiche (06.12.2026, ADR-0014), alle Besucher einmal neu fragen.
+		// „b4“: Statistik umfasst jetzt Aufrufe, Herkunft, Geräteklasse und Bereiche (06.12.2026, ADR-0015), alle Besucher einmal neu fragen.
 		return $version . '.' . substr( md5( 'b4|' . implode( ',', $keys ) ), 0, 8 );
 	}
 

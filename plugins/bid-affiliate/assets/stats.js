@@ -1,5 +1,5 @@
 /**
- * Eigene Statistik (ADR-0014): meldet nur zusammenfassbare Werte, nie eine Kennung.
+ * Eigene Statistik (ADR-0015): meldet nur zusammenfassbare Werte, nie eine Kennung.
  *
  * Gesendet wird nur mit Einwilligung „Statistik“ (bid-core, window.bidConsent), geprüft vor jedem Senden.
  * Kein Cookie, kein lokaler Speicher. Gemeldet werden:
