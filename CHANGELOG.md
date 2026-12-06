@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Startbeiträge in einem Klick)
+- „Startbeiträge aktualisieren“ lief nur einen Schritt (40 Beiträge) je Klick: Das Formular stand in einem `<p>`, das der Browser vor dem `<form>` schließt, deshalb fand das Skript es nicht. Jetzt ein `<div>`; Fehler im Durchlauf zeigen den HTTP-Status.
+
 ### Hinzugefügt (5 weitere Welten, Durchblick und Kollektionen)
 - Kategorien für Kaffee & Genuss, Küche, Wohnen & Schlafen, Auto & Zubehör und Freizeit & Reisen (je 6, `categories.json`), dazu 900 Startbeiträge (30 je Kategorie) mit FAQ, Links, Produktbox-Suchbegriffen, Bildmotiven und langen Seitentexten.
 - Durchblick-Seiten (2 je Kategorie) und Kollektionen (1 je Kategorie) in `data/posts/<welt>-durchblick.json`.
