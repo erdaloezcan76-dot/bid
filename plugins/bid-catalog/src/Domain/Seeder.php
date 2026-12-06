@@ -21,6 +21,11 @@ final class Seeder {
 	public const OPTION_CATEGORIES = 'bid_catalog_categories_seeded';
 
 	/**
+	 * Stand von categories.json. Höher setzen, wenn neue Kategorien dazukommen: Fehlende werden dann einmal nachgetragen.
+	 */
+	public const CATEGORIES_VERSION = '2';
+
+	/**
 	 * Konstruktor.
 	 *
 	 * @param string $data_dir Ordner mit den JSON-Dateien.
@@ -53,7 +58,7 @@ final class Seeder {
 	 * Vorhandene Kategorien und bereits gepflegte Regeln bleiben unverändert.
 	 */
 	public function run_categories(): void {
-		if ( get_option( self::OPTION_CATEGORIES ) ) {
+		if ( self::CATEGORIES_VERSION === get_option( self::OPTION_CATEGORIES ) ) {
 			return;
 		}
 		$data = $this->read( 'categories.json' );
@@ -75,7 +80,7 @@ final class Seeder {
 				$this->insert_category( (string) $name, (int) $post->ID );
 			}
 		}
-		update_option( self::OPTION_CATEGORIES, gmdate( 'c' ), false );
+		update_option( self::OPTION_CATEGORIES, self::CATEGORIES_VERSION, false );
 		wp_cache_delete( 'bid_world_rules', 'bid' );
 	}
 

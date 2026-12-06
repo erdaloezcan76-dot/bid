@@ -79,7 +79,7 @@ final class StarterContentTest extends TestCase {
 		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
 		$this->assertCount( 40, $posts );
 		$worlds = StarterContent::worlds( is_array( $data ) ? $data : array() );
-		$this->assertCount( 6, $worlds );
+		$this->assertCount( 11, $worlds );
 		foreach ( $posts as $post ) {
 			$this->assertContains( $post['world'], $worlds, $post['slug'] );
 		}
@@ -117,8 +117,7 @@ final class StarterContentTest extends TestCase {
 	 */
 	public function test_every_category_has_post_with_kernsatz(): void {
 		$root  = dirname( __DIR__, 3 );
-		$data  = json_decode( (string) file_get_contents( $root . '/bid-core/data/starter-content.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
-		$posts = StarterContent::posts( is_array( $data ) ? $data : array() );
+		$posts = StarterContent::posts( StarterContent::load( $root . '/bid-core/data/starter-content.json' ) );
 		$this->assertSame( count( $posts ), count( array_unique( array_column( $posts, 'slug' ) ) ) );
 		$used = array_column( $posts, 'category' );
 		$cats = json_decode( (string) file_get_contents( $root . '/bid-catalog/data/categories.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.

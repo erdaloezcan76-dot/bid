@@ -6,7 +6,12 @@
   "outdoor-sport",
   "beauty-pflege",
   "alltag-haushalt",
-  "gadgets"
+  "gadgets",
+  "kaffee-genuss",
+  "kueche",
+  "wohnen-schlafen",
+  "auto-zubehoer",
+  "freizeit-reisen"
  ],
  "posts": [
   {
@@ -1956,6 +1961,36 @@
   "Audio": "over-ear headphones on a desk next to a notebook",
   "Smartphone-Zubehör": "a phone stand and a cable on a clean desk",
   "Laden & Strom": "a power bank and charging cables neatly arranged",
-  "Kleine Technik": "small tech gadgets on a tidy desk by a window"
+  "Kleine Technik": "small tech gadgets on a tidy desk by a window",
+  "Kaffeemaschinen": "a filter coffee machine, a stovetop espresso maker and a french press on a sunny kitchen counter with a cup of fresh coffee",
+  "Kaffeezubehör": "a coffee bar setup with a hand grinder, digital scale, milk jug and tamper next to a cappuccino on a wooden counter",
+  "Tee": "a glass teapot with loose leaf tea steeping, a tea tin and a small cup on a linen tablecloth in soft morning light",
+  "Drinks & Bar": "a home bar tray with a cocktail shaker, jigger, glasses with clear ice cubes, citrus slices and a carafe of water in evening light",
+  "Süßes & Snacks": "small bowls with dark chocolate pieces, nuts, dried fruit and homemade energy balls on a wooden board, cozy afternoon light",
+  "Genuss verschenken": "a gift basket with coffee beans, a jar of honey, tea tins, olive oil and chocolate wrapped with twine on a rustic table",
+  "Töpfe & Pfannen": "cast iron, stainless steel and nonstick pans with a stock pot on a gas stove",
+  "Messer & Schneiden": "a chef knife, a bread knife and a whetstone on a wooden cutting board with chopped herbs",
+  "Küchengeräte": "a stand mixer, an immersion blender and a toaster on a clean kitchen countertop",
+  "Backen": "a springform pan, a mixing bowl with batter, a whisk and cookie cutters on a floured table",
+  "Vorratshaltung": "glass preserving jars, labeled storage containers and a basket of potatoes on pantry shelves",
+  "Küchenhelfer": "a utensil crock with wooden spoons, tongs, a whisk and a spatula next to a stove",
+  "Bett & Matratze": "a neatly made double bed with a visible mattress edge and wooden slatted frame in a calm bedroom with morning light",
+  "Bettwäsche & Kissen": "stacked folded bed linen in natural tones with pillows and a duvet on a bed, soft daylight",
+  "Licht": "a cozy living room at dusk lit by a floor lamp, a table lamp and warm indirect light",
+  "Wohntextilien": "a sofa with knitted throw, mixed cushions, a textured rug and linen curtains in a warm living room",
+  "Kleinmöbel": "a small side table, a stool and a narrow shelf arranged in a compact apartment corner with plants",
+  "Raumklima": "a calm room with an open window, a pedestal fan, a hygrometer on a shelf and a houseplant in daylight",
+  "Autopflege": "a shiny clean car bonnet with water beading, a wash mitt, a bucket and microfibre towels on a driveway",
+  "Innenraum": "a tidy car interior with rubber floor mats, a back seat organizer and a small handheld vacuum on the seat",
+  "Auto-Elektronik": "a modern car dashboard with a phone mount, a USB charger in the socket and a small rear view camera display",
+  "Pannenhilfe & Sicherheit": "an open car trunk with a warning triangle, a high-visibility vest, a first aid kit and a jump starter",
+  "Winter & Reifen": "a car in light snow with an ice scraper on the windscreen and a stack of winter tyres beside it",
+  "Transport & Gepäck": "a station wagon with roof bars and a roof box, an open trunk with neatly strapped luggage on a sunny road",
+  "Koffer & Reisegepäck": "a hard shell spinner suitcase, a cabin trolley and a soft weekender bag standing together in a bright hallway ready for departure",
+  "Reisezubehör": "travel accessories laid out on a bed: neck pillow, sleep mask, travel adapter, cable pouch, toiletry bag and a passport cover",
+  "Spiele & Puzzles": "a wooden table with a half finished jigsaw puzzle, a board game, dice and playing cards in warm evening light",
+  "Hobby & Basteln": "a craft table with yarn and crochet hook, paint brushes, watercolor paper, scissors and a cutting mat in soft daylight",
+  "Strand & Pool": "a beach scene with a striped towel, a parasol, a mesh beach bag and sand toys near calm blue water",
+  "Grillen": "a round charcoal kettle grill with vegetables and skewers on the grate on a garden patio at early evening"
  }
 }

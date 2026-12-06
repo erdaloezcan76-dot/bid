@@ -75,7 +75,7 @@ final class WorldRulesTest extends TestCase {
 	public function test_seed_data(): void {
 		$data = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/categories.json' ), true );
 		$this->assertIsArray( $data );
-		$this->assertSame( array( 'mode', 'schuhe-accessoires', 'outdoor-sport', 'beauty-pflege', 'alltag-haushalt', 'gadgets' ), array_keys( $data['worlds'] ) );
+		$this->assertSame( array( 'mode', 'schuhe-accessoires', 'outdoor-sport', 'beauty-pflege', 'alltag-haushalt', 'gadgets', 'kaffee-genuss', 'kueche', 'wohnen-schlafen', 'auto-zubehoer', 'freizeit-reisen' ), array_keys( $data['worlds'] ) );
 		foreach ( $data['worlds'] as $world ) {
 			$this->assertNotEmpty( $world['categories'] );
 			$this->assertNotEmpty( $world['feed_rules'] );
