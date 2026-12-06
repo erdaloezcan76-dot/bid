@@ -13,7 +13,7 @@ Stand 29.11.2026. Grundlage: Programmrichtlinien (Stand 14.04.2026), Betriebsver
 | Keine irreführenden Aussagen | Richtlinien TV 2(b) | „Beliebt bei Amazon“ nur aus Verkaufsrang, keine „Deals“ |
 | Bilder nur auf der eigenen Website, Seitenverhältnis erhalten | Lizenz 1(a) | nicht in Newsletter, Pinterest, Social |
 | Pflichthinweis wörtlich | Vereinbarung §5 | „Als Amazon-Partner verdiene ich an qualifizierten Verkäufen“ |
-| Textlinks im Fließtext (ADR-0017) | Sonderlinks, Vereinbarung §5 | Suchlink amazon.de/s?k=…&tag=… ohne API, Tag nur aus wp-config, Sternchen + Hinweis über dem Beitrag, rel="sponsored nofollow", höchstens 3 je Beitrag; `[ANNAHME]` Suchlinks als Sonderlinks zulässig, in PartnerNet bestätigen |
+| Textlinks im Fließtext (ADR-0017) | Sonderlinks, Vereinbarung §5 | Suchlink amazon.de/s?k=…&tag=… ohne API, Tag nur aus wp-config, Sternchen + Hinweis über dem Beitrag, rel="sponsored nofollow", höchstens 3 je Beitrag; Suchlinks als Sonderlinks zulässig, von E am 06.12.2026 in PartnerNet bestätigt |
 | 1 Anfrage/s, 8.640/Tag zu Beginn; Zugang weg nach 30 Tagen ohne Verkauf | Creators API Rates (US-Seite) | 60 % Budget für Aktualisierung, Ersatzdarstellung ohne API |
 
 `[OFFEN]` Die hinteren Teile der Programmrichtlinien ab TV 3(d) und das PDF zur Aktualisierungshäufigkeit werden vor dem Bau von bid-sources vollständig gelesen und hier ergänzt.
