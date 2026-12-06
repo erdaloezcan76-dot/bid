@@ -20,7 +20,7 @@ final class PageSeederTest extends TestCase {
 	/**
 	 * Gelesene Seiten.
 	 *
-	 * @return list<array{slug: string, title: string, content: string}>
+	 * @return list<array{slug: string, title: string, content: string, seo_title: string, seo_description: string}>
 	 */
 	private function pages(): array {
 		$data = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/pages.json' ), true );
@@ -28,10 +28,10 @@ final class PageSeederTest extends TestCase {
 	}
 
 	/**
-	 * Vier Seiten mit gültigen Schlüsseln.
+	 * Fünf Seiten mit gültigen Schlüsseln.
 	 */
 	public function test_pages_are_valid(): void {
-		$this->assertSame( array( 'so-arbeiten-wir', 'werbung-und-partnerlinks', 'impressum', 'datenschutz' ), array_column( $this->pages(), 'slug' ) );
+		$this->assertSame( array( 'ueber-uns', 'so-arbeiten-wir', 'werbung-und-partnerlinks', 'impressum', 'datenschutz' ), array_column( $this->pages(), 'slug' ) );
 	}
 
 	/**
@@ -40,6 +40,28 @@ final class PageSeederTest extends TestCase {
 	public function test_invalid_rows_are_skipped(): void {
 		$pages = PageSeeder::pages( array( 'pages' => array( array( 'slug' => '', 'title' => 'X' ), array( 'slug' => 'Ok Seite', 'title' => 'Ok' ), 'kaputt' ) ) );
 		$this->assertSame( array( 'okseite' ), array_column( $pages, 'slug' ) );
+		$this->assertSame( '', $pages[0]['seo_title'] );
+		$this->assertSame( '', $pages[0]['seo_description'] );
+	}
+
+	/**
+	 * „Über uns“: SEO-Felder in den Längen des SEO-Moduls, Partnerhinweis bei „Wir verkaufen nichts“,
+	 * keine Platzhalter und keine erfundenen Personen, Tests oder Zahlen.
+	 */
+	public function test_about_page(): void {
+		$about = array_values( array_filter( $this->pages(), static fn( array $p ): bool => 'ueber-uns' === $p['slug'] ) )[0];
+		$this->assertSame( 'Über uns', $about['title'] );
+		$this->assertGreaterThanOrEqual( 30, mb_strlen( $about['seo_title'] ) );
+		$this->assertLessThanOrEqual( 60, mb_strlen( $about['seo_title'] ) );
+		$this->assertGreaterThanOrEqual( 70, mb_strlen( $about['seo_description'] ) );
+		$this->assertLessThanOrEqual( 155, mb_strlen( $about['seo_description'] ) );
+		$this->assertStringContainsString( 'Wir verkaufen nichts', $about['content'] );
+		$this->assertStringContainsString( 'Provision', $about['content'] );
+		$this->assertStringContainsString( 'als Anzeige gekennzeichnet', $about['content'] );
+		$this->assertStringContainsString( '/werbung-und-partnerlinks/', $about['content'] );
+		$this->assertStringContainsString( '<s class="bid-strike">nicht</s>', $about['content'] );
+		$this->assertStringNotContainsString( '[PLATZHALTER', $about['content'] );
+		$this->assertDoesNotMatchRegularExpression( '/getestet|im Test|Redaktion|Team|Experte|seit \\d|\\d+\\s?(Prozent|%|Produkte|Leser)|beliebt|Bestseller/iu', $about['content'] );
 	}
 
 	/**
