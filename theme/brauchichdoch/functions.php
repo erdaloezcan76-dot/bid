@@ -446,8 +446,8 @@ function brauchichdoch_post_list( array $posts, int $cards = 3, array $extra = a
 	foreach ( array_values( $extra ) as $index => $card ) {
 		array_splice( $items, min( count( $items ), array( 1, 5, 6, 10 )[ $index ] ?? count( $items ) ), 0, array( $card ) );
 	}
-	$html  = '<ul class="bid-card-grid">' . implode( '', $items ) . '</ul>';
-	$rest  = array_slice( $posts, $cards );
+	$html = '<ul class="bid-card-grid">' . implode( '', $items ) . '</ul>';
+	$rest = array_slice( $posts, $cards );
 	if ( array() !== $rest ) {
 		$html .= '<ul class="bid-rows">';
 		foreach ( $rest as $post ) {

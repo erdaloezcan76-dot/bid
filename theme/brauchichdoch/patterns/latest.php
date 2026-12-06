@@ -31,8 +31,8 @@ if ( array() === $bid_posts ) {
 $bid_products = function_exists( 'bid_sources_amazon_front_cards' ) ? array_filter( (array) bid_sources_amazon_front_cards( 3 ), 'is_string' ) : array();
 $bid_cards    = array() === $bid_products ? 3 : 6;
 $bid_posts    = array_slice( $bid_posts, 0, $bid_cards + 4 );
-$bid_page = (int) get_option( 'page_for_posts' );
-$bid_all  = $bid_page > 0 ? (string) get_permalink( $bid_page ) : '';
+$bid_page     = (int) get_option( 'page_for_posts' );
+$bid_all      = $bid_page > 0 ? (string) get_permalink( $bid_page ) : '';
 ?>
 <!-- wp:html -->
 <section class="bid-section" aria-labelledby="bid-latest-title">
