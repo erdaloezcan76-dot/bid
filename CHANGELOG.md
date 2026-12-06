@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Seite „Über uns“)
+- bid-core: neue Startseite „Über uns“ (`ueber-uns`) in `data/pages.json`, im Markenton: kein Shop, keine Kasse, wir suchen Produkte und erklären, wofür sie taugen; Partnerlinks und Provision offen erklärt, Verweise auf „So arbeiten wir“, „Werbung und Partnerlinks“ und Impressum. Keine erfundenen Personen, Tests oder Zahlen. Wird per „Seitenentwürfe aktualisieren“ als Entwurf angelegt.
+- bid-core: `PageSeeder` übernimmt optionale Felder `seo_title` und `seo_description` aus `pages.json` in die SEO-Felder (`bid_seo_title`, `bid_seo_description`), nur wenn diese leer sind.
+- Theme: Fußzeile zeigt „Über uns“ in der Markenspalte (veröffentlicht für alle, als Entwurf nur für Redakteure).
+
 ### Geändert (Amazon-Abrufe gedrosselt)
 - bid-sources: neue Klasse `Amazon\Throttle`. Höchstens 20 Amazon-Anfragen je 10 Minuten (Option `bid_amazon_window_limit`, 1–60), mindestens 1,1 s Abstand. Ist das Fenster voll, warten alle Läufe automatisch bis zum nächsten.
 - Nach einer Sperre von Amazon (HTTP 429) steigt die Pause stufenweise: 5, 15, 60, 180 Minuten. Ein erfolgreicher Abruf setzt die Stufe zurück.
