@@ -244,6 +244,7 @@ final class ContactTest extends TestCase {
 			'name'    => 'Erika Mustermann',
 			'telefon' => '+49 170 1234567',
 		);
+
 		$html = '<p>Betreiberin: Erika Mustermann<br>Telefon: +49 170 1234567</p><input value="Erika Mustermann"><code>Erika Mustermann</code>';
 		$out  = Contact::protect_content( $html );
 		$this->assertStringNotContainsString( '<p>Betreiberin: Erika Mustermann', $out );
@@ -262,6 +263,7 @@ final class ContactTest extends TestCase {
 			'name'  => 'Erika Mustermann',
 			'email' => 'erika@example.de',
 		);
+
 		$imprint = Contact::insert_into( 'impressum', '<p>Erika Mustermann<br>erika@example.de</p>' );
 		$this->assertStringNotContainsString( 'Mustermann', $imprint );
 		$this->assertStringNotContainsString( 'erika@example.de', $imprint );

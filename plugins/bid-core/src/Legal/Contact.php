@@ -85,6 +85,7 @@ final class Contact {
 	 * Platzhalter der ersten Datenschutz-Fassung und die Angaben des Inhabers (06.12.2026).
 	 * Der Knopf „Angaben einsetzen“ tauscht sie auch in Entwürfen, die schon bearbeitet wurden.
 	 */
+	// phpcs:disable WordPress.Arrays.MultipleStatementAlignment -- Lange Textschlüssel, Ausrichtung unlesbar.
 	public const PRIVACY_FACTS = array(
 		'<!-- wp:paragraph -->' . "\n" . '<p>[PLATZHALTER: Entwurf. Vor der Veröffentlichung rechtlich prüfen lassen und alle Platzhalter füllen.]</p>' . "\n" . '<!-- /wp:paragraph -->' . "\n\n" => '',
 		'Hostinger [PLATZHALTER: Firmenname und Anschrift laut Vertrag]. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO [PLATZHALTER: Abschluss bestätigen].' => self::PRIVACY_HOSTING,
@@ -95,6 +96,7 @@ final class Contact {
 		'der für uns zuständigen [PLATZHALTER: zuständige Aufsichtsbehörde]. Für alle Anliegen genügt eine Nachricht an die Adresse aus Abschnitt 1.' => 'der für uns zuständigen Behörde: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 31 63, 65021 Wiesbaden. Für alle Anliegen genügt eine Nachricht an die Adresse aus Abschnitt 1. Automatisierte Entscheidungen im Einzelfall oder Profiling (Art. 22 DSGVO) gibt es hier nicht.',
 		'Stand: [PLATZHALTER: Datum der Veröffentlichung]' => 'Stand: Dezember 2026',
 	);
+	// phpcs:enable WordPress.Arrays.MultipleStatementAlignment
 
 	/**
 	 * Hosting-Angabe in der Datenschutzerklärung.
@@ -368,7 +370,13 @@ final class Contact {
 	 */
 	public static function protect_values( string $html, array $data ): string {
 		$values = array();
-		foreach ( array( 'name' => 'name', 'mstv_name' => 'name', 'telefon' => 'telefon' ) as $key => $type ) {
+
+		$types = array(
+			'name'      => 'name',
+			'mstv_name' => 'name',
+			'telefon'   => 'telefon',
+		);
+		foreach ( $types as $key => $type ) {
 			$value = trim( (string) ( $data[ $key ] ?? '' ) );
 			if ( mb_strlen( $value ) >= 3 ) {
 				$values[ $value ] = $type;
