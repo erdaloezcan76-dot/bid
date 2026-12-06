@@ -4,6 +4,12 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Gestaffelte Google-Freigabe, ADR-0012)
+- bid-catalog: neue Seite BrauchIchDoch → Google-Freigabe. Beiträge, Durchblicke und Kollektionen gehen in Chargen an Suchmaschinen (Standard 200 alle 3 Tage, einstellbar). Bis zur Freigabe tragen sie `noindex, follow` und fehlen in der Sitemap; Besucher sehen sie normal. Startseite, Seiten, Welten und Kategorien sind immer freigegeben.
+- Rangfolge nach dokumentierter Punktregel (Typ, interne Links, Umfang, FAQ), reihum je Welt. Fortschritt, Vorschau der nächsten 30, Verlauf, Knopf „Jetzt freigeben“, Staffelung und Automatik einzeln abschaltbar.
+- Editor-Kasten „Google-Freigabe“: automatisch, vorziehen, sofort freigeben, zurückhalten, Freigabe zurücknehmen.
+- Sitemap: `lastmod` berücksichtigt den Freigabezeitpunkt. Chargen laufen nur in der Produktion, die erste direkt nach dem Livegang.
+
 ### Geändert (Amazon-Abrufe gedrosselt)
 - bid-sources: neue Klasse `Amazon\Throttle`. Höchstens 20 Amazon-Anfragen je 10 Minuten (Option `bid_amazon_window_limit`, 1–60), mindestens 1,1 s Abstand. Ist das Fenster voll, warten alle Läufe automatisch bis zum nächsten.
 - Nach einer Sperre von Amazon (HTTP 429) steigt die Pause stufenweise: 5, 15, 60, 180 Minuten. Ein erfolgreicher Abruf setzt die Stufe zurück.

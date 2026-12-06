@@ -97,7 +97,7 @@ final class SeoContextTest extends TestCase {
 		Functions\when( 'get_queried_object' )->justReturn( $post );
 		Functions\when( 'get_the_title' )->justReturn( 'Regenjacke f&uuml;rs Rad' );
 		Functions\when( 'has_excerpt' )->justReturn( true );
-		Functions\when( 'get_post_meta' )->justReturn( '' );
+		Functions\when( 'get_post_meta' )->alias( static fn( int $id, string $key ): string => 'bid_released' === $key ? '2026-12-01 09:00:00' : '' );
 		Functions\when( 'wp_get_canonical_url' )->justReturn( 'https://example.org/regenjacke-fuers-rad/' );
 		Functions\when( 'post_password_required' )->justReturn( false );
 		Functions\when( 'get_post_datetime' )->justReturn( new \DateTimeImmutable( '2026-12-01T10:00:00+01:00' ) );
