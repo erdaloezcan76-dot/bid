@@ -4,6 +4,13 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Systemschriften, keine Kommentare, keine Avatare, neutraler Autor, ADR-0016)
+- Theme 0.14.0: keine Webfonts mehr. Archivo und Inter (selbst gehostete WOFF2) sind entfernt, die Seite nutzt die Systemschrift des Geräts: San Francisco auf Apple-Geräten, Roboto auf Android, Segoe UI auf Windows.
+- bid-core: neues Modul `Webfonts` sperrt die Schriftbibliothek von WordPress (keine Sammlung „Google Fonts“), die Ausgabe von `@font-face` und Stylesheets oder Ressourcen-Hinweise zu Schriftdiensten wie Google Fonts.
+- bid-core: neues Modul `Discussion` schaltet die Kommentarfunktion vollständig ab: Menüs, Diskussionsoptionen, Kasten im Editor, Spalten, Dashboard, Werkzeugleiste, Kommentar-Feeds, REST, XML-RPC, Pingbacks und Kommentar-Blöcke. Avatare (Gravatar) liefern nichts mehr.
+- bid-core: neues Modul `UserPrivacy` (aus Tierstartklar): Autor heißt öffentlich „Brauch ich doch! Redaktion“, bestehende Konten mit dem Login als Namen werden einmalig umgestellt, der Adressname ist neutral, Autorenseiten und `?author=1` liefern 404, Anmeldefehler verraten keinen Benutzernamen.
+- Datenschutz-Entwurf, Scan-Fakten und Rechtstexte-Generator beschreiben jetzt „keine Schriftdateien, keine Kommentare, keine Avatare“.
+
 ### Geändert (Standardkategorie)
 - Die WordPress-Kategorie „Uncategorized“ heißt jetzt „Magazin“ (einmalig, nur solange sie den WordPress-Namen trägt), ist im Admin ausgeblendet, und /category/… leitet per 301 zur Startseite. Beiträge ordnen sich weiter über die Kategorien der Welten.
 

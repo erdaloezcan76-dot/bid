@@ -24,12 +24,15 @@ use BrauchIchDoch\Core\Legal\ContactForm;
 use BrauchIchDoch\Core\Legal\Generator;
 use BrauchIchDoch\Core\Performance\LiteSpeed;
 use BrauchIchDoch\Core\Privacy\Consent;
+use BrauchIchDoch\Core\Privacy\Discussion;
 use BrauchIchDoch\Core\Privacy\ExternalMedia;
 use BrauchIchDoch\Core\Privacy\Hardening;
 use BrauchIchDoch\Core\Privacy\ReferrerPolicy;
 use BrauchIchDoch\Core\Privacy\Scan\AdminPage as PrivacyScanAdmin;
 use BrauchIchDoch\Core\Privacy\Scan\CookieList;
 use BrauchIchDoch\Core\Privacy\Scan\Scanner as PrivacyScanner;
+use BrauchIchDoch\Core\Privacy\UserPrivacy;
+use BrauchIchDoch\Core\Privacy\Webfonts;
 
 /**
  * Verdrahtet die Module des Core-Plugins.
@@ -50,6 +53,9 @@ final class Plugin {
 		Consent::register();
 		ReferrerPolicy::register();
 		Hardening::register();
+		Discussion::register();
+		Webfonts::register();
+		UserPrivacy::hooks();
 		PrivacyScanner::register();
 		CookieList::register();
 		LiteSpeed::register();

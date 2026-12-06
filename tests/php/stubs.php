@@ -33,6 +33,16 @@ class WP_Term {
 }
 
 /**
+ * Ersatz für WP_User.
+ */
+class WP_User {
+	public int $ID               = 0;
+	public string $user_login    = '';
+	public string $user_nicename = '';
+	public string $display_name  = '';
+}
+
+/**
  * Ersatz für WP_Error.
  */
 class WP_Error {
