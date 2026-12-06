@@ -250,6 +250,8 @@ final class PrivacyScanTest extends TestCase {
 		$this->assertSame( 1, $site['scripts'] );
 
 		$maintenance = Scanner::page_check( '<html><head><title>Coming soon</title></head><body>Wartung</body></html>' );
+		$hostinger   = Scanner::page_check( '<html><head><title>Demnächst verfügbar</title><link rel="icon" href="/wp-content/themes/brauchichdoch/assets/brand/icon.svg"></head><body class="wp-site-blocks"><script>var x=1;</script></body></html>' );
+		$this->assertFalse( $hostinger['site'] );
 		$this->assertFalse( $maintenance['site'] );
 		$this->assertSame( 0, $maintenance['scripts'] );
 	}

@@ -9,6 +9,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Karten: Ein schmaler Abschnitt, der allein in seiner Reihe stünde, läuft jetzt über die ganze Breite (`brauchichdoch_about_wide()`), egal in welcher Reihenfolge die Abschnitte stehen.
 - Fußzeile: „Über uns“ als Markenkachel mit Mini-Planet und „Warum wir ~~etwas~~ nichts verkaufen“.
 
+### Behoben (Datenschutz-Scan erkennt die Hostinger-Wartungsseite)
+- „Demnächst verfügbar“, „Coming soon“, „Maintenance“ und ähnliche Titel gelten als Wartungsseite, auch wenn sie das Favicon aus dem Theme laden. Sieht ein Lauf nur Wartungsseiten, versucht der Scan es stündlich neu, so dass der erste echte Scan direkt nach dem Livegang läuft (LIVEGANG.md, Schritt B8).
+
 ### Behoben (Datenschutz-Scan: Seitenliste)
 - Die Liste „Geprüfte Seiten“ ist jetzt eine Tabelle mit Status, Adresse, Titel der Antwort, Größe und Zahl der Skripte. Antworten ohne Theme und Cookie-Banner (Wartungs- oder Sperrseite) werden als solche markiert und zählen nicht mehr als geprüft. Fehlt auf dem Server die PHP-Erweiterung „dom“, sagt die Seite das.
 
