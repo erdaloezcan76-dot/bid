@@ -55,6 +55,10 @@
      "q": "Für wen lohnt sich ein Fusselrasierer?",
      "a": "Spannend ist er für alle mit mehreren Strickteilen, Sofadecken oder Mänteln, die eigentlich noch gut sind und nur müde aussehen. Auch auf Polstern kann er Knötchen entfernen, wenn der Hersteller des Möbels das erlaubt. Wer fast nur glatte Baumwollshirts trägt, braucht ihn kaum."
     }
+   ],
+   "related": [
+    "pullunder",
+    "troyer"
    ]
   },
   {
@@ -154,6 +158,10 @@
      "q": "Für wen lohnt sich der Zwiebellook im Alltag?",
      "a": "Für alle, die zwischen kalten Wegen und warmen Räumen pendeln, etwa mit Bahn, Rad oder zu Fuß ins Büro, in die Uni oder Schule. Du kannst dich mehrmals am Tag anpassen, statt zu frieren oder zu schwitzen. Brauch ich doch, wenn dein Pullover ständig über dem Arm hängt."
     }
+   ],
+   "related": [
+    "pullunder",
+    "troyer"
    ]
   },
   {
@@ -254,6 +262,9 @@
      "q": "Für wen lohnen sich Merinosocken im Alltag?",
      "a": "Für alle mit oft kalten oder feuchten Füßen, für Menschen, die lange in geschlossenen Schuhen stehen, und für alle, die viel zu Fuß oder mit dem Rad unterwegs sind. Auch auf Reisen mit wenig Gepäck sind sie praktisch. Wer mit Baumwollsocken glücklich ist, muss nicht umsteigen."
     }
+   ],
+   "related": [
+    "traegerloser-bh"
    ]
   },
   {
@@ -306,6 +317,13 @@
      "q": "Für wen lohnt sich das Imprägnieren von Schuhen?",
      "a": "Für alle, die ihre Schuhe im Herbst und Winter täglich tragen, mit Wildleder oder hellen Materialien unterwegs sind oder neue Schuhe lange schön halten wollen. Ein paar Minuten Pflege können Wasserränder und Flecken vorbeugen. Brauch ich doch, wenn deine Lieblingsschuhe jeden Regen mitmachen müssen."
     }
+   ],
+   "related": [
+    "westernstiefel",
+    "stiefelstulpen",
+    "bikerboots",
+    "stiefel-zu-eng",
+    "kunstleder-stiefel"
    ]
   },
   {
@@ -357,6 +375,10 @@
      "q": "Für wen lohnt sich eine Stirnlampe zu Hause?",
      "a": "Für alle mit Keller, Hof, Garten, Hund oder Fahrrad und für jeden Haushalt, der für einen Stromausfall vorsorgen will. Beide Hände bleiben frei, ob beim Reifenflicken oder beim Suchen im Schrank. Wer nie im Dunkeln draußen ist, kommt notfalls mit der Handylampe aus."
     }
+   ],
+   "related": [
+    "klettersteigset",
+    "fernglas-wandern"
    ]
   },
   {
@@ -454,6 +476,9 @@
      "q": "Für wen lohnen sich Silikondeckel?",
      "a": "Für alle, die oft Reste in Schüsseln, Gläsern oder Dosen aufbewahren und sich über Frischhaltefolie ärgern. Auch für halbe Zitronen, Zwiebeln oder Melonen sind sie praktisch. Wer schon Vorratsdosen mit passenden Deckeln für alles hat, braucht sie eher nicht."
     }
+   ],
+   "related": [
+    "salatschleuder"
    ]
   },
   {
@@ -502,6 +527,11 @@
      "q": "Für wen lohnt sich ein Bluetooth-Tracker?",
      "a": "Für alle, die regelmäßig Schlüssel, Rucksack oder Portemonnaie suchen, und für Vielreisende, die wissen wollen, ob der Koffer am gleichen Flughafen gelandet ist. Wichtig ist, dass der Tracker zum eigenen Handy-System passt. Brauch ich doch, wenn die Schlüsselsuche zu deinem Morgen gehört."
     }
+   ],
+   "related": [
+    "elektrische-luftpumpe",
+    "handventilator-sommer",
+    "waermebildkamera-handy"
    ]
   },
   {
@@ -602,6 +632,13 @@
      "q": "Für wen lohnt sich eine mechanische Uhr?",
      "a": "Für alle, die Freude an Handwerk und Mechanik haben, eine Uhr lange tragen oder weitergeben wollen und mit ein paar Sekunden Abweichung am Tag gut leben können. Wer vor allem Genauigkeit, Benachrichtigungen oder Fitnessfunktionen sucht, ist mit Quarzuhr oder Smartwatch besser bedient."
     }
+   ],
+   "related": [
+    "hybrid-smartwatch",
+    "uhr-mondphase",
+    "gmt-uhr",
+    "lederarmband-sommer",
+    "schwesternuhr"
    ]
   },
   {
@@ -650,6 +687,9 @@
      "q": "Für wen lohnen sich Kopfhörer mit Geräuschunterdrückung?",
      "a": "Für Pendler, Vielflieger und alle, die in lauten Büros oder Großraumbüros arbeiten. Gerade gleichmäßiges Brummen von Zug, Flugzeug oder Klimaanlage wird spürbar leiser. Wer vor allem zu Hause in ruhiger Umgebung hört, achtet besser auf Klang und Tragekomfort statt auf ANC."
     }
+   ],
+   "related": [
+    "kopfhoerer-schwimmen"
    ]
   },
   {
@@ -882,6 +922,10 @@
      "q": "Für wen lohnt sich ein Ladegerät mit mehreren Anschlüssen?",
      "a": "Für alle mit Handy, Kopfhörern, Smartwatch und vielleicht Tablet oder Laptop, die abends alles an einer Stelle laden wollen. Auch auf Reisen spart es Platz und Steckdosen. Brauch ich doch, wenn dein Nachttisch voller Netzteile ist und im Urlaub trotzdem das richtige fehlt."
     }
+   ],
+   "related": [
+    "usb-steckdose-wand",
+    "usv-router"
    ]
   },
   {
@@ -968,6 +1012,9 @@
      "q": "Für wen lohnt sich eine Jacke mit hoher Atmungsaktivität?",
      "a": "Für alle, die sich in der Jacke viel bewegen: Radfahrende, Wandernde, Läufer und alle, die bergauf gehen. Dann entsteht innen viel Feuchtigkeit, die nach außen soll. Wer vor allem kurze Wege in der Stadt geht, merkt den Unterschied weniger und kann auf andere Punkte achten."
     }
+   ],
+   "related": [
+    "expeditionsjacke-stadt"
    ]
   },
   {
@@ -1010,6 +1057,11 @@
      "q": "Für wen lohnt sich ein Reinigungsset für Sneaker?",
      "a": "Für alle, die mehrere Paar Sneaker haben, sie täglich tragen oder viel in hellen Farben unterwegs sind. Ein Set bündelt Bürste, Reiniger und Tuch an einem Ort. Für den Anfang reichen aber auch eine weiche Bürste, ein Tuch und ein milder Reiniger aus dem Haushalt."
     }
+   ],
+   "related": [
+    "kratzer-ledersneaker",
+    "sneaker-fuer-reisen",
+    "klett-sneaker-erwachsene"
    ]
   },
   {
@@ -1051,6 +1103,13 @@
      "q": "Für wen lohnen sich Sandalen mit ausgeformtem Fußbett?",
      "a": "Für alle, die im Sommer viel in Sandalen laufen, etwa auf Städtereisen, im Alltag oder bei der Arbeit. Ein Fußbett kann den Fuß führen und Druck verteilen. Wer Fußprobleme hat oder Einlagen trägt, klärt am besten mit Fachleuten, was passt. Für Pool und Strand reichen oft einfache Modelle."
     }
+   ],
+   "related": [
+    "pantoletten-buero",
+    "fischersandalen",
+    "wasserfeste-sandalen",
+    "holzclogs",
+    "barfusssandalen"
    ]
   },
   {
@@ -1094,6 +1153,12 @@
      "q": "Für wen lohnt sich ein Rucksack mit Laptopfach?",
      "a": "Für Pendler, Studierende und alle, die mit Laptop, Brotdose und Sportsachen unterwegs sind, vor allem mit Rad oder Bahn. Das Gewicht verteilt sich auf beide Schultern, und die Hände bleiben frei. Wer nur ab und zu ein Notizbuch trägt, kommt mit einer kleinen Tasche entspannter aus."
     }
+   ],
+   "related": [
+    "usb-rucksack",
+    "korbtasche",
+    "laptophuelle",
+    "tasche-stadion"
    ]
   },
   {
@@ -1135,6 +1200,11 @@
      "q": "Für wen lohnt sich ein Silberputztuch?",
      "a": "Für alle, die Silberschmuck besitzen, ihn aber nicht täglich tragen, sodass er in der Schublade nachdunkelt. Das Tuch ist klein, einfach zu benutzen und für leichte Verfärbungen gedacht. Brauch ich doch, wenn deine Lieblingskette vor jedem Anlass erst mal grau aussieht."
     }
+   ],
+   "related": [
+    "brautschmuck",
+    "ringe-stapeln",
+    "kinderschmuck"
    ]
   },
   {
@@ -1176,6 +1246,13 @@
      "q": "Für wen kann RFID-Schutz im Portemonnaie sinnvoll sein?",
      "a": "Für alle, die mehrere kontaktlose Karten zusammen tragen und vermeiden wollen, dass am Drehkreuz die falsche erwischt wird, und für alle, die sich damit einfach wohler fühlen. Er ersetzt aber keine Vorsicht mit PIN und Karte. Extra deswegen ein neues Portemonnaie kaufen musst du nicht."
     }
+   ],
+   "related": [
+    "brillenetui",
+    "schluesselband",
+    "taillenguertel",
+    "kinderguertel",
+    "notizbuch-lederhuelle"
    ]
   },
   {
@@ -1303,6 +1380,9 @@
      "q": "Für wen lohnen sich spezielle Fahrradhandschuhe im Winter?",
      "a": "Für alle, die auch im Winter mit dem Rad zur Arbeit, Uni oder Schule pendeln. Winddichte Handschuhe halten die Finger beweglich, und das ist auch ein Sicherheitsthema beim Bremsen. Wer nur im Sommer fährt oder im Winter aufs Rad verzichtet, braucht sie nicht."
     }
+   ],
+   "related": [
+    "klickpedale"
    ]
   },
   {
@@ -1344,6 +1424,9 @@
      "q": "Für wen lohnen sich Widerstandsbänder?",
      "a": "Für alle, die zu Hause oder auf Reisen trainieren wollen, wenig Platz haben oder eine Ergänzung zum Körpergewichtstraining suchen. Auch zum Aufwärmen und für Mobilität sind sie praktisch. Bei Beschwerden oder Vorerkrankungen gilt: Übungen vorher mit Arztpraxis oder Physiotherapie abklären."
     }
+   ],
+   "related": [
+    "fitness-trampolin"
    ]
   },
   {
@@ -1387,6 +1470,10 @@
      "q": "Für wen lohnt sich eine Skibrille mit Wechselscheibe?",
      "a": "Für alle, die mehrmals im Jahr auf die Piste gehen und bei jedem Wetter fahren, von strahlender Sonne bis Nebel. Mit zwei Scheiben bist du für beides gerüstet. Wer nur ein Wochenende im Jahr bei Sonne fährt, kommt oft mit einer Allround-Scheibe gut zurecht."
     }
+   ],
+   "related": [
+    "skistoecke-laenge",
+    "skipass-huelle"
    ]
   },
   {
@@ -1512,6 +1599,9 @@
      "q": "Für wen lohnt sich ein Eau de Parfum statt Eau de Toilette?",
      "a": "Für alle, die einen Duft den ganzen Tag spüren möchten und nicht ständig nachsprühen wollen. Ein Eau de Parfum wirkt oft intensiver und hält länger. Wer es leichter mag, im Büro dezent bleiben will oder im Sommer einen frischen Duft sucht, greift eher zu Eau de Toilette."
     }
+   ],
+   "related": [
+    "kinderparfum"
    ]
   },
   {
@@ -1553,6 +1643,9 @@
      "q": "Für wen lohnt sich ein Rasierhobel?",
      "a": "Für alle, die sich oft rasieren, die Klingenkosten eines Systemrasierers nervig finden und Lust auf ein bisschen Technik haben. Auch wer weniger Plastikmüll möchte, findet hier eine Alternative. Wer sich selten rasiert und es schnell und einfach mag, bleibt mit dem Systemrasierer gut bedient."
     }
+   ],
+   "related": [
+    "nasenhaartrimmer"
    ]
   },
   {
@@ -1718,6 +1811,11 @@
      "q": "Für wen lohnt sich ein Duschabzieher?",
      "a": "Für alle mit Glasdusche oder Duschwand in Regionen mit hartem Wasser. Eine halbe Minute nach dem Duschen kann das große Schrubben am Wochenende ersparen. Ein Haken an der Wand hält ihn griffbereit. Wer einen Duschvorhang hat, braucht eher einen, der sich gut waschen lässt."
     }
+   ],
+   "related": [
+    "duschvorhang",
+    "fliesenaufkleber",
+    "duschhocker"
    ]
   },
   {
@@ -1800,6 +1898,12 @@
      "q": "Für wen lohnt sich eine Handykette?",
      "a": "Für alle, die oft mit vollen Händen unterwegs sind, etwa auf Festivals, Märkten, Städtetrips oder mit Kind an der Hand, und für alle, die ihr Handy gern irgendwo liegen lassen. Es bleibt griffbereit für Ticket, Karte und Foto. Brauch ich doch, wenn dein Handy ständig in der falschen Tasche steckt."
     }
+   ],
+   "related": [
+    "schwanenhals-halterung",
+    "nfc-tags",
+    "touchscreen-handschuhe",
+    "uv-box-handy"
    ]
   }
  ],
