@@ -152,8 +152,8 @@ final class TextLinkOutput {
 	/**
 	 * Hat der Beitrag ein Format ohne Textlinks?
 	 *
-	 * @param int          $post_id Beitrag.
-	 * @param list<string> $formats Format-Slugs.
+	 * @param int      $post_id Beitrag.
+	 * @param string[] $formats Format-Slugs.
 	 */
 	private static function excluded_format( int $post_id, array $formats ): bool {
 		if ( array() === $formats || ! taxonomy_exists( 'bid_format' ) ) {
@@ -232,6 +232,7 @@ final class TextLinkOutput {
 			}
 			return 0;
 		};
+
 		$vocab = array();
 		foreach ( $by_id as $term_id => $term ) {
 			$keywords = Shelf::keywords( $term_id );

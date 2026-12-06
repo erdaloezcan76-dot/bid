@@ -98,7 +98,7 @@ final class TextLinksTest extends TestCase {
 	 * Höchstens drei Links, einer je Absatz, jedes Wort und jeder Suchbegriff einmal, Hauptwörter mit Beugung.
 	 */
 	public function test_run(): void {
-		$index  = TextLinks::index(
+		$index = TextLinks::index(
 			array(
 				array( 'Akku Staubsauger beutellos', 0, true ),
 				array( 'Saugroboter Absaugstation', 2, false ),

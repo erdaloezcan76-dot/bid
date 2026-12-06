@@ -225,7 +225,7 @@ final class TextLinks {
 			return $keys;
 		}
 		$original = preg_split( '/[^\p{L}\p{N}]+/u', $keywords, -1, PREG_SPLIT_NO_EMPTY );
-		$original = is_array( $original ) ? array_values( $original ) : array();
+		$original = is_array( $original ) ? $original : array();
 		// Nur der Kern vor Zusätzen wie „mit Griff“ oder „für Kinder“.
 		foreach ( $words as $i => $word ) {
 			if ( in_array( $word, self::BREAK, true ) ) {
@@ -368,7 +368,7 @@ final class TextLinks {
 	 *
 	 * @param list<array{0: string, 1: int}>          $segments Abschnitte aus segments().
 	 * @param array<string, array{0: string, 1: int}> $index    Verzeichnis.
-	 * @param list<string>                            $exclude  Wörter, die nie verlinkt werden (klein).
+	 * @param string[]                                $exclude  Wörter, die nie verlinkt werden (klein).
 	 * @return list<array{seg: int, start: int, length: int, para: int, key: string, query: string, rank: int}>
 	 */
 	public static function matches( array $segments, array $index, array $exclude = array() ): array {
@@ -493,7 +493,7 @@ final class TextLinks {
 	 * @return list<array{phrase: string, target: string}>
 	 */
 	public static function parse_manual( string $raw ): array {
-		$list = array();
+		$list  = array();
 		$lines = preg_split( '/\R/u', $raw );
 		foreach ( is_array( $lines ) ? $lines : array() as $line ) {
 			$bits   = array_map( 'trim', explode( '|', (string) $line, 2 ) );
@@ -516,14 +516,14 @@ final class TextLinks {
 	/**
 	 * Feste Begriffe wieder als Text für das Eingabefeld.
 	 *
-	 * @param list<array{phrase: string, target: string}> $list Begriffe.
+	 * @param list<array{phrase: string, target: string}> $entries Begriffe.
 	 */
-	public static function manual_text( array $list ): string {
+	public static function manual_text( array $entries ): string {
 		return implode(
 			"\n",
 			array_map(
 				static fn( array $e ): string => $e['phrase'] === $e['target'] ? $e['phrase'] : $e['phrase'] . ' | ' . $e['target'],
-				$list
+				$entries
 			)
 		);
 	}
@@ -565,9 +565,9 @@ final class TextLinks {
 	/**
 	 * Gewählte Links ins HTML setzen.
 	 *
-	 * @param list<array{0: string, 1: int}>                                                                    $segments Abschnitte.
+	 * @param list<array{0: string, 1: int}>                                                                   $segments Abschnitte.
 	 * @param list<array{seg: int, start: int, length: int, para: int, key: string, query: string, rank: int}> $picked   Auswahl.
-	 * @param string                                                                                            $tag      Partner-Tag.
+	 * @param string                                                                                           $tag      Partner-Tag.
 	 */
 	public static function apply( array $segments, array $picked, string $tag ): string {
 		usort( $picked, static fn( array $a, array $b ): int => array( $b['seg'], $b['start'] ) <=> array( $a['seg'], $a['start'] ) );
@@ -589,7 +589,7 @@ final class TextLinks {
 	 * @param list<array{phrase: string, target: string}> $manual  Feste Begriffe (ersetzen die automatische Auswahl).
 	 * @param string                                      $tag     Partner-Tag.
 	 * @param int                                         $max     Höchstzahl.
-	 * @param list<string>                                $exclude Ausgeschlossene Wörter.
+	 * @param string[]                                    $exclude Ausgeschlossene Wörter.
 	 * @return array{html: string, links: list<array{text: string, query: string, rank: int}>}
 	 */
 	public static function run( string $html, array $index, array $manual, string $tag, int $max, array $exclude = array() ): array {
