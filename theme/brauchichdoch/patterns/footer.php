@@ -69,7 +69,15 @@ $bid_links = static function ( array $items ): void {
 <p><?php esc_html_e( 'Das Shopping-Magazin für Dinge, die sich lohnen.', 'brauchichdoch' ); ?></p>
 <p class="bid-footer__claim"><?php esc_html_e( 'Kein Shop. Keine Kasse. Nur Durchblick.', 'brauchichdoch' ); ?></p>
 <?php if ( array() !== $bid_about ) : ?>
-<ul class="bid-footer__about"><?php $bid_links( $bid_about ); ?></ul>
+<ul class="bid-footer__about">
+	<?php foreach ( $bid_about as $bid_item ) : ?>
+<li><a class="bid-footer__about-link" href="<?php echo esc_url( $bid_item['url'] ); ?>"><span class="bid-footer__planet" aria-hidden="true"></span><span class="bid-footer__about-text"><strong><?php echo esc_html( $bid_item['label'] ); ?></strong><span><?php esc_html_e( 'Warum wir', 'brauchichdoch' ); ?> <s><?php esc_html_e( 'etwas', 'brauchichdoch' ); ?></s> <?php esc_html_e( 'nichts verkaufen', 'brauchichdoch' ); ?></span></span><span class="bid-footer__about-arrow" aria-hidden="true">→</span></a>
+		<?php if ( $bid_item['draft'] ) : ?>
+<span class="bid-footer__draft"><?php esc_html_e( 'Entwurf', 'brauchichdoch' ); ?></span>
+		<?php endif; ?>
+</li>
+	<?php endforeach; ?>
+</ul>
 <?php endif; ?>
 </div>
 <?php if ( array() !== $bid_worlds ) : ?>
