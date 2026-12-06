@@ -627,6 +627,8 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-card__cta { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-on-signal); font-size: 14px; font-weight: 600; text-decoration: none; }
 .bid-card__cta:hover { background: var(--bid-ink); color: var(--bid-on-ink); }
 .bid-card--product .bid-card__body { flex: 1 1 auto; }
+.bid-product__image--empty { background: var(--wp--preset--color--mist); }
+.bid-section > .bid-shelf__disclosure { margin-top: 16px; }
 .bid-products-note { margin: 16px 0 0; color: var(--bid-muted); font-size: 13px; line-height: 1.5; }
 .bid-lead-card .bid-card__media { aspect-ratio: 4 / 3; }
 .bid-lead-card .bid-card__body { gap: 10px; padding: 22px 24px 24px; }
