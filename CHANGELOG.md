@@ -4,6 +4,12 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Amazon-Textlinks im Fließtext, ADR-0017)
+- bid-sources: In Beitrag, Durchblick und Kollektion werden bis zu 3 Wörter im Fließtext zu Amazon-Links, mit Partner-Tag, Sternchen (*) und `rel="sponsored nofollow"`. Ziel ist die Amazon-Suche, darum braucht es keine Schnittstelle: Die Links bleiben, auch wenn Amazon drosselt oder ausfällt. Keine Preise, keine Produktnamen.
+- Die Wörter kommen automatisch aus den Suchbegriffen des Beitrags, seiner Kategorie und den anderen Beiträgen derselben Welt. Nur Hauptwörter in Absätzen und Listen, nie in Überschriften, FAQ, Tabellen oder Boxen, höchstens ein Link je Absatz. Probelauf: 95 % der Startbeiträge bekommen 1 bis 3 Links.
+- BrauchIchDoch → Produkte → „6. Textlinks im Beitrag“: an/aus, Höchstzahl, Wörter, die nie verlinkt werden, Formate ohne Textlinks (Standard: „Brauch ich wirklich nicht“).
+- Editor-Kasten „Amazon-Textlinks“: je Beitrag abschalten oder feste Begriffe eintragen („Wort im Text | Suchbegriff oder ASIN“); zeigt, welche Wörter gerade verlinkt sind.
+
 ### Geändert (Prüfung nach dem Livegang, 06.12.2026)
 - bid-sources: Amazon-Produkte, deren Titel oder Merkmale mit Testsiegen, Rangplätzen oder Garantien werben („Testsieger“, „Stiftung Warentest“, „Nr. 1“, „Bestseller“, „risikofrei“ usw.), erscheinen nirgends mehr. Amazon-Texte dürfen wir nicht umschreiben, ein solcher Titel würde bei uns aber einen Test vortäuschen (TEXTREGELN.md). Die Begriffe pflegt E unter BrauchIchDoch → Produkte → „5. Werbeversprechen ausblenden“. Nach dem Einspielen wird der Seiten-Cache der Amazon-Seiten einmal geleert.
 - bid-core: einmaliger Lauf nach dem Einspielen (Freigabe von E): löscht die unveränderte englische WordPress-Seite „Privacy Policy“ (Verweis zeigt dann auf /datenschutz/), füllt auf „So arbeiten wir“ den Abschnitt „Wer hier schreibt“ (nur wenn dort noch der Platzhalter steht) und startet den Datenschutz-Scan.

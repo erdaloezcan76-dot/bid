@@ -26,6 +26,7 @@ final class Plugin {
 		Amazon\Shelf::register();
 		Amazon\Extras::register();
 		Amazon\InPost::register();
+		Amazon\TextLinkOutput::register();
 		Amazon\DefaultKeywords::register();
 		Amazon\PostShelf::register();
 		Amazon\Duel::register();
