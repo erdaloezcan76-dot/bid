@@ -96,10 +96,10 @@ final class CookieList {
 		}
 		if ( isset( $out['statistics'] ) ) {
 			$out['statistics'][] = array(
-				'name'     => __( 'Klickzählung', 'bid-core' ),
+				'name'     => __( 'Eigene Statistik', 'bid-core' ),
 				'kind'     => __( 'kein Cookie, kein Speicher', 'bid-core' ),
 				'provider' => __( 'Brauch ich doch! (eigener Server)', 'bid-core' ),
-				'purpose'  => __( 'Zählt Klicks auf Partnerlinks: nur Tag, Seite, Partner und Anzahl, ohne IP-Adresse oder Kennung.', 'bid-core' ),
+				'purpose'  => __( 'Zählt als Tagessummen: aufgerufene Seite, Herkunft (Art und Name der Suchmaschine oder Domain der vorherigen Website, Kampagne), grobe Geräte- und Bildschirmklasse, gesehene und angeklickte Bereiche und Produkte, Klicks auf Partnerlinks. Ohne IP-Adresse, Uhrzeit oder Kennung. Manche Listen ordnen sich danach.', 'bid-core' ),
 				'duration' => __( '400 Tage', 'bid-core' ),
 				'audience' => 'visitors',
 			);

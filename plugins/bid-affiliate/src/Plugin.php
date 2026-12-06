@@ -15,6 +15,8 @@ use BrauchIchDoch\Affiliate\Clicks\ClickSignal;
 use BrauchIchDoch\Affiliate\Domain\DisclosureOutput;
 use BrauchIchDoch\Affiliate\Domain\PartnerStore;
 use BrauchIchDoch\Affiliate\Earnings\EarningsBoard;
+use BrauchIchDoch\Affiliate\Stats\Board;
+use BrauchIchDoch\Affiliate\Stats\Tracker;
 
 /**
  * Verdrahtet Partner, Regeln und Admin.
@@ -28,10 +30,12 @@ final class Plugin {
 		add_filter( 'bid_partner_choices', array( self::class, 'choices' ) );
 		add_filter( 'bid_legal_facts', array( self::class, 'legal_facts' ) );
 		ClickSignal::register();
+		Tracker::register();
 		DisclosureOutput::register();
 		EarningsBoard::register();
 		if ( is_admin() ) {
 			( new PartnersPage( new PartnerStore() ) )->register();
+			Board::register();
 			( new PageSwitches( new PartnerStore() ) )->register();
 		}
 	}
@@ -42,6 +46,7 @@ final class Plugin {
 	public static function activate(): void {
 		( new PartnerStore() )->seed_defaults();
 		ClickSignal::maybe_install();
+		Tracker::maybe_install();
 		EarningsBoard::maybe_install();
 	}
 

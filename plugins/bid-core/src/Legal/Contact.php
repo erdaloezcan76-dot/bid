@@ -99,6 +99,16 @@ final class Contact {
 	// phpcs:enable WordPress.Arrays.MultipleStatementAlignment
 
 	/**
+	 * Abschnitt 4 der Datenschutz-Vorlage: alte Klickzählung und neue eigene Statistik (ADR-0015, 06.12.2026).
+	 * Der Knopf „Angaben einsetzen“ tauscht ihn auch in schon veröffentlichten Seiten, solange der alte Wortlaut dort steht.
+	 */
+	// phpcs:disable WordPress.Arrays.MultipleStatementAlignment -- Lange Textschlüssel.
+	public const PRIVACY_STATS = array(
+		"<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">4. Klickzählung nach Einwilligung</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Erlaubst du im Banner „Statistik“, zählen wir Klicks auf Partnerlinks. Gespeichert werden nur Tag, Seite, Partner und Anzahl. Die Zählung selbst speichert keine IP-Adresse, setzt kein Cookie und liest keine Gerätedaten aus. Der Aufruf, der den Klick meldet, landet aber wie jeder andere im Server-Protokoll (siehe Abschnitt 2). Zweck ist zu erkennen, welche Inhalte und Partner für Besucher nützlich sind. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Zahlen werden nach 400 Tagen gelöscht. Ohne Einwilligung wird nichts gezählt. Du kannst die Einwilligung jederzeit für die Zukunft widerrufen, unten auf dieser Seite oder über „Cookie-Einstellungen“ am Seitenende.</p>\n<!-- /wp:paragraph -->\n\n" => "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">4. Eigene Statistik nach Einwilligung</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Erlaubst du im Banner „Statistik“, zählt unsere Website selbst mit, wie die Seite genutzt wird. Einen fremden Analysedienst gibt es nicht. Dein Browser schickt beim Aufruf einer Seite und beim Klicken kurze Meldungen an unseren Server. Gespeichert werden nur Tagessummen, zum Beispiel „Startseite, 5. Dezember, über eine Suchmaschine, Handy: 12 Aufrufe“. Erfasst wird:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item --><li>welche Seite aufgerufen wurde,</li><!-- /wp:list-item --><!-- wp:list-item --><li>woher der Aufruf kam: nur die Art (direkt, Suchmaschine, KI-Assistent, soziales Netzwerk, andere Website, Kampagne) und der Name der Suchmaschine oder die Domain der vorherigen Website, nie die vollständige Adresse und nie dein Suchbegriff; bei Links mit Kampagnen-Kennzeichnung (utm-Parameter) deren Quelle und Name,</li><!-- /wp:list-item --><!-- wp:list-item --><li>eine grobe Geräteklasse aus der Fensterbreite (Handy, Tablet, Computer) und eine grobe Stufe der Bildschirmbreite (fünf Stufen),</li><!-- /wp:list-item --><!-- wp:list-item --><li>welche Bereiche und Einträge (Beiträge, Produktkarten) mindestens zur Hälfte zu sehen waren und welche davon angeklickt wurden,</li><!-- /wp:list-item --><!-- wp:list-item --><li>Klicks auf Partnerlinks je Tag, Seite und Partner.</li><!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n\n<!-- wp:paragraph -->\n<p>Nicht gespeichert werden IP-Adresse, Uhrzeit, Browser- oder Gerätekennung, Cookies oder Einträge im Speicher deines Browsers. Mehrere Aufrufe werden nicht miteinander verbunden. Wir können also weder erkennen, wer etwas aufgerufen hat, noch ob zwei Aufrufe von derselben Person stammen. Die Meldungen landen wie jeder Aufruf im Server-Protokoll des Hosters (siehe Abschnitt 2). Eine Verknüpfung mit der Statistik findet nicht statt.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Zweck ist zu erkennen, welche Inhalte und Bereiche nützlich sind, woher Besucher kommen und auf welchen Geräten die Seite gut funktionieren muss. Außerdem ordnen sich manche Listen, etwa auf der Startseite oder in Produktregalen, automatisch danach, was häufiger angeklickt wird. Das gilt für alle Besucher gleich und nicht persönlich für dich, ein Profil entsteht nicht. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Tageswerte werden nach 400 Tagen gelöscht. Ohne Einwilligung wird nichts gesendet und nichts gezählt. Du kannst die Einwilligung jederzeit für die Zukunft widerrufen, unten auf dieser Seite oder über „Cookie-Einstellungen“ am Seitenende.</p>\n<!-- /wp:paragraph -->\n\n",
+	);
+	// phpcs:enable WordPress.Arrays.MultipleStatementAlignment
+
+	/**
 	 * Hosting-Angabe in der Datenschutzerklärung.
 	 */
 	public const PRIVACY_HOSTING = 'Hostinger (Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaka, Zypern). Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.';
@@ -655,7 +665,7 @@ final class Contact {
 		// Klartext-Angaben (z. B. aus dem Rechtstexte-Generator oder von Hand getippt) werden zu Kurzcodes.
 		$content = Generator::to_shortcodes( $content, self::data() );
 		if ( 'datenschutz' === $slug ) {
-			$content = strtr( $content, self::PRIVACY_FORM_TEXT + self::PRIVACY_FACTS );
+			$content = strtr( $content, self::PRIVACY_FORM_TEXT + self::PRIVACY_FACTS + self::PRIVACY_STATS );
 		}
 		if ( self::page_uses_shortcode( $content ) ) {
 			return $content;

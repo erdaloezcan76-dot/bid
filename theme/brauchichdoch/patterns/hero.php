@@ -5,24 +5,12 @@
  * Categories: banner
  * Inserter: no
  *
- * Markenaussage, Schnellzugriff auf Hauptkategorien und der neueste Inhalt als Aufmacher (mit dem Bild seiner Welt oder als Textkachel).
+ * Markenaussage, Schnellzugriff auf Hauptkategorien und der Aufmacher (neuester Inhalt, mit genug Klickdaten der meistgeklickte der 12 neuesten) (mit dem Bild seiner Welt oder als Textkachel).
  *
  * @package BrauchIchDoch\Theme
  */
 
-$bid_lead = null;
-foreach ( get_posts(
-	array(
-		'post_type'        => brauchichdoch_content_types(),
-		'numberposts'      => 6,
-		'suppress_filters' => false,
-	)
-) as $bid_candidate ) {
-	if ( brauchichdoch_is_listable( $bid_candidate ) ) {
-		$bid_lead = $bid_candidate;
-		break;
-	}
-}
+$bid_lead  = brauchichdoch_front_lead();
 $bid_quick = array();
 foreach ( function_exists( 'bid_catalog_worlds' ) ? bid_catalog_worlds() : array() as $bid_world ) {
 	foreach ( brauchichdoch_top_categories( (int) $bid_world['id'] ) as $bid_category ) {
@@ -32,7 +20,7 @@ foreach ( function_exists( 'bid_catalog_worlds' ) ? bid_catalog_worlds() : array
 $bid_quick = array_slice( $bid_quick, 0, 6 );
 ?>
 <!-- wp:html -->
-<section class="bid-hero<?php echo null === $bid_lead ? ' bid-hero--solo' : ''; ?>">
+<section class="bid-hero<?php echo null === $bid_lead ? ' bid-hero--solo' : ''; ?>" data-bid-box="hero">
 <div class="bid-hero__text">
 <p class="bid-eyebrow"><?php esc_html_e( 'Kein Shop. Keine Kasse. Nur Durchblick.', 'brauchichdoch' ); ?></p>
 <h1 class="bid-hero__title"><span class="bid-hero__brand"><?php esc_html_e( 'Brauch ich doch! Das Shopping-Magazin für Mode, Outdoor und Alltag', 'brauchichdoch' ); ?></span> <?php echo wp_kses( __( 'Was cool ist, was du brauchst. <span>Und was eher nicht.</span>', 'brauchichdoch' ), array( 'span' => array() ) ); ?></h1>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BrauchIchDoch Affiliate
  * Description:       Partnerverzeichnis mit Schaltern je Partner, Welt und Seite, Linkregeln (Amazon direkt, Partner-Tracking unverändert) und Vergütungssätze mit Quelle und Prüfdatum.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 7.0
  * Requires PHP:      8.3
  * Author:            BrauchIchDoch.de
@@ -20,7 +20,7 @@ namespace BrauchIchDoch\Affiliate;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '0.1.0';
+const VERSION     = '0.2.0';
 const PLUGIN_FILE = __FILE__;
 
 if ( ! class_exists( Plugin::class ) ) {

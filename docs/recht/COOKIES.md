@@ -39,6 +39,15 @@ Keiner der Werte geht an den Server. Kein Ablaufdatum (localStorage kennt keins)
 - Vor jedem `sendBeacon` prüft `clicks.js` die Einwilligung neu. Nach Widerruf geht nichts mehr raus.
 - Der Aufruf von `/wp-json/bid/v1/…` steht wie jeder Aufruf im Server-Protokoll des Hosters. Eine Verknüpfung passiert in WordPress nicht.
 
+## Eigene Statistik (`bid-affiliate` `Stats`, ADR-0015)
+
+- Gleiche Stufe „Statistik“ wie die Klickzählung; die Stufe erscheint, solange Statistik oder Klickzählung im Admin an ist. Seit 06.12.2026 Banner-Version „b4“ (alle werden einmal neu gefragt).
+- `stats.js` (alle öffentlichen Seiten, nicht für Angemeldete) schickt per `sendBeacon` an `/wp-json/bid/v1/stats`: Seitenschlüssel (vom Server), Hostname der vorherigen Seite (ohne Pfad), `utm_source`/`utm_medium`/`utm_campaign`, Fenster- und Bildschirmbreite als Zahl. Der Server speichert daraus nur Klassen.
+- Danach: Bereiche (`data-bid-box`) und Einträge (`data-bid-item`), die zur Hälfte sichtbar waren, und Klicks auf Links darin.
+- Tabellen `bid_stats_pages` (Tag, Seite, Herkunftsart, Geräteklasse, Anzahl), `bid_stats_dims` (Tag, Merkmal, Wert, Anzahl), `bid_stats_items` (Tag, Bereich, Eintrag, gesehen, geklickt). Keine IP, keine Uhrzeit, keine Kennung, kein Cookie, kein localStorage, keine Verknüpfung von Aufrufen.
+- Vor jedem Senden prüft das Skript die Einwilligung neu. Löschung: Cron `bid_stats_purge`, 400 Tage.
+- Datenschutz-Vorlage Abschnitt 4 „Eigene Statistik nach Einwilligung“; der Knopf „Angaben einsetzen“ tauscht den alten Abschnitt 4 auch in veröffentlichten Seiten.
+
 ## Weitere WordPress-Verbindungen
 
 - Referrer-Policy `strict-origin-when-cross-origin` als Kopfzeile und Meta-Tag (`ReferrerPolicy`). Platzhalter-Iframes setzen sie zusätzlich.

@@ -7,6 +7,15 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ### Geändert (Cookie-Seite übersichtlich)
 - Die Liste auf der Cookie-Seite ist jetzt eine echte Tabelle im Markenlook: dunkle Kopfzeile, Zeilenlinien und Streifen, drei Spalten (Name als Code-Pille mit Art darunter, Zweck mit Anbieter, Dauer). Jede Gruppe hat ein gelbes Etikett („Immer aktiv“, „Nur mit Einwilligung“, „Nie bei deinem Besuch“). Auf dem Handy wird jede Zeile zur Karte.
 
+### Hinzugefügt (Eigene Statistik und Sortierung nach Beliebtheit, ADR-0015)
+- bid-affiliate 0.2.0: neue Seite BrauchIchDoch → Statistik. Zählt nach Einwilligung „Statistik“ und nur als Tagessummen: Seitenaufrufe je Seite, Herkunft (direkt, Suchmaschine, KI-Assistent, soziales Netzwerk, andere Website, Kampagne mit utm-Werten, intern) mit Name der Suchmaschine bzw. Domain, Geräteklasse (Handy, Tablet, Computer) und Bildschirmstufe, dazu je Box und Eintrag (Beitrag, Welt, Amazon-Produkt) gesehen und geklickt. Auswertung für 7, 30, 90 oder 365 Tage: Kennzahlen, Verlauf, Herkunft, Geräte, Seiten mit Suchmaschinen- und Handy-Anteil, Klickrate je Box, meistgeklickte Einträge. Keine IP-Adresse, keine Uhrzeit, keine Kennung, kein Cookie, kein Fremddienst. Löschung nach 400 Tagen.
+- Sortierung nach Beliebtheit (Filter `bid_popularity_order`): geglättete Klickrate mit Zeitverfall (Halbwertszeit 7 Tage), Mindestdatenmenge je Liste und jedem 4. Platz für Neues. Greift für Aufmacher der Startseite, Reihenfolge der Produktwelten, Beiträge in Entdecken (nicht „Neu“, nicht „Häufig geklickt“), Produktkarten und Regale ohne Rangnummern. Alles einzeln abschaltbar und einstellbar. Listen nach Amazon-Verkaufsrang und Top-Listen bleiben unverändert, es erscheint nie „beliebt“ oder „Bestseller“.
+- Theme 0.13.0, bid-advisor 0.4.0, bid-sources: Boxen und Karten tragen `data-bid-box` und `data-bid-item`; „Neu bei uns“ lässt den Aufmacher aus, statt immer den ersten Beitrag.
+
+### Geändert (Einwilligung und Datenschutz)
+- Stufe „Statistik“ beschreibt jetzt die eigene Statistik; der Banner fragt deshalb alle einmal neu („b4“).
+- Cookie-Seite, Scan-Fakten für den Rechtstexte-Generator und Abschnitt 4 der Datenschutz-Vorlage („Eigene Statistik nach Einwilligung“). Der Knopf „Angaben in Impressum und Datenschutz einsetzen“ tauscht den alten Abschnitt 4 auch in der veröffentlichten Seite. Wer den Datenschutz mit dem Rechtstexte-Generator ersetzt hat, lässt ihn neu laufen.
+
 ### Hinzugefügt (Vergleichsformate, ADR-0014)
 - bid-catalog: neues Format „Dies oder das?“ (`dies-oder-das`), auch auf bestehenden Installationen einmal nachgetragen (`Seeder::FORMATS_VERSION`). Theme: Format nutzt das Vergleichs-Symbol.
 - bid-sources: „Dies oder das?“-Beiträge zeigen vor „Häufige Fragen“ je Seite ein kleines Amazon-Regal („Für Team …“), gepflegt im Editor-Kasten „Regale je Seite“ (`Amazon\Duel`).

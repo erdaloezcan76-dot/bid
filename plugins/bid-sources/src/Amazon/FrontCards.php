@@ -186,6 +186,7 @@ final class FrontCards {
 	 * @return list<string>
 	 */
 	private static function render( array $lists, int $count ): array {
+		$lists  = Popular::lists( $lists, 'products' );
 		$picked = self::pick( $lists, max( 1, min( 6, $count ) ), (int) gmdate( 'z' ), Extras::used() );
 		if ( array() === $picked ) {
 			return array();
@@ -251,7 +252,7 @@ final class FrontCards {
 		$attrs = ' href="' . esc_url( $url ) . '" rel="sponsored nofollow noopener" target="_blank"';
 		$meta  = ( '' !== $label ? $label : __( 'Bei Amazon häufig gekauft', 'bid-sources' ) ) . ( '' !== $world ? ' · ' . $world : '' );
 		$media = Shelf::media( $row, $images, 'bid-product__image', 'span' );
-		$html  = '<li class="bid-card bid-card--product" data-bid-partner="amazon"><div class="bid-card__inner">';
+		$html  = '<li class="bid-card bid-card--product" data-bid-partner="amazon" data-bid-item="' . esc_attr( Popular::key( $row ) ) . '"><div class="bid-card__inner">';
 		$html .= '<span class="bid-card__media bid-tile bid-tile--product"><span class="bid-tile__format">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>' . $media . '</span>';
 		$html .= '<span class="bid-card__body">';
 		$html .= '' !== $brand ? '<span class="bid-card__brand">' . esc_html( $brand ) . '</span>' : '';
