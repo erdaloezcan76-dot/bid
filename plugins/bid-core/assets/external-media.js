@@ -1,21 +1,14 @@
 /**
- * Externe Produktbilder. Mit Einwilligung „Externe Medien“ (Stufe `media` im Banner, bid-consent)
- * lädt das Skript alle Bilder sofort, sonst nur einzelne nach Klick auf „Bild laden“.
- * Ein alter Eintrag „Bilder immer laden“ (localStorage `bid_external_media`) gilt weiter,
- * bis der Besucher im Banner etwas anderes wählt.
+ * Externe Produktbilder und Einbettungen. Mit Einwilligung „Externe Medien“ (Stufe `media` im Banner,
+ * bid-consent) lädt das Skript alles sofort, sonst nur einzelne Inhalte nach Klick auf „laden“.
+ * Der alte Merker „Bilder immer laden“ (localStorage `bid_external_media`) gilt seit 06.12.2026
+ * nicht mehr als Einwilligung und wird beim Besuch gelöscht.
  */
 ( function () {
 	'use strict';
 
 	const legacyKey = 'bid_external_media';
 
-	const legacy = () => {
-		try {
-			return window.localStorage.getItem( legacyKey ) === '1';
-		} catch ( e ) {
-			return false;
-		}
-	};
 	const dropLegacy = () => {
 		try {
 			window.localStorage.removeItem( legacyKey );
@@ -23,9 +16,24 @@
 			// Speicher nicht verfügbar: nichts zu löschen.
 		}
 	};
-	const allowed = () => ( window.bidConsent && window.bidConsent.granted( 'media' ) ) || legacy();
+	const allowed = () => !! window.bidConsent && window.bidConsent.granted( 'media' );
 
 	const load = ( holder ) => {
+		const frame = holder.getAttribute( 'data-bid-ext-frame' );
+		if ( frame ) {
+			if ( frame.indexOf( 'https://' ) !== 0 ) {
+				return;
+			}
+			const iframe = document.createElement( 'iframe' );
+			iframe.src = frame;
+			iframe.title = holder.getAttribute( 'data-bid-ext-alt' ) || '';
+			iframe.loading = 'lazy';
+			iframe.allowFullscreen = true;
+			iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+			holder.replaceChildren( iframe );
+			holder.classList.add( 'is-loaded' );
+			return;
+		}
 		const src = holder.getAttribute( 'data-bid-ext-src' );
 		if ( ! src || src.indexOf( 'https://' ) !== 0 ) {
 			return;
@@ -60,12 +68,10 @@
 		const categories = event.detail && Array.isArray( event.detail.categories ) ? event.detail.categories : [];
 		if ( categories.includes( 'media' ) ) {
 			loadAll();
-		} else {
-			// Neue Wahl im Banner ersetzt das alte „Bilder immer laden“.
-			dropLegacy();
 		}
 	} );
 
+	dropLegacy();
 	if ( allowed() ) {
 		loadAll();
 	}

@@ -31,7 +31,7 @@ final class PageSeederTest extends TestCase {
 	 * Fünf Seiten mit gültigen Schlüsseln.
 	 */
 	public function test_pages_are_valid(): void {
-		$this->assertSame( array( 'ueber-uns', 'so-arbeiten-wir', 'werbung-und-partnerlinks', 'impressum', 'datenschutz' ), array_column( $this->pages(), 'slug' ) );
+		$this->assertSame( array( 'ueber-uns', 'so-arbeiten-wir', 'werbung-und-partnerlinks', 'impressum', 'datenschutz', 'cookies' ), array_column( $this->pages(), 'slug' ) );
 	}
 
 	/**

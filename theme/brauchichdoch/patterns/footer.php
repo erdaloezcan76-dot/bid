@@ -47,7 +47,7 @@ $bid_pages   = static function ( array $slugs ) use ( $bid_preview ): array {
 	return $items;
 };
 $bid_about   = $bid_pages( array( 'ueber-uns' ) );
-$bid_legal   = $bid_pages( array( 'impressum', 'datenschutz', 'werbung-und-partnerlinks', 'so-arbeiten-wir' ) );
+$bid_legal   = $bid_pages( array( 'impressum', 'datenschutz', 'cookies', 'werbung-und-partnerlinks', 'so-arbeiten-wir' ) );
 $bid_consent = function_exists( 'bid_core_consent_active' ) && bid_core_consent_active();
 
 $bid_links = static function ( array $items ): void {
