@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Über uns: Feinschliff)
+- Theme 0.12.1: Bühne ohne gleichmäßiges Punkteraster, dafür funkelnde Sterne, eine Sternschnuppe und ein gelb leuchtender Horizont als Abschluss (Bewegung nur ohne „reduzierte Bewegung“).
+- Karten: Ein schmaler Abschnitt, der allein in seiner Reihe stünde, läuft jetzt über die ganze Breite (`brauchichdoch_about_wide()`), egal in welcher Reihenfolge die Abschnitte stehen.
+- Fußzeile: „Über uns“ als Markenkachel mit Mini-Planet und „Warum wir ~~etwas~~ nichts verkaufen“.
+
 ### Behoben (Datenschutz-Scan erkennt die Hostinger-Wartungsseite)
 - „Demnächst verfügbar“, „Coming soon“, „Maintenance“ und ähnliche Titel gelten als Wartungsseite, auch wenn sie das Favicon aus dem Theme laden. Sieht ein Lauf nur Wartungsseiten, versucht der Scan es stündlich neu, so dass der erste echte Scan direkt nach dem Livegang läuft (LIVEGANG.md, Schritt B8).
 
