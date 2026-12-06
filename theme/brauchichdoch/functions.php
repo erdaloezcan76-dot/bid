@@ -198,6 +198,7 @@ function brauchichdoch_format_icon( string $slug ): string {
 		'was-taugt-das'             => 'search',
 		'neu-entdeckt'              => 'spark',
 		'jetzt-gerade'              => 'season',
+		'dies-oder-das'             => 'compare',
 	);
 	return $map[ $slug ] ?? 'list';
 }

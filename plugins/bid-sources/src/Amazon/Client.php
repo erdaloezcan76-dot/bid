@@ -21,6 +21,7 @@ final class Client {
 	public const TOKEN_URL  = 'https://api.amazon.co.uk/auth/o2/token';
 	public const ITEMS_URL  = 'https://creatorsapi.amazon/catalog/v1/getItems';
 	public const SEARCH_URL = 'https://creatorsapi.amazon/catalog/v1/searchItems';
+	public const VARIATIONS_URL = 'https://creatorsapi.amazon/catalog/v1/getVariations';
 
 	public const TOKEN_TRANSIENT = 'bid_amazon_token';
 	public const PAUSE_TRANSIENT = 'bid_amazon_pause';
@@ -35,7 +36,7 @@ final class Client {
 	 * Artikel zu bis zu zehn ASINs.
 	 *
 	 * @param string[] $asins ASINs.
-	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string}
+	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
 	 */
 	public static function get_items( array $asins ): array {
 		if ( array() === $asins ) {
@@ -45,10 +46,24 @@ final class Client {
 	}
 
 	/**
+	 * Varianten eines Elternprodukts (Farben, Größen), erste Seite. Ergebnis unter `variations`.
+	 *
+	 * @param string $parent Eltern-ASIN.
+	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
+	 */
+	public static function get_variations( string $parent ): array {
+		$parent = Parser::asin( $parent );
+		if ( '' === $parent ) {
+			return self::result( false, __( 'Eltern-ASIN fehlt.', 'bid-sources' ) );
+		}
+		return self::request( self::VARIATIONS_URL, Request::variations( $parent, Credentials::get( Credentials::TAG ) ) );
+	}
+
+	/**
 	 * Suchergebnisse in der Reihenfolge von Amazon.
 	 *
 	 * @param array{keywords?: string, browse_node?: string, search_index?: string, sort?: string, count?: int} $query Suche.
-	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string}
+	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
 	 */
 	public static function search_items( array $query ): array {
 		if ( '' === trim( $query['keywords'] ?? '' ) && '' === trim( $query['browse_node'] ?? '' ) ) {
@@ -86,7 +101,7 @@ final class Client {
 	 *
 	 * @param string               $url  Adresse.
 	 * @param array<string, mixed> $body Body.
-	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string}
+	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
 	 */
 	private static function request( string $url, array $body ): array {
 		if ( ! Credentials::configured() ) {
@@ -135,7 +150,7 @@ final class Client {
 		}
 		$json = json_decode( wp_remote_retrieve_body( $response ), true );
 		$json = is_array( $json ) ? $json : array();
-		if ( $code >= 300 && ! isset( $json['itemsResult'] ) && ! isset( $json['itemResults'] ) && ! isset( $json['searchResult'] ) ) {
+		if ( $code >= 300 && ! isset( $json['itemsResult'] ) && ! isset( $json['itemResults'] ) && ! isset( $json['searchResult'] ) && ! isset( $json['variationsResult'] ) ) {
 			$detail = self::api_message( $json );
 			self::record_error( 'request', $code, $detail );
 			/* translators: %d: HTTP-Statuscode. */
@@ -145,10 +160,11 @@ final class Client {
 		update_option( self::LAST_OK, gmdate( 'c' ), false );
 		Throttle::success();
 		return array(
-			'ok'      => true,
-			'items'   => Parser::items( $json ),
-			'failed'  => Parser::failed( $json ),
-			'message' => '',
+			'ok'         => true,
+			'items'      => Parser::items( $json ),
+			'failed'     => Parser::failed( $json ),
+			'message'    => '',
+			'variations' => Parser::variations( $json ),
 		);
 	}
 
@@ -298,7 +314,7 @@ final class Client {
 	 *
 	 * @param bool   $ok      Erfolg.
 	 * @param string $message Meldung.
-	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string}
+	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
 	 */
 	private static function result( bool $ok, string $message = '' ): array {
 		return array(

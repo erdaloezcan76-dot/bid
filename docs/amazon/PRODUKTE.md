@@ -60,6 +60,19 @@ Wunsch von E: alles nutzen, was die Creators API hergibt, und eine 10er-Box wie 
 - Bewusst nicht: Angebote, Rabatte, Preisgruppen (Preisbezug, Amazon-Preise nie, REGELN „keine Deals“). `[OFFEN]` Marken-Regale (`brand`-Filter) und Zubehör (`getVariations`) brauchen gepflegte Marken bzw. feste Produkte, später.
 - `[ANNAHME]` Der Hinweis „nur Produkte mit im Schnitt mindestens 4 von 5 Sternen bei Amazon“ beschreibt den Suchfilter, nicht eine von uns geprüfte Bewertung. Vor dem öffentlichen Start mit den Amazon-Richtlinien abgleichen.
 
+## Vergleiche (Stand 06.12.2026, ADR-0013)
+
+Die Creators API hat keine Vergleichsfunktion. Vier Formate bauen darauf auf, jedes einzeln abschaltbar unter **BrauchIchDoch → Produkte → „4. Vergleiche“**:
+
+| Format | Wo und wie | Daten |
+|---|---|---|
+| „Dies oder das?“ | Format `dies-oder-das`. Editor-Kasten „Regale je Seite“: Name und Suchbegriffe je Seite. Vor „Häufige Fragen“ je Seite 3 Produkte, Anker `#bid-duel-a` / `#bid-duel-b` | 2 Suchen je Beitrag, stündlich höchstens 3 Beiträge, jeder alle 7 Tage. Startwerte: `data/duel-keywords.json` |
+| Schnellcheck „Brauch ich das?“ | BrauchIchDoch-Menü → **Schnellchecks** (bid-advisor). Erscheint in den genannten Beiträgen oder per `[bid_schnellcheck slug="…"]` | keine Amazon-Daten, Auswertung nur im Browser |
+| Steckbrief-Vergleich | `[bid_amazon_vergleich asins="ASIN1,ASIN2,ASIN3" titel="…"]` im Beitrag, ASINs per „Kopieren“ aus der Suche | Marke, Modell, Farbe, Größe, Maße, Gewicht, Stückzahl, Energieeffizienz, Garantie, Varianten, 3 Merkmale. Leere Zeilen fallen weg, unter 2 Produkten nichts |
+| „Gibt’s auch in …“ | am Produkt-Highlight und im Steckbrief | `getVariations` je Elternprodukt, nur für angezeigte Produkte, höchstens 4 je Stunde, 23 h Zwischenspeicher |
+
+Nie Preise, nie Sterne, nie ein Sieger. Neue Felder in `Request::RESOURCES`: `itemInfo.productInfo`, `itemInfo.manufactureInfo`, `itemInfo.technicalInfo` (keine zusätzlichen Anfragen).
+
 ## Regal je Beitrag
 
 Im Editor jedes Beitrags (auch Durchblick und Kollektionen) gibt es rechts den Kasten **„Amazon-Produkte zu diesem Beitrag“**. Mit Suchbegriffen zeigt der Beitrag ein eigenes Regal zu seinem Thema (z. B. „Fusselrasierer“ statt des Regals „Oberteile“), leer bleibt es beim Regal der Kategorie. Die Suche läuft kurz nach dem Speichern im Hintergrund und danach täglich. Suchkategorie und Reihenfolge kommen von der ersten Kategorie des Beitrags. Post-Meta: `bid_amazon_post_keywords`, `bid_amazon_post_auto`, `bid_amazon_post_filled`. Die Startbeiträge bekommen ihre Suchbegriffe aus `data/shelf-keywords.json` → `posts`, sobald es sie gibt (gepflegte bleiben).

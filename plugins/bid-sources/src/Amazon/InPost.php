@@ -40,7 +40,7 @@ final class InPost {
 	 * Kleine Grundgestaltung für das Highlight (das Plugin läuft auch mit fremden Themes).
 	 */
 	public static function enqueue(): void {
-		if ( ! is_singular( Shelf::POST_TYPES ) ) {
+		if ( ! is_singular( array_merge( Shelf::POST_TYPES, array( 'page' ) ) ) ) {
 			return;
 		}
 		$file = dirname( \BrauchIchDoch\Sources\PLUGIN_FILE ) . '/assets/in-post.css';
@@ -189,6 +189,8 @@ final class InPost {
 		$html   .= '<p class="bid-pick__top"><span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span> <span class="bid-pick__eyebrow">' . esc_html( $eyebrow ) . '</span></p>';
 		$html   .= '' !== $brand ? '<p class="bid-pick__brand">' . esc_html( $brand ) . '</p>' : '';
 		$html   .= '<p class="bid-pick__name"><a' . $link . '>' . esc_html( (string) ( $row['title'] ?? '' ) ) . '</a></p>';
+		$more    = Variants::sentence( Variants::line( $row ) );
+		$html   .= '' !== $more ? '<p class="bid-pick__variants">' . esc_html( $more ) . '</p>' : '';
 		$html   .= '<p class="bid-pick__note">' . esc_html__( 'Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ) . '</p>';
 		$html   .= '<a class="bid-shelf__button bid-pick__button"' . $link . '>' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-shelf__mark">*</sup></a>';
 		$html   .= '</div>';

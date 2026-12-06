@@ -95,7 +95,7 @@ final class Store {
 	public static function purge_expired(): int {
 		global $wpdb;
 		$table = self::table();
-		$sql   = "UPDATE {$table} SET title = NULL, brand = NULL, features = NULL, image_url = NULL, detail_url = NULL, sales_rank = NULL, available = 0 WHERE content_expires_at IS NOT NULL AND content_expires_at <= %s";
+		$sql   = "UPDATE {$table} SET title = NULL, brand = NULL, features = NULL, image_url = NULL, detail_url = NULL, sales_rank = NULL, specs = NULL, parent_asin = NULL, available = 0 WHERE content_expires_at IS NOT NULL AND content_expires_at <= %s";
 		$count = (int) $wpdb->query( $wpdb->prepare( $sql, gmdate( 'Y-m-d H:i:s' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- Tabellenname aus Präfix und Konstante.
 		if ( $count > 0 ) {
 			Shelf::changed();
@@ -112,7 +112,7 @@ final class Store {
 		global $wpdb;
 		$table = self::table();
 		foreach ( $asins as $asin ) {
-			$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET title = NULL, detail_url = NULL, image_url = NULL, content_expires_at = %s WHERE asin = %s", gmdate( 'Y-m-d H:i:s' ), $asin ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellenname aus Präfix und Konstante.
+			$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET title = NULL, detail_url = NULL, image_url = NULL, specs = NULL, content_expires_at = %s WHERE asin = %s", gmdate( 'Y-m-d H:i:s' ), $asin ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellenname aus Präfix und Konstante.
 			wp_cache_delete( 'amazon_' . $asin, 'bid_sources' );
 		}
 		if ( array() !== $asins ) {

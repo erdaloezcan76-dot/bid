@@ -77,7 +77,9 @@ final class Plugin {
 	 */
 	public static function seed_categories(): void {
 		if ( current_user_can( 'manage_categories' ) ) {
-			( new Seeder( dirname( PLUGIN_FILE ) . '/data' ) )->run_categories();
+			$seeder = new Seeder( dirname( PLUGIN_FILE ) . '/data' );
+			$seeder->run_categories();
+			$seeder->run_formats();
 		}
 	}
 
@@ -89,6 +91,7 @@ final class Plugin {
 		$seeder = new Seeder( dirname( PLUGIN_FILE ) . '/data' );
 		$seeder->run();
 		$seeder->run_categories();
+		$seeder->run_formats();
 		flush_rewrite_rules();
 		update_option( self::OPTION_REWRITE, self::REWRITE_VERSION, true );
 	}

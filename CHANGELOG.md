@@ -4,6 +4,15 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Hinzugefügt (Vergleichsformate, ADR-0013)
+- bid-catalog: neues Format „Dies oder das?“ (`dies-oder-das`), auch auf bestehenden Installationen einmal nachgetragen (`Seeder::FORMATS_VERSION`). Theme: Format nutzt das Vergleichs-Symbol.
+- bid-sources: „Dies oder das?“-Beiträge zeigen vor „Häufige Fragen“ je Seite ein kleines Amazon-Regal („Für Team …“), gepflegt im Editor-Kasten „Regale je Seite“ (`Amazon\Duel`).
+- bid-sources: Steckbrief-Vergleich `[bid_amazon_vergleich asins="…"]` für 2–3 Produkte, nur mit Angaben, die Amazon liefert; leere Zeilen fallen weg (`Amazon\Compare`).
+- bid-sources: „Gibt’s bei Amazon in 7 Farben und 5 Größen“ am Produkt-Highlight und im Steckbrief, aus `getVariations` (`Amazon\Variants`). Schema 4 mit `parent_asin` und `specs`.
+- bid-sources: Schalter je Format unter Produkte → „4. Vergleiche“ (Option `bid_amazon_formats`).
+- bid-advisor 0.3.0: Schnellcheck „Brauch ich das?“ (Inhaltstyp `bid_check`, Menü „Schnellchecks“, Kurzcode `[bid_schnellcheck]`), Auswertung nur im Browser. 11 Startchecks.
+- bid-core: 11 Startbeiträge „Dies oder das?“ (je Welt einer, mit Tabelle, Schnellcheck und FAQ) in `data/posts/dies-oder-das.json`; Startbeiträge können Tabellen enthalten (`table:`).
+
 ### Hinzugefügt (Gestaffelte Google-Freigabe, ADR-0012)
 - bid-catalog: neue Seite BrauchIchDoch → Google-Freigabe. Beiträge, Durchblicke und Kollektionen gehen in Chargen an Suchmaschinen (Standard 200 alle 3 Tage, einstellbar). Bis zur Freigabe tragen sie `noindex, follow` und fehlen in der Sitemap; Besucher sehen sie normal. Startseite, Seiten, Welten und Kategorien sind immer freigegeben.
 - Rangfolge nach dokumentierter Punktregel (Typ, interne Links, Umfang, FAQ), reihum je Welt. Fortschritt, Vorschau der nächsten 30, Verlauf, Knopf „Jetzt freigeben“, Staffelung und Automatik einzeln abschaltbar.
