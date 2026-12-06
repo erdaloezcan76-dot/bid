@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Datenschutz-Scan: Seitenliste)
+- Die Liste „Geprüfte Seiten“ ist jetzt eine Tabelle mit Status, Adresse, Titel der Antwort, Größe und Zahl der Skripte. Antworten ohne Theme und Cookie-Banner (Wartungs- oder Sperrseite) werden als solche markiert und zählen nicht mehr als geprüft. Fehlt auf dem Server die PHP-Erweiterung „dom“, sagt die Seite das.
+
 ### Geändert (Seiten mittig, „Über uns“ mit Bühne)
 - Theme 0.12.0: Seiten (Rechtsseiten, Cookies, So arbeiten wir) stehen als Lesespalte mittig statt linksbündig (Klasse `bid-page` in `templates/page.html`).
 - Theme: eigene Vorlage `templates/page-ueber-uns.html` mit dunkler Bühne (Pattern `about-hero`: Ansage „Wir verkaufen nichts.“, Planet mit Umlaufbahnen, Sticker „Brauch ich ~~nicht~~ doch!“, Etiketten; reines CSS, Bewegung nur ohne „reduzierte Bewegung“). Text darunter als Magazin-Karten (`brauchichdoch_about_copy()`, je h2 eine Karte, Listen und letzter Abschnitt breit).

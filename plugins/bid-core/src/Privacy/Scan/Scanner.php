@@ -270,6 +270,21 @@ final class Scanner {
 	}
 
 	/**
+	 * Kurzprüfung einer Antwort: Titel, Zahl der Skripte und ob es nach der eigenen WordPress-Seite aussieht.
+	 *
+	 * @param string $body HTML.
+	 * @return array{title: string, scripts: int, site: bool}
+	 */
+	public static function page_check( string $body ): array {
+		$title = 1 === preg_match( '#<title[^>]*>(.*?)</title>#is', $body, $m ) ? trim( html_entity_decode( wp_strip_all_tags( $m[1] ), ENT_QUOTES ) ) : '';
+		return array(
+			'title'   => mb_substr( $title, 0, 120 ),
+			'scripts' => (int) preg_match_all( '#<script\b#i', $body ),
+			'site'    => str_contains( $body, 'id="bid-consent"' ) || str_contains( $body, '/wp-content/themes/brauchichdoch/' ),
+		);
+	}
+
+	/**
 	 * Scan ausführen und Ergebnis speichern.
 	 *
 	 * @param string $trigger Anlass (cron, manual, change).
@@ -312,10 +327,18 @@ final class Scanner {
 			} elseif ( '' === $note && 503 === $got['code'] ) {
 				$note = __( 'Gesperrt: Wartungsmodus (503). Die Seite lässt sich erst ohne Wartungsmodus vollständig prüfen.', 'bid-core' );
 			}
+			$check = self::page_check( $got['body'] );
+			if ( '' === $note && 200 === $got['code'] && ! $check['site'] ) {
+				$note = __( 'Antwort sieht nicht nach der Website aus (kein Theme, kein Cookie-Banner), vermutlich eine Wartungs- oder Sperrseite. Diese Seite zählt nicht als geprüft.', 'bid-core' );
+			}
 			$pages[] = array(
-				'url'  => $url,
-				'code' => $got['code'],
-				'note' => $note,
+				'url'     => $url,
+				'code'    => $got['code'],
+				'note'    => $note,
+				'title'   => $check['title'],
+				'bytes'   => strlen( $got['body'] ),
+				'scripts' => $check['scripts'],
+				'site'    => $check['site'],
 			);
 			foreach ( $got['cookies'] as $name ) {
 				$add( 'cookie', $name, $url, __( 'Set-Cookie vom Server', 'bid-core' ) );
@@ -383,8 +406,9 @@ final class Scanner {
 			$first[ $id ]                  = (int) ( $first[ $id ] ?? $now );
 			$findings[ $id ]['first_seen'] = $first[ $id ];
 		}
-		$checked = count( array_filter( $pages, static fn( array $p ): bool => 200 === $p['code'] || 404 === $p['code'] ) );
+		$checked = count( array_filter( $pages, static fn( array $p ): bool => ( 200 === $p['code'] || 404 === $p['code'] ) && $p['site'] ) );
 		$result  = array(
+			'dom'      => class_exists( \DOMDocument::class ),
 			'time'     => $now,
 			'trigger'  => $trigger,
 			'pages'    => $pages,
@@ -415,7 +439,7 @@ final class Scanner {
 	/**
 	 * Letztes Ergebnis, geteilt in bekannt und unbekannt.
 	 *
-	 * @return array{time: int, checked: int, pages: array<int, array<string, mixed>>, known: array<string, array<string, mixed>>, unknown: array<string, array<string, mixed>>}
+	 * @return array{dom: bool, time: int, checked: int, pages: array<int, array<string, mixed>>, known: array<string, array<string, mixed>>, unknown: array<string, array<string, mixed>>}
 	 */
 	public static function last(): array {
 		$result   = get_option( self::RESULT, array() );
@@ -423,6 +447,7 @@ final class Scanner {
 		$findings = is_array( $result['findings'] ?? null ) ? $result['findings'] : array();
 		$split    = Inventory::split( $findings, self::known() );
 		return array(
+			'dom'     => (bool) ( $result['dom'] ?? true ),
 			'time'    => (int) ( $result['time'] ?? 0 ),
 			'checked' => (int) ( $result['checked'] ?? 0 ),
 			'pages'   => is_array( $result['pages'] ?? null ) ? $result['pages'] : array(),

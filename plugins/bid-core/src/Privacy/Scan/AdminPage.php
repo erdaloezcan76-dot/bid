@@ -186,11 +186,21 @@ final class AdminPage {
 		} else {
 			/* translators: 1: Datum, 2: geprüfte Seiten, 3: Seiten gesamt. */
 			echo '<p>' . esc_html( sprintf( __( '%1$s, %2$d von %3$d Seiten geprüft.', 'bid-core' ), wp_date( 'd.m.Y H:i', $last['time'] ), $last['checked'], count( $last['pages'] ) ) ) . '</p>';
-			echo '<details><summary>' . esc_html__( 'Geprüfte Seiten', 'bid-core' ) . '</summary><ul>';
-			foreach ( $last['pages'] as $page ) {
-				echo '<li><code>' . esc_html( (string) $page['code'] ) . '</code> ' . esc_html( (string) $page['url'] ) . ( '' !== (string) $page['note'] ? ' – <strong>' . esc_html( (string) $page['note'] ) . '</strong>' : '' ) . '</li>';
+			if ( ! $last['dom'] ) {
+				echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Auf dem Server fehlt die PHP-Erweiterung „dom“. Ohne sie kann der Scan die Seiten nicht auswerten. Bitte im Hostinger-Panel unter PHP-Konfiguration „dom“ einschalten.', 'bid-core' ) . '</p></div>';
 			}
-			echo '</ul></details>';
+			echo '<h3>' . esc_html__( 'Geprüfte Seiten', 'bid-core' ) . '</h3>';
+			echo '<table class="widefat striped" style="max-width:1100px"><thead><tr><th>' . esc_html__( 'Status', 'bid-core' ) . '</th><th>' . esc_html__( 'Adresse', 'bid-core' ) . '</th><th>' . esc_html__( 'Titel der Antwort', 'bid-core' ) . '</th><th>' . esc_html__( 'Größe', 'bid-core' ) . '</th><th>' . esc_html__( 'Skripte', 'bid-core' ) . '</th><th>' . esc_html__( 'Hinweis', 'bid-core' ) . '</th></tr></thead><tbody>';
+			foreach ( $last['pages'] as $page ) {
+				$url = (string) ( $page['url'] ?? '' );
+				echo '<tr><td><code>' . esc_html( (string) ( $page['code'] ?? '' ) ) . '</code></td>';
+				echo '<td><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $url ) . '</a></td>';
+				echo '<td>' . esc_html( (string) ( $page['title'] ?? '' ) ) . '</td>';
+				echo '<td>' . esc_html( (string) size_format( (int) ( $page['bytes'] ?? 0 ) ) ) . '</td>';
+				echo '<td>' . esc_html( (string) ( $page['scripts'] ?? '' ) ) . '</td>';
+				echo '<td><strong>' . esc_html( (string) ( $page['note'] ?? '' ) ) . '</strong></td></tr>';
+			}
+			echo '</tbody></table>';
 		}
 		echo '<form method="post" action="' . esc_url( $post ) . '" style="margin:12px 0">';
 		wp_nonce_field( self::RUN );
