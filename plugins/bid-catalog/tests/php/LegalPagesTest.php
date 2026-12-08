@@ -33,23 +33,6 @@ final class LegalPagesTest extends TestCase {
 		parent::setUp();
 		Monkey\setUp();
 		$this->meta = array();
-		Functions\when( 'sanitize_title' )->alias( static fn( string $s ): string => strtolower( trim( $s ) ) );
-		Functions\when( 'get_page_by_path' )->alias(
-			static function ( string $slug ) {
-				$ids = array(
-					'impressum'   => 11,
-					'datenschutz' => 12,
-					'cookies'     => 13,
-				);
-				if ( ! isset( $ids[ $slug ] ) ) {
-					return null;
-				}
-				$post     = new \WP_Post();
-				$post->ID = $ids[ $slug ];
-				return $post;
-			}
-		);
-		Functions\when( 'get_option' )->justReturn( 12 );
 		Functions\when( 'get_post_meta' )->alias( fn( int $id, string $key ): string => $this->meta[ $id ][ $key ] ?? '' );
 		Functions\when( 'update_post_meta' )->alias(
 			function ( int $id, string $key, string $value ): bool {
@@ -68,26 +51,25 @@ final class LegalPagesTest extends TestCase {
 	}
 
 	/**
-	 * Standard-Slugs, Filter wird beachtet.
+	 * Standard-Slugs, Filter wird beachtet und bereinigt.
 	 */
 	public function test_slugs(): void {
 		$this->assertSame( LegalPages::DEFAULT_SLUGS, LegalPages::slugs() );
-		Monkey\Filters\expectApplied( 'bid_seo_legal_page_slugs' )->andReturn( array( 'Impressum', '', 'impressum', 'agb' ) );
-		$this->assertSame( array( 'impressum', 'agb' ), LegalPages::slugs() );
+		Monkey\Filters\expectApplied( 'bid_seo_legal_page_slugs' )->andReturn( array( ' Impressum', '', 'impressum', 'agb/x' ) );
+		$this->assertSame( array( 'impressum', 'agbx' ), LegalPages::slugs() );
 	}
 
 	/**
-	 * Vorhandene Seiten werden genau einmal markiert, Datenschutzseite nicht doppelt.
+	 * Seiten werden genau einmal markiert; ein entfernter Haken bleibt entfernt.
 	 */
-	public function test_apply_once(): void {
-		$this->assertSame( array( 11, 12, 13 ), LegalPages::page_ids() );
-		$this->assertSame( 3, LegalPages::apply() );
+	public function test_mark_once(): void {
+		$this->assertSame( 3, LegalPages::mark( array( 11, 12, 13 ) ) );
 		$this->assertSame( '1', $this->meta[11]['bid_noindex'] );
 		$this->assertSame( '1', $this->meta[13]['bid_legal_noindex_set'] );
 
-		// E nimmt den Haken heraus: er wird nicht erneut gesetzt.
 		unset( $this->meta[11]['bid_noindex'] );
-		$this->assertSame( 0, LegalPages::apply() );
+		$this->assertSame( 1, LegalPages::mark( array( 11, 12, 13, 14 ) ) );
 		$this->assertArrayNotHasKey( 'bid_noindex', $this->meta[11] );
+		$this->assertSame( '1', $this->meta[14]['bid_noindex'] );
 	}
 }

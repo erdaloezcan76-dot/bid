@@ -37,7 +37,7 @@ final class LegalPages {
 	 */
 	public static function register(): void {
 		if ( is_admin() ) {
-			add_action( 'admin_init', array( self::class, 'apply' ) );
+			add_action( 'admin_init', array( self::class, 'run' ) );
 		}
 	}
 
@@ -53,7 +53,24 @@ final class LegalPages {
 		 * @param list<string> $slugs Slugs.
 		 */
 		$slugs = (array) apply_filters( 'bid_seo_legal_page_slugs', self::DEFAULT_SLUGS );
-		return array_values( array_unique( array_filter( array_map( static fn( $slug ): string => sanitize_title( (string) $slug ), $slugs ) ) ) );
+		return self::clean( $slugs );
+	}
+
+	/**
+	 * Slugs vereinheitlichen: klein, nur a–z, 0–9 und Bindestrich, ohne Dubletten.
+	 *
+	 * @param array<mixed> $slugs Slugs.
+	 * @return list<string>
+	 */
+	public static function clean( array $slugs ): array {
+		$out = array();
+		foreach ( $slugs as $slug ) {
+			$slug = (string) preg_replace( '/[^a-z0-9-]/', '', strtolower( trim( (string) $slug ) ) );
+			if ( '' !== $slug && ! in_array( $slug, $out, true ) ) {
+				$out[] = $slug;
+			}
+		}
+		return $out;
 	}
 
 	/**
@@ -77,13 +94,21 @@ final class LegalPages {
 	}
 
 	/**
+	 * Admin-Aufruf: Rechtsseiten suchen und markieren.
+	 */
+	public static function run(): void {
+		self::mark( self::page_ids() );
+	}
+
+	/**
 	 * Haken einmalig je Seite setzen.
 	 *
+	 * @param list<int> $ids Seiten.
 	 * @return int Anzahl neu markierter Seiten.
 	 */
-	public static function apply(): int {
+	public static function mark( array $ids ): int {
 		$count = 0;
-		foreach ( self::page_ids() as $id ) {
+		foreach ( $ids as $id ) {
 			if ( '1' === (string) get_post_meta( $id, self::META_DONE, true ) ) {
 				continue;
 			}
