@@ -93,7 +93,9 @@ final class Client {
 	 */
 	public static function daily_limit(): int {
 		$limit = get_option( self::LIMIT_OPTION, self::DEFAULT_LIMIT );
-		return is_numeric( $limit ) ? max( 0, (int) $limit ) : self::DEFAULT_LIMIT;
+		$limit = is_numeric( $limit ) ? max( 0, (int) $limit ) : self::DEFAULT_LIMIT;
+		// Mehrere Seiten teilen sich den Partnerzugang: diese Seite nutzt höchstens ihr eigenes Tagesbudget (Pace).
+		return min( $limit, Pace::site_budget() );
 	}
 
 	/**
@@ -116,7 +118,7 @@ final class Client {
 		}
 		$usage = self::usage();
 		if ( ! $usage->allows( self::daily_limit() ) ) {
-			return self::result( false, __( 'Tageskontingent für Amazon-Anfragen erreicht.', 'bid-sources' ) );
+			return self::result( false, __( 'Tagesbudget dieser Seite für Amazon-Anfragen erreicht. Es geht morgen weiter.', 'bid-sources' ) );
 		}
 		$token = self::token();
 		if ( '' === $token ) {

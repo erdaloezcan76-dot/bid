@@ -27,9 +27,73 @@ final class ProductsPage {
 	 */
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 30 );
-		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats', 'claims', 'textlinks' ) as $action ) {
+		add_action( 'admin_notices', array( self::class, 'notices' ) );
+		foreach ( array( 'search', 'pin', 'remove', 'keywords', 'fill', 'test', 'extras', 'formats', 'claims', 'textlinks', 'budget' ) as $action ) {
 			add_action( 'admin_post_bid_products_' . $action, array( self::class, 'handle_' . $action ) );
 		}
+	}
+
+	/**
+	 * Zustand für den Hinweis oben im Admin (ohne WordPress testbar): rot bei gesperrtem Zugang, gelb bei Drosselung.
+	 *
+	 * @param array{kind: string, streak: int, until: int, creds: string} $backoff Störungszustand.
+	 * @param bool                                                        $active  Pause läuft gerade.
+	 * @param bool                                                        $slow    Heute langsamer nach Drosselung.
+	 * @return string error, warning oder leer.
+	 */
+	public static function notice_level( array $backoff, bool $active, bool $slow ): string {
+		if ( $active && Backoff::AUTH === $backoff['kind'] ) {
+			return 'error';
+		}
+		if ( ( $active && Backoff::THROTTLE === $backoff['kind'] ) || $slow ) {
+			return 'warning';
+		}
+		return '';
+	}
+
+	/**
+	 * Roter Hinweis bei gesperrtem Zugang, gelber bei Drosselung, auf allen Admin-Seiten für die Redaktion.
+	 */
+	public static function notices(): void {
+		if ( ! current_user_can( self::CAP ) || ! Credentials::configured() ) {
+			return;
+		}
+		$backoff = Backoff::current();
+		$active  = Backoff::paused();
+		$level   = self::notice_level( $backoff, $active, Pace::slow() );
+		if ( '' === $level ) {
+			return;
+		}
+		/* translators: %s: Datum und Uhrzeit. */
+		$until = $active ? ' ' . sprintf( __( 'Nächster Versuch: %s.', 'bid-sources' ), wp_date( 'd.m.Y H:i', $backoff['until'] ) ) : '';
+		if ( 'error' === $level ) {
+			$text = __( 'Amazon lehnt den Zugang gerade ab. Die Seite fragt vorerst nicht weiter und versucht es später von selbst. Bitte Zugangsdaten und Freischaltung im PartnerNet prüfen.', 'bid-sources' );
+		} elseif ( $active ) {
+			$text = __( 'Amazon bremst gerade (Drosselung). Die Seite macht eine Pause und fragt danach bis Tagesende nur halb so schnell.', 'bid-sources' );
+		} else {
+			$text = __( 'Amazon hat heute gebremst. Die Seite fragt bis Mitternacht (UTC) nur halb so schnell.', 'bid-sources' );
+		}
+		printf(
+			'<div class="notice notice-%1$s"><p><strong>%2$s</strong> %3$s%4$s <a href="%5$s">%6$s</a></p></div>',
+			esc_attr( $level ),
+			esc_html__( 'Amazon:', 'bid-sources' ),
+			esc_html( $text ),
+			esc_html( (string) $until ),
+			esc_url( self::url() ),
+			esc_html__( 'Abruf-Übersicht', 'bid-sources' )
+		);
+	}
+
+	/**
+	 * Tagesbudget dieser Seite speichern.
+	 */
+	public static function handle_budget(): void {
+		self::guard( 'budget' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
+		$budget = Pace::clean_budget( absint( wp_unslash( $_POST['bid_site_budget'] ?? 0 ) ) );
+		update_option( Pace::SITE_BUDGET_OPTION, $budget, false );
+		/* translators: %d: Anfragen je Tag. */
+		self::back( sprintf( __( 'Gespeichert: höchstens %d Amazon-Anfragen am Tag für diese Seite.', 'bid-sources' ), $budget ), true, array() );
 	}
 
 	/**
@@ -524,16 +588,17 @@ final class ProductsPage {
 		$rows = array(
 			/* translators: 1: gefüllte Boxen, 2: wartende Boxen. */
 			__( 'Boxen (in den letzten 7 Tagen angesehen)', 'bid-sources' ) => sprintf( __( '%1$d gefüllt, %2$d warten auf Daten', 'bid-sources' ), max( 0, $boxes['seen'] - $boxes['pending'] ), $boxes['pending'] ),
-			/* translators: 1: Anfragen heute, 2: davon Fehler. */
-			__( 'Anfragen heute', 'bid-sources' )          => sprintf( __( '%1$d (davon %2$d Fehler)', 'bid-sources' ), $usage->count, $usage->errors ),
+			/* translators: 1: Anfragen heute, 2: davon Fehler, 3: Tagesbudget. */
+			__( 'Anfragen heute', 'bid-sources' )          => sprintf( __( '%1$d (davon %2$d Fehler) von höchstens %3$d', 'bid-sources' ), $usage->count, $usage->errors, Client::daily_limit() ) . ( Pace::slow() ? ' ' . __( '(heute halbes Tempo nach Drosselung)', 'bid-sources' ) : '' ),
 			__( 'Fehler in Folge', 'bid-sources' )         => (string) $backoff['streak'],
 			__( 'Nächster Versuch', 'bid-sources' )        => $next > 0
 				? wp_date( 'd.m.Y H:i', $next ) . ( $backoff['until'] > time() ? ' ' . __( '(Pause nach Störung, danach geht es von selbst weiter)', 'bid-sources' ) : '' )
 				: __( 'nicht eingeplant', 'bid-sources' ),
 			__( 'Leere Regale mit Suchbegriffen', 'bid-sources' ) => (string) $empty,
 			__( 'Letzter Hintergrundlauf', 'bid-sources' ) => $run['started'] > 0
-				/* translators: 1: Startzeit, 2: Name des Laufs, 3: Anfragen, 4: Ergebnis. */
-				? sprintf( __( 'Start %1$s (%2$s), %3$d Anfragen, %4$s', 'bid-sources' ), wp_date( 'd.m.Y H:i:s', $run['started'] ), $run['hook'], $run['requests'], $run['aborted'] ? __( 'ABGEBROCHEN', 'bid-sources' ) : __( 'ohne Abbruch', 'bid-sources' ) )
+				/* translators: 1: Startzeit, 2: Endzeit, 3: Dauer in Sekunden, 4: Name des Laufs, 5: Anfragen, 6: Ergebnis. */
+				? sprintf( __( 'Start %1$s, Ende %2$s (%3$d s, %4$s), %5$d Anfragen, %6$s', 'bid-sources' ), wp_date( 'd.m.Y H:i:s', $run['started'] ), wp_date( 'H:i:s', max( $run['started'], $run['finished'] ) ), max( 0, $run['finished'] - $run['started'] ), $run['hook'], $run['requests'], $run['aborted'] ? __( 'ABGEBROCHEN', 'bid-sources' ) : __( 'ohne Abbruch', 'bid-sources' ) )
+					. ( $run['finished'] - $run['started'] > RunLog::LIMIT ? ' ' . __( '(länger als 1 Minute)', 'bid-sources' ) : '' )
 				: __( 'noch keiner protokolliert', 'bid-sources' ),
 			__( 'Letzte Fehlermeldung im Hintergrund', 'bid-sources' ) => '' !== $run['error']
 				? wp_date( 'd.m.Y H:i:s', $run['error_time'] ) . ' (' . $run['error_hook'] . '): ' . $run['error']
@@ -544,6 +609,11 @@ final class ProductsPage {
 		}
 		echo '</tbody></table>';
 		echo '<p class="description">' . esc_html__( 'Seiten fragen Amazon nie selbst ab. Fehlende Daten werden vorgemerkt und im Hintergrund geladen, höchstens 15 Anfragen je Lauf, zuletzt angesehene Boxen zuerst. Bis dahin zeigen die Boxen Ersatzkacheln.', 'bid-sources' ) . '</p>';
+		echo '<p>' . self::form( 'budget' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+		echo '<label for="bid-site-budget"><strong>' . esc_html__( 'Tagesbudget dieser Seite', 'bid-sources' ) . '</strong></label> ';
+		echo '<input type="number" min="1" max="' . esc_attr( (string) Pace::MAX_SITE_BUDGET ) . '" id="bid-site-budget" name="bid_site_budget" class="small-text" value="' . esc_attr( (string) Pace::site_budget() ) . '" /> ';
+		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
+		echo ' <span class="description">' . esc_html__( 'Anfragen je Tag. Alle Seiten mit demselben Amazon-Partnerzugang teilen sich dessen Grenze: Die Budgets aller Seiten zusammen sollten darunter bleiben.', 'bid-sources' ) . '</span></form></p>';
 		if ( Credentials::configured() ) {
 			echo '<p>' . self::form( 'fill' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
 			submit_button( __( 'Offene Boxen jetzt laden', 'bid-sources' ), 'secondary', 'submit', false );

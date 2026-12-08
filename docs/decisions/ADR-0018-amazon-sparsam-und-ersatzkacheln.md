@@ -46,3 +46,12 @@ Bestandsaufnahme am 08.12.2026 (vor dieser Änderung):
 - Erwartet: deutlich weniger getItems-Anfragen, Suchen nur für angesehene Boxen; „Anfragen heute“ im Admin wird vor und nach dem Einspielen verglichen.
 - Datenbank: neue Spalte `kind` in `bid_amazon_items` (Schema 5, per dbDelta beim nächsten Admin-Aufruf).
 - Boxen wirken bei Störungen nie leer; Klicks auf Kacheln führen direkt zu Amazon mit Partner-Tag.
+
+## Nachtrag 08.12.2026: Tempo, Drosselung und gemeinsames Kontingent (Vorgabe von E)
+
+- **Tagesbudget je Seite:** E betreibt 4 Seiten mit demselben Amazon-Partnerzugang. Diese Seiten teilen sich die Anfragen-Grenze. Darum gilt `min(bid_amazon_daily_limit, bid_amazon_site_budget)`. Das Budget ist unter BrauchIchDoch → Produkte einstellbar, der Standardwert ist 1.500 [ANNAHME: 4 × 1.500 bleibt unter der Startgrenze von 8.640 je Tag].
+- **Drosselung:** „RequestThrottled“ oder HTTP 429 löst eine Pause aus (Backoff). Danach fragt die Seite bis Mitternacht (UTC) im halben Tempo: halbes 10-Minuten-Fenster, doppelter Abstand zwischen Anfragen und halbes Budget je Lauf (`Amazon\Pace`, Option `bid_amazon_slow_day`).
+- **Verteilung:** Reine Erneuerungen verbrauchen je Stunde höchstens ein Zweiundzwanzigstel der Regale. Bei Beiträgen ist es ein 168stel. Leere und wartende Boxen gehen immer vor. Ein baldiger Folgelauf wird nur für sie eingeplant (Option `bid_amazon_spread`).
+- **Hinweise im Admin:** Ein gelber Hinweis erscheint bei Drosselung oder halbem Tempo, ein roter bei gesperrtem Zugang (Backoff `auth`). Beide zeigen sich auf allen Admin-Seiten für die Redaktion.
+- **Läufe unter 1 Minute:** Die Warteschlange beginnt nach 35 Sekunden keinen neuen Schritt mehr. Das Laufprotokoll (`Amazon\RunLog`) zeigt Start, Ende, Dauer, Anfragen, Abbruch und die letzte Fehlermeldung.
+- **Server-Cron:** Er soll künftig jede Minute laufen statt alle 5 Minuten. Diese Änderung am Hostinger-Cron nimmt Claude erst nach E's Freigabe vor.

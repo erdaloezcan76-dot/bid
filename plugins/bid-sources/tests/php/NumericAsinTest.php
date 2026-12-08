@@ -199,6 +199,7 @@ final class NumericAsinTest extends TestCase {
 		$this->assertSame( 1, $log['requests'] );
 		$this->assertSame( Refresher::HOOK, $log['hook'] );
 		$this->assertGreaterThan( 0, $log['started'] );
+		$this->assertGreaterThanOrEqual( $log['started'], $log['finished'] );
 
 		// 3. Die ASIN ging als Text an Amazon, nie als JSON-Zahl.
 		$this->assertCount( 1, $this->sent );

@@ -18,13 +18,14 @@ namespace BrauchIchDoch\Sources\Amazon;
  */
 final class Demand {
 
-	public const OPTION     = 'bid_amazon_demand_state';
-	public const MAX_BOXES  = 600;
-	public const MAX_ASINS  = 1000;
-	public const MAX_AGE    = 604800;
-	public const TOUCH      = 900;
-	public const SEED       = 'bid_amazon_demand_seeded';
-	public const QUEUE_HOOK = 'bid_amazon_queue';
+	public const OPTION        = 'bid_amazon_demand_state';
+	public const MAX_BOXES     = 600;
+	public const MAX_ASINS     = 1000;
+	public const MAX_AGE       = 604800;
+	public const TOUCH         = 900;
+	public const SEED          = 'bid_amazon_demand_seeded';
+	public const QUEUE_HOOK    = 'bid_amazon_queue';
+	public const STEP_DEADLINE = 35;
 
 	/**
 	 * In diesem Aufruf gesehene Boxen (Schlüssel => wartet auf Daten).
@@ -239,9 +240,20 @@ final class Demand {
 	 * Bricht ein Schritt mit einem Fehler ab, laufen die anderen trotzdem (der Fehler steht im Laufprotokoll).
 	 */
 	public static function run_queue(): void {
-		RunLog::run( 'regale', array( Shelf::class, 'refresh_all' ) );
-		RunLog::run( 'weitere-regale', array( Extras::class, 'run' ) );
-		RunLog::run( 'einzelprodukte', array( Refresher::class, 'run' ) );
+		$start = time();
+		$steps = array(
+			'regale'         => array( Shelf::class, 'refresh_all' ),
+			'weitere-regale' => array( Extras::class, 'run' ),
+			'einzelprodukte' => array( Refresher::class, 'run' ),
+		);
+		foreach ( $steps as $name => $step ) {
+			if ( time() - $start >= self::STEP_DEADLINE ) {
+				// Läufe bleiben unter einer Minute; der Rest kommt im nächsten Lauf.
+				self::soon();
+				return;
+			}
+			RunLog::run( $name, $step );
+		}
 	}
 
 	/**

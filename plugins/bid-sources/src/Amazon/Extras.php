@@ -286,23 +286,32 @@ final class Extras {
 		);
 		$due   = array();
 		$never = array();
+		$total = 0;
 		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
 			$term_id = (int) $term_id;
 			$filled  = get_term_meta( $term_id, self::META_FILLED, true );
-			if ( '' !== Shelf::keywords( $term_id ) && self::is_due( $filled, time() ) ) {
+			if ( '' === Shelf::keywords( $term_id ) ) {
+				continue;
+			}
+			++$total;
+			if ( self::is_due( $filled, time() ) ) {
 				$due[]             = $term_id;
 				$never[ $term_id ] = '' === (string) $filled;
 			}
 		}
-		$due = Demand::order( $due, Demand::current()['boxes'], 'term', $never, time(), PHP_INT_MAX );
-		foreach ( array_slice( $due, 0, self::PER_RUN ) as $term_id ) {
+		$boxes = Demand::current()['boxes'];
+		$due   = Demand::order( $due, $boxes, 'term', $never, time(), PHP_INT_MAX );
+		// Erneuerungen gleichmäßig über den Tag (Pace), leere und wartende Kategorien zuerst.
+		$pick = Pace::pick( Pace::split( $due, $boxes, 'term', $never ), Pace::renew_left( 'extras', $total, Pace::TERM_HOURS ), self::PER_RUN );
+		Pace::renewed( 'extras', $pick['renew'] );
+		foreach ( $pick['ids'] as $term_id ) {
 			if ( ! self::fill( $term_id ) ) {
 				self::soon( Throttle::WINDOW + 30 );
 				return;
 			}
 		}
-		if ( count( $due ) > self::PER_RUN ) {
-			// Noch Kategorien offen: in fünf Minuten weiter.
+		if ( $pick['more'] ) {
+			// Noch leere oder wartende Kategorien offen: in fünf Minuten weiter.
 			self::soon();
 		}
 	}
