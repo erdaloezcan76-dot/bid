@@ -5,7 +5,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Behoben (Logo in den Google-Suchergebnissen)
-- Theme 0.15.1: Favicon zusätzlich als PNG in 48, 96 und 192 px und `favicon.ico` mit 16, 32 und 48 px. Google zeigt in den Suchergebnissen nur Icons, deren Kantenlänge ein Vielfaches von 48 px ist; bisher gab es nur 32 px (ICO) und SVG. Die Kopie von `favicon.ico` im Web-Root muss beim Hochladen mit getauscht werden.
+- Theme 0.15.2: Favicon zusätzlich als PNG in 48, 96 und 192 px und `favicon.ico` mit 16, 32 und 48 px. Google zeigt in den Suchergebnissen nur Icons, deren Kantenlänge ein Vielfaches von 48 px ist; bisher gab es nur 32 px (ICO) und SVG. Die Kopie von `favicon.ico` im Web-Root muss beim Hochladen mit getauscht werden.
+
+### Geändert (Theme 0.15.1)
+- Theme hat ein Vorschaubild (`screenshot.png`, 1200×900, Logo auf hellem Grund) für Design → Themes.
+- Theme-Autor ist jetzt „Netvee“ (netvee.de). Die Beschreibung nennt Systemschriften statt der entfernten Webfonts (ADR-0016).
 
 ### Behoben (Rechtsseiten nicht mehr bei Google)
 - bid-catalog `Seo\LegalPages`: Impressum, Datenschutz, Cookies und „Werbung und Partnerlinks“ (dazu die WordPress-Datenschutzseite) bekommen beim nächsten Admin-Aufruf einmalig den Haken „Nicht in Suchmaschinen“. Sie tragen dann `noindex, follow` und fehlen in der Sitemap. robots.txt sperrt sie bewusst nicht, damit Google das noindex sieht. Den Haken kann E je Seite im Kasten „Suchmaschinen“ wieder herausnehmen, er wird danach nicht erneut gesetzt. Slugs per Filter `bid_seo_legal_page_slugs`.
