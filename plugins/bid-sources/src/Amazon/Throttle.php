@@ -59,7 +59,9 @@ final class Throttle {
 	 */
 	public static function limit(): int {
 		$limit = get_option( self::LIMIT_OPTION, self::DEFAULT_LIMIT );
-		return is_numeric( $limit ) ? max( 1, min( 60, (int) $limit ) ) : self::DEFAULT_LIMIT;
+		$limit = is_numeric( $limit ) ? max( 1, min( 60, (int) $limit ) ) : self::DEFAULT_LIMIT;
+		// Nach einer Drosselung durch Amazon bis Tagesende nur halb so viele (Pace).
+		return Pace::halve( $limit, Pace::slow() );
 	}
 
 	/**
@@ -79,9 +81,10 @@ final class Throttle {
 		}
 		++$state['count'];
 		update_option( self::OPTION, $state, false );
+		$min = Pace::slow() ? self::GAP * 2 : self::GAP;
 		$gap = microtime( true ) - self::$last;
-		if ( $gap < self::GAP ) {
-			usleep( (int) ( ( self::GAP - $gap ) * 1000000 ) );
+		if ( $gap < $min ) {
+			usleep( (int) ( ( $min - $gap ) * 1000000 ) );
 		}
 		self::$last = microtime( true );
 		return true;

@@ -504,8 +504,9 @@ final class Shelf {
 
 	/**
 	 * Stündlicher Lauf (und bald nach Seitenaufrufen mit fehlenden Daten): höchstens 3 fällige Kategorien (älter als
-	 * 22 Stunden) und 6 fällige Beiträge (älter als eine Woche). Wartende und zuletzt angesehene Boxen zuerst; Boxen,
-	 * die 7 Tage niemand gesehen hat, werden nicht mehr erneuert. Bleibt etwas offen, folgt ein Lauf in 5 Minuten.
+	 * 22 Stunden) und 6 fällige Beiträge (älter als eine Woche). Wartende und leere Boxen zuerst; reine Erneuerungen
+	 * nur im Rahmen der Stundenquote (Pace), damit sie sich über den Tag verteilen. Boxen, die 7 Tage niemand gesehen
+	 * hat, werden nicht mehr erneuert. Bleiben dringende Boxen offen, folgt ein Lauf in 5 Minuten.
 	 */
 	public static function refresh_all(): void {
 		if ( ! Credentials::configured() || Client::paused() || ! taxonomy_exists( self::TAXONOMY ) ) {
@@ -527,9 +528,12 @@ final class Shelf {
 			$never[ (int) $term_id ]  = '' === (string) $filled;
 			$stamps[ (int) $term_id ] = self::stamp( $filled, get_term_meta( (int) $term_id, DefaultKeywords::META_TRIED, true ) );
 		}
-		$due  = Demand::order( self::due( $stamps, time(), self::TERM_MAX_AGE, PHP_INT_MAX ), $boxes, 'term', $never, time(), PHP_INT_MAX );
-		$more = count( $due ) > self::TERMS_PER_RUN;
-		foreach ( array_slice( $due, 0, self::TERMS_PER_RUN ) as $term_id ) {
+		$due = Demand::order( self::due( $stamps, time(), self::TERM_MAX_AGE, PHP_INT_MAX ), $boxes, 'term', $never, time(), PHP_INT_MAX );
+		// Erneuerungen gleichmäßig über den Tag (Pace), leere und wartende Boxen immer zuerst.
+		$pick = Pace::pick( Pace::split( $due, $boxes, 'term', $never ), Pace::renew_left( 'terms', count( $stamps ), Pace::TERM_HOURS ), self::TERMS_PER_RUN );
+		$more = $pick['more'];
+		Pace::renewed( 'terms', $pick['renew'] );
+		foreach ( $pick['ids'] as $term_id ) {
 			$result = self::fill( $term_id );
 			if ( ! $result['ok'] && Client::paused() ) {
 				Demand::soon( Throttle::WINDOW + 30 );
@@ -546,8 +550,10 @@ final class Shelf {
 			$stamps[ $post_id ] = self::stamp( $filled, get_post_meta( $post_id, DefaultKeywords::META_TRIED, true ) );
 		}
 		$due  = Demand::order( self::due( $stamps, time(), self::POST_MAX_AGE, PHP_INT_MAX ), $boxes, 'post', $never, time(), PHP_INT_MAX );
-		$more = $more || count( $due ) > self::POSTS_PER_RUN;
-		foreach ( array_slice( $due, 0, self::POSTS_PER_RUN ) as $post_id ) {
+		$pick = Pace::pick( Pace::split( $due, $boxes, 'post', $never ), Pace::renew_left( 'posts', count( $stamps ), Pace::POST_HOURS ), self::POSTS_PER_RUN );
+		$more = $more || $pick['more'];
+		Pace::renewed( 'posts', $pick['renew'] );
+		foreach ( $pick['ids'] as $post_id ) {
 			$result = self::fill_post( $post_id );
 			if ( ! $result['ok'] && Client::paused() ) {
 				Demand::soon( Throttle::WINDOW + 30 );

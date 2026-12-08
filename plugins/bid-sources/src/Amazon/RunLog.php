@@ -21,6 +21,7 @@ final class RunLog {
 
 	public const OPTION = 'bid_amazon_run_log';
 	public const MAX    = 300;
+	public const LIMIT  = 60;
 
 	/**
 	 * Verschachtelungstiefe (Schritte innerhalb eines Laufs speichern nicht selbst).
@@ -76,7 +77,7 @@ final class RunLog {
 		}
 		$error       = '' !== $error ? $error : self::$inner;
 		self::$inner = '';
-		self::save( $hook, $started, RunGuard::used() - $before, $error );
+		self::save( $hook, $started, time(), RunGuard::used() - $before, $error );
 		return '' === $error;
 	}
 
@@ -108,15 +109,17 @@ final class RunLog {
 	 * @param mixed  $stored   Bisheriger Stand.
 	 * @param string $hook     Hook.
 	 * @param int    $started  Startzeit (Unix).
+	 * @param int    $finished Endzeit (Unix).
 	 * @param int    $requests Anfragen in diesem Lauf.
 	 * @param string $error    Fehlermeldung, leer bei Erfolg.
-	 * @return array{hook: string, started: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string}
+	 * @return array{hook: string, started: int, finished: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string}
 	 */
-	public static function next( mixed $stored, string $hook, int $started, int $requests, string $error ): array {
+	public static function next( mixed $stored, string $hook, int $started, int $finished, int $requests, string $error ): array {
 		$old = self::state( $stored );
 		return array(
 			'hook'       => $hook,
 			'started'    => $started,
+			'finished'   => max( $started, $finished ),
 			'requests'   => max( 0, $requests ),
 			'aborted'    => '' !== $error,
 			'error'      => '' !== $error ? $error : $old['error'],
@@ -129,13 +132,14 @@ final class RunLog {
 	 * Gespeicherten Stand bereinigen (ohne WordPress testbar).
 	 *
 	 * @param mixed $stored Gespeicherter Wert.
-	 * @return array{hook: string, started: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string}
+	 * @return array{hook: string, started: int, finished: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string}
 	 */
 	public static function state( mixed $stored ): array {
 		$stored = is_array( $stored ) ? $stored : array();
 		return array(
 			'hook'       => is_string( $stored['hook'] ?? null ) ? $stored['hook'] : '',
 			'started'    => is_numeric( $stored['started'] ?? null ) ? (int) $stored['started'] : 0,
+			'finished'   => is_numeric( $stored['finished'] ?? null ) ? (int) $stored['finished'] : 0,
 			'requests'   => is_numeric( $stored['requests'] ?? null ) ? max( 0, (int) $stored['requests'] ) : 0,
 			'aborted'    => ! empty( $stored['aborted'] ),
 			'error'      => is_string( $stored['error'] ?? null ) ? $stored['error'] : '',
@@ -147,7 +151,7 @@ final class RunLog {
 	/**
 	 * Aktueller Stand.
 	 *
-	 * @return array{hook: string, started: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string}
+	 * @return array{hook: string, started: int, finished: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string}
 	 */
 	public static function current(): array {
 		return self::state( get_option( self::OPTION ) );
@@ -158,10 +162,11 @@ final class RunLog {
 	 *
 	 * @param string $hook     Hook.
 	 * @param int    $started  Startzeit.
+	 * @param int    $finished Endzeit.
 	 * @param int    $requests Anfragen.
 	 * @param string $error    Fehler.
 	 */
-	private static function save( string $hook, int $started, int $requests, string $error ): void {
-		update_option( self::OPTION, self::next( get_option( self::OPTION ), $hook, $started, $requests, $error ), false );
+	private static function save( string $hook, int $started, int $finished, int $requests, string $error ): void {
+		update_option( self::OPTION, self::next( get_option( self::OPTION ), $hook, $started, $finished, $requests, $error ), false );
 	}
 }

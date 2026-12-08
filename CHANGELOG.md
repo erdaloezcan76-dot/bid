@@ -4,6 +4,13 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Amazon-Tempo und gemeinsames Kontingent, ADR-0018 Nachtrag)
+- bid-sources `Amazon\Pace`: Unter BrauchIchDoch → Produkte lässt sich ein eigenes Tagesbudget für Amazon-Anfragen je Seite einstellen (Standard 1.500), weil sich mehrere Seiten denselben Partnerzugang teilen. „Anfragen heute“ zeigt jetzt auch das Budget.
+- Meldet Amazon „RequestThrottled“ oder HTTP 429, pausiert die Seite und fragt danach bis Mitternacht (UTC) im halben Tempo.
+- Die tägliche Erneuerung der Regale verteilt sich gleichmäßig über den Tag, statt in Schüben zu laufen. Leere und wartende Boxen gehen immer vor.
+- Gelber Hinweis im Admin bei Drosselung, roter bei gesperrtem Zugang.
+- Das Laufprotokoll zeigt zusätzlich das Ende und die Dauer des Laufs. Die Warteschlange beginnt nach 35 Sekunden keinen neuen Schritt mehr, damit Läufe unter einer Minute bleiben.
+
 ### Behoben (Buch-ASINs nur aus Ziffern, Fund aus „Kauf bei Jack“)
 - bid-sources: ASINs nur aus Ziffern (z. B. ISBN 3832199370) werden überall als Text behandelt. PHP macht aus solchen Array-Schlüsseln eine Zahl; Funktionen mit `string $asin` hätten dann einen TypeError geworfen und den ganzen Hintergrundlauf abgebrochen. `Parser::asin()` nimmt jetzt auch Zahlen an (vorher fiel das Produkt still heraus), `Freshness::due()` und `Demand` geben Schlüssel als Text zurück, `Request::items()` schickt `itemIds` immer als Text, und `Store::get/track`, `Demand::missing`, `Shelf::pin/remove`, `Variants::enqueue`, `Client::get_variations` nehmen Text oder Zahl an.
 - Neu `Amazon\RunLog`: Alle Amazon-Hintergrundläufe (WP-Cron) fangen Fehler ab, statt abzubrechen. In der Warteschlange laufen die übrigen Schritte nach einem Fehler weiter. BrauchIchDoch → Produkte → „Abruf-Übersicht“ zeigt den letzten Lauf (Startzeit, Name, Anfragen, abgebrochen ja/nein) und die letzte Fehlermeldung mit Zeit (ohne Serverpfade, Option `bid_amazon_run_log`).

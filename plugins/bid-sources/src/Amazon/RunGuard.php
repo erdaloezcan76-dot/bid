@@ -74,7 +74,8 @@ final class RunGuard {
 	 */
 	public static function budget(): int {
 		$budget = get_option( self::BUDGET_OPTION, self::DEFAULT_BUDGET );
-		return is_numeric( $budget ) ? max( 1, min( 40, (int) $budget ) ) : self::DEFAULT_BUDGET;
+		$budget = is_numeric( $budget ) ? max( 1, min( 40, (int) $budget ) ) : self::DEFAULT_BUDGET;
+		return Pace::halve( $budget, Pace::slow() );
 	}
 
 	/**

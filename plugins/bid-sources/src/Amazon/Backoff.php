@@ -74,7 +74,7 @@ final class Backoff {
 	 * @param string $message Meldung von Amazon.
 	 */
 	public static function kind( int $code, string $message = '' ): string {
-		if ( 429 === $code ) {
+		if ( 429 === $code || 1 === preg_match( '/RequestThrottled|TooManyRequests|Throttl/i', $message ) ) {
 			return self::THROTTLE;
 		}
 		if ( 401 === $code || 403 === $code || 1 === preg_match( '/AssociateNotEligible|InvalidAssociate|Unauthorized|invalid_client|invalid_grant|AccessDenied/i', $message ) ) {
@@ -180,6 +180,10 @@ final class Backoff {
 		$next          = self::after_error( $state, $kind, $now, $retry_after, wp_rand( 0, 1000 ) / 1000 );
 		$next['creds'] = self::fingerprint();
 		update_option( self::OPTION, $next, false );
+		if ( self::THROTTLE === $kind ) {
+			// Nach der Pause für den Rest des Tages langsamer fragen.
+			Pace::mark_slow();
+		}
 		return max( 0, $next['until'] - $now );
 	}
 
