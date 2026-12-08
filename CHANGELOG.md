@@ -8,6 +8,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 - Theme hat ein Vorschaubild (`screenshot.png`, 1200×900, Logo auf hellem Grund) für Design → Themes.
 - Theme-Autor ist jetzt „Netvee“ (netvee.de). Die Beschreibung nennt Systemschriften statt der entfernten Webfonts (ADR-0016).
 
+### Behoben (Rechtsseiten nicht mehr bei Google)
+- bid-catalog `Seo\LegalPages`: Impressum, Datenschutz, Cookies und „Werbung und Partnerlinks“ (dazu die WordPress-Datenschutzseite) bekommen beim nächsten Admin-Aufruf einmalig den Haken „Nicht in Suchmaschinen“. Sie tragen dann `noindex, follow` und fehlen in der Sitemap. robots.txt sperrt sie bewusst nicht, damit Google das noindex sieht. Den Haken kann E je Seite im Kasten „Suchmaschinen“ wieder herausnehmen, er wird danach nicht erneut gesetzt. Slugs per Filter `bid_seo_legal_page_slugs`.
+
 ### Geändert (Amazon-Boxen sparsam und nie leer, ADR-0018)
 - bid-sources: Amazon wird nie beim Seitenaufruf abgefragt. Seiten merken nur, welche Boxen gezeigt wurden und wo Daten fehlen; ein Hintergrundlauf lädt das bald danach, zuletzt angesehene Boxen zuerst. Boxen, die 7 Tage niemand gesehen hat, werden nicht mehr erneuert.
 - Je Hintergrundlauf höchstens 15 Anfragen und 20 Sekunden, eine Sperre verhindert parallele Läufe. Das stündliche Nachladen fragt nur noch fehlende Produkte angesehener Boxen und fest gewählte Produkte ab, statt alle je gespeicherten; der Rest kommt mit der Tagessuche (jetzt nach 22 Stunden, damit nichts abläuft). Suche ohne Treffer: neuer Versuch nach 6 Stunden.

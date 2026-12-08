@@ -53,3 +53,9 @@ Ein eigenes Modul kennt Welten, Kategorien, Kernsätze und Formate und erzeugt d
 - Überschriften der Startseite: H1 beginnt mit „Brauch ich doch! Das Shopping-Magazin für Mode, Outdoor und Alltag“ (kleine Zeile über dem Slogan), H2 mit Suchbegriffen („Produktwelten: …“, „Neue Beiträge: …“, „Beitragsformate: …“), die Entdecken-Bereiche als H3 unter der H2 „Ideen, Fundstücke und Alltagshelfer“ (Filter `bid_advisor_area_heading`).
 - Text unten auf der Startseite: Inhalt der statischen Startseite, sonst Feld unter BrauchIchDoch → SEO, sonst eingebauter Starttext (`bid-catalog/data/front-text.html`, rund 330 Wörter, Template-Tag `bid_catalog_front_text()`).
 - noindex, nofollow auf der Testseite ist gewollt (ADR-0004) und fällt beim Livegang weg.
+
+## Nachtrag 08.12.2026: Rechtsseiten aus dem Index
+- Anlass: Impressum, Datenschutz und Cookie-Seite standen im Google-Index. Ursache: Seiten bekamen nur dann noindex, wenn der Haken „Nicht in Suchmaschinen“ von Hand gesetzt war oder der Text als dünn galt. Für die Rechtsseiten war nichts davon der Fall, also standen sie mit `index, follow` in der Sitemap.
+- Neu: `Seo\LegalPages` setzt beim Admin-Aufruf einmalig je Seite den Haken (Meta `bid_noindex`, Merker `bid_legal_noindex_set`) für `impressum`, `datenschutz`, `cookies`, `werbung-und-partnerlinks` und die WordPress-Datenschutzseite. Ergebnis: `noindex, follow`, nicht in der Sitemap. „Über uns“ und „So arbeiten wir“ bleiben indexiert (Vertrauenssignal).
+- Gesteuert wird im Kasten „Suchmaschinen“ je Seite; ein entfernter Haken wird nicht erneut gesetzt. Slugs per Filter `bid_seo_legal_page_slugs`.
+- robots.txt sperrt die Seiten nicht (ADR-0004), sonst sähe Google das noindex nie. Aus dem Index fallen sie beim nächsten Crawl; schneller geht es mit „Entfernen“ oder „URL prüfen“ in der Search Console.
