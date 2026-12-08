@@ -129,7 +129,7 @@ final class DiscoveryTest extends TestCase {
 		$area = Areas::sanitize( array( 'slug' => 'x', 'criterion' => 'latest', 'show' => 99 ) );
 		$this->assertSame( Areas::MAX_ITEMS, $area['show'] ?? 0 );
 		$areas = Areas::all( array( array( 'slug' => 'neu', 'label' => 'Neu', 'criterion' => 'latest', 'min' => 1, 'show' => 2 ) ) );
-		$html  = Render::all( $areas, fn( array $area ): array => array( 'label' => 'Neu', 'items' => $this->items( 5 ) ) );
+		$html  = Render::all( $areas, fn(): array => array( 'label' => 'Neu', 'items' => $this->items( 5 ) ) );
 		$this->assertSame( 2, substr_count( $html, '<li ' ) );
 	}
 

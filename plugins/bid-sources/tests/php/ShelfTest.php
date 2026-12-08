@@ -331,4 +331,3 @@ final class ShelfTest extends TestCase {
 		$this->assertLessThanOrEqual( Shelf::MAX_TITLE + 1, mb_strlen( Shelf::short_title( str_repeat( 'Wort ', 40 ), '' ) ) );
 	}
 }
-

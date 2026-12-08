@@ -654,10 +654,10 @@ final class Shelf {
 				$rows[] = $row;
 			}
 		}
-		$term   = $term_id > 0 ? get_term( $term_id, self::TAXONOMY ) : null;
-		$name   = $term instanceof WP_Term ? $term->name : '';
-		$top    = Extras::top_rows( array( $term_id ) );
-		$focus  = $post_id > 0 && Focus::enabled();
+		$term  = $term_id > 0 ? get_term( $term_id, self::TAXONOMY ) : null;
+		$name  = $term instanceof WP_Term ? $term->name : '';
+		$top   = Extras::top_rows( array( $term_id ) );
+		$focus = $post_id > 0 && Focus::enabled();
 		if ( $focus ) {
 			// Ein Regal je Beitrag (Focus): mit „Dies oder das?“-Regalen keine Seitenleiste, sonst ohne Top-Liste der Kategorie.
 			if ( 'duel' === Focus::source( $post_id ) ) {
