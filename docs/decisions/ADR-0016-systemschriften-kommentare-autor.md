@@ -37,3 +37,20 @@ Kommentare und Pingbacks zu; keine Unterstützung „comments“/„trackbacks�
 - Optik: Überschriften waren Archivo 800, jetzt die Systemschrift in 800 (bei SF und Roboto vorhanden). Systemschriften laufen etwas breiter; Abstände und Größen bleiben unverändert.
 - Weniger Anfragen und kein Schriftwechsel beim Laden (kein FOUT), besser für Core Web Vitals.
 - Der Anmeldename selbst lässt sich in WordPress nicht über die Oberfläche ändern. Wer ihn ändern will: neues Administratorkonto mit neutralem Login anlegen, damit anmelden, altes Konto löschen und Inhalte dem neuen zuordnen. [OFFEN] Entscheidung E.
+
+## Nachtrag 08.12.2026: Emoji, oEmbed, fremde Ressourcen-Hinweise
+
+Auf Wunsch von E derselbe Stand wie bei Tierstartklar: Beim Seitenaufruf geht keine Verbindung zu fremden Servern raus.
+
+Schon vorher da: Emoji-Skript auf der Besucherseite aus (`Hardening`, PR 33), Webfonts, Kommentare und Gravatar (oben), Amazon-Bilder und Einbettungen nur nach Einwilligung (`ExternalMedia`, `Consent`).
+
+Neu in bid-core `Privacy\Hardening` (Filter `bid_privacy_hardening`):
+- Emoji auch im Admin, in der Einbett-Ansicht und im klassischen Editor (TinyMCE-Erweiterung `wpemoji`) aus; `emoji_svg_url` ist `false`.
+- Ressourcen-Hinweise `dns-prefetch`, `preconnect`, `prefetch`, `prerender` zu fremden Hosts werden entfernt (z. B. `s.w.org`). Eigene Hinweise bleiben. Amazon-Bilder liefen nie über solche Hinweise, sie bleiben Platzhalter bis zur Einwilligung.
+- oEmbed als Anbieter aus: keine Erkennungslinks, kein `wp-embed`, keine Route `/wp-json/oembed/1.0`, `/embed/` leitet per 301 auf die normale Seite.
+- oEmbed als Nutzer: `embed_oembed_discover` aus, also nur die in WordPress eingebauten Anbieter. Deren iframes zeigt `ExternalMedia` weiter erst nach Einwilligung „Externe Medien“.
+- Kopf ohne RSD, `wlwmanifest` und Generator (WordPress-Version).
+
+Datenschutzerklärung: Abschnitt 8 nennt Emoji und oEmbed (`Legal\Contact::PRIVACY_EXTRAS`). Die veröffentlichte Seite wird beim nächsten Admin-Aufruf einmalig angepasst (Option `bid_privacy_text_version`), solange der alte Satz dort unverändert steht; sonst über „Angaben in Impressum und Datenschutz einsetzen“. Rechtstexte-Generator und Datenschutz-Scan kennen die neuen Fakten.
+
+Schriften: Theme und Plugins laden keine Schriftdateien. Die Archivo-/Inter-TTFs in `bid-catalog/assets/fonts` nutzt nur der Server für Vorschaubilder (ADR-0011).

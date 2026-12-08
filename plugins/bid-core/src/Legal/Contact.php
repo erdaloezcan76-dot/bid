@@ -109,6 +109,24 @@ final class Contact {
 	// phpcs:enable WordPress.Arrays.MultipleStatementAlignment
 
 	/**
+	 * Abschnitt 8 der Datenschutz-Vorlage: Emoji und oEmbed sind abgeschaltet (Nachtrag ADR-0016, 08.12.2026).
+	 * Wird einmalig automatisch und mit dem Knopf „Angaben einsetzen“ getauscht, solange der alte Wortlaut dort steht.
+	 */
+	public const PRIVACY_EXTRAS = array(
+		'<li>Keine Kommentarfunktion und keine Profilbilder (kein Gravatar). ' => '<li>Keine Kommentarfunktion, keine Profilbilder (kein Gravatar) und keine Emoji-Grafiken von WordPress-Servern: Emojis zeigt dein Gerät selbst an. Unsere Seiten bieten auch keine Einbett-Funktion (oEmbed) für andere Websites an. ',
+	);
+
+	/**
+	 * Merker der einmaligen Anpassung der veröffentlichten Datenschutzerklärung.
+	 */
+	public const PRIVACY_TEXT_OPTION = 'bid_privacy_text_version';
+
+	/**
+	 * Stand der Anpassung. Hochzählen, wenn neue Ersetzungen einmalig laufen sollen.
+	 */
+	public const PRIVACY_TEXT_VERSION = 1;
+
+	/**
 	 * Hosting-Angabe in der Datenschutzerklärung.
 	 */
 	public const PRIVACY_HOSTING = 'Hostinger (Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaka, Zypern). Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.';
@@ -146,6 +164,7 @@ final class Contact {
 		add_action( 'admin_menu', array( self::class, 'add_menu' ), 20 );
 		add_action( 'admin_notices', array( self::class, 'admin_notice' ) );
 		add_action( 'admin_post_' . self::INSERT_ACTION, array( self::class, 'handle_insert' ) );
+		add_action( 'admin_init', array( self::class, 'maybe_update_privacy' ), 30 );
 	}
 
 	/**
@@ -654,6 +673,40 @@ final class Contact {
 	}
 
 	/**
+	 * Passt die vorhandene Datenschutzerklärung einmalig an neue Fakten an (nur die Sätze aus PRIVACY_EXTRAS).
+	 * Von Hand geänderte oder per Generator ersetzte Texte bleiben unberührt, wenn der alte Wortlaut fehlt.
+	 */
+	public static function maybe_update_privacy(): void {
+		if ( (int) get_option( self::PRIVACY_TEXT_OPTION, 0 ) >= self::PRIVACY_TEXT_VERSION || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		update_option( self::PRIVACY_TEXT_OPTION, self::PRIVACY_TEXT_VERSION, false );
+		$page = get_page_by_path( 'datenschutz', OBJECT, 'page' );
+		if ( ! $page instanceof \WP_Post ) {
+			return;
+		}
+		$old = (string) $page->post_content;
+		$new = self::update_privacy_text( $old );
+		if ( $new !== $old ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => wp_slash( $new ),
+				)
+			);
+		}
+	}
+
+	/**
+	 * Tauscht die Sätze aus PRIVACY_EXTRAS.
+	 *
+	 * @param string $content Inhalt der Datenschutzerklärung.
+	 */
+	public static function update_privacy_text( string $content ): string {
+		return strtr( $content, self::PRIVACY_EXTRAS );
+	}
+
+	/**
 	 * Baut die Kurzcodes in einen Seiteninhalt ein: alte Platzhalter werden ersetzt,
 	 * sonst kommt der Anbieterblock an den Anfang (Impressum) bzw. hinter „Verantwortlich“ (Datenschutz).
 	 *
@@ -665,7 +718,7 @@ final class Contact {
 		// Klartext-Angaben (z. B. aus dem Rechtstexte-Generator oder von Hand getippt) werden zu Kurzcodes.
 		$content = Generator::to_shortcodes( $content, self::data() );
 		if ( 'datenschutz' === $slug ) {
-			$content = strtr( $content, self::PRIVACY_FORM_TEXT + self::PRIVACY_FACTS + self::PRIVACY_STATS );
+			$content = strtr( $content, self::PRIVACY_FORM_TEXT + self::PRIVACY_FACTS + self::PRIVACY_STATS + self::PRIVACY_EXTRAS );
 		}
 		if ( self::page_uses_shortcode( $content ) ) {
 			return $content;

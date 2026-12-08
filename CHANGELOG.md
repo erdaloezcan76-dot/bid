@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Keine Verbindungen zu fremden Servern, ADR-0016 Nachtrag)
+- bid-core `Privacy\Hardening`: Emoji-Skript und -Grafiken jetzt auch im Admin und im klassischen Editor aus. DNS-Vorabruf und andere Ressourcen-Hinweise zu fremden Servern (z. B. s.w.org) fallen weg. oEmbed ist als Anbieter abgeschaltet (keine Einbett-Links, kein `wp-embed`, keine oEmbed-Schnittstelle, `/embed/` leitet auf die Seite), als Nutzer nur noch für die eingebauten Anbieter und weiter erst nach Einwilligung. Kopf ohne RSD, Windows-Live-Writer und WordPress-Version.
+- Datenschutzerklärung Abschnitt 8 nennt Emoji und oEmbed. Die veröffentlichte Seite wird beim nächsten Admin-Aufruf einmalig angepasst, wenn der alte Satz dort noch steht. Rechtstexte-Generator und Datenschutz-Scan kennen die neuen Fakten.
+
 ### Behoben (Logo in den Google-Suchergebnissen)
 - Theme 0.15.3: Favicon zusätzlich als PNG in 48, 96 und 192 px und `favicon.ico` mit 16, 32 und 48 px. Google zeigt in den Suchergebnissen nur Icons, deren Kantenlänge ein Vielfaches von 48 px ist; bisher gab es nur 32 px (ICO) und SVG. Die Kopie von `favicon.ico` im Web-Root muss beim Hochladen mit getauscht werden.
 
