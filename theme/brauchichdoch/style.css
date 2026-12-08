@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Schriften lokal (Archivo, Inter), keine externen Ressourcen.
-Version: 0.14.0
+Version: 0.15.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: BrauchIchDoch.de
@@ -1435,6 +1435,15 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 .bid-shelf__name:hover { text-decoration: underline; }
 .bid-shelf__button { align-self: flex-start; margin-top: auto; padding: 8px 14px; border-radius: 999px; background: var(--bid-signal); color: var(--bid-on-signal); font-size: 14px; font-weight: 600; text-decoration: none; }
 .bid-shelf__button:hover { background: var(--bid-ink); color: var(--bid-on-ink); }
+/* Ersatzkacheln: gleiche Größe wie Produktkarten, eigenes Linien-Symbol auf Pastell, Abzeichen „Symbolbild“ (ADR-0018). */
+.bid-tile__media { position: relative; color: #1d1d1b; }
+.bid-tile__icon { width: 42%; height: auto; }
+.bid-tile__badge { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #1d1d1b; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.bid-tile__text { margin: 0; color: var(--bid-muted); font-size: 13px; line-height: 1.4; }
+.bid-shelf__item--tile .bid-shelf__name { -webkit-line-clamp: 2; }
+.bid-shelf__list--compact .bid-shelf__item--tile .bid-tile__text { display: none; }
+/* Produktbild fehlt oder lädt nicht: neutraler Platzhalter statt leerem Rahmen. */
+.bid-shelf__image--empty, .bid-shelf__image.is-broken, .bid-ext-media.is-broken, .bid-pick__image.is-broken { background: var(--wp--preset--color--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E") center / 34% no-repeat; }
 .bid-shelf__mark, .bid-amazon-box__mark { margin-left: 1px; font-size: 0.7em; line-height: 0; vertical-align: super; }
 .bid-shelf__disclosure { margin: 24px 0 0; padding-top: 14px; border-top: 1px solid var(--bid-line); color: var(--bid-muted); font-size: 13px; line-height: 1.5; }
 .bid-shelf__disclosure a { color: var(--bid-ink); }

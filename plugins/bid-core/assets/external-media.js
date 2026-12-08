@@ -43,6 +43,11 @@
 		img.alt = holder.getAttribute( 'data-bid-ext-alt' ) || '';
 		img.loading = 'lazy';
 		img.decoding = 'async';
+		img.addEventListener( 'error', () => {
+			// Bild lädt nicht: Platzhalter statt leerem Rahmen.
+			holder.classList.add( 'is-broken' );
+			img.remove();
+		} );
 		holder.replaceChildren( img );
 		holder.classList.add( 'is-loaded' );
 	};
@@ -52,6 +57,20 @@
 			hint.hidden = true;
 		} );
 	};
+
+	// Direkt gezeigte Produktbilder, die nicht laden: Platzhalter statt leerem Rahmen.
+	document.addEventListener(
+		'error',
+		( event ) => {
+			const img = event.target instanceof HTMLImageElement ? event.target : null;
+			const frame = img ? img.closest( '.bid-shelf__image, .bid-pick__image' ) : null;
+			if ( frame ) {
+				frame.classList.add( 'is-broken' );
+				img.remove();
+			}
+		},
+		true
+	);
 
 	document.addEventListener( 'click', ( event ) => {
 		const target = event.target instanceof Element ? event.target : null;

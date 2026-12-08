@@ -22,6 +22,7 @@ final class Plugin {
 		add_action( 'admin_init', array( self::class, 'maybe_upgrade' ) );
 		Amazon\Claims::register();
 		Amazon\Refresher::register();
+		Amazon\Demand::register();
 		Amazon\Box::register();
 		Amazon\Shelf::register();
 		Amazon\Extras::register();
@@ -54,6 +55,7 @@ final class Plugin {
 	 */
 	public static function deactivate(): void {
 		Amazon\Refresher::unschedule();
+		wp_clear_scheduled_hook( Amazon\Demand::QUEUE_HOOK );
 		Amazon\Shelf::unschedule();
 		Amazon\Extras::unschedule();
 		Amazon\DefaultKeywords::unschedule();
@@ -96,8 +98,8 @@ final class Plugin {
 			'label' => __( 'Amazon-Anfragen heute', 'bid-sources' ),
 			/* translators: 1: Anfragen heute, 2: Tageskontingent. */
 			'value' => sprintf( __( '%1$d von %2$d', 'bid-sources' ), $usage->count, Amazon\Client::daily_limit() ),
-			'state' => Amazon\Client::paused() ? 'warn' : 'ok',
-			'hint'  => __( 'Bei Drosselung pausiert die Anbindung fünf Minuten.', 'bid-sources' ),
+			'state' => Amazon\Backoff::paused() ? 'warn' : 'ok',
+			'hint'  => __( 'Nach Störungen pausiert die Anbindung mit wachsender Pause und läuft danach von selbst weiter. Bis dahin zeigen die Boxen Ersatzkacheln.', 'bid-sources' ),
 		);
 		foreach ( Feeds\Source::partners() as $partner ) {
 			$status  = Feeds\Importer::status( $partner['slug'] );

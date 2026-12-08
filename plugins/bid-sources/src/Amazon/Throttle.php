@@ -1,6 +1,6 @@
 <?php
 /**
- * Drossel für Amazon-Anfragen: wenige Anfragen je Zeitfenster, Abstand zwischen Anfragen, Pause nach 429.
+ * Drossel für Amazon-Anfragen: wenige Anfragen je Zeitfenster, Abstand zwischen Anfragen.
  *
  * @package BrauchIchDoch\Sources
  */
@@ -15,13 +15,12 @@ namespace BrauchIchDoch\Sources\Amazon;
  * - höchstens eine Anfrage je 1,1 Sekunden (die Creators API erlaubt etwa eine je Sekunde),
  * - höchstens `bid_amazon_window_limit` Anfragen je 10 Minuten (Standard 20, also höchstens 120 je Stunde),
  *   egal wie viele Hintergrundaufgaben gerade laufen; ist das Fenster voll, warten alle bis zum nächsten,
- * - nach einer Drosselung (HTTP 429) eine Pause, die bei wiederholter Drosselung wächst: 5, 15, 60, 180 Minuten.
+ * - Pausen nach Störungen (429, 401/403, Serverfehler) regelt Backoff.
  */
 final class Throttle {
 
 	public const OPTION        = 'bid_amazon_window';
 	public const LIMIT_OPTION  = 'bid_amazon_window_limit';
-	public const STREAK_OPTION = 'bid_amazon_throttle_streak';
 	public const WINDOW        = 600;
 	public const DEFAULT_LIMIT = 20;
 	public const GAP           = 1.1;
@@ -56,16 +55,6 @@ final class Throttle {
 	}
 
 	/**
-	 * Pause nach der n-ten Drosselung in Folge, in Minuten (ohne WordPress testbar).
-	 *
-	 * @param int $streak Drosselungen in Folge (ab 1).
-	 */
-	public static function backoff_minutes( int $streak ): int {
-		$steps = array( 5, 15, 60, 180 );
-		return $steps[ max( 0, min( count( $steps ), $streak ) - 1 ) ];
-	}
-
-	/**
 	 * Anfragen je Fenster aus den Einstellungen (1–60).
 	 */
 	public static function limit(): int {
@@ -96,25 +85,5 @@ final class Throttle {
 		}
 		self::$last = microtime( true );
 		return true;
-	}
-
-	/**
-	 * Amazon hat gedrosselt: Pause setzen, die bei Wiederholung wächst. Gibt die Minuten zurück.
-	 */
-	public static function throttled(): int {
-		$streak = (int) get_option( self::STREAK_OPTION, 0 ) + 1;
-		update_option( self::STREAK_OPTION, $streak, false );
-		$minutes = self::backoff_minutes( $streak );
-		set_transient( Client::PAUSE_TRANSIENT, 1, $minutes * 60 );
-		return $minutes;
-	}
-
-	/**
-	 * Erfolgreiche Anfrage: Drosselungs-Serie zurücksetzen.
-	 */
-	public static function success(): void {
-		if ( false !== get_option( self::STREAK_OPTION, false ) ) {
-			delete_option( self::STREAK_OPTION );
-		}
 	}
 }

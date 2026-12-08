@@ -42,7 +42,8 @@ final class Shelf {
 	public const MAX_STORED    = 24;
 	public const TERMS_PER_RUN = 3;
 	public const POSTS_PER_RUN = 6;
-	public const TERM_MAX_AGE  = 86100;
+	public const TERM_MAX_AGE  = 79200;
+	public const EMPTY_RETRY   = 21600;
 	public const POST_MAX_AGE  = 604800;
 	public const MAX_SHOWN     = 8;
 	public const MAX_IN_POST   = 6;
@@ -95,6 +96,18 @@ final class Shelf {
 		}
 		asort( $due );
 		return array_slice( array_keys( $due ), 0, max( 0, $max ) );
+	}
+
+	/**
+	 * Zeitpunkt der Füllung zum Speichern. Ohne Treffer so zurückdatiert, dass die Suche nach 6 Stunden erneut läuft
+	 * (ohne WordPress testbar).
+	 *
+	 * @param int $count   Treffer.
+	 * @param int $max_age Normales Höchstalter in Sekunden.
+	 * @param int $now     Jetzt.
+	 */
+	public static function filled_stamp( int $count, int $max_age, int $now ): string {
+		return gmdate( 'c', $count > 0 ? $now : $now - max( 0, $max_age - self::EMPTY_RETRY ) );
 	}
 
 	/**
@@ -397,7 +410,8 @@ final class Shelf {
 			);
 		}
 		self::set_list( $term_id, self::META_AUTO, $result['asins'] );
-		update_term_meta( $term_id, self::META_FILLED, gmdate( 'c' ) );
+		update_term_meta( $term_id, self::META_FILLED, self::filled_stamp( count( $result['asins'] ), self::TERM_MAX_AGE, time() ) );
+		Demand::filled( 'term:' . $term_id );
 		return array(
 			'ok'      => true,
 			'count'   => count( $result['asins'] ),
@@ -460,7 +474,8 @@ final class Shelf {
 			);
 		}
 		update_post_meta( $post_id, self::POST_AUTO, array_slice( $result['asins'], 0, self::MAX_STORED ) );
-		update_post_meta( $post_id, self::POST_FILLED, gmdate( 'c' ) );
+		update_post_meta( $post_id, self::POST_FILLED, self::filled_stamp( count( $result['asins'] ), self::POST_MAX_AGE, time() ) );
+		Demand::filled( 'post:' . $post_id );
 		self::changed();
 		return array(
 			'ok'      => true,
@@ -488,12 +503,15 @@ final class Shelf {
 	}
 
 	/**
-	 * Stündlicher Lauf: höchstens 3 fällige Kategorien (älter als ein Tag) und 6 fällige Beiträge (älter als eine Woche), älteste zuerst.
+	 * Stündlicher Lauf (und bald nach Seitenaufrufen mit fehlenden Daten): höchstens 3 fällige Kategorien (älter als
+	 * 22 Stunden) und 6 fällige Beiträge (älter als eine Woche). Wartende und zuletzt angesehene Boxen zuerst; Boxen,
+	 * die 7 Tage niemand gesehen hat, werden nicht mehr erneuert. Bleibt etwas offen, folgt ein Lauf in 5 Minuten.
 	 */
 	public static function refresh_all(): void {
 		if ( ! Credentials::configured() || Client::paused() || ! taxonomy_exists( self::TAXONOMY ) ) {
 			return;
 		}
+		$boxes  = Demand::current()['boxes'];
 		$terms  = get_terms(
 			array(
 				'taxonomy'   => self::TAXONOMY,
@@ -503,29 +521,43 @@ final class Shelf {
 			)
 		);
 		$stamps = array();
+		$never  = array();
 		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
-			$stamps[ (int) $term_id ] = self::stamp( get_term_meta( (int) $term_id, self::META_FILLED, true ), get_term_meta( (int) $term_id, DefaultKeywords::META_TRIED, true ) );
+			$filled                   = get_term_meta( (int) $term_id, self::META_FILLED, true );
+			$never[ (int) $term_id ]  = '' === (string) $filled;
+			$stamps[ (int) $term_id ] = self::stamp( $filled, get_term_meta( (int) $term_id, DefaultKeywords::META_TRIED, true ) );
 		}
-		foreach ( self::due( $stamps, time(), self::TERM_MAX_AGE, self::TERMS_PER_RUN ) as $term_id ) {
+		$due  = Demand::order( self::due( $stamps, time(), self::TERM_MAX_AGE, PHP_INT_MAX ), $boxes, 'term', $never, time(), PHP_INT_MAX );
+		$more = count( $due ) > self::TERMS_PER_RUN;
+		foreach ( array_slice( $due, 0, self::TERMS_PER_RUN ) as $term_id ) {
 			$result = self::fill( $term_id );
 			if ( ! $result['ok'] && Client::paused() ) {
+				Demand::soon( Throttle::WINDOW + 30 );
 				return;
 			}
 		}
 		$posts = self::posts_with_keywords();
 		update_postmeta_cache( $posts );
 		$stamps = array();
+		$never  = array();
 		foreach ( $posts as $post_id ) {
-			$stamps[ $post_id ] = self::stamp( get_post_meta( $post_id, self::POST_FILLED, true ), get_post_meta( $post_id, DefaultKeywords::META_TRIED, true ) );
+			$filled             = get_post_meta( $post_id, self::POST_FILLED, true );
+			$never[ $post_id ]  = '' === (string) $filled;
+			$stamps[ $post_id ] = self::stamp( $filled, get_post_meta( $post_id, DefaultKeywords::META_TRIED, true ) );
 		}
-		foreach ( self::due( $stamps, time(), self::POST_MAX_AGE, self::POSTS_PER_RUN ) as $post_id ) {
+		$due  = Demand::order( self::due( $stamps, time(), self::POST_MAX_AGE, PHP_INT_MAX ), $boxes, 'post', $never, time(), PHP_INT_MAX );
+		$more = $more || count( $due ) > self::POSTS_PER_RUN;
+		foreach ( array_slice( $due, 0, self::POSTS_PER_RUN ) as $post_id ) {
 			$result = self::fill_post( $post_id );
 			if ( ! $result['ok'] && Client::paused() ) {
+				Demand::soon( Throttle::WINDOW + 30 );
 				return;
 			}
 		}
+		if ( $more ) {
+			Demand::soon( 300 );
+		}
 	}
-
 
 	/**
 	 * Kategorie eines Inhalts, deren Regal etwas enthält (sonst die Elternkategorie). 0 ohne Regal.
@@ -605,8 +637,9 @@ final class Shelf {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
 		$pinned = array() !== $own ? array() : self::get_list( $term_id, self::META_PINNED );
+		$wanted = array() !== $own ? $own : self::asins( $term_id );
 		$rows   = array();
-		foreach ( array() !== $own ? $own : self::asins( $term_id ) as $asin ) {
+		foreach ( $wanted as $asin ) {
 			$row = Store::get( $asin );
 			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
 				$rows[] = $row;
@@ -618,23 +651,45 @@ final class Shelf {
 		$skip   = array_merge( array_map( 'strval', array_column( $top, 'asin' ) ), Extras::used() );
 		$rows   = array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) );
 		$ranked = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
-		if ( array() === $rows && array() === $top ) {
+		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
+		$limit    = $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN;
+		$shown    = array_slice( $ranked ?? $rows, 0, $limit );
+		$keywords = array() !== $own ? self::post_keywords( $post_id ) : self::keywords( $term_id );
+		$box      = array() !== $own ? 'post:' . $post_id : 'term:' . $term_id;
+		$missing  = array_values( array_diff( Store::missing( $wanted ), $skip ) );
+		$tiles    = Tiles::for_box( $box, self::need( $limit, count( $shown ), count( $missing ), '' !== $keywords && array() === $wanted ), $missing, $keywords, $name );
+		Demand::seen( $box, array() !== $missing || ( '' !== $keywords && array() === $wanted ) );
+		$top_tiles = array() === $top && array() === $own ? Extras::top_fallback( $term_id, $name ) : '';
+		if ( array() === $shown && array() === $top && array() === $tiles && '' === $top_tiles ) {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
 		// Externe Bilder erst nach Einwilligung (Filter `bid_external_images_allowed`).
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
-		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
-		$shown = array_slice( $ranked ?? $rows, 0, $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN );
+		$extra  = array( 'tiles' => $tiles );
 		if ( $post_id > 0 ) {
 			// Beitrag: erst die eigene Auswahl, dann die Top-Liste der Kategorie.
 			Extras::mark( array_merge( array_column( $shown, 'asin' ), array_column( $top, 'asin' ) ) );
-			$main = array() === $shown ? '' : self::html( $shown, $name, $images, null !== $ranked );
-			return $main . Extras::top_html( $top, $name, $images, true, '' === $main );
+			$main = array() === $shown && array() === $tiles ? '' : self::html( $shown, $name, $images, null !== $ranked, $extra );
+			return $main . Extras::top_html( $top, $name, $images, true, '' === $main ) . $top_tiles;
 		}
 		// Kategorie: Top-Liste zuerst, dann „Passende Produkte“, dann „Neu“ und „gut bewertet“.
-		$html  = Extras::top_html( $top, $name, $images, true, true );
-		$html .= array() === $shown ? '' : self::html( $shown, $name, $images, null !== $ranked, array( 'hint' => '' === $html ) );
+		$html  = Extras::top_html( $top, $name, $images, true, true ) . $top_tiles;
+		$html .= array() === $shown && array() === $tiles ? '' : self::html( $shown, $name, $images, null !== $ranked, $extra + array( 'hint' => '' === $html ) );
 		return $html . Extras::render( array( $term_id ), $name, array_merge( $skip, array_column( $shown, 'asin' ) ), $images );
+	}
+
+	/**
+	 * Wie viele Plätze Ersatzkacheln bekommen (ohne WordPress testbar): so viele, wie im Normalbetrieb Karten
+	 * stünden, abzüglich der echten Karten. Noch nie geladene Boxen mit Suchbegriff bekommen alle Plätze.
+	 *
+	 * @param int  $limit   Plätze der Box im Normalbetrieb.
+	 * @param int  $shown   Echte Karten.
+	 * @param int  $missing ASINs der Box ohne gültige Daten.
+	 * @param bool $unfilled   Box hat Suchbegriffe, wurde aber noch nie gefüllt.
+	 */
+	public static function need( int $limit, int $shown, int $missing, bool $unfilled ): int {
+		$target = $unfilled ? $limit : min( $limit, $shown + $missing );
+		return max( 0, $target - $shown );
 	}
 
 	/**
@@ -718,26 +773,44 @@ final class Shelf {
 		foreach ( $ids as $id ) {
 			$lists[] = self::asins( $id, self::MAX_SHOWN );
 		}
-		$rows = array();
+		$rows   = array();
+		$wanted = array();
 		foreach ( self::interleave( $lists, self::MAX_STORED ) as $asin ) {
 			if ( in_array( $asin, $skip, true ) ) {
 				continue;
 			}
-			$row = Store::get( $asin );
-			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
-				$rows = self::unique_rows( array_merge( $rows, array( $row ) ) );
-			}
 			if ( count( $rows ) >= self::MAX_SHOWN ) {
 				break;
 			}
+			$wanted[] = $asin;
+			$row      = Store::get( $asin );
+			if ( null !== $row && '' !== Parser::https_url( $row['detail_url'] ?? '' ) ) {
+				$rows = self::unique_rows( array_merge( $rows, array( $row ) ) );
+			}
 		}
-		if ( array() === $rows && array() === $top ) {
+		$name    = get_the_title( $world_id );
+		$missing = Store::missing( $wanted );
+		$never   = array() === $wanted && '' !== self::keywords( $ids[0] ) && array() === array_filter( $ids, static fn( int $id ): bool => '' !== (string) get_term_meta( $id, self::META_FILLED, true ) );
+		$tiles   = Tiles::for_box( 'world:' . $world_id, self::need( self::MAX_SHOWN, count( $rows ), count( $missing ), $never ), $missing, self::keywords( $ids[0] ), $name );
+		foreach ( $ids as $id ) {
+			Demand::seen( 'term:' . $id, array() !== $missing );
+		}
+		$top_tiles = array() === $top ? Extras::top_fallback( $ids[0], $name, $ids ) : '';
+		if ( array() === $rows && array() === $top && array() === $tiles && '' === $top_tiles ) {
 			return self::admin_hint( (int) $categories[0]['id'], true );
 		}
 		$images = (bool) apply_filters( 'bid_external_images_allowed', false );
-		$name   = get_the_title( $world_id );
-		$html   = Extras::top_html( $top, $name, $images, false, true );
-		$html  .= array() === $rows ? '' : self::html( $rows, $name, $images, false, array( 'hint' => '' === $html ) );
+		$html   = Extras::top_html( $top, $name, $images, false, true ) . $top_tiles;
+		$html  .= array() === $rows && array() === $tiles ? '' : self::html(
+			$rows,
+			$name,
+			$images,
+			false,
+			array(
+				'hint'  => '' === $html,
+				'tiles' => $tiles,
+			)
+		);
 		return $html . Extras::render( $ids, $name, array_merge( $skip, array_column( $rows, 'asin' ) ), $images );
 	}
 
@@ -792,19 +865,29 @@ final class Shelf {
 	/**
 	 * HTML des Regals.
 	 *
-	 * @param list<array<string, mixed>>                                                       $rows   Gültige Zeilen aus dem Speicher.
-	 * @param string                                                                           $name   Name der Kategorie.
-	 * @param bool                                                                             $images Bilder direkt zeigen.
-	 * @param bool                                                                             $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
-	 * @param array{title?: string, note?: string, key?: string, layout?: string, hint?: bool} $extra  Weiteres Regal: Überschrift, Hinweis, Schlüssel, Darstellung (top, top-plain, compact), Bildhinweis.
+	 * @param list<array<string, mixed>>                                                                                                                                       $rows   Gültige Zeilen aus dem Speicher.
+	 * @param string                                                                                                                                                           $name   Name der Kategorie.
+	 * @param bool                                                                                                                                                             $images Bilder direkt zeigen.
+	 * @param bool                                                                                                                                                             $ranked Nach Amazon-Verkaufsrang geordnet („Bei Amazon häufig gekauft“).
+	 * @param array{title?: string, note?: string, key?: string, layout?: string, hint?: bool, tiles?: list<array{title: string, icon: string, asin: string, search: string}>} $extra  Weiteres Regal: Überschrift, Hinweis, Schlüssel, Darstellung (top, top-plain, compact), Bildhinweis, Ersatzkacheln.
 	 */
 	public static function html( array $rows, string $name, bool $images = false, bool $ranked = false, array $extra = array() ): string {
+		$tiles  = $extra['tiles'] ?? array();
+		$pure   = array() === $rows && array() !== $tiles;
 		$key    = (string) preg_replace( '/[^a-z0-9-]/', '', (string) ( $extra['key'] ?? '' ) );
 		$id     = 'bid-shelf-title' . ( '' !== $key ? '-' . $key : '' );
 		$title  = (string) ( $extra['title'] ?? '' );
 		$title  = '' !== $title ? $title : ( $ranked ? __( 'Bei Amazon häufig gekauft', 'bid-sources' ) : __( 'Passende Produkte', 'bid-sources' ) );
 		$layout = in_array( $extra['layout'] ?? '', array( 'top', 'top-plain', 'compact' ), true ) ? (string) $extra['layout'] : '';
 		$hint   = isset( $extra['hint'] ) ? (bool) $extra['hint'] : '' === $key;
+		if ( array() !== $tiles ) {
+			// Mit Ersatzkacheln keine Rangliste, keine Nummern, kein „häufig gekauft“, „neu“ oder „gut bewertet“.
+			$ranked = false;
+			$title  = Tiles::heading( $name );
+			$layout = 'compact' === $layout ? 'compact' : '';
+			$hint   = $hint && ! $pure;
+			unset( $extra['note'] );
+		}
 		if ( ! $ranked && ! in_array( $layout, array( 'top', 'top-plain' ), true ) ) {
 			// Nur Regale ohne Amazon-Rang und ohne Nummern ordnen sich nach eigenen Klicks (ADR-0015).
 			$rows = Popular::rows( $rows, 'shelves' );
@@ -827,6 +910,9 @@ final class Shelf {
 		if ( '' !== (string) ( $extra['note'] ?? '' ) ) {
 			$note = (string) $extra['note'];
 		}
+		if ( $pure ) {
+			$note = Tiles::notice();
+		}
 		$html .= '<p class="bid-shelf__note">' . esc_html( $note ) . '</p>';
 		if ( $hint ) {
 			$html .= self::consent_hint( $images );
@@ -835,12 +921,22 @@ final class Shelf {
 		 * Die Seite zeigt Amazon-Daten (z. B. für Etikett und Laufzeit im Seiten-Cache, ADR-0009).
 		 */
 		do_action( 'bid_amazon_rendered' );
+		if ( array() !== $tiles ) {
+			/**
+			 * Die Seite zeigt Ersatzkacheln: höchstens 15 Minuten im Seiten-Cache halten (ADR-0018).
+			 */
+			do_action( 'bid_amazon_fallback_rendered' );
+		}
 		$tag   = 'top' === $layout ? 'ol' : 'ul';
 		$html .= '</div><' . $tag . ' class="bid-shelf__list' . ( '' !== $layout ? ' bid-shelf__list--' . esc_attr( $layout ) : '' ) . '">';
 		foreach ( array_values( $rows ) as $position => $row ) {
 			$html .= self::item( $row, $images, 'top' === $layout ? $position + 1 : 0 );
 		}
-		return $html . '</' . $tag . '>' . self::disclosure( self::ad_page_url() ) . '</section>';
+		foreach ( $tiles as $tile ) {
+			$html .= Tiles::item( $tile );
+		}
+		$mode = array() === $tiles ? '' : ( $pure ? 'tiles' : 'mixed' );
+		return $html . '</' . $tag . '>' . self::disclosure( self::ad_page_url(), $mode ) . '</section>';
 	}
 
 	/**
@@ -860,11 +956,18 @@ final class Shelf {
 	 * Hinweis unter jedem Regal, mit Sternchen wie am Knopf „Bei Amazon ansehen*“.
 	 *
 	 * @param string $more Adresse der Seite „Werbung und Partnerlinks“ oder leer.
+	 * @param string $mode Leer (nur Amazon-Daten), `mixed` (Daten und Ersatzkacheln) oder `tiles` (nur Ersatzkacheln).
 	 */
-	public static function disclosure( string $more ): string {
+	public static function disclosure( string $more, string $mode = '' ): string {
 		$html  = '<p class="bid-shelf__disclosure"><span aria-hidden="true">* </span>';
 		$html .= esc_html__( 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.', 'bid-sources' ) . ' ';
-		$html .= esc_html__( 'Produktbilder und -angaben stammen von Amazon und können sich ändern. Die Reihenfolge ist keine Bewertung.', 'bid-sources' );
+		if ( 'tiles' === $mode ) {
+			$html .= esc_html( Tiles::footnote() );
+		} elseif ( 'mixed' === $mode ) {
+			$html .= esc_html__( 'Produktbilder und -angaben stammen von Amazon und können sich ändern.', 'bid-sources' ) . ' ' . esc_html( Tiles::footnote() );
+		} else {
+			$html .= esc_html__( 'Produktbilder und -angaben stammen von Amazon und können sich ändern. Die Reihenfolge ist keine Bewertung.', 'bid-sources' );
+		}
 		if ( '' !== $more ) {
 			$html .= ' <a href="' . esc_url( $more ) . '">' . esc_html__( 'Mehr zur Werbung', 'bid-sources' ) . '</a>';
 		}

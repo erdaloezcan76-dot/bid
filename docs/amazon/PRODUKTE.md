@@ -79,15 +79,25 @@ Im Editor jedes Beitrags (auch Durchblick und Kollektionen) gibt es rechts den K
 
 Browse Nodes werden erst eingetragen, wenn ihre IDs nach der Freischaltung über die API geprüft sind.
 
-## Abrufe drosseln (Stand 06.12.2026)
+## Abrufe drosseln (Stand 08.12.2026, ADR-0018)
 
 Amazon sperrt bei zu vielen Anfragen (HTTP 429). Deshalb holen alle Läufe nur wenig auf einmal:
 
-- `Amazon\Throttle`: höchstens 20 Anfragen je 10 Minuten, 1,1 s Abstand. Volles Fenster heißt: Lauf endet und plant sich nach dem Fenster neu.
-- Sperre durch Amazon: Pause 5, dann 15, 60, 180 Minuten. Erfolg setzt zurück.
-- Regal-Aktualisierung stündlich: 3 fällige Kategorien (älter als ~1 Tag) und 6 fällige Beiträge (älter als 7 Tage), nie befüllte zuerst.
-- Erstbefüllung und weitere Regale: je 4 Aufträge alle 5 Minuten.
-- Last grob: höchstens ~55 Anfragen pro Stunde bei 120 erlaubten. Alle 1.080 Beiträge sind nach etwa einem Tag einmal befüllt.
+- **Nie beim Seitenaufruf** (`Amazon\RunGuard`): Besucherseiten lesen nur aus dem Speicher. Abgefragt wird im Hintergrund (WP-Cron), im Admin oder per WP-CLI.
+- **Ein Lauf zur Zeit**, höchstens 15 Anfragen und 20 Sekunden je Lauf (Option `bid_amazon_run_budget`). Der Rest wartet auf den nächsten Lauf.
+- `Amazon\Throttle`: höchstens 20 Anfragen je 10 Minuten, 1,1 s Abstand.
+- **Pausen nach Störungen** (`Amazon\Backoff`, mit bis zu 20 % Zufall): 429 5 → 10 → 20 → 40 → 60 Minuten (Retry-After zählt), 401/403/Anmeldung 30 Minuten bis 6 Stunden, Netz/5xx ab dem dritten Fehler 5 bis 60 Minuten. Erfolg, neue Zugangsdaten oder „Verbindung jetzt testen“ setzen zurück.
+- **Nur angesehene Boxen** (`Amazon\Demand`): Seiten merken gezeigte Boxen und fehlende ASINs. Wartende und nie gefüllte Boxen zuerst, dann zuletzt angesehene; 7 Tage nicht angesehen: keine Erneuerung.
+- Suchen je Box nach 22 Stunden (Daten gelten 23), ohne Treffer nach 6 Stunden. Beiträge wöchentlich.
+- getItems (`Amazon\Refresher`) nur für fehlende ASINs angesehener Boxen und fest gewählte Produkte, je 10 ASINs pro Anfrage. Nicht gelieferte ASINs warten 6 Stunden.
+- Übersicht unter BrauchIchDoch → Produkte → „Abruf-Übersicht“, Knopf „Offene Boxen jetzt laden“ (merkt nur vor).
+- **Server-Cron empfohlen**: Ohne Besucher läuft WP-Cron nicht. In Hostinger (hPanel → Erweitert → Cron-Jobs) alle 5 Minuten `/usr/bin/php /home/<Benutzer>/domains/brauchichdoch.de/public_html/wp-cron.php` und in wp-config.php `define( 'DISABLE_WP_CRON', true );`. `[OFFEN]` Freigabe von E (Produktivänderung).
+
+## Ersatzkacheln (Stand 08.12.2026, ADR-0018)
+
+- Fehlen Amazon-Daten, füllen eigene Kacheln die leeren Plätze; Anzahl und Raster der Box bleiben, echte Karten bleiben stehen. Gilt für Kategorie-, Beitrags- und Weltregale, Top-Liste, „Neu“ und „gut bewertet“. Nicht für Vergleiche, Duell, Highlight, die kleine Box im Text und Textlinks.
+- Titel aus `plugins/bid-sources/data/product-types.json` (Themen → Produktarten mit Symbol und Erkennungswörtern, verwandte Themen). Ergänzen: Datei bearbeiten oder Filter `bid_amazon_product_types`. Jede Art: `[Name, Symbol, [Erkennungswörter]]`, Symbole siehe `Amazon\Icons`.
+- Ausschalten: Option `bid_amazon_fallback_tiles` = `0`.
 
 ## Technik
 

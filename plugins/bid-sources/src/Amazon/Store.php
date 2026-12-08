@@ -16,6 +16,8 @@ use BrauchIchDoch\Sources\Schema;
  */
 final class Store {
 
+	public const RETRY_FAILED = 21600;
+
 	/**
 	 * Tabellenname.
 	 */
@@ -31,7 +33,10 @@ final class Store {
 	 */
 	public static function save( array $item ): void {
 		global $wpdb;
-		$wpdb->replace( self::table(), Freshness::row( $item, time() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- eigene Tabelle, Cache folgt über get().
+		$row = Freshness::row( $item, time() );
+		// Nur das eigene Wort der Produktart bleibt nach Ablauf erhalten (für Ersatzkacheln), nie der Amazon-Titel.
+		$row['kind'] = ProductTypes::classify( (string) ( $item['title'] ?? '' ) );
+		$wpdb->replace( self::table(), $row ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- eigene Tabelle, Cache folgt über get().
 		wp_cache_delete( 'amazon_' . (string) ( $item['asin'] ?? '' ), 'bid_sources' );
 		Shelf::changed();
 	}
@@ -58,11 +63,28 @@ final class Store {
 	 * @return array<string, mixed>|null
 	 */
 	public static function get( string $asin ): ?array {
-		global $wpdb;
 		$asin = Parser::asin( $asin );
 		if ( '' === $asin ) {
 			return null;
 		}
+		$row = self::raw( $asin );
+		if ( ! Freshness::content_valid( $row, time() ) ) {
+			// Fehlt oder älter als erlaubt: nur vormerken, abgefragt wird im Hintergrund.
+			Demand::missing( $asin );
+			return null;
+		}
+		// Titel mit Testsieg, Rangplatz oder Garantie erscheinen nie (Claims, TEXTREGELN.md).
+		return Claims::blocked( $row ) ? null : $row;
+	}
+
+	/**
+	 * Gespeicherte Zeile ohne Prüfung (zwischengespeichert), leer wenn unbekannt.
+	 *
+	 * @param string $asin Bereinigte ASIN.
+	 * @return array<string, mixed>
+	 */
+	private static function raw( string $asin ): array {
+		global $wpdb;
 		$row = wp_cache_get( 'amazon_' . $asin, 'bid_sources' );
 		if ( ! is_array( $row ) ) {
 			$table = self::table();
@@ -70,11 +92,44 @@ final class Store {
 			$row   = is_array( $row ) ? $row : array();
 			wp_cache_set( 'amazon_' . $asin, $row, 'bid_sources', 300 );
 		}
-		if ( ! Freshness::content_valid( $row, time() ) ) {
-			return null;
+		return $row;
+	}
+
+	/**
+	 * ASINs ohne gültige Inhalte (nie geladen, abgelaufen oder ungültig). Von der Redaktion gesperrte Produkte
+	 * (Claims) zählen nicht dazu, sie bekommen auch keine Ersatzkachel.
+	 *
+	 * @param string[] $asins ASINs.
+	 * @return list<string>
+	 */
+	public static function missing( array $asins ): array {
+		$now     = time();
+		$missing = array();
+		foreach ( $asins as $asin ) {
+			$asin = Parser::asin( $asin );
+			if ( '' !== $asin && ! Freshness::content_valid( self::raw( $asin ), $now ) ) {
+				$missing[] = $asin;
+			}
 		}
-		// Titel mit Testsieg, Rangplatz oder Garantie erscheinen nie (Claims, TEXTREGELN.md).
-		return Claims::blocked( $row ) ? null : $row;
+		return $missing;
+	}
+
+	/**
+	 * Eigene Produktart je ASIN (nur bekannte).
+	 *
+	 * @param string[] $asins ASINs.
+	 * @return array<string, string>
+	 */
+	public static function kinds( array $asins ): array {
+		$kinds = array();
+		foreach ( $asins as $asin ) {
+			$asin = Parser::asin( $asin );
+			$kind = '' !== $asin ? trim( (string) ( self::raw( $asin )['kind'] ?? '' ) ) : '';
+			if ( '' !== $kind ) {
+				$kinds[ $asin ] = $kind;
+			}
+		}
+		return $kinds;
 	}
 
 	/**
@@ -116,7 +171,8 @@ final class Store {
 		global $wpdb;
 		$table = self::table();
 		foreach ( $asins as $asin ) {
-			$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET title = NULL, detail_url = NULL, image_url = NULL, specs = NULL, content_expires_at = %s WHERE asin = %s", gmdate( 'Y-m-d H:i:s' ), $asin ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellenname aus Präfix und Konstante.
+			// Ablaufzeit 6 Stunden in der Zukunft, ohne Link: nicht anzeigen und erst dann erneut fragen.
+			$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET title = NULL, detail_url = NULL, image_url = NULL, specs = NULL, content_expires_at = %s WHERE asin = %s", gmdate( 'Y-m-d H:i:s', time() + self::RETRY_FAILED ), $asin ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellenname aus Präfix und Konstante.
 			wp_cache_delete( 'amazon_' . $asin, 'bid_sources' );
 		}
 		if ( array() !== $asins ) {

@@ -23,10 +23,12 @@ final class Usage {
 	 *
 	 * @param string $day   Tag im Format Y-m-d.
 	 * @param int    $count Bisherige Anfragen an diesem Tag.
+	 * @param int    $errors Davon fehlgeschlagen.
 	 */
 	public function __construct(
 		public readonly string $day,
 		public readonly int $count = 0,
+		public readonly int $errors = 0,
 	) {}
 
 	/**
@@ -37,7 +39,7 @@ final class Usage {
 	 */
 	public static function from_stored( mixed $stored, string $today ): self {
 		if ( is_array( $stored ) && ( $stored['day'] ?? '' ) === $today && is_numeric( $stored['count'] ?? null ) ) {
-			return new self( $today, max( 0, (int) $stored['count'] ) );
+			return new self( $today, max( 0, (int) $stored['count'] ), is_numeric( $stored['errors'] ?? null ) ? max( 0, (int) $stored['errors'] ) : 0 );
 		}
 		return new self( $today, 0 );
 	}
@@ -55,18 +57,26 @@ final class Usage {
 	 * Nach einer Anfrage.
 	 */
 	public function increment(): self {
-		return new self( $this->day, $this->count + 1 );
+		return new self( $this->day, $this->count + 1, $this->errors );
+	}
+
+	/**
+	 * Nach einer fehlgeschlagenen Anfrage (zählt bei „davon Fehler“).
+	 */
+	public function fail(): self {
+		return new self( $this->day, $this->count, $this->errors + 1 );
 	}
 
 	/**
 	 * Zum Speichern.
 	 *
-	 * @return array{day: string, count: int}
+	 * @return array{day: string, count: int, errors: int}
 	 */
 	public function to_array(): array {
 		return array(
-			'day'   => $this->day,
-			'count' => $this->count,
+			'day'    => $this->day,
+			'count'  => $this->count,
+			'errors' => $this->errors,
 		);
 	}
 }

@@ -177,7 +177,8 @@ final class FeedsTest extends TestCase {
 		$this->assertSame( 'mode', Mapping::world( 'Damen > Jacken', 'Regenjacke', $assign ) );
 		$this->assertSame( '', Mapping::world( 'Küche', 'Pfanne', $assign ) );
 		$this->assertSame( '', Mapping::world( 'Damen > Jacken', 'Regenjacke', null ) );
-		$this->assertSame( '4', Schema::VERSION );
+		$this->assertSame( '5', Schema::VERSION );
+		$this->assertStringContainsString( 'kind varchar(60)', Schema::create_statements( 'wp_', '' )[ Schema::AMAZON ] );
 		$this->assertStringContainsString( 'world varchar(64)', Schema::create_statements( 'wp_', '' )[ Schema::FEED ] );
 	}
 
