@@ -64,6 +64,24 @@ if ( ! function_exists( 'bid_core_kernsatz' ) ) {
 	}
 }
 
+if ( ! function_exists( 'bid_core_verdict' ) ) {
+	/**
+	 * Fazit-Stempel eines Beitrags: Schlüssel (doch, nicht, kommt-drauf-an) und Beschriftung, ohne Stempel null.
+	 * Gesetzt von der Redaktion oder als Vorgabe des Formats, nie aus Produktdaten.
+	 *
+	 * @param int $post_id Beitrag.
+	 * @return array{key: string, label: string}|null
+	 */
+	function bid_core_verdict( int $post_id ): ?array {
+		$key    = \BrauchIchDoch\Core\Content\Verdict::for_post( $post_id );
+		$labels = \BrauchIchDoch\Core\Content\Verdict::labels();
+		return isset( $labels[ $key ] ) ? array(
+			'key'   => $key,
+			'label' => $labels[ $key ],
+		) : null;
+	}
+}
+
 if ( ! function_exists( 'bid_core_related_posts' ) ) {
 	/**
 	 * Gepflegte verwandte Beiträge (Feld `bid_related`), nur veröffentlichte.

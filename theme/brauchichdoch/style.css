@@ -1,8 +1,8 @@
 /*
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
-Description: Block-Theme für BrauchIchDoch.de: warmer heller Grund, dünne Linien, Gelb als Akzent, Textkacheln statt Beitragsbilder. Systemschriften, keine Webfonts und keine externen Ressourcen.
-Version: 0.15.3
+Description: Block-Theme für BrauchIchDoch.de: schwarzer Aufmacher, warmer heller Grund, dünne Linien, Gelb für die Redaktion, Textkacheln mit Fazit-Stempel statt Beitragsbilder. Systemschriften, keine Webfonts und keine externen Ressourcen.
+Version: 0.16.0
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: Netvee
@@ -1821,4 +1821,136 @@ ul.bid-card-grid--cats { grid-template-columns: repeat(auto-fill, minmax(260px, 
 @media (max-width: 520px) {
 	.bid-about-hero__tag--2 { left: 0; }
 	.bid-about-hero__tag--1 { left: 0; }
+}
+
+/* ==========================================================================
+   Design-Schärfung (Theme 0.16.0, 08.12.2026): frecher, kürzer, Gelb für die Redaktion.
+   Schwarzer Aufmacher, Band „Ehrlich gesagt“, Fazit-Stempel, ruhige Anzeigen, Reiter für Entdecken.
+   ========================================================================== */
+
+/* Aufmacher: schwarzes Band über die ganze Breite, in hellem und dunklem Schema gleich. */
+.bid-hero-band { border-bottom: 1px solid #2a2926; background: #121212; color: #fff; }
+.bid-hero-band .bid-hero { gap: 64px; padding-block: 72px 80px; }
+.bid-hero-band,
+.bid-honest { margin-block: 0; }
+.bid-hero-band .bid-hero__text > .bid-eyebrow { color: var(--bid-signal); }
+.bid-hero-band .bid-hero__title { color: #fff; font: 800 clamp(42px, 6vw, 80px)/0.98 var(--bid-display); letter-spacing: -0.04em; }
+.bid-hero-band .bid-hero__title .bid-hero__brand { margin-bottom: 18px; color: #a3a3a3; font: 600 15px/1.4 var(--wp--preset--font-family--body); letter-spacing: 0; }
+.bid-hero__title mark {
+	display: inline;
+	padding: 0 0.12em;
+	background: var(--bid-signal);
+	color: #121212;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+.bid-hero-band .bid-hero__lead { color: #cfcbc2; font-size: 19px; }
+.bid-hero-band .bid-chip-link { border-color: #4a4843; background: transparent; color: #fff; }
+.bid-hero-band .bid-chip-link:hover { border-color: var(--bid-signal); background: var(--bid-signal); color: #121212; }
+.bid-hero-band .bid-hero__quick > p { color: #a3a3a3; }
+.bid-hero-band .bid-lead-card { border-color: transparent; background: var(--bid-surface); box-shadow: 0 24px 64px rgb(0 0 0 / 0.45); }
+html[data-bid-theme="dark"] .bid-hero-band .bid-lead-card { border-color: #3a3833; }
+
+/* „Was interessiert dich?“ im Aufmacher: schlicht auf Schwarz, gewählte Welten gelb. */
+.bid-hero__interests .bid-interests { display: block; padding: 0; border: 0; background: none; }
+.bid-hero__interests .bid-interests h2 { margin: 0 0 12px; color: #a3a3a3; font: 500 14px/1.4 var(--wp--preset--font-family--body); }
+.bid-hero__interests .bid-interests > p:not(.bid-interests__note) { display: none; }
+.bid-hero__interests .bid-chip { min-height: 34px; border-color: #4a4843; background: transparent; color: #fff; font-size: 13px; }
+.bid-hero__interests .bid-chip:hover { border-color: #8a867e; }
+.bid-hero__interests .bid-chip[aria-pressed="true"] { border-color: var(--bid-signal); background: var(--bid-signal); color: #121212; font-weight: 600; }
+.bid-hero__interests .bid-interests__note { margin: 12px 0 0; color: #8a867e; font-size: 13px; }
+
+/* Band „Ehrlich gesagt“: Kernsätze aus „Brauch ich doch!“ und „Brauch ich wirklich nicht“. */
+.bid-honest { background: var(--bid-signal); color: #121212; }
+.bid-honest__inner { box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 32px; align-items: start; max-width: var(--bid-wrap); margin-inline: auto; padding: 22px var(--bid-gutter); }
+.bid-honest__title { margin: 4px 0 0; font: 800 13px/1.2 var(--bid-display); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.bid-honest__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; margin: 0; padding: 0; list-style: none; }
+.bid-honest__list a { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.bid-honest__list a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.bid-honest__list strong { font: 700 15px/1.3 var(--bid-display); }
+.bid-honest__list span:last-child { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bid-honest__verdict { align-self: flex-start; padding: 2px 7px; border: 1.5px solid #121212; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.bid-honest__verdict--nicht { background: #121212; color: var(--bid-signal); }
+.bid-honest a:focus-visible { outline-color: #121212; }
+@media (max-width: 960px) {
+	.bid-honest__inner { grid-template-columns: minmax(0, 1fr); }
+	.bid-honest__list { grid-template-columns: minmax(0, 1fr); }
+	.bid-hero-band .bid-hero { gap: 36px; padding-block: 44px 52px; }
+}
+
+/* Fazit-Stempel auf Karten (bid-core): Redaktion, nie ein Test. Gelb = doch, Schwarz = nicht, Weiß = kommt drauf an. */
+.bid-card__media--photo { position: relative; }
+.bid-stamp {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 2;
+	padding: 5px 9px;
+	border: 2px solid #121212;
+	border-radius: 6px;
+	background: var(--bid-signal);
+	color: #121212;
+	font: 800 11px/1.1 var(--bid-display);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transform: rotate(4deg);
+	box-shadow: 0 2px 0 rgb(0 0 0 / 0.12);
+}
+.bid-stamp--nicht { border-color: var(--bid-signal); background: #121212; color: var(--bid-signal); }
+.bid-stamp--kommt-drauf-an { background: #fff; }
+.bid-tile:has(.bid-stamp) .bid-tile__format { padding-right: 150px; }
+.bid-tile:has(.bid-stamp) .bid-tile__accent { display: none; }
+@media (max-width: 400px) {
+	.bid-tile:has(.bid-stamp) .bid-tile__format { padding-right: 0; padding-bottom: 28px; }
+	.bid-stamp { top: auto; bottom: 12px; }
+}
+
+/* Kasten „Kurz gesagt“ im Beitrag: Sticker passt zum Fazit. */
+.bid-kernsatz__sticker--nicht { background: #121212; color: var(--bid-signal); }
+.bid-kernsatz__sticker--mitte { background: #fff; color: #121212; box-shadow: 0 0 0 3px #121212, 0 10px 24px rgb(0 0 0 / 0.14); }
+.bid-kernsatz__sticker--mitte strong { font-size: clamp(16px, 1.6vw, 20px); letter-spacing: -0.01em; }
+
+/* Anzeigen leise: weiß, gestrichelt, Knopf umrandet. Klar gekennzeichnet, aber nicht der Blickfang. */
+.bid-card--product .bid-card__inner { border: 1.5px dashed var(--bid-line-strong); }
+.bid-card--product .bid-card__inner:hover { border-color: var(--bid-line-hover); }
+.bid-tile--product { background: transparent; }
+.bid-tile--product .bid-tile__format { border-color: var(--bid-line-strong); color: var(--bid-muted); }
+.bid-card__cta,
+.bid-shelf__button { border: 1.5px solid var(--bid-ink); background: transparent; color: var(--bid-ink); }
+.bid-card__cta:hover,
+.bid-shelf__button:hover { border-color: var(--bid-ink); background: var(--bid-ink); color: var(--bid-on-ink); }
+.bid-ad-note { border-left: 3px solid var(--bid-line-strong); background: var(--wp--preset--color--mist); }
+.bid-pick { border-style: dashed; box-shadow: inset 6px 0 0 var(--bid-line-strong); }
+
+/* Frisch auf dem Tisch: Knopf unter den Karten. */
+.bid-latest-more { margin: 32px 0 0; text-align: center; }
+
+/* Entdecken als Reiter (assets/js/front.js). Ohne JavaScript bleiben die Bereiche untereinander. */
+.bid-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.bid-tabs__tab {
+	min-height: 40px;
+	padding: 0 16px;
+	border: 1px solid var(--bid-line-strong);
+	border-radius: 999px;
+	background: var(--bid-surface);
+	color: var(--bid-ink);
+	font: 600 14px/1 var(--wp--preset--font-family--body);
+	cursor: pointer;
+}
+.bid-tabs__tab:hover { border-color: var(--bid-ink); }
+.bid-tabs__tab[aria-selected="true"] { border-color: var(--bid-ink); background: var(--bid-ink); color: var(--bid-on-ink); }
+.bid-discover[hidden] { display: none; }
+.has-tabs .bid-discover { margin-bottom: 72px; }
+.has-tabs .bid-discover__title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+@media (max-width: 680px) {
+	.bid-tabs { flex-wrap: nowrap; margin-inline: calc(-1 * var(--bid-gutter)); padding: 0 var(--bid-gutter) 4px; overflow-x: auto; scrollbar-width: none; }
+	.bid-tabs__tab { flex: none; }
 }

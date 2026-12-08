@@ -42,7 +42,7 @@ if ( '' === $bid_format && 'post' !== $bid_post->post_type && $bid_type instance
 	<?php $bid_format_term = brauchichdoch_format_term( $bid_post ); ?>
 <span class="bid-pill"><?php echo brauchichdoch_icon( brauchichdoch_format_icon( null !== $bid_format_term ? $bid_format_term->slug : '' ), 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- festes SVG. ?><?php echo esc_html( $bid_format ); ?></span>
 <?php endif; ?>
-<h1 class="bid-article-head__title"><?php echo esc_html( get_the_title( $bid_post ) ); ?></h1>
+<h1 class="bid-article-head__title"><?php echo esc_html( brauchichdoch_display_title( $bid_post ) ); ?></h1>
 <?php if ( has_excerpt( $bid_post ) ) : ?>
 <p class="bid-article-head__lead"><?php echo esc_html( get_the_excerpt( $bid_post ) ); ?></p>
 <?php endif; ?>

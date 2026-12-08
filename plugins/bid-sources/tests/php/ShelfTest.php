@@ -312,4 +312,23 @@ final class ShelfTest extends TestCase {
 		);
 		$this->assertStringContainsString( 'Bei Amazon ansehen<sup class="bid-shelf__mark">*</sup>', Shelf::html( array( $row ), 'Camping' ) );
 	}
+
+	/**
+	 * Lange Amazon-Titel werden für Karten gekürzt, nie umformuliert; kurze bleiben, wie sie sind.
+	 */
+	public function test_short_title(): void {
+		$this->assertSame(
+			'Sushi-Pressform, wiederverwendbar, glatt, Cartoon…',
+			Shelf::short_title( 'Sushi-Pressform, wiederverwendbar, glatt, Cartoon, DIY-Küchenwerkzeuge | Sushi Maker Presse für Zuhause', 'GENERISCH' )
+		);
+		$this->assertSame(
+			'Touch Küchenschere 21 cm, Haushaltsschere mit Sägeschliff…',
+			Shelf::short_title( 'WMF Touch Küchenschere 21 cm, Haushaltsschere mit Sägeschliff, Schere Küche, Cromargan Edelstahl, Softgriff, schwarz', 'WMF' )
+		);
+		$this->assertSame( 'Philips Airfryer 2000 Serie Heißluftfritteuse, Schwarz, 4,2L', Shelf::short_title( 'Philips Airfryer 2000 Serie Heißluftfritteuse, Schwarz, 4,2L | RapidAir Technologie', '' ) );
+		$this->assertSame( 'Zelt', Shelf::short_title( 'Zelt', 'Zelt' ) );
+		$this->assertSame( 'iPhone Hülle aus Silikon', Shelf::short_title( 'iPhone Hülle aus Silikon', 'Apple' ) );
+		$this->assertLessThanOrEqual( Shelf::MAX_TITLE + 1, mb_strlen( Shelf::short_title( str_repeat( 'Wort ', 40 ), '' ) ) );
+	}
 }
+

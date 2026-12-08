@@ -23,6 +23,8 @@ use WP_Term;
  *
  * Nichts erscheint doppelt: alles Gezeigte wird gemerkt (Extras::mark), die Seitenleiste und die Box
  * unter dem Text lassen es aus. Abschaltbar über die Option `bid_amazon_inline_box`.
+ *
+ * Mit „Ein Regal je Beitrag“ (Focus, Standard an) bleibt davon nur das Highlight aus dem eigenen Regal.
  */
 final class InPost {
 
@@ -93,6 +95,13 @@ final class InPost {
 		$term_id = array() !== $own ? Shelf::post_term( $post_id ) : Shelf::term_for_post( $post_id );
 		if ( $term_id <= 0 || ! Shelf::enabled( $term_id, $post_id ) ) {
 			return $content;
+		}
+		if ( Focus::enabled() ) {
+			// Ein Regal je Beitrag: im Text nur das Highlight aus dem eigenen Regal, keine Box der Kategorie.
+			if ( 'own' !== Focus::source( $post_id ) ) {
+				return $content;
+			}
+			$slots['box'] = null;
 		}
 		$term   = get_term( $term_id, Shelf::TAXONOMY );
 		$name   = $term instanceof WP_Term ? $term->name : '';
@@ -188,7 +197,7 @@ final class InPost {
 		$html   .= '<div class="bid-pick__body">';
 		$html   .= '<p class="bid-pick__top"><span class="bid-shelf__ad">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span> <span class="bid-pick__eyebrow">' . esc_html( $eyebrow ) . '</span></p>';
 		$html   .= '' !== $brand ? '<p class="bid-pick__brand">' . esc_html( $brand ) . '</p>' : '';
-		$html   .= '<p class="bid-pick__name"><a' . $link . '>' . esc_html( (string) ( $row['title'] ?? '' ) ) . '</a></p>';
+		$html   .= '<p class="bid-pick__name"><a' . $link . ' title="' . esc_attr( (string) ( $row['title'] ?? '' ) ) . '">' . esc_html( Shelf::short_title( (string) ( $row['title'] ?? '' ), $brand ) ) . '</a></p>';
 		$more    = Variants::sentence( Variants::line( $row ) );
 		$html   .= '' !== $more ? '<p class="bid-pick__variants">' . esc_html( $more ) . '</p>' : '';
 		$html   .= '<p class="bid-pick__note">' . esc_html__( 'Kein Test, keine Empfehlung. Preis und Lieferzeit siehst du bei Amazon.', 'bid-sources' ) . '</p>';
@@ -203,8 +212,8 @@ final class InPost {
 	 * @param int $post_id Beitrag.
 	 */
 	public static function more( int $post_id ): string {
-		if ( $post_id <= 0 || ! Extras::inline_enabled() ) {
-			return '';
+		if ( $post_id <= 0 || ! Extras::inline_enabled() || Focus::enabled() ) {
+			return ''; // Mit „Ein Regal je Beitrag“ (Focus) entfällt die Box unter dem Text.
 		}
 		$own     = Shelf::post_asins( $post_id );
 		$term_id = array() !== $own ? Shelf::post_term( $post_id ) : Shelf::term_for_post( $post_id );

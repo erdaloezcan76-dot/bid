@@ -256,7 +256,7 @@ final class FrontCards {
 		$html .= '<span class="bid-card__media bid-tile bid-tile--product"><span class="bid-tile__format">' . esc_html__( 'Anzeige', 'bid-sources' ) . '</span>' . $media . '</span>';
 		$html .= '<span class="bid-card__body">';
 		$html .= '' !== $brand ? '<span class="bid-card__brand">' . esc_html( $brand ) . '</span>' : '';
-		$html .= '<a class="bid-card__title"' . $attrs . '>' . esc_html( (string) ( $row['title'] ?? '' ) ) . '</a>';
+		$html .= '<a class="bid-card__title"' . $attrs . ' title="' . esc_attr( (string) ( $row['title'] ?? '' ) ) . '">' . esc_html( Shelf::short_title( (string) ( $row['title'] ?? '' ), $brand ) ) . '</a>';
 		$html .= '<span class="bid-card__meta">' . esc_html( $meta ) . '</span>';
 		$html .= '<a class="bid-card__cta"' . $attrs . ' tabindex="-1" aria-hidden="true">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-shelf__mark">*</sup></a>';
 		return $html . '</span></div></li>';

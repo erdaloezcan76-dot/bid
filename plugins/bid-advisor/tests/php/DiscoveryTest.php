@@ -65,19 +65,22 @@ final class DiscoveryTest extends TestCase {
 	}
 
 	/**
-	 * Alle neun freigegebenen Bereiche sind gültig und eindeutig.
+	 * Alle elf freigegebenen Bereiche sind gültig und eindeutig; die beiden Markenformate stehen vorn.
 	 */
 	public function test_defaults(): void {
 		$areas = Areas::all( Areas::defaults() );
 		$this->assertSame(
-			array( 'neu', 'fundstuecke', 'alltagshelfer', 'saison', 'goenn-ich-mir', 'beliebt', 'haeufig-geklickt', 'markenwelten', 'kollektionen' ),
+			array( 'brauch-ich-doch', 'brauch-ich-nicht', 'neu', 'fundstuecke', 'alltagshelfer', 'saison', 'goenn-ich-mir', 'beliebt', 'haeufig-geklickt', 'markenwelten', 'kollektionen' ),
 			array_column( $areas, 'slug' )
 		);
 		foreach ( $areas as $area ) {
 			$this->assertTrue( $area['active'] );
 			$this->assertGreaterThanOrEqual( 1, $area['min'] );
+			$this->assertSame( Areas::SHOW, $area['show'] );
 		}
-		$this->assertCount( 4, $areas[3]['seasons'] );
+		$by_slug = array_column( $areas, null, 'slug' );
+		$this->assertCount( 4, $by_slug['saison']['seasons'] );
+		$this->assertSame( array( 'brauch-ich-wirklich-nicht' ), $by_slug['brauch-ich-nicht']['formats'] );
 	}
 
 	/**
@@ -109,10 +112,32 @@ final class DiscoveryTest extends TestCase {
 	}
 
 	/**
+	 * Gespeicherte Listen bekommen neue Bereiche vorn dazu, einmal je Stand; vorhandene bleiben unverändert.
+	 */
+	public function test_upgrade_adds_new_areas_once(): void {
+		$stored = array( array( 'slug' => 'neu', 'label' => 'Neu', 'criterion' => 'latest' ) );
+		$up     = Areas::upgrade( $stored, 1 );
+		$this->assertSame( array( 'brauch-ich-doch', 'brauch-ich-nicht', 'neu' ), array_column( $up, 'slug' ) );
+		$this->assertSame( $stored, Areas::upgrade( $stored, Areas::REV ) );
+		$this->assertSame( $up, Areas::upgrade( $up, 1 ) );
+	}
+
+	/**
+	 * „Zeigen“ wird begrenzt und schneidet die Karten eines Bereichs ab.
+	 */
+	public function test_show_limits_cards(): void {
+		$area = Areas::sanitize( array( 'slug' => 'x', 'criterion' => 'latest', 'show' => 99 ) );
+		$this->assertSame( Areas::MAX_ITEMS, $area['show'] ?? 0 );
+		$areas = Areas::all( array( array( 'slug' => 'neu', 'label' => 'Neu', 'criterion' => 'latest', 'min' => 1, 'show' => 2 ) ) );
+		$html  = Render::all( $areas, fn( array $area ): array => array( 'label' => 'Neu', 'items' => $this->items( 5 ) ) );
+		$this->assertSame( 2, substr_count( $html, '<li ' ) );
+	}
+
+	/**
 	 * Saison nach Monat.
 	 */
 	public function test_season(): void {
-		$seasons = Areas::all( Areas::defaults() )[3]['seasons'];
+		$seasons = array_column( Areas::all( Areas::defaults() ), null, 'slug' )['saison']['seasons'];
 		$this->assertSame( 'saison-winter', Areas::season( $seasons, 1795939200 + 3 * 86400 )['tag'] ?? '' ); // 2. Dezember 2026.
 		$this->assertSame( 'saison-herbst', Areas::season( $seasons, 1795939200 )['tag'] ?? '' ); // 29. November 2026.
 		$this->assertSame( 'saison-sommer', Areas::season( $seasons, 1783000000 )['tag'] ?? '' ); // Juli 2026.

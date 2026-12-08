@@ -23,6 +23,9 @@ use WP_Term;
  */
 final class Shelf {
 
+	/** Höchstlänge des kurzen Produkttitels auf Karten. */
+	public const MAX_TITLE = 60;
+
 	public const TAXONOMY      = 'bid_category';
 	public const META_PINNED   = 'bid_amazon_shelf';
 	public const META_AUTO     = 'bid_amazon_shelf_auto';
@@ -654,6 +657,14 @@ final class Shelf {
 		$term   = $term_id > 0 ? get_term( $term_id, self::TAXONOMY ) : null;
 		$name   = $term instanceof WP_Term ? $term->name : '';
 		$top    = Extras::top_rows( array( $term_id ) );
+		$focus  = $post_id > 0 && Focus::enabled();
+		if ( $focus ) {
+			// Ein Regal je Beitrag (Focus): mit „Dies oder das?“-Regalen keine Seitenleiste, sonst ohne Top-Liste der Kategorie.
+			if ( 'duel' === Focus::source( $post_id ) ) {
+				return '';
+			}
+			$top = array();
+		}
 		$skip   = array_merge( array_map( 'strval', array_column( $top, 'asin' ) ), Extras::used() );
 		$rows   = array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) );
 		$ranked = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
@@ -665,7 +676,7 @@ final class Shelf {
 		$missing  = array_values( array_diff( Store::missing( $wanted ), $skip ) );
 		$tiles    = Tiles::for_box( $box, self::need( $limit, count( $shown ), count( $missing ), '' !== $keywords && array() === $wanted ), $missing, $keywords, $name );
 		Demand::seen( $box, array() !== $missing || ( '' !== $keywords && array() === $wanted ) );
-		$top_tiles = array() === $top && array() === $own ? Extras::top_fallback( $term_id, $name ) : '';
+		$top_tiles = ! $focus && array() === $top && array() === $own ? Extras::top_fallback( $term_id, $name ) : '';
 		if ( array() === $shown && array() === $top && array() === $tiles && '' === $top_tiles ) {
 			return 0 === $post_id ? self::admin_hint( $term_id ) : '';
 		}
@@ -1051,8 +1062,41 @@ final class Shelf {
 		$media = self::media( $row, $images, 'bid-shelf__image' );
 		$html  = '<li class="bid-shelf__item" data-bid-item="' . esc_attr( Popular::key( $row ) ) . '">' . ( $position > 0 ? '<span class="bid-shelf__rank" aria-hidden="true">' . esc_html( (string) $position ) . '</span>' : '' ) . $media;
 		$html .= '' !== $brand ? '<span class="bid-shelf__brand">' . esc_html( $brand ) . '</span>' : '';
-		$html .= '<a class="bid-shelf__name"' . $link . '>' . esc_html( $title ) . '</a>';
+		$html .= '<a class="bid-shelf__name"' . $link . ' title="' . esc_attr( $title ) . '">' . esc_html( self::short_title( $title, $brand ) ) . '</a>';
 		$html .= '<a class="bid-shelf__button"' . $link . ' aria-hidden="true" tabindex="-1">' . esc_html__( 'Bei Amazon ansehen', 'bid-sources' ) . '<sup class="bid-shelf__mark">*</sup></a>';
 		return $html . '</li>';
+	}
+
+	/**
+	 * Kurzer Produkttitel für Karten (ohne WordPress testbar): Amazon-Titel sind oft eine Liste aus Merkmalen.
+	 * Gekürzt wird nur, umformuliert nie: Marke vorn weg (sie steht schon darüber), alles ab dem ersten
+	 * Trenner „|“, „ – “ oder „ - “ weg, dann höchstens MAX_TITLE Zeichen am Wortende mit „…“. Der volle Titel
+	 * bleibt im title-Attribut und auf der Amazon-Seite.
+	 *
+	 * @param string $title Titel von Amazon.
+	 * @param string $brand Marke (leer: nichts abziehen).
+	 */
+	public static function short_title( string $title, string $brand = '' ): string {
+		$full  = trim( (string) preg_replace( '/\s+/u', ' ', $title ) );
+		$short = $full;
+		$brand = trim( $brand );
+		$upper = false;
+		if ( '' !== $brand && 0 === mb_stripos( $short, $brand . ' ' ) && mb_strlen( $short ) > mb_strlen( $brand ) + 12 ) {
+			$short = (string) preg_replace( '/^[\s\-–:,|]+/u', '', mb_substr( $short, mb_strlen( $brand ) ) );
+			$upper = true;
+		}
+		$parts = preg_split( '/\s*\|\s*|\s+[–—]\s+|\s+-\s+/u', $short );
+		if ( is_array( $parts ) && isset( $parts[0] ) && mb_strlen( trim( $parts[0] ) ) >= 12 ) {
+			$short = trim( $parts[0] );
+		}
+		if ( mb_strlen( $short ) > self::MAX_TITLE ) {
+			$cut   = mb_substr( $short, 0, self::MAX_TITLE );
+			$short = (string) preg_replace( '/[\s,;:\-–(&]+$/u', '', (string) preg_replace( '/\s+\S*$/u', '', $cut ) ) . '…';
+		}
+		if ( '' === $short ) {
+			return $full;
+		}
+		// Nach abgezogener Marke beginnt der Titel groß („WMF touch …“ → „Touch …“), sonst bleibt er, wie er ist (iPhone).
+		return $upper ? mb_strtoupper( mb_substr( $short, 0, 1 ) ) . mb_substr( $short, 1 ) : $short;
 	}
 }

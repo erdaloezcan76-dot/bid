@@ -254,6 +254,69 @@ function brauchichdoch_kernsatz( WP_Post $post ): string {
 }
 
 /**
+ * Titel ohne vorangestellten Formatnamen (ohne WordPress testbar). Das Format steht schon als Etikett darüber,
+ * „Dies oder das? Heißluftfritteuse oder einfach der Backofen“ wird so zu „Heißluftfritteuse oder einfach der Backofen?“.
+ * Endet das Format mit „?“ und bleibt „A oder B“ übrig, wird daraus eine Frage. Der gespeicherte Titel (SEO-Titel, Browser-Tab) bleibt.
+ *
+ * @param string $title  Gespeicherter Titel.
+ * @param string $format Name des Formats, z. B. „Dies oder das?“.
+ */
+function brauchichdoch_strip_format( string $title, string $format ): string {
+	$format = trim( $format );
+	if ( '' === $format ) {
+		return $title;
+	}
+	$core = rtrim( $format, ' ?!:.' );
+	if ( 1 !== preg_match( '/^' . preg_quote( $core, '/' ) . '[?!:.]*\s+(.{3,})$/iu', trim( $title ), $match ) ) {
+		return $title;
+	}
+	$rest = trim( $match[1] );
+	$rest = mb_strtoupper( mb_substr( $rest, 0, 1 ) ) . mb_substr( $rest, 1 );
+	// Aus „A oder B“ wird wieder eine Frage, wie es das Format verspricht.
+	if ( str_ends_with( $format, '?' ) && str_contains( $rest, ' oder ' ) && 1 !== preg_match( '/[?!.…]$/u', $rest ) ) {
+		$rest .= '?';
+	}
+	return $rest;
+}
+
+/**
+ * Titel für Karten, Zeilen und die Beitragsüberschrift: ohne den Formatnamen davor. Reiner Text.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_display_title( WP_Post $post ): string {
+	return brauchichdoch_strip_format( get_the_title( $post ), brauchichdoch_format( $post ) );
+}
+
+/**
+ * Fazit-Stempel eines Inhalts aus bid-core („Brauch ich doch!“, „Brauch ich nicht“, „Kommt drauf an“), sonst null.
+ *
+ * @param WP_Post $post Inhalt.
+ * @return array{key: string, label: string}|null
+ */
+function brauchichdoch_verdict( WP_Post $post ): ?array {
+	if ( ! function_exists( 'bid_core_verdict' ) ) {
+		return null;
+	}
+	$verdict = bid_core_verdict( $post->ID );
+	return is_array( $verdict ) ? $verdict : null;
+}
+
+/**
+ * Stempel als kleines, gedrehtes Etikett (Karten). Ausgabe ist escaped, leer ohne Stempel.
+ *
+ * @param WP_Post $post Inhalt.
+ */
+function brauchichdoch_stamp( WP_Post $post ): string {
+	$verdict = brauchichdoch_verdict( $post );
+	if ( null === $verdict ) {
+		return '';
+	}
+	return '<span class="bid-stamp bid-stamp--' . esc_attr( $verdict['key'] ) . '">'
+		. '<span class="screen-reader-text">' . esc_html__( 'Fazit:', 'brauchichdoch' ) . ' </span>' . esc_html( $verdict['label'] ) . '</span>';
+}
+
+/**
  * Textkachel statt Bild: Format mit Symbol und Kernsatz auf der Farbe der Welt. Ausgabe ist escaped.
  *
  * @param WP_Post $post  Inhalt.
@@ -271,7 +334,8 @@ function brauchichdoch_tile( WP_Post $post, string $extra = '' ): string {
 		: '<span class="bid-tile__format"></span>';
 	return '<span class="' . esc_attr( $class ) . '">' . $deco . $label
 		/* translators: %s: Kernsatz des Beitrags. */
-		. '<span class="bid-tile__quote">' . esc_html( sprintf( __( '„%s“', 'brauchichdoch' ), brauchichdoch_kernsatz( $post ) ) ) . '</span></span>';
+		. '<span class="bid-tile__quote">' . esc_html( sprintf( __( '„%s“', 'brauchichdoch' ), brauchichdoch_kernsatz( $post ) ) ) . '</span>'
+		. brauchichdoch_stamp( $post ) . '</span>';
 }
 
 /**
@@ -320,13 +384,13 @@ function brauchichdoch_lead_card( WP_Post $post, string $eyebrow, bool $image = 
 		$text  = brauchichdoch_without_lead_sentence( $text, brauchichdoch_kernsatz( $post ) );
 		$media = brauchichdoch_tile( $post, 'bid-card__media bid-tile--lead' );
 	} else {
-		$media = '<span class="bid-card__media bid-card__media--photo">' . wp_kses_post( $media ) . '</span>';
+		$media = '<span class="bid-card__media bid-card__media--photo">' . wp_kses_post( $media ) . brauchichdoch_stamp( $post ) . '</span>';
 	}
 	$label = trim( $eyebrow . ( '' !== brauchichdoch_format( $post ) ? ' · ' . brauchichdoch_format( $post ) : '' ) );
 	return '<a class="bid-lead-card" data-bid-item="p' . (int) $post->ID . '" href="' . esc_url( (string) get_permalink( $post ) ) . '">' . $media
 		. '<span class="bid-card__body">'
 		. '<span class="bid-eyebrow bid-eyebrow--ink">' . esc_html( $label ) . '</span>'
-		. '<strong class="bid-lead-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
+		. '<strong class="bid-lead-card__title">' . esc_html( brauchichdoch_display_title( $post ) ) . '</strong>'
 		. ( '' !== $text ? '<span class="bid-card__excerpt">' . esc_html( wp_trim_words( $text, 26 ) ) . '</span>' : '' )
 		. '<span class="bid-card__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
 		. '</span></a>';
@@ -412,7 +476,7 @@ function brauchichdoch_card( WP_Post $post, string $extra = '' ): string {
 	return '<li class="' . esc_attr( trim( 'bid-card ' . $extra ) ) . '" data-bid-world="' . esc_attr( brauchichdoch_world_slug( $post ) ) . '" data-bid-item="p' . (int) $post->ID . '"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">'
 		. brauchichdoch_tile( $post, 'bid-card__media' )
 		. '<span class="bid-card__body">'
-		. '<strong class="bid-card__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
+		. '<strong class="bid-card__title">' . esc_html( brauchichdoch_display_title( $post ) ) . '</strong>'
 		. '<span class="bid-card__excerpt">' . esc_html( wp_trim_words( get_the_excerpt( $post ), 20 ) ) . '</span>'
 		. '<span class="bid-card__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
 		. '</span></a></li>';
@@ -430,7 +494,7 @@ function brauchichdoch_row( WP_Post $post ): string {
 		. '<span class="bid-row__badge ' . esc_attr( brauchichdoch_tint( brauchichdoch_world_slug( $post ) ) ) . '" aria-hidden="true">' . $icon . '</span>'
 		. '<span class="bid-row__text">'
 		. ( null !== $format ? '<span class="bid-row__format">' . esc_html( $format->name ) . '</span>' : '' )
-		. '<strong class="bid-row__title">' . esc_html( get_the_title( $post ) ) . '</strong>'
+		. '<strong class="bid-row__title">' . esc_html( brauchichdoch_display_title( $post ) ) . '</strong>'
 		. '<span class="bid-row__meta">' . esc_html( brauchichdoch_meta( $post ) ) . '</span>'
 		. '</span><span class="bid-row__go">' . brauchichdoch_icon( 'arrow', 18 ) . '</span></a></li>';
 }
@@ -750,42 +814,69 @@ add_filter(
 );
 
 /**
- * Gekennzeichnete Produktkarten (bid-sources) zwischen die Karten eines Entdecken-Bereichs mischen: 2 oder 3,
- * so dass die Reihen voll werden. Passend zum Bereich, wenn bid-sources das anbietet, sonst aus den Top-Listen.
- * Ohne Plugin oder Daten bleibt die Liste unverändert. Darunter steht der Amazon-Hinweis.
+ * Eine gekennzeichnete Produktkarte (bid-sources) in einen Entdecken-Bereich mischen, an die zweite Stelle.
+ * Damit die Reihen à 3 voll bleiben, fällt bei 3 oder 6 Beiträgen der letzte weg. Passend zum Bereich, wenn
+ * bid-sources das anbietet, sonst aus den Top-Listen. Ohne Plugin oder Daten bleibt die Liste unverändert.
+ * Redaktion bleibt die Hauptsache: höchstens eine Anzeige je Bereich (Design-Schärfung, 08.12.2026).
  *
  * @param string[] $cards Fertige Karten (li).
  * @param string   $slug  Bereich.
  * @return string[]
  */
 function brauchichdoch_mix_area_products( array $cards, string $slug ): array {
-	$posts = count( $cards );
-	if ( $posts < 2 ) {
+	if ( count( $cards ) < 2 ) {
 		return $cards;
 	}
-	// Reihen à 3 auffüllen: Rest 0 → 3 Produkte, Rest 1 → 2, Rest 2 → einen Beitrag weniger und 2.
-	$all  = $cards;
-	$want = array( 3, 2, 2 )[ $posts % 3 ];
-	if ( 2 === $posts % 3 ) {
-		array_pop( $cards );
-	}
 	if ( function_exists( 'bid_sources_amazon_area_cards' ) ) {
-		$products = (array) bid_sources_amazon_area_cards( $slug, $want );
+		$products = (array) bid_sources_amazon_area_cards( $slug, 1 );
 	} elseif ( function_exists( 'bid_sources_amazon_front_cards' ) ) {
-		$products = (array) bid_sources_amazon_front_cards( $want );
+		$products = (array) bid_sources_amazon_front_cards( 1 );
 	} else {
 		$products = array();
 	}
 	$products = array_values( array_filter( $products, 'is_string' ) );
 	if ( array() === $products ) {
-		return $all;
+		return $cards;
 	}
-	foreach ( $products as $index => $card ) {
-		array_splice( $cards, min( count( $cards ), array( 1, 5, 6 )[ $index ] ?? count( $cards ) ), 0, array( $card ) );
+	if ( 0 === count( $cards ) % 3 ) {
+		array_pop( $cards );
 	}
+	array_splice( $cards, 1, 0, array( $products[0] ) );
 	// Amazon-Hinweis direkt unter dem Bereich, über die ganze Breite.
 	if ( function_exists( 'bid_sources_amazon_disclosure_text' ) ) {
 		$cards[] = '<li class="bid-discover__note">' . bid_sources_amazon_disclosure_text() . '</li>';
 	}
 	return $cards;
 }
+
+/**
+ * Auf der Startseite fehlt der Entdecken-Bereich „Neu bei uns“: „Frisch erschienen“ zeigt dieselben Beiträge.
+ *
+ * @param mixed $active Aktiv laut Einstellung.
+ * @param mixed $slug   Schlüssel des Bereichs.
+ */
+function brauchichdoch_front_area_active( mixed $active, mixed $slug ): bool {
+	return (bool) $active && 'neu' !== $slug;
+}
+
+/**
+ * Reiter für Entdecken auf der Startseite (nur dort; ohne JavaScript stehen alle Bereiche untereinander).
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		if ( ! is_front_page() ) {
+			return;
+		}
+		wp_enqueue_script(
+			'brauchichdoch-front',
+			get_theme_file_uri( 'assets/js/front.js' ),
+			array(),
+			(string) wp_get_theme()->get( 'Version' ),
+			array(
+				'strategy'  => 'defer',
+				'in_footer' => true,
+			)
+		);
+	}
+);
