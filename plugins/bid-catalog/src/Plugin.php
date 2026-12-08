@@ -19,6 +19,7 @@ use BrauchIchDoch\Catalog\Domain\Seeder;
 use BrauchIchDoch\Catalog\Seo\Fields;
 use BrauchIchDoch\Catalog\Seo\Head;
 use BrauchIchDoch\Catalog\Seo\LegacyPaths;
+use BrauchIchDoch\Catalog\Seo\LegalPages;
 use BrauchIchDoch\Catalog\Seo\Rollout;
 use BrauchIchDoch\Catalog\Seo\RolloutPage;
 use BrauchIchDoch\Catalog\Seo\Settings;
@@ -44,6 +45,7 @@ final class Plugin {
 		add_action( 'init', array( self::class, 'maybe_flush_rewrites' ), 99 );
 		PublishCheckBox::register_guards();
 		Visibility::register();
+		LegalPages::register();
 		Rollout::register();
 		LegacyPaths::register();
 		Fields::register();
