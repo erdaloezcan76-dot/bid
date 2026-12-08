@@ -67,7 +67,11 @@ function brauchichdoch_print_icon_tags(): void {
 		return;
 	}
 	$base = get_theme_file_uri( 'assets/brand/' );
-	printf( '<link rel="icon" href="%s" sizes="32x32" />' . "\n", esc_url( $base . 'favicon.ico' ) );
+	// Google zeigt in den Suchergebnissen nur Icons, deren Kantenlänge ein Vielfaches von 48 px ist (oder SVG).
+	printf( '<link rel="icon" href="%s" sizes="16x16 32x32 48x48" />' . "\n", esc_url( $base . 'favicon.ico' ) );
+	foreach ( array( 48, 96, 192 ) as $size ) {
+		printf( '<link rel="icon" href="%1$s" type="image/png" sizes="%2$dx%2$d" />' . "\n", esc_url( $base . 'icon-' . $size . '.png' ), (int) $size );
+	}
 	printf( '<link rel="icon" href="%s" type="image/svg+xml" />' . "\n", esc_url( $base . 'icon.svg' ) );
 	printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", esc_url( $base . 'apple-touch-icon.png' ) );
 	printf( '<meta name="theme-color" content="%s" />' . "\n", esc_attr( '#FFD400' ) );
