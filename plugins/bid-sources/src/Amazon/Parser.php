@@ -84,12 +84,14 @@ final class Parser {
 	}
 
 	/**
-	 * Gültige ASIN oder leer.
+	 * Gültige ASIN oder leer. Bücher haben oft eine ASIN nur aus Ziffern (ISBN-10); als Array-Schlüssel macht
+	 * PHP daraus eine Zahl, die hier wieder zur Zeichenkette wird.
 	 *
 	 * @param mixed $value Wert.
 	 */
 	public static function asin( mixed $value ): string {
-		$asin = is_string( $value ) ? strtoupper( trim( $value ) ) : '';
+		$value = is_int( $value ) ? (string) $value : $value;
+		$asin  = is_string( $value ) ? strtoupper( trim( $value ) ) : '';
 		return 1 === preg_match( '/^[A-Z0-9]{10}$/', $asin ) ? $asin : '';
 	}
 

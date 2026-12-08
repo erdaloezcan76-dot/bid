@@ -84,6 +84,7 @@ final class Freshness {
 			}
 		}
 		asort( $due );
-		return array_slice( array_keys( $due ), 0, max( 0, $limit ) );
+		// Schlüssel aus Ziffern (ISBN-ASINs) sind hier Zahlen: zurück in Zeichenketten.
+		return array_slice( array_map( 'strval', array_keys( $due ) ), 0, max( 0, $limit ) );
 	}
 }

@@ -48,10 +48,10 @@ final class Client {
 	/**
 	 * Varianten eines Elternprodukts (Farben, Größen), erste Seite. Ergebnis unter `variations`.
 	 *
-	 * @param string $parent_asin Eltern-ASIN.
+	 * @param string|int $parent_asin Eltern-ASIN.
 	 * @return array{ok: bool, items: array<string, array<string, mixed>>, failed: list<string>, message: string, variations?: array{count: int, dimensions: list<array{name: string, label: string, values: list<string>}>}}
 	 */
-	public static function get_variations( string $parent_asin ): array {
+	public static function get_variations( string|int $parent_asin ): array {
 		$parent_asin = Parser::asin( $parent_asin );
 		if ( '' === $parent_asin ) {
 			return self::result( false, __( 'Eltern-ASIN fehlt.', 'bid-sources' ) );

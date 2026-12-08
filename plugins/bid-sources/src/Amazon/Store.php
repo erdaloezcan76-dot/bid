@@ -44,9 +44,9 @@ final class Store {
 	/**
 	 * ASIN zur Pflege vormerken (ohne Inhalte).
 	 *
-	 * @param string $asin ASIN.
+	 * @param string|int $asin ASIN (rein numerische ASINs können als Zahl ankommen).
 	 */
-	public static function track( string $asin ): void {
+	public static function track( string|int $asin ): void {
 		global $wpdb;
 		$asin = Parser::asin( $asin );
 		if ( '' === $asin ) {
@@ -59,10 +59,10 @@ final class Store {
 	/**
 	 * Gespeicherte Zeile, nur wenn die Inhalte noch gültig sind und nicht mit Werbeversprechen werben.
 	 *
-	 * @param string $asin ASIN.
+	 * @param string|int $asin ASIN (rein numerische ASINs können als Zahl ankommen).
 	 * @return array<string, mixed>|null
 	 */
-	public static function get( string $asin ): ?array {
+	public static function get( string|int $asin ): ?array {
 		$asin = Parser::asin( $asin );
 		if ( '' === $asin ) {
 			return null;
@@ -143,6 +143,7 @@ final class Store {
 		$rows  = $wpdb->get_results( "SELECT asin, content_expires_at FROM {$table}", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- keine Eingaben, Tabellenname aus Präfix und Konstante.
 		$list  = array();
 		foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+			// Achtung: Ein Schlüssel aus Ziffern wird zur Zahl. Leser casten mit (string).
 			$list[ (string) $row['asin'] ] = null === $row['content_expires_at'] ? null : (string) $row['content_expires_at'];
 		}
 		return $list;
@@ -171,6 +172,7 @@ final class Store {
 		global $wpdb;
 		$table = self::table();
 		foreach ( $asins as $asin ) {
+			$asin = (string) $asin;
 			// Ablaufzeit 6 Stunden in der Zukunft, ohne Link: nicht anzeigen und erst dann erneut fragen.
 			$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET title = NULL, detail_url = NULL, image_url = NULL, specs = NULL, content_expires_at = %s WHERE asin = %s", gmdate( 'Y-m-d H:i:s', time() + self::RETRY_FAILED ), $asin ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellenname aus Präfix und Konstante.
 			wp_cache_delete( 'amazon_' . $asin, 'bid_sources' );

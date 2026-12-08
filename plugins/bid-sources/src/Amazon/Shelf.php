@@ -59,7 +59,7 @@ final class Shelf {
 	 */
 	public static function register(): void {
 		add_shortcode( self::SHORTCODE, array( self::class, 'shortcode' ) );
-		add_action( self::HOOK, array( self::class, 'refresh_all' ) );
+		add_action( self::HOOK, RunLog::wrap( self::HOOK, array( self::class, 'refresh_all' ) ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
 	}
 
@@ -239,10 +239,10 @@ final class Shelf {
 	/**
 	 * Produkt fest ins Regal legen.
 	 *
-	 * @param int    $term_id Kategorie.
-	 * @param string $asin    ASIN.
+	 * @param int        $term_id Kategorie.
+	 * @param string|int $asin    ASIN.
 	 */
-	public static function pin( int $term_id, string $asin ): bool {
+	public static function pin( int $term_id, string|int $asin ): bool {
 		$asin = Parser::asin( $asin );
 		if ( '' === $asin ) {
 			return false;
@@ -258,10 +258,10 @@ final class Shelf {
 	/**
 	 * Produkt aus dem Regal nehmen. Automatische Treffer bleiben dauerhaft ausgeblendet.
 	 *
-	 * @param int    $term_id Kategorie.
-	 * @param string $asin    ASIN.
+	 * @param int        $term_id Kategorie.
+	 * @param string|int $asin    ASIN.
 	 */
-	public static function remove( int $term_id, string $asin ): void {
+	public static function remove( int $term_id, string|int $asin ): void {
 		$asin = Parser::asin( $asin );
 		self::set_list( $term_id, self::META_PINNED, array_diff( self::get_list( $term_id, self::META_PINNED ), array( $asin ) ) );
 		if ( in_array( $asin, self::get_list( $term_id, self::META_AUTO ), true ) ) {

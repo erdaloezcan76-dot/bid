@@ -4,6 +4,11 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Buch-ASINs nur aus Ziffern, Fund aus „Kauf bei Jack“)
+- bid-sources: ASINs nur aus Ziffern (z. B. ISBN 3832199370) werden überall als Text behandelt. PHP macht aus solchen Array-Schlüsseln eine Zahl; Funktionen mit `string $asin` hätten dann einen TypeError geworfen und den ganzen Hintergrundlauf abgebrochen. `Parser::asin()` nimmt jetzt auch Zahlen an (vorher fiel das Produkt still heraus), `Freshness::due()` und `Demand` geben Schlüssel als Text zurück, `Request::items()` schickt `itemIds` immer als Text, und `Store::get/track`, `Demand::missing`, `Shelf::pin/remove`, `Variants::enqueue`, `Client::get_variations` nehmen Text oder Zahl an.
+- Neu `Amazon\RunLog`: Alle Amazon-Hintergrundläufe (WP-Cron) fangen Fehler ab, statt abzubrechen. In der Warteschlange laufen die übrigen Schritte nach einem Fehler weiter. BrauchIchDoch → Produkte → „Abruf-Übersicht“ zeigt den letzten Lauf (Startzeit, Name, Anfragen, abgebrochen ja/nein) und die letzte Fehlermeldung mit Zeit (ohne Serverpfade, Option `bid_amazon_run_log`).
+- Test `NumericAsinTest` spielt einen ganzen Ladelauf mit echter ISBN-ASIN durch (Seite merkt vor → Hintergrundlauf lädt → Seite zeigt das Buch).
+
 ### Geändert (Keine Verbindungen zu fremden Servern, ADR-0016 Nachtrag)
 - bid-core `Privacy\Hardening`: Emoji-Skript und -Grafiken jetzt auch im Admin und im klassischen Editor aus. DNS-Vorabruf und andere Ressourcen-Hinweise zu fremden Servern (z. B. s.w.org) fallen weg. oEmbed ist als Anbieter abgeschaltet (keine Einbett-Links, kein `wp-embed`, keine oEmbed-Schnittstelle, `/embed/` leitet auf die Seite), als Nutzer nur noch für die eingebauten Anbieter und weiter erst nach Einwilligung. Kopf ohne RSD, Windows-Live-Writer und WordPress-Version.
 - Datenschutzerklärung Abschnitt 8 nennt Emoji und oEmbed. Die veröffentlichte Seite wird beim nächsten Admin-Aufruf einmalig angepasst, wenn der alte Satz dort noch steht. Rechtstexte-Generator und Datenschutz-Scan kennen die neuen Fakten.

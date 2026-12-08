@@ -43,8 +43,8 @@ final class Duel {
 		add_action( 'add_meta_boxes', array( self::class, 'add_box' ) );
 		add_action( 'save_post', array( self::class, 'save' ), 10, 2 );
 		add_filter( 'the_content', array( self::class, 'filter' ), 22 );
-		add_action( self::HOOK, array( self::class, 'run' ) );
-		add_action( self::HOOK_ONE, array( self::class, 'run_one' ) );
+		add_action( self::HOOK, RunLog::wrap( self::HOOK, array( self::class, 'run' ) ) );
+		add_action( self::HOOK_ONE, RunLog::wrap( self::HOOK_ONE, array( self::class, 'run_one' ) ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
 	}
 
