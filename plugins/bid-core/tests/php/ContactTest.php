@@ -275,4 +275,28 @@ final class ContactTest extends TestCase {
 		$this->assertStringContainsString( Contact::PRIVACY_HOSTING, $privacy );
 		$this->assertStringContainsString( 'Stand: Dezember 2026', $privacy );
 	}
+
+	/**
+	 * Emoji und oEmbed: der alte Satz in Abschnitt 8 wird getauscht, mehrfaches Anwenden ändert nichts mehr.
+	 */
+	public function test_update_privacy_text(): void {
+		$old = '<ul><!-- wp:list-item --><li>Keine Kommentarfunktion und keine Profilbilder (kein Gravatar). Sollte ein Beitrag einmal ein Video einbetten.</li></ul>';
+		$new = Contact::update_privacy_text( $old );
+		$this->assertStringContainsString( 'oEmbed', $new );
+		$this->assertStringContainsString( 'Emoji', $new );
+		$this->assertStringContainsString( 'Sollte ein Beitrag einmal ein Video einbetten.', $new );
+		$this->assertSame( $new, Contact::update_privacy_text( $new ) );
+		$this->assertSame( '<p>eigener Text</p>', Contact::update_privacy_text( '<p>eigener Text</p>' ) );
+	}
+
+	/**
+	 * Die Vorlage in pages.json enthält schon den neuen Wortlaut.
+	 */
+	public function test_page_template_has_new_privacy_text(): void {
+		$json = (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/pages.json' );
+		foreach ( Contact::PRIVACY_EXTRAS as $old => $new ) {
+			$this->assertStringNotContainsString( $old, $json );
+			$this->assertStringContainsString( $new, $json );
+		}
+	}
 }

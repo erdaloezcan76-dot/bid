@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Keine Verbindungen zu fremden Servern, ADR-0016 Nachtrag)
+- bid-core `Privacy\Hardening`: Emoji-Skript und -Grafiken jetzt auch im Admin und im klassischen Editor aus. DNS-Vorabruf und andere Ressourcen-Hinweise zu fremden Servern (z. B. s.w.org) fallen weg. oEmbed ist als Anbieter abgeschaltet (keine Einbett-Links, kein `wp-embed`, keine oEmbed-Schnittstelle, `/embed/` leitet auf die Seite), als Nutzer nur noch für die eingebauten Anbieter und weiter erst nach Einwilligung. Kopf ohne RSD, Windows-Live-Writer und WordPress-Version.
+- Datenschutzerklärung Abschnitt 8 nennt Emoji und oEmbed. Die veröffentlichte Seite wird beim nächsten Admin-Aufruf einmalig angepasst, wenn der alte Satz dort noch steht. Rechtstexte-Generator und Datenschutz-Scan kennen die neuen Fakten.
+
 ### Geändert (Theme 0.15.2)
 - Top-10-Listen: Die Platzzahl sitzt jetzt als Eck-Marke ganz oben links in der Produktkarte (bündig mit Rahmen und Rundung), nicht mehr eingerückt im Bild. Gilt für breite Regale, Handy und Seitenleiste; Plätze 1–3 bleiben gelb.
 
