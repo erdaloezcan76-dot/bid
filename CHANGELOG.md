@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Theme 0.15.2)
+- Top-10-Listen: Die Platzzahl sitzt jetzt als Eck-Marke ganz oben links in der Produktkarte (bündig mit Rahmen und Rundung), nicht mehr eingerückt im Bild. Gilt für breite Regale, Handy und Seitenleiste; Plätze 1–3 bleiben gelb.
+
 ### Geändert (Theme 0.15.1)
 - Theme hat ein Vorschaubild (`screenshot.png`, 1200×900, Logo auf hellem Grund) für Design → Themes.
 - Theme-Autor ist jetzt „Netvee“ (netvee.de). Die Beschreibung nennt Systemschriften statt der entfernten Webfonts (ADR-0016).
