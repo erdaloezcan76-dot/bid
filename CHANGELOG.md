@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Amazon-Regal „Dies oder das?“ entschachtelt)
+- bid-sources: Im Regal „… oder …: beides bei Amazon“ gibt es nur noch eine Karte. Die Seiten „Für Team …“ und die Produkte haben keine eigenen Rahmen mehr, Produkte sind durch Linien getrennt. Produktbilder 112 px (Handy 120 px statt 64 px), am Handy weniger Innenabstand. Hell und dunkel über die Theme-Variablen.
+
 ### Geändert (Design-Schärfung: frecher, kürzer, Gelb für die Redaktion, ADR-0019)
 - Theme 0.16.0: Schwarzer Aufmacher „Brauchst du nicht. Außer, wenn doch.“ mit „Was interessiert dich?“ direkt darin (vorher ganz unten). Darunter das gelbe Band „Ehrlich gesagt“ mit den drei neuesten Beiträgen aus „Brauch ich doch!“ und „Brauch ich wirklich nicht“.
 - Startseite kürzer: „Frisch auf dem Tisch“ mit sechs Karten (höchstens eine Anzeige) und Knopf statt Karten plus Zeilenliste. Entdecken als Reiter, je Bereich höchstens 6 Karten und eine Anzeige, ohne das doppelte „Neu bei uns“.
