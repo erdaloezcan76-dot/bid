@@ -103,7 +103,7 @@ final class LegalPages {
 	/**
 	 * Haken einmalig je Seite setzen.
 	 *
-	 * @param list<int> $ids Seiten.
+	 * @param array<int, int> $ids Seiten.
 	 * @return int Anzahl neu markierter Seiten.
 	 */
 	public static function mark( array $ids ): int {
