@@ -5,7 +5,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Behoben (Logo in den Google-Suchergebnissen)
-- Theme 0.15.2: Favicon zusätzlich als PNG in 48, 96 und 192 px und `favicon.ico` mit 16, 32 und 48 px. Google zeigt in den Suchergebnissen nur Icons, deren Kantenlänge ein Vielfaches von 48 px ist; bisher gab es nur 32 px (ICO) und SVG. Die Kopie von `favicon.ico` im Web-Root muss beim Hochladen mit getauscht werden.
+- Theme 0.15.3: Favicon zusätzlich als PNG in 48, 96 und 192 px und `favicon.ico` mit 16, 32 und 48 px. Google zeigt in den Suchergebnissen nur Icons, deren Kantenlänge ein Vielfaches von 48 px ist; bisher gab es nur 32 px (ICO) und SVG. Die Kopie von `favicon.ico` im Web-Root muss beim Hochladen mit getauscht werden.
+
+### Geändert (Theme 0.15.2)
+- Top-10-Listen: Die Platzzahl sitzt jetzt als Eck-Marke ganz oben links in der Produktkarte (bündig mit Rahmen und Rundung), nicht mehr eingerückt im Bild. Gilt für breite Regale, Handy und Seitenleiste; Plätze 1–3 bleiben gelb.
 
 ### Geändert (Theme 0.15.1)
 - Theme hat ein Vorschaubild (`screenshot.png`, 1200×900, Logo auf hellem Grund) für Design → Themes.
