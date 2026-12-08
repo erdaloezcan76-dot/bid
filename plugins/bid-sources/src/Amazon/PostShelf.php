@@ -27,7 +27,7 @@ final class PostShelf {
 	public static function register(): void {
 		add_action( 'add_meta_boxes', array( self::class, 'add_box' ) );
 		add_action( 'save_post', array( self::class, 'save' ), 10, 2 );
-		add_action( self::HOOK, array( self::class, 'run' ) );
+		add_action( self::HOOK, RunLog::wrap( self::HOOK, array( self::class, 'run' ) ) );
 	}
 
 	/**

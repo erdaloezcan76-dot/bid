@@ -55,8 +55,8 @@ final class Extras {
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
-		add_action( self::HOOK, array( self::class, 'run' ) );
-		add_action( self::HOOK_SOON, array( self::class, 'run' ) );
+		add_action( self::HOOK, RunLog::wrap( self::HOOK, array( self::class, 'run' ) ) );
+		add_action( self::HOOK_SOON, RunLog::wrap( self::HOOK_SOON, array( self::class, 'run' ) ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
 	}
 

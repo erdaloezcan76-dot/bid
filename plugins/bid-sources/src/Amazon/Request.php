@@ -72,7 +72,8 @@ final class Request {
 	 */
 	public static function items( array $asins, string $tag ): array {
 		return array(
-			'itemIds'               => array_slice( array_values( $asins ), 0, self::MAX_ITEMS ),
+			// ASINs aus Ziffern (ISBN) immer als Text senden, nie als JSON-Zahl.
+			'itemIds'               => array_slice( array_map( 'strval', array_values( $asins ) ), 0, self::MAX_ITEMS ),
 			'itemIdType'            => 'ASIN',
 			'partnerTag'            => $tag,
 			'marketplace'           => self::MARKETPLACE,

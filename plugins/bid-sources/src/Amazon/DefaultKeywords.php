@@ -38,7 +38,7 @@ final class DefaultKeywords {
 		add_action( 'admin_init', array( self::class, 'maybe_seed' ), 30 );
 		add_action( 'admin_init', array( self::class, 'maybe_seed_posts' ), 30 );
 		add_action( 'admin_init', array( self::class, 'maybe_schedule_first' ), 31 );
-		add_action( self::HOOK_FIRST, array( self::class, 'fill_first' ) );
+		add_action( self::HOOK_FIRST, RunLog::wrap( self::HOOK_FIRST, array( self::class, 'fill_first' ) ) );
 	}
 
 	/**

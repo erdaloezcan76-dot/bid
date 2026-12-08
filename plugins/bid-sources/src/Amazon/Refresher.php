@@ -30,7 +30,7 @@ final class Refresher {
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
-		add_action( self::HOOK, array( self::class, 'run' ) );
+		add_action( self::HOOK, RunLog::wrap( self::HOOK, array( self::class, 'run' ) ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
 	}
 
@@ -82,11 +82,13 @@ final class Refresher {
 	public static function candidates( array $pending, array $expiries, array $pinned, int $now, int $max, int $margin = 3600 ): array {
 		$list = array();
 		foreach ( $pending as $asin ) {
+			$asin = (string) $asin;
 			if ( self::expires( $expiries, $asin ) <= $now ) {
 				$list[ $asin ] = $asin;
 			}
 		}
 		foreach ( $pinned as $asin ) {
+			$asin = (string) $asin;
 			if ( self::expires( $expiries, $asin ) - $margin <= $now ) {
 				$list[ $asin ] = $asin;
 			}
@@ -98,10 +100,10 @@ final class Refresher {
 	 * Ablaufzeit einer ASIN als Unix-Zeit, 0 wenn nie geladen.
 	 *
 	 * @param array<string, string|null> $expiries Ablaufzeiten.
-	 * @param string                     $asin     ASIN.
+	 * @param string|int                 $asin     ASIN.
 	 */
-	private static function expires( array $expiries, string $asin ): int {
-		$value = $expiries[ $asin ] ?? null;
+	private static function expires( array $expiries, string|int $asin ): int {
+		$value = $expiries[ (string) $asin ] ?? null;
 		$time  = null === $value ? false : strtotime( $value . ' UTC' );
 		return false === $time ? 0 : $time;
 	}

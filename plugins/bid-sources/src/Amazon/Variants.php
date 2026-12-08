@@ -29,7 +29,7 @@ final class Variants {
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
-		add_action( self::HOOK, array( self::class, 'run' ) );
+		add_action( self::HOOK, RunLog::wrap( self::HOOK, array( self::class, 'run' ) ) );
 		add_action( 'init', array( self::class, 'schedule' ) );
 	}
 
@@ -70,9 +70,13 @@ final class Variants {
 	/**
 	 * Elternprodukt vormerken (höchstens 40 in der Schlange).
 	 *
-	 * @param string $parent_asin Eltern-ASIN.
+	 * @param string|int $parent_asin Eltern-ASIN.
 	 */
-	public static function enqueue( string $parent_asin ): void {
+	public static function enqueue( string|int $parent_asin ): void {
+		$parent_asin = Parser::asin( $parent_asin );
+		if ( '' === $parent_asin ) {
+			return;
+		}
 		$queue = Shelf::asin_list( get_option( self::QUEUE, array() ) );
 		if ( in_array( $parent_asin, $queue, true ) || count( $queue ) >= self::MAX_QUEUE ) {
 			return;

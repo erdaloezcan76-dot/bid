@@ -518,18 +518,26 @@ final class ProductsPage {
 		$backoff = Backoff::current();
 		$next    = $backoff['until'] > time() ? $backoff['until'] : (int) wp_next_scheduled( Demand::QUEUE_HOOK );
 		$next    = $next > 0 ? $next : (int) wp_next_scheduled( Refresher::HOOK );
+		$run     = RunLog::current();
 		echo '<h2>' . esc_html__( 'Abruf-Übersicht', 'bid-sources' ) . '</h2>';
 		echo '<table class="widefat striped" style="max-width:1000px"><tbody>';
 		$rows = array(
 			/* translators: 1: gefüllte Boxen, 2: wartende Boxen. */
 			__( 'Boxen (in den letzten 7 Tagen angesehen)', 'bid-sources' ) => sprintf( __( '%1$d gefüllt, %2$d warten auf Daten', 'bid-sources' ), max( 0, $boxes['seen'] - $boxes['pending'] ), $boxes['pending'] ),
 			/* translators: 1: Anfragen heute, 2: davon Fehler. */
-			__( 'Anfragen heute', 'bid-sources' )   => sprintf( __( '%1$d (davon %2$d Fehler)', 'bid-sources' ), $usage->count, $usage->errors ),
-			__( 'Fehler in Folge', 'bid-sources' )  => (string) $backoff['streak'],
-			__( 'Nächster Versuch', 'bid-sources' ) => $next > 0
+			__( 'Anfragen heute', 'bid-sources' )          => sprintf( __( '%1$d (davon %2$d Fehler)', 'bid-sources' ), $usage->count, $usage->errors ),
+			__( 'Fehler in Folge', 'bid-sources' )         => (string) $backoff['streak'],
+			__( 'Nächster Versuch', 'bid-sources' )        => $next > 0
 				? wp_date( 'd.m.Y H:i', $next ) . ( $backoff['until'] > time() ? ' ' . __( '(Pause nach Störung, danach geht es von selbst weiter)', 'bid-sources' ) : '' )
 				: __( 'nicht eingeplant', 'bid-sources' ),
 			__( 'Leere Regale mit Suchbegriffen', 'bid-sources' ) => (string) $empty,
+			__( 'Letzter Hintergrundlauf', 'bid-sources' ) => $run['started'] > 0
+				/* translators: 1: Startzeit, 2: Name des Laufs, 3: Anfragen, 4: Ergebnis. */
+				? sprintf( __( 'Start %1$s (%2$s), %3$d Anfragen, %4$s', 'bid-sources' ), wp_date( 'd.m.Y H:i:s', $run['started'] ), $run['hook'], $run['requests'], $run['aborted'] ? __( 'ABGEBROCHEN', 'bid-sources' ) : __( 'ohne Abbruch', 'bid-sources' ) )
+				: __( 'noch keiner protokolliert', 'bid-sources' ),
+			__( 'Letzte Fehlermeldung im Hintergrund', 'bid-sources' ) => '' !== $run['error']
+				? wp_date( 'd.m.Y H:i:s', $run['error_time'] ) . ' (' . $run['error_hook'] . '): ' . $run['error']
+				: __( 'keine', 'bid-sources' ),
 		);
 		foreach ( $rows as $label => $value ) {
 			echo '<tr><td style="width:320px"><strong>' . esc_html( $label ) . '</strong></td><td>' . esc_html( $value ) . '</td></tr>';

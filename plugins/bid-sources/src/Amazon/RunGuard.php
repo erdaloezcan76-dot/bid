@@ -126,6 +126,13 @@ final class RunGuard {
 	}
 
 	/**
+	 * Anfragen in diesem Aufruf bisher (für das Laufprotokoll).
+	 */
+	public static function used(): int {
+		return self::$used;
+	}
+
+	/**
 	 * Sperre holen oder verlängern. False, wenn ein anderer Lauf sie hält.
 	 */
 	private static function lock(): bool {

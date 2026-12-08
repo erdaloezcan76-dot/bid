@@ -45,7 +45,7 @@ final class Demand {
 	 */
 	public static function register(): void {
 		add_action( 'shutdown', array( self::class, 'save' ) );
-		add_action( self::QUEUE_HOOK, array( self::class, 'run_queue' ) );
+		add_action( self::QUEUE_HOOK, RunLog::wrap( self::QUEUE_HOOK, array( self::class, 'run_queue' ) ) );
 		add_action( 'admin_init', array( self::class, 'maybe_seed' ) );
 	}
 
@@ -75,9 +75,10 @@ final class Demand {
 	/**
 	 * ASIN ohne gültige Daten merken.
 	 *
-	 * @param string $asin ASIN.
+	 * @param string|int $asin ASIN (rein numerische ASINs können als Zahl ankommen).
 	 */
-	public static function missing( string $asin ): void {
+	public static function missing( string|int $asin ): void {
+		$asin = (string) $asin;
 		if ( '' !== $asin && self::frontend() ) {
 			self::$asins[ $asin ] = true;
 		}
@@ -135,6 +136,7 @@ final class Demand {
 			}
 		}
 		foreach ( $asins as $asin ) {
+			$asin = (string) $asin;
 			if ( ! isset( $state['asins'][ $asin ] ) || $now - $state['asins'][ $asin ] >= self::TOUCH ) {
 				$state['asins'][ $asin ] = $now;
 				$changed                 = true;
@@ -208,7 +210,7 @@ final class Demand {
 		if ( array() === self::$boxes && array() === self::$asins ) {
 			return;
 		}
-		$state       = self::merge( self::current(), self::$boxes, array_keys( self::$asins ), time() );
+		$state       = self::merge( self::current(), self::$boxes, array_map( 'strval', array_keys( self::$asins ) ), time() );
 		$wait        = in_array( true, self::$boxes, true ) || array() !== self::$asins;
 		self::$boxes = array();
 		self::$asins = array();
@@ -234,11 +236,12 @@ final class Demand {
 
 	/**
 	 * Warteschlange abarbeiten: erst Suchen fälliger Boxen, dann einzelne fehlende ASINs, alles im Budget des Laufs.
+	 * Bricht ein Schritt mit einem Fehler ab, laufen die anderen trotzdem (der Fehler steht im Laufprotokoll).
 	 */
 	public static function run_queue(): void {
-		Shelf::refresh_all();
-		Extras::run();
-		Refresher::run();
+		RunLog::run( 'regale', array( Shelf::class, 'refresh_all' ) );
+		RunLog::run( 'weitere-regale', array( Extras::class, 'run' ) );
+		RunLog::run( 'einzelprodukte', array( Refresher::class, 'run' ) );
 	}
 
 	/**
@@ -265,7 +268,7 @@ final class Demand {
 		$state = self::current();
 		$count = count( $state['asins'] );
 		foreach ( $asins as $asin ) {
-			unset( $state['asins'][ $asin ] );
+			unset( $state['asins'][ (string) $asin ] );
 		}
 		if ( count( $state['asins'] ) !== $count ) {
 			update_option( self::OPTION, $state, false );
