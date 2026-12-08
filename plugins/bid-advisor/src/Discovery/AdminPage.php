@@ -94,6 +94,7 @@ final class AdminPage {
 				$area['label']  = sanitize_text_field( (string) ( $raw['label'] ?? $current['label'] ) );
 				$area['active'] = ! empty( $raw['active'] );
 				$area['min']    = absint( $raw['min'] ?? $current['min'] );
+				$area['show']   = absint( $raw['show'] ?? $current['show'] );
 				$area['days']   = absint( $raw['days'] ?? $current['days'] );
 				$area['order']  = (int) ( $raw['order'] ?? 0 );
 				if ( isset( $raw['formats'] ) ) {
@@ -137,11 +138,11 @@ final class AdminPage {
 		}
 		$labels = Areas::criteria_labels();
 		echo '<div class="wrap"><h1>' . esc_html__( 'Entdeckungsbereiche', 'bid-advisor' ) . '</h1>';
-		echo '<p>' . esc_html__( 'Ein Bereich erscheint auf der Startseite erst, wenn sein Kriterium mindestens die eingestellte Zahl an Treffern liefert. So stehen Begriffe wie „Neu“ oder „Beliebt“ nur dort, wo Daten sie belegen.', 'bid-advisor' ) . '</p>';
+		echo '<p>' . esc_html__( 'Ein Bereich erscheint auf der Startseite erst, wenn sein Kriterium mindestens die eingestellte Zahl an Treffern liefert. So stehen Begriffe wie „Neu“ oder „Beliebt“ nur dort, wo Daten sie belegen. „Zeigen“ begrenzt die Karten je Bereich (Vorgabe 6), damit die Startseite kurz bleibt. Auf der Startseite stehen die Bereiche als Reiter; „Neu bei uns“ fehlt dort, weil „Frisch erschienen“ dieselben Beiträge zeigt.', 'bid-advisor' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( self::ACTION );
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" /><input type="hidden" name="bid_task" value="save" />';
-		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Reihenfolge', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Aktiv', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Überschrift', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Kriterium', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Mindestens', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Einstellung', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Entfernen', 'bid-advisor' ) . '</th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Reihenfolge', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Aktiv', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Überschrift', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Kriterium', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Mindestens', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Zeigen', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Einstellung', 'bid-advisor' ) . '</th><th>' . esc_html__( 'Entfernen', 'bid-advisor' ) . '</th></tr></thead><tbody>';
 		foreach ( Areas::all() as $index => $area ) {
 			$name = 'areas[' . $area['slug'] . ']';
 			echo '<tr>';
@@ -149,7 +150,8 @@ final class AdminPage {
 			echo '<td><input type="checkbox" name="' . esc_attr( $name . '[active]' ) . '" value="1" ' . checked( $area['active'], true, false ) . ' /></td>';
 			echo '<td><input type="text" name="' . esc_attr( $name . '[label]' ) . '" value="' . esc_attr( $area['label'] ) . '" /><br /><code>' . esc_html( $area['slug'] ) . '</code></td>';
 			echo '<td>' . esc_html( $labels[ $area['criterion'] ] ?? $area['criterion'] ) . '</td>';
-			echo '<td><input type="number" min="1" max="' . esc_attr( (string) Areas::MAX_ITEMS ) . '" style="width:60px" name="' . esc_attr( $name . '[min]' ) . '" value="' . esc_attr( (string) $area['min'] ) . '" /></td><td>';
+			echo '<td><input type="number" min="1" max="' . esc_attr( (string) Areas::MAX_ITEMS ) . '" style="width:60px" name="' . esc_attr( $name . '[min]' ) . '" value="' . esc_attr( (string) $area['min'] ) . '" /></td>';
+			echo '<td><input type="number" min="1" max="' . esc_attr( (string) Areas::MAX_ITEMS ) . '" style="width:60px" name="' . esc_attr( $name . '[show]' ) . '" value="' . esc_attr( (string) $area['show'] ) . '" /></td><td>';
 			if ( 'latest' === $area['criterion'] ) {
 				echo '<label><input type="number" min="1" max="365" style="width:70px" name="' . esc_attr( $name . '[days]' ) . '" value="' . esc_attr( (string) $area['days'] ) . '" /> ' . esc_html__( 'Tage', 'bid-advisor' ) . '</label>';
 			} elseif ( 'formats' === $area['criterion'] ) {

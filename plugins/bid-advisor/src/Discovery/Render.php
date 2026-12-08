@@ -24,7 +24,14 @@ final class Render {
 	public static function all( array $areas, callable $resolve ): string {
 		$html = '';
 		foreach ( $areas as $area ) {
-			if ( empty( $area['active'] ) ) {
+			/**
+			 * Bereich an dieser Stelle zeigen? Das Theme blendet z. B. „Neu bei uns“ auf der Startseite aus,
+			 * weil dort schon „Frisch erschienen“ steht.
+			 *
+			 * @param bool   $active Aktiv laut Einstellung.
+			 * @param string $slug   Schlüssel des Bereichs.
+			 */
+			if ( ! apply_filters( 'bid_advisor_area_active', ! empty( $area['active'] ), (string) ( $area['slug'] ?? '' ) ) ) {
 				continue;
 			}
 			$result = $resolve( $area );
@@ -35,6 +42,8 @@ final class Render {
 			if ( ! in_array( $area['criterion'] ?? '', array( 'latest', 'clicks' ), true ) ) {
 				$items = self::by_popularity( $items );
 			}
+			// Nur die ersten Treffer (Einstellung „Zeigen“), der Rest bleibt über das Format oder die Liste erreichbar.
+			$items = array_slice( $items, 0, max( 1, (int) ( $area['show'] ?? Areas::SHOW ) ) );
 			$html .= self::area( (string) $area['slug'], (string) ( $result['label'] ?? $area['label'] ), $items );
 		}
 		return $html;

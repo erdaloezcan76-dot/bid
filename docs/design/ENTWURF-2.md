@@ -26,7 +26,9 @@ Starttexte für alle sechs Welten und ihre Startkategorien liegen in `plugins/bi
 
 ## Aufbau
 
-- **Startseite:** Aufmacher (Aussage, „Direkt zu“ mit Hauptkategorien, neuester Beitrag mit Bild seiner Welt), Produktwelten, Frisch erschienen, Entdecken, Formate, So arbeiten wir, Interessen, Text unten.
+> Seit Theme 0.16.0 (ADR-0019, 08.12.2026): schwarzer Aufmacher, Band „Ehrlich gesagt“, Fazit-Stempel, ruhige Anzeigen, Entdecken als Reiter.
+
+- **Startseite:** Aufmacher auf Schwarz (Aussage „Brauchst du nicht. Außer, wenn doch.“, „Was interessiert dich?“, Aufmacher-Beitrag mit Bild seiner Welt und Stempel), Band „Ehrlich gesagt“ (gelb), Produktwelten, Frisch auf dem Tisch (6 Karten), Entdecken als Reiter (je 6 Karten), Formate, So arbeiten wir, Text unten.
 - **Produktwelt:** Kopf mit Bild, Kategorien als Karten (Bild der Hauptkategorie oder Farbfläche), Aufmacher und weitere Beiträge, Passende Produkte der Welt, Text unten.
 - **Kategorie:** Kopf (Bild nur bei Hauptkategorien), Unterkategorien als Chips, Beiträge mit Seitenzahlen, Passende Produkte, Text unten, „Mehr aus …“.
 - **Beitrag:** Kopf mit Format, „Kurz gesagt“, Inhalt, Passende Produkte, „Passt auch dazu“ als Zeilen.

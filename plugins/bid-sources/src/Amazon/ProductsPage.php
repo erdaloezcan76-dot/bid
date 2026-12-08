@@ -426,6 +426,11 @@ final class ProductsPage {
 			checked( Extras::inline_enabled(), true, false ),
 			esc_html__( 'Kleine Box mit 3 Produkten mitten im Beitrag', 'bid-sources' )
 		);
+		printf(
+			'<p><label><input type="checkbox" name="bid_focus" value="1" %1$s /> %2$s</label></p>',
+			checked( Focus::enabled(), true, false ),
+			esc_html__( 'Ein Regal je Beitrag: nur die genaueste Quelle (erst „Dies oder das?“, dann das eigene Regal, sonst „Passende Produkte“ der Kategorie). Ohne Haken zusätzlich kleine Box, Box unter dem Text und Top-Liste der Kategorie.', 'bid-sources' )
+		);
 		submit_button( __( 'Speichern und jetzt füllen', 'bid-sources' ), 'secondary', 'submit', false );
 		echo '</form>';
 	}
@@ -563,9 +568,11 @@ final class ProductsPage {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
 		$raw    = isset( $_POST['bid_extras'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['bid_extras'] ) ) : array();
 		$inline = isset( $_POST['bid_inline'] ) ? '1' : '0';
+		$focus  = isset( $_POST['bid_focus'] ) ? '1' : '0';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 		update_option( Extras::OPTION, Extras::enabled_from( $raw ), false );
 		update_option( Extras::OPTION_INL, $inline, false );
+		update_option( Focus::OPTION, $focus, false );
 		// Alle Regale gleich neu füllen (Läufe im Abstand von zwei Minuten, bis alle Kategorien durch sind).
 		delete_metadata( 'term', 0, Extras::META_FILLED, '', true );
 		Extras::soon( 5 );

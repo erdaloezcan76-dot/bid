@@ -4,6 +4,17 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Design-Schärfung: frecher, kürzer, Gelb für die Redaktion, ADR-0019)
+- Theme 0.16.0: Schwarzer Aufmacher „Brauchst du nicht. Außer, wenn doch.“ mit „Was interessiert dich?“ direkt darin (vorher ganz unten). Darunter das gelbe Band „Ehrlich gesagt“ mit den drei neuesten Beiträgen aus „Brauch ich doch!“ und „Brauch ich wirklich nicht“.
+- Startseite kürzer: „Frisch auf dem Tisch“ mit sechs Karten (höchstens eine Anzeige) und Knopf statt Karten plus Zeilenliste. Entdecken als Reiter, je Bereich höchstens 6 Karten und eine Anzeige, ohne das doppelte „Neu bei uns“.
+- Anzeigen ruhiger: Produktkarten weiß mit gestricheltem Rahmen, Knöpfe schwarz umrandet statt gelb, Hinweis „Anzeige: Dieser Beitrag enthält Partnerlinks“ grau. Kennzeichnung unverändert.
+- Karten und Beitragsüberschrift ohne doppelten Formatnamen („Heißluftfritteuse oder einfach der Backofen?“ statt „Dies oder das? …“ unter dem Etikett „Dies oder das?“). Gespeicherter Titel und SEO-Titel bleiben.
+- bid-core `Content\Verdict`: Feld „Fazit-Stempel“ im Editor („Brauch ich doch!“, „Brauch ich nicht“, „Kommt drauf an“, „Kein Stempel“, Vorgabe des Formats). Stempel auf Karten und als Sticker unter „Kurz gesagt“. Template-Tag `bid_core_verdict()`.
+- bid-advisor: Neue Entdecken-Bereiche „Brauch ich doch!“ und „Brauch ich wirklich nicht“ (vorn, gespeicherte Listen bekommen sie einmalig dazu). Neue Einstellung „Zeigen“ je Bereich (Vorgabe 6). Filter `bid_advisor_area_active`.
+- bid-sources `Amazon\Focus`: Ein Regal je Beitrag. Erst „Dies oder das?“-Regale, sonst das eigene Regal, sonst „Passende Produkte“ der Kategorie. Kleine Box, Box unter dem Text und Top-Liste der Kategorie entfallen in Beiträgen. Schalter unter BrauchIchDoch → Produkte → „Weitere Regale“.
+- bid-sources `Shelf::short_title()`: Lange Amazon-Titel auf Karten, im Regal und im Highlight gekürzt (Marke vorn weg, ab „|“ weg, höchstens 60 Zeichen). Voller Titel im title-Attribut.
+- Titel-Vorschläge für die elf „Dies oder das?“-Beiträge: `docs/redaktion/TITEL-VORSCHLAEGE.md` (nur von Hand übernehmen).
+
 ### Geändert (Amazon-Tempo und gemeinsames Kontingent, ADR-0018 Nachtrag)
 - bid-sources `Amazon\Pace`: Unter BrauchIchDoch → Produkte lässt sich ein eigenes Tagesbudget für Amazon-Anfragen je Seite einstellen (Standard 1.500), weil sich mehrere Seiten denselben Partnerzugang teilen. „Anfragen heute“ zeigt jetzt auch das Budget.
 - Meldet Amazon „RequestThrottled“ oder HTTP 429, pausiert die Seite und fragt danach bis Mitternacht (UTC) im halben Tempo.
