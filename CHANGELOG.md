@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Theme 0.15.1)
+- Theme hat ein Vorschaubild (`screenshot.png`, 1200×900, Logo auf hellem Grund) für Design → Themes.
+- Theme-Autor ist jetzt „Netvee“ (netvee.de). Die Beschreibung nennt Systemschriften statt der entfernten Webfonts (ADR-0016).
+
 ### Geändert (Amazon-Boxen sparsam und nie leer, ADR-0018)
 - bid-sources: Amazon wird nie beim Seitenaufruf abgefragt. Seiten merken nur, welche Boxen gezeigt wurden und wo Daten fehlen; ein Hintergrundlauf lädt das bald danach, zuletzt angesehene Boxen zuerst. Boxen, die 7 Tage niemand gesehen hat, werden nicht mehr erneuert.
 - Je Hintergrundlauf höchstens 15 Anfragen und 20 Sekunden, eine Sperre verhindert parallele Läufe. Das stündliche Nachladen fragt nur noch fehlende Produkte angesehener Boxen und fest gewählte Produkte ab, statt alle je gespeicherten; der Rest kommt mit der Tagessuche (jetzt nach 22 Stunden, damit nichts abläuft). Suche ohne Treffer: neuer Versuch nach 6 Stunden.
