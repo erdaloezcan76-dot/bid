@@ -45,17 +45,6 @@ final class ThrottleTest extends TestCase {
 	}
 
 	/**
-	 * Pausen wachsen bei wiederholter Drosselung und bleiben bei 180 Minuten.
-	 */
-	public function test_backoff(): void {
-		$this->assertSame( 5, Throttle::backoff_minutes( 1 ) );
-		$this->assertSame( 15, Throttle::backoff_minutes( 2 ) );
-		$this->assertSame( 60, Throttle::backoff_minutes( 3 ) );
-		$this->assertSame( 180, Throttle::backoff_minutes( 9 ) );
-		$this->assertSame( 5, Throttle::backoff_minutes( 0 ) );
-	}
-
-	/**
 	 * Nur fällige Regale, nie gefüllte zuerst, dann die ältesten, höchstens so viele wie erlaubt.
 	 */
 	public function test_due(): void {

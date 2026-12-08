@@ -12,7 +12,8 @@ namespace BrauchIchDoch\Sources\Amazon;
 use BrauchIchDoch\Sources\Budget;
 
 /**
- * Stündlicher Lauf: abgelaufene Inhalte leeren, dann die fälligsten ASINs nachladen.
+ * Stündlicher Lauf (und bald nach Seitenaufrufen mit fehlenden Daten): abgelaufene Inhalte leeren, dann nur die
+ * ASINs nachladen, die angesehene Boxen brauchen (siehe candidates()).
  *
  * Je Lauf höchstens ein Vierundzwanzigstel des Aktualisierungsbudgets (Option `bid_amazon_refresh_share`,
  * Standard 0,6 des Tageskontingents), höchstens eine Anfrage pro Sekunde.
@@ -61,7 +62,81 @@ final class Refresher {
 	}
 
 	/**
-	 * Ein Lauf.
+	 * Welche ASINs dieser Lauf per getItems lädt (ohne WordPress testbar):
+	 *
+	 * 1. ASINs, die auf Besucherseiten ohne gültige Daten auffielen (zuletzt gesehene zuerst), sofern ihre Daten
+	 *    wirklich fehlen oder abgelaufen sind. Kürzlich von Amazon nicht gelieferte ASINs tragen eine Ablaufzeit
+	 *    in der Zukunft und warten so 6 Stunden.
+	 * 2. Fest gewählte Produkte angesehener Regale, deren Daten in der nächsten Stunde ablaufen.
+	 *
+	 * Alles andere erneuert die tägliche Suche der Box, die die Produktdaten gleich mitliefert.
+	 *
+	 * @param string[]                   $pending  Fehlende ASINs aus Seitenaufrufen.
+	 * @param array<string, string|null> $expiries ASIN => content_expires_at.
+	 * @param string[]                   $pinned   Fest gewählte ASINs angesehener Regale.
+	 * @param int                        $now      Jetzt.
+	 * @param int                        $max      Höchstzahl.
+	 * @param int                        $margin   Vorlauf für feste Produkte in Sekunden.
+	 * @return list<string>
+	 */
+	public static function candidates( array $pending, array $expiries, array $pinned, int $now, int $max, int $margin = 3600 ): array {
+		$list = array();
+		foreach ( $pending as $asin ) {
+			if ( self::expires( $expiries, $asin ) <= $now ) {
+				$list[ $asin ] = $asin;
+			}
+		}
+		foreach ( $pinned as $asin ) {
+			if ( self::expires( $expiries, $asin ) - $margin <= $now ) {
+				$list[ $asin ] = $asin;
+			}
+		}
+		return array_slice( array_values( $list ), 0, max( 0, $max ) );
+	}
+
+	/**
+	 * Ablaufzeit einer ASIN als Unix-Zeit, 0 wenn nie geladen.
+	 *
+	 * @param array<string, string|null> $expiries Ablaufzeiten.
+	 * @param string                     $asin     ASIN.
+	 */
+	private static function expires( array $expiries, string $asin ): int {
+		$value = $expiries[ $asin ] ?? null;
+		$time  = null === $value ? false : strtotime( $value . ' UTC' );
+		return false === $time ? 0 : $time;
+	}
+
+	/**
+	 * Fest gewählte Produkte der Regale, die in den letzten 7 Tagen jemand gesehen hat.
+	 *
+	 * @return list<string>
+	 */
+	public static function pinned(): array {
+		if ( ! taxonomy_exists( Shelf::TAXONOMY ) ) {
+			return array();
+		}
+		$terms = get_terms(
+			array(
+				'taxonomy'   => Shelf::TAXONOMY,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+				'meta_key'   => Shelf::META_PINNED, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- im Hintergrund, wenige Kategorien.
+			)
+		);
+		$boxes = Demand::current()['boxes'];
+		$now   = time();
+		$list  = array();
+		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
+			$seen = $boxes[ 'term:' . (int) $term_id ]['seen'] ?? 0;
+			if ( $now - $seen < Demand::MAX_AGE ) {
+				$list = array_merge( $list, Shelf::get_list( (int) $term_id, Shelf::META_PINNED ) );
+			}
+		}
+		return array_values( array_unique( $list ) );
+	}
+
+	/**
+	 * Ein Lauf: nur, was angesehene Boxen wirklich brauchen, gebündelt zu je zehn ASINs.
 	 */
 	public static function run(): void {
 		Store::purge_expired();
@@ -70,10 +145,13 @@ final class Refresher {
 		}
 		$share    = get_option( self::SHARE_OPTION, 0.6 );
 		$requests = self::requests_per_run( Client::daily_limit(), is_numeric( $share ) ? (float) $share : 0.6 );
-		$due      = Freshness::due( Store::expiries(), time(), $requests * Request::MAX_ITEMS );
+		$pending  = Demand::pending_asins( time() );
+		$due      = self::candidates( $pending, Store::expiries(), self::pinned(), time(), $requests * Request::MAX_ITEMS );
+		// Inzwischen gültige ASINs (z. B. durch eine Suche) brauchen keine eigene Anfrage mehr.
+		Demand::resolved( array_values( array_diff( $pending, Store::missing( $pending ) ) ) );
 		$saved    = 0;
 		$messages = array();
-		foreach ( array_chunk( $due, Request::MAX_ITEMS ) as $index => $batch ) {
+		foreach ( self::batches( $due ) as $index => $batch ) {
 			if ( $index > 0 ) {
 				usleep( self::PAUSE_MICROS );
 			}
@@ -87,6 +165,10 @@ final class Refresher {
 				++$saved;
 			}
 			Store::invalidate( $result['failed'] );
+			Demand::resolved( $batch );
+		}
+		if ( count( $due ) > $saved && array() === $messages ) {
+			Demand::soon( 300 );
 		}
 		update_option(
 			self::LOG_OPTION,
@@ -98,5 +180,15 @@ final class Refresher {
 			),
 			false
 		);
+	}
+
+	/**
+	 * ASINs in Anfragen zu je höchstens zehn teilen, jede ASIN nur einmal (ohne WordPress testbar).
+	 *
+	 * @param array<int, mixed> $asins ASINs.
+	 * @return list<list<string>>
+	 */
+	public static function batches( array $asins ): array {
+		return array_chunk( Shelf::asin_list( $asins ), Request::MAX_ITEMS );
 	}
 }

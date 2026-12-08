@@ -14,7 +14,7 @@ namespace BrauchIchDoch\Sources;
  */
 final class Schema {
 
-	public const VERSION = '4';
+	public const VERSION = '5';
 
 	public const AMAZON = 'bid_amazon_items';
 	public const FEED   = 'bid_feed_items';
@@ -23,6 +23,7 @@ final class Schema {
 	 * CREATE-Anweisungen für dbDelta.
 	 *
 	 * Amazon: nur ASIN dauerhaft, Inhalte mit Ablaufzeit (höchstens 24 h), keine Preise, keine Bilder als Datei.
+	 * `kind` ist ein eigenes Wort aus der Produktarten-Liste (z. B. „Skibrille“), nie ein Amazon-Text; es bleibt für Ersatzkacheln.
 	 * Feeds: je Partner, Preis optional und nur genutzt, wenn der Partner Preise freigeschaltet hat.
 	 *
 	 * @param string $prefix  Tabellenpräfix.
@@ -47,6 +48,7 @@ final class Schema {
   fetched_at datetime NULL,
   content_expires_at datetime NULL,
   offer_expires_at datetime NULL,
+  kind varchar(60) NULL,
   PRIMARY KEY  (asin),
   KEY content_expires_at (content_expires_at)
 ) {$collate};",

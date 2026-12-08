@@ -4,6 +4,18 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Amazon-Boxen sparsam und nie leer, ADR-0018)
+- bid-sources: Amazon wird nie beim Seitenaufruf abgefragt. Seiten merken nur, welche Boxen gezeigt wurden und wo Daten fehlen; ein Hintergrundlauf lädt das bald danach, zuletzt angesehene Boxen zuerst. Boxen, die 7 Tage niemand gesehen hat, werden nicht mehr erneuert.
+- Je Hintergrundlauf höchstens 15 Anfragen und 20 Sekunden, eine Sperre verhindert parallele Läufe. Das stündliche Nachladen fragt nur noch fehlende Produkte angesehener Boxen und fest gewählte Produkte ab, statt alle je gespeicherten; der Rest kommt mit der Tagessuche (jetzt nach 22 Stunden, damit nichts abläuft). Suche ohne Treffer: neuer Versuch nach 6 Stunden.
+- Pausen nach Störungen für alle Abfragen: 429 5 bis 60 Minuten (Retry-After zählt), 401/403 und abgelehnte Anmeldung 30 Minuten bis 6 Stunden, Serverfehler ab dem dritten in Folge 5 bis 60 Minuten. Danach geht es von selbst weiter; die erste erfolgreiche Antwort und neue Zugangsdaten setzen alles zurück.
+- BrauchIchDoch → Produkte: „Abruf-Übersicht“ (gefüllte und wartende Boxen, Anfragen heute mit Fehlern, Fehler in Folge, nächster Versuch). Der Knopf „Leere Regale jetzt füllen“ heißt jetzt „Offene Boxen jetzt laden“ und merkt nur vor.
+
+### Hinzugefügt (Ersatzkacheln, ADR-0018)
+- bid-sources: Fehlen Amazon-Daten (Ausfall, Pause, abgelaufen, noch nicht geladen), füllen eigene Kacheln die leeren Plätze. Jede Box behält ihre Anzahl, echte Produkte bleiben stehen. Titel aus einer eigenen Wortliste (32 Themen, rund 400 Produktarten, ohne Marken), kein Titel doppelt auf einer Seite, wechselnde Kurztexte, neutrale Überschriften ohne Rangliste. Links direkt zu Amazon mit Partner-Tag. Schalter: Option `bid_amazon_fallback_tiles`.
+- Beim Speichern eines Produkts wird nur die eigene Produktart (z. B. „Skibrille“) in der neuen Spalte `kind` gemerkt, nie der Amazon-Titel.
+- Theme 0.15.0: Kacheln mit eigenem Linien-Symbol auf Pastell und Abzeichen „Symbolbild“, so groß wie Produktkarten. Fehlt ein Produktbild oder lädt es nicht, erscheint ein Platzhalter statt eines leeren Rahmens.
+- Kennzeichnung: Fußzeile mit „Symbolbilder zeigen nicht das verlinkte Produkt. Die Reihenfolge ist keine Bewertung.“, über reinen Ersatzboxen ein kurzer Hinweis. Seiten mit Kacheln bleiben höchstens 15 Minuten im Seiten-Cache.
+
 ### Hinzugefügt (Amazon-Textlinks im Fließtext, ADR-0017)
 - bid-sources: In Beitrag, Durchblick und Kollektion werden bis zu 3 Wörter im Fließtext zu Amazon-Links, mit Partner-Tag, Sternchen (*) und `rel="sponsored nofollow"`. Ziel ist die Amazon-Suche, darum braucht es keine Schnittstelle: Die Links bleiben, auch wenn Amazon drosselt oder ausfällt. Keine Preise, keine Produktnamen.
 - Die Wörter kommen automatisch aus den Suchbegriffen des Beitrags, seiner Kategorie und den anderen Beiträgen derselben Welt. Nur Hauptwörter in Absätzen und Listen, nie in Überschriften, FAQ, Tabellen oder Boxen, höchstens ein Link je Absatz. Probelauf: 95 % der Startbeiträge bekommen 1 bis 3 Links.

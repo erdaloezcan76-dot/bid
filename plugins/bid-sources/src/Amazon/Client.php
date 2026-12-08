@@ -78,7 +78,7 @@ final class Client {
 	 * @phpstan-impure
 	 */
 	public static function paused(): bool {
-		return false !== get_transient( self::PAUSE_TRANSIENT ) || Throttle::full();
+		return false !== get_transient( self::PAUSE_TRANSIENT ) || Backoff::paused() || Throttle::full() || RunGuard::exhausted();
 	}
 
 	/**
@@ -107,8 +107,12 @@ final class Client {
 		if ( ! Credentials::configured() ) {
 			return self::result( false, __( 'Amazon-Zugangsdaten fehlen in wp-config.php.', 'bid-sources' ) );
 		}
-		if ( false !== get_transient( self::PAUSE_TRANSIENT ) ) {
-			return self::result( false, __( 'Amazon drosselt gerade die Abfragen.', 'bid-sources' ) );
+		if ( ! RunGuard::allows() ) {
+			// Besucherseiten fragen nie selbst ab, und es läuft immer nur ein Hintergrundlauf mit festem Budget.
+			return self::result( false, __( 'Amazon wird nur im Hintergrund abgefragt. Es geht im nächsten Lauf weiter.', 'bid-sources' ) );
+		}
+		if ( false !== get_transient( self::PAUSE_TRANSIENT ) || Backoff::paused() ) {
+			return self::result( false, __( 'Amazon-Abfragen pausieren nach einer Störung. Es geht automatisch weiter.', 'bid-sources' ) );
 		}
 		$usage = self::usage();
 		if ( ! $usage->allows( self::daily_limit() ) ) {
@@ -122,6 +126,7 @@ final class Client {
 		if ( ! Throttle::take() ) {
 			return self::result( false, __( 'Für die nächsten Minuten sind genug Amazon-Anfragen gelaufen. Es geht automatisch weiter.', 'bid-sources' ) );
 		}
+		RunGuard::count();
 		update_option( Usage::OPTION, $usage->increment()->to_array(), false );
 		$response = wp_remote_post(
 			$url,
@@ -137,12 +142,13 @@ final class Client {
 		);
 		if ( is_wp_error( $response ) ) {
 			self::record_error( 'request', 0, $response->get_error_message() );
+			self::failed( Backoff::SERVER );
 			return self::result( false, __( 'Amazon ist nicht erreichbar.', 'bid-sources' ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 429 === $code ) {
-			Throttle::throttled();
 			self::record_error( 'request', 429, '' );
+			self::failed( Backoff::THROTTLE, Backoff::retry_after( wp_remote_retrieve_header( $response, 'retry-after' ), time() ) );
 			return self::result( false, __( 'Amazon drosselt gerade die Abfragen.', 'bid-sources' ) );
 		}
 		if ( 401 === $code || 403 === $code ) {
@@ -153,12 +159,13 @@ final class Client {
 		if ( $code >= 300 && ! isset( $json['itemsResult'] ) && ! isset( $json['itemResults'] ) && ! isset( $json['searchResult'] ) && ! isset( $json['variationsResult'] ) ) {
 			$detail = self::api_message( $json );
 			self::record_error( 'request', $code, $detail );
+			self::failed( Backoff::kind( $code, $detail ) );
 			/* translators: %d: HTTP-Statuscode. */
 			$message = sprintf( __( 'Amazon antwortet mit Fehler %d.', 'bid-sources' ), $code );
 			return self::result( false, '' !== $detail ? $message . ' ' . $detail : $message );
 		}
 		update_option( self::LAST_OK, gmdate( 'c' ), false );
-		Throttle::success();
+		Backoff::success();
 		return array(
 			'ok'         => true,
 			'items'      => Parser::items( $json ),
@@ -193,13 +200,17 @@ final class Client {
 		);
 		if ( is_wp_error( $response ) ) {
 			self::record_error( 'token', 0, $response->get_error_message() );
+			self::failed( Backoff::SERVER );
 			return '';
 		}
 		$json = json_decode( wp_remote_retrieve_body( $response ), true );
 		$json = is_array( $json ) ? $json : array();
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 200 !== $code ) {
-			self::record_error( 'token', $code, self::api_message( $json ) );
+			$detail = self::api_message( $json );
+			self::record_error( 'token', $code, $detail );
+			// Abgelehnte Anmeldung zählt als Zugangsfehler (30 Minuten Pause, wachsend bis 6 Stunden).
+			self::failed( in_array( $code, array( 400, 401, 403 ), true ) ? Backoff::AUTH : Backoff::kind( $code, $detail ) );
 			return '';
 		}
 		$token = is_string( $json['access_token'] ?? null ) ? $json['access_token'] : '';
@@ -246,6 +257,17 @@ final class Client {
 	}
 
 	/**
+	 * Fehler zählen (Anfragen heute, davon Fehler) und je nach Art eine Pause setzen.
+	 *
+	 * @param string $kind        Fehlerart (leer = keine Pause).
+	 * @param int    $retry_after Sekunden aus `Retry-After`.
+	 */
+	private static function failed( string $kind, int $retry_after = 0 ): void {
+		update_option( Usage::OPTION, self::usage()->fail()->to_array(), false );
+		Backoff::fail( $kind, $retry_after );
+	}
+
+	/**
 	 * Letzten Fehler merken (für die Diagnose unter BrauchIchDoch → Produkte).
 	 *
 	 * @param string $step    token oder request.
@@ -273,6 +295,8 @@ final class Client {
 	public static function test(): array {
 		delete_transient( self::TOKEN_TRANSIENT );
 		delete_transient( self::PAUSE_TRANSIENT );
+		// Ausdrücklicher Test im Admin: Pause aufheben, eine erfolgreiche Antwort setzt alles zurück.
+		Backoff::success();
 		if ( ! Credentials::configured() ) {
 			return array(
 				'ok'      => false,

@@ -509,34 +509,57 @@ final class ProductsPage {
 	}
 
 	/**
-	 * Knopf „Leere Regale jetzt füllen“.
+	 * Abruf-Übersicht und Knopf „Offene Boxen jetzt laden“ (merkt nur vor, fragt nicht selbst ab).
 	 */
 	private static function render_fill(): void {
-		$empty = count( DefaultKeywords::empty_jobs() );
-		echo '<p>';
-		/* translators: %d: Anzahl leerer Regale. */
-		echo esc_html( sprintf( _n( '%d Regal mit Suchbegriffen ist noch leer.', '%d Regale mit Suchbegriffen sind noch leer.', $empty, 'bid-sources' ), $empty ) ) . ' ';
-		echo esc_html__( 'Ohne Klick füllen sie sich nach dem Eintragen des Zugangs von selbst im Hintergrund und danach jeden Tag neu.', 'bid-sources' ) . '</p>';
-		if ( $empty > 0 && Credentials::configured() ) {
-			echo self::form( 'fill' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
-			/* translators: %d: Kategorien je Klick. */
-			submit_button( sprintf( __( 'Leere Regale jetzt füllen (bis zu %d je Klick)', 'bid-sources' ), DefaultKeywords::PER_RUN ), 'primary', 'submit', false );
-			echo '</form>';
+		$empty   = count( DefaultKeywords::empty_jobs() );
+		$boxes   = Demand::summary();
+		$usage   = Client::usage();
+		$backoff = Backoff::current();
+		$next    = $backoff['until'] > time() ? $backoff['until'] : (int) wp_next_scheduled( Demand::QUEUE_HOOK );
+		$next    = $next > 0 ? $next : (int) wp_next_scheduled( Refresher::HOOK );
+		echo '<h2>' . esc_html__( 'Abruf-Übersicht', 'bid-sources' ) . '</h2>';
+		echo '<table class="widefat striped" style="max-width:1000px"><tbody>';
+		$rows = array(
+			/* translators: 1: gefüllte Boxen, 2: wartende Boxen. */
+			__( 'Boxen (in den letzten 7 Tagen angesehen)', 'bid-sources' ) => sprintf( __( '%1$d gefüllt, %2$d warten auf Daten', 'bid-sources' ), max( 0, $boxes['seen'] - $boxes['pending'] ), $boxes['pending'] ),
+			/* translators: 1: Anfragen heute, 2: davon Fehler. */
+			__( 'Anfragen heute', 'bid-sources' )   => sprintf( __( '%1$d (davon %2$d Fehler)', 'bid-sources' ), $usage->count, $usage->errors ),
+			__( 'Fehler in Folge', 'bid-sources' )  => (string) $backoff['streak'],
+			__( 'Nächster Versuch', 'bid-sources' ) => $next > 0
+				? wp_date( 'd.m.Y H:i', $next ) . ( $backoff['until'] > time() ? ' ' . __( '(Pause nach Störung, danach geht es von selbst weiter)', 'bid-sources' ) : '' )
+				: __( 'nicht eingeplant', 'bid-sources' ),
+			__( 'Leere Regale mit Suchbegriffen', 'bid-sources' ) => (string) $empty,
+		);
+		foreach ( $rows as $label => $value ) {
+			echo '<tr><td style="width:320px"><strong>' . esc_html( $label ) . '</strong></td><td>' . esc_html( $value ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '<p class="description">' . esc_html__( 'Seiten fragen Amazon nie selbst ab. Fehlende Daten werden vorgemerkt und im Hintergrund geladen, höchstens 15 Anfragen je Lauf, zuletzt angesehene Boxen zuerst. Bis dahin zeigen die Boxen Ersatzkacheln.', 'bid-sources' ) . '</p>';
+		if ( Credentials::configured() ) {
+			echo '<p>' . self::form( 'fill' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
+			submit_button( __( 'Offene Boxen jetzt laden', 'bid-sources' ), 'secondary', 'submit', false );
+			echo ' <span class="description">' . esc_html__( 'Merkt leere und wartende Boxen vor. Geladen wird gleich danach im Hintergrund.', 'bid-sources' ) . '</span></form></p>';
 		}
 	}
 
 	/**
-	 * Knopf „Leere Regale jetzt füllen“ verarbeiten.
+	 * Knopf „Offene Boxen jetzt laden“ verarbeiten: nur vormerken und einen Hintergrundlauf einplanen.
 	 */
 	public static function handle_fill(): void {
 		self::guard( 'fill' );
-		$stats = DefaultKeywords::fill_empty();
-		/* translators: 1: gefüllt, 2: ohne Erfolg, 3: noch offen. */
-		$message = sprintf( __( '%1$d Regale gefüllt, %2$d ohne Erfolg, %3$d noch leer (einfach noch einmal klicken).', 'bid-sources' ), $stats['filled'], $stats['failed'], $stats['left'] );
-		if ( '' !== $stats['message'] ) {
-			$message .= ' ' . $stats['message'];
+		$keys = array();
+		foreach ( DefaultKeywords::empty_jobs() as $job ) {
+			$keys[] = $job[0] . ':' . $job[1];
 		}
-		self::back( $message, 0 === $stats['failed'], array() );
+		foreach ( Demand::current()['boxes'] as $key => $box ) {
+			if ( $box['pending'] ) {
+				$keys[] = (string) $key;
+			}
+		}
+		$count = Demand::enqueue( array_values( array_unique( $keys ) ) );
+		/* translators: %d: Anzahl vorgemerkter Boxen. */
+		self::back( sprintf( __( '%d Boxen vorgemerkt. Sie werden in den nächsten Minuten im Hintergrund geladen.', 'bid-sources' ), $count ), true, array() );
 	}
 
 	/**

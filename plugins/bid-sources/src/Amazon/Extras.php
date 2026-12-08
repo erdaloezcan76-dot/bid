@@ -21,7 +21,8 @@ namespace BrauchIchDoch\Sources\Amazon;
  *
  * Bewusst nicht: Angebote, Preisgruppen, Rabatte (Preisbezug, Amazon-Preise nie) und „Bestseller“
  * (die API hat keine Bestsellerliste). Jedes Regal ist unter BrauchIchDoch → Produkte abschaltbar.
- * Suchen laufen im Hintergrund für höchstens vier Kategorien je Lauf (12 Anfragen), jede Kategorie einmal am Tag.
+ * Suchen laufen im Hintergrund für höchstens vier Kategorien je Lauf (12 Anfragen), jede Kategorie etwa einmal am Tag
+ * (nach 22 Stunden), nur wenn sie in den letzten 7 Tagen jemand angesehen hat.
  * Sind danach noch Kategorien offen, folgt der nächste Lauf nach fünf Minuten. Alle Anfragen gehen durch die
  * Drossel (Throttle): ist ihr Fenster voll, geht es im nächsten Fenster weiter.
  *
@@ -252,18 +253,20 @@ final class Extras {
 	}
 
 	/**
-	 * Ist eine Kategorie fällig (nie gefüllt oder älter als ein Tag)?
+	 * Ist eine Kategorie fällig (nie gefüllt oder älter als 22 Stunden, damit die Daten vor ihrem Ablauf nach
+	 * 23 Stunden erneuert sind)?
 	 *
 	 * @param mixed $filled Zeitpunkt der letzten Füllung.
 	 * @param int   $now    Jetzt (Unix-Zeit).
 	 */
 	public static function is_due( mixed $filled, int $now ): bool {
 		$time = is_string( $filled ) && '' !== $filled ? strtotime( $filled ) : false;
-		return false === $time || $now - $time >= 86100; // Ein Tag minus fünf Minuten Spielraum für den Stundenlauf.
+		return false === $time || $now - $time >= Shelf::TERM_MAX_AGE;
 	}
 
 	/**
-	 * Lauf: fällige Kategorien mit Suchbegriffen, höchstens vier.
+	 * Lauf: fällige Kategorien mit Suchbegriffen, höchstens vier. Wartende und zuletzt angesehene zuerst,
+	 * 7 Tage nicht angesehene gar nicht.
 	 */
 	public static function run(): void {
 		if ( array() === self::enabled() || ! Credentials::configured() || ! taxonomy_exists( Shelf::TAXONOMY ) ) {
@@ -281,22 +284,26 @@ final class Extras {
 				'meta_key'   => Shelf::META_KEYWORDS, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- stündlich im Hintergrund.
 			)
 		);
-		$done  = 0;
+		$due   = array();
+		$never = array();
 		foreach ( is_array( $terms ) ? $terms : array() as $term_id ) {
 			$term_id = (int) $term_id;
-			if ( $done >= self::PER_RUN ) {
-				// Noch Kategorien offen: in fünf Minuten weiter.
-				self::soon();
-				return;
+			$filled  = get_term_meta( $term_id, self::META_FILLED, true );
+			if ( '' !== Shelf::keywords( $term_id ) && self::is_due( $filled, time() ) ) {
+				$due[]             = $term_id;
+				$never[ $term_id ] = '' === (string) $filled;
 			}
-			if ( '' === Shelf::keywords( $term_id ) || ! self::is_due( get_term_meta( $term_id, self::META_FILLED, true ), time() ) ) {
-				continue;
-			}
-			++$done;
+		}
+		$due = Demand::order( $due, Demand::current()['boxes'], 'term', $never, time(), PHP_INT_MAX );
+		foreach ( array_slice( $due, 0, self::PER_RUN ) as $term_id ) {
 			if ( ! self::fill( $term_id ) ) {
 				self::soon( Throttle::WINDOW + 30 );
 				return;
 			}
+		}
+		if ( count( $due ) > self::PER_RUN ) {
+			// Noch Kategorien offen: in fünf Minuten weiter.
+			self::soon();
 		}
 	}
 
@@ -381,8 +388,18 @@ final class Extras {
 			if ( 'haeufig' === $kind ) {
 				continue;
 			}
-			$rows = self::pick( $kind, self::rows( $kind, $term_ids, $shown ) );
-			if ( array() === $rows ) {
+			$all     = Shelf::unique_rows( self::rows( $kind, $term_ids, $shown ) );
+			$rows    = self::pick( $kind, $all );
+			$missing = array_values( array_diff( Store::missing( self::asins_of( $kind, $term_ids ) ), $shown ) );
+			$tiles   = array();
+			if ( array() !== $missing || self::never( $kind, $term_ids ) ) {
+				// Ersatzkacheln nur für Plätze ohne gültige Daten; einzelne echte Produkte bleiben stehen.
+				$rows  = array() === $rows ? $all : $rows;
+				$keep  = array_slice( $rows, 0, self::SHOWN );
+				$tiles = Tiles::for_box( 'term:' . implode( '-', $term_ids ) . '-' . $kind, Shelf::need( self::SHOWN, count( $keep ), count( $missing ), self::never( $kind, $term_ids ) ), $missing, Shelf::keywords( (int) ( $term_ids[0] ?? 0 ) ), $name );
+				$rows  = array() === $tiles && count( $rows ) < 2 ? array() : $rows;
+			}
+			if ( array() === $rows && array() === $tiles ) {
 				continue;
 			}
 			$shown = array_merge( $shown, array_column( $rows, 'asin' ) );
@@ -395,10 +412,79 @@ final class Extras {
 					'key'   => $kind,
 					'title' => $kinds[ $kind ]['label'],
 					'note'  => self::note( $kind, $name ),
+					'tiles' => $tiles,
 				)
 			);
 		}
 		return $html;
+	}
+
+	/**
+	 * Gespeicherte ASINs einer Art über Kategorien hinweg (Reißverschluss).
+	 *
+	 * @param string $kind     Art.
+	 * @param int[]  $term_ids Kategorien.
+	 * @return list<string>
+	 */
+	private static function asins_of( string $kind, array $term_ids ): array {
+		$lists = array();
+		foreach ( $term_ids as $term_id ) {
+			$lists[] = Shelf::asin_list( get_term_meta( (int) $term_id, self::META_PREFIX . $kind, true ) );
+		}
+		return Shelf::interleave( $lists, Request::MAX_ITEMS * 3 );
+	}
+
+	/**
+	 * Wurde diese Art noch nie geladen, obwohl sie eine Suche hätte (Suchbegriff und, wo nötig, Suchkategorie)?
+	 *
+	 * @param string $kind     Art.
+	 * @param int[]  $term_ids Kategorien.
+	 */
+	private static function never( string $kind, array $term_ids ): bool {
+		foreach ( $term_ids as $term_id ) {
+			if ( '' !== (string) get_term_meta( (int) $term_id, self::META_FILLED, true ) ) {
+				return false;
+			}
+		}
+		$first = (int) ( $term_ids[0] ?? 0 );
+		return $first > 0 && null !== self::query( $kind, Shelf::keywords( $first ), Shelf::search_index( $first ) );
+	}
+
+	/**
+	 * Ersatz für die Top-Liste, wenn weniger als drei echte Produkte mit Rang vorliegen, weil Daten fehlen
+	 * (Ausfall, Pause, abgelaufen, noch nicht geladen). Ohne Rangnummern und mit neutraler Überschrift.
+	 *
+	 * @param int    $term_id  Kategorie (für Suchbegriff und Thema).
+	 * @param string $name     Name der Kategorie oder Welt.
+	 * @param int[]  $term_ids Alle Kategorien (bei Welten), sonst nur `$term_id`.
+	 */
+	public static function top_fallback( int $term_id, string $name, array $term_ids = array() ): string {
+		$term_ids = array() !== $term_ids ? $term_ids : array( $term_id );
+		if ( $term_id <= 0 || ! in_array( 'haeufig', self::enabled(), true ) ) {
+			return '';
+		}
+		$list    = self::asins_of( 'haeufig', $term_ids );
+		$missing = Store::missing( $list );
+		$never   = self::never( 'haeufig', $term_ids );
+		if ( array() === $missing && ! $never ) {
+			return '';
+		}
+		$need  = $never ? self::TOP : min( self::TOP, count( $list ) );
+		$tiles = Tiles::for_box( 'term:' . implode( '-', $term_ids ) . '-haeufig', $need, $missing, Shelf::keywords( $term_id ), $name );
+		if ( array() === $tiles ) {
+			return '';
+		}
+		return Shelf::html(
+			array(),
+			$name,
+			false,
+			false,
+			array(
+				'key'   => 'haeufig',
+				'tiles' => $tiles,
+				'hint'  => false,
+			)
+		);
 	}
 
 	/**

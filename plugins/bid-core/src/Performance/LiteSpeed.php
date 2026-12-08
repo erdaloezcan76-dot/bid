@@ -29,6 +29,7 @@ final class LiteSpeed {
 	public const PROFILE_VERSION = 1;
 	public const TAG_AMAZON      = 'bid_amazon';
 	public const AMAZON_TTL      = 21600;
+	public const FALLBACK_TTL    = 900;
 
 	/**
 	 * Optionen, die nie ein Leeren auslösen (Zähler, Sperren, Protokolle, Fortschritt).
@@ -53,6 +54,7 @@ final class LiteSpeed {
 		add_action( 'admin_init', array( self::class, 'apply_profile' ) );
 		add_action( 'template_redirect', array( self::class, 'request_rules' ), 1 );
 		add_action( 'bid_amazon_rendered', array( self::class, 'tag_amazon' ) );
+		add_action( 'bid_amazon_fallback_rendered', array( self::class, 'tag_fallback' ) );
 		add_action( 'bid_amazon_data_changed', array( self::class, 'purge_amazon' ) );
 		add_action( 'bid_ai_image_set', array( self::class, 'purge_all' ) );
 		add_action( 'updated_option', array( self::class, 'option_changed' ) );
@@ -181,7 +183,16 @@ final class LiteSpeed {
 	 */
 	public static function tag_amazon(): void {
 		do_action( 'litespeed_tag_add', self::TAG_AMAZON ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
-		do_action( 'litespeed_control_set_ttl', self::AMAZON_TTL, 'bid amazon data' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
+		$ttl = isset( self::$queued['fallback'] ) ? self::FALLBACK_TTL : self::AMAZON_TTL;
+		do_action( 'litespeed_control_set_ttl', $ttl, 'bid amazon data' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
+	}
+
+	/**
+	 * Seite mit Ersatzkacheln: höchstens 15 Minuten zwischenspeichern, damit echte Produkte bald wieder erscheinen.
+	 */
+	public static function tag_fallback(): void {
+		self::$queued['fallback'] = true;
+		do_action( 'litespeed_control_set_ttl', self::FALLBACK_TTL, 'bid amazon fallback tiles' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- API von LiteSpeed Cache.
 	}
 
 	/**
