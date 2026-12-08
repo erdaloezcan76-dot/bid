@@ -98,15 +98,15 @@ final class Pace {
 	 * @param int[]                                          $due    Fällige IDs in Reihenfolge.
 	 * @param array<string, array{seen: int, pending: bool}> $boxes  Gesehene Boxen.
 	 * @param string                                         $prefix term oder post.
-	 * @param array<int, bool>                               $empty  Nie gefüllt je ID.
+	 * @param array<int, bool>                               $unfilled Nie gefüllt je ID.
 	 * @return array{urgent: list<int>, renew: list<int>}
 	 */
-	public static function split( array $due, array $boxes, string $prefix, array $empty ): array {
+	public static function split( array $due, array $boxes, string $prefix, array $unfilled ): array {
 		$urgent = array();
 		$renew  = array();
 		foreach ( $due as $id ) {
 			$id = (int) $id;
-			if ( ! empty( $empty[ $id ] ) || ! empty( $boxes[ $prefix . ':' . $id ]['pending'] ) ) {
+			if ( ! empty( $unfilled[ $id ] ) || ! empty( $boxes[ $prefix . ':' . $id ]['pending'] ) ) {
 				$urgent[] = $id;
 			} else {
 				$renew[] = $id;
