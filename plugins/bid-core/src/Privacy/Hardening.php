@@ -92,7 +92,7 @@ final class Hardening {
 	}
 
 	/**
-	 * oEmbed-Anbieter abschalten: Erkennungslinks, Einbett-Skript, Schnittstelle.
+	 * Anbieterseite von oEmbed abschalten: Erkennungslinks, Einbett-Skript, Schnittstelle.
 	 */
 	public static function remove_oembed(): void {
 		remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
