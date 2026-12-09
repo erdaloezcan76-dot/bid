@@ -2,7 +2,7 @@
 Theme Name: BrauchIchDoch
 Theme URI: https://brauchichdoch.de
 Description: Block-Theme für BrauchIchDoch.de: schwarzer Aufmacher, warmer heller Grund, dünne Linien, Gelb für die Redaktion, Textkacheln mit Fazit-Stempel statt Beitragsbilder. Systemschriften, keine Webfonts und keine externen Ressourcen.
-Version: 0.16.0
+Version: 0.16.1
 Requires at least: 7.0
 Requires PHP: 8.3
 Author: Netvee
@@ -1953,4 +1953,36 @@ html[data-bid-theme="dark"] .bid-hero-band .bid-lead-card { border-color: #3a383
 @media (max-width: 680px) {
 	.bid-tabs { flex-wrap: nowrap; margin-inline: calc(-1 * var(--bid-gutter)); padding: 0 var(--bid-gutter) 4px; overflow-x: auto; scrollbar-width: none; }
 	.bid-tabs__tab { flex: none; }
+}
+
+/* Ein Rahmen statt Box in Box (Theme 0.16.1, Wunsch E 09.12.2026): Nur das äußere Regal bzw. die äußere Karte hat einen Rahmen.
+   Produkte darin stehen frei; Listen-Regale (Seitenleiste, kompakt am Handy) als Zeilen mit Trennlinie und großem Bild.
+   Gleicher Stil wie „Dies oder das?“ (bid-sources in-post.css). Farben nur über --bid-*-Variablen (hell/dunkel). */
+.bid-shelf .bid-shelf__item { padding: 0; border: 0; border-radius: 0; background: none; }
+.bid-shelf .bid-shelf__image { border-radius: 12px; }
+.bid-shelf .bid-shelf__rank,
+.bid-article-aside .bid-shelf .bid-shelf__rank,
+.bid-article-aside .bid-shelf .bid-shelf__item:first-child .bid-shelf__rank { top: 0; left: 0; border-radius: 12px 0 12px 0; }
+.bid-article-aside .bid-shelf .bid-shelf__list { gap: 0; }
+.bid-article-aside .bid-shelf .bid-shelf__item { grid-template-columns: 96px minmax(0, 1fr); gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--bid-line); }
+.bid-article-aside .bid-shelf .bid-shelf__item:first-child { border-top: 0; }
+.bid-article-aside .bid-shelf .bid-shelf__image { width: 96px; }
+.bid-article-aside .bid-shelf .bid-shelf__name { font-size: 15px; }
+.bid-article-aside .bid-shelf .bid-shelf__item .bid-shelf__rank, .bid-article-aside .bid-shelf .bid-shelf__item:first-child .bid-shelf__rank { top: 12px; }
+.bid-copy__body li { padding: 2px 0 2px 14px; border-left: 3px solid var(--bid-signal); border-radius: 0; background: none; }
+@media (max-width: 600px) {
+	.bid-shelf, .bid-shelf.bid-shelf--compact, .bid-article-aside .bid-shelf { padding: 20px 16px; }
+	.bid-shelf .bid-shelf__list--compact, .bid-article-aside .bid-shelf .bid-shelf__list { gap: 0; }
+	.bid-shelf .bid-shelf__list--compact .bid-shelf__item,
+	.bid-article-aside .bid-shelf .bid-shelf__item { grid-template-columns: 120px minmax(0, 1fr); gap: 6px 14px; padding: 14px 0; border-top: 1px solid var(--bid-line); }
+	.bid-shelf .bid-shelf__list--compact .bid-shelf__item:first-child,
+	.bid-article-aside .bid-shelf .bid-shelf__item:first-child { border-top: 0; }
+	.bid-shelf .bid-shelf__list--compact .bid-shelf__image,
+	.bid-article-aside .bid-shelf .bid-shelf__image { width: 120px; }
+	.bid-shelf .bid-shelf__list--compact .bid-shelf__name { font-size: 15px; }
+	.bid-shelf .bid-shelf__list--compact .bid-shelf__rank,
+	.bid-article-aside .bid-shelf .bid-shelf__rank,
+	.bid-article-aside .bid-shelf .bid-shelf__item:first-child .bid-shelf__rank { top: 14px; }
+	.bid-shelf .bid-shelf__list:not(.bid-shelf__list--compact) { gap: 20px 12px; }
+	.bid-shelf .bid-shelf__list:not(.bid-shelf__list--compact) .bid-shelf__button { align-self: stretch; padding: 7px 4px; text-align: center; }
 }
