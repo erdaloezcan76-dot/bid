@@ -36,3 +36,15 @@ Starttexte für alle sechs Welten und ihre Startkategorien liegen in `plugins/bi
 ## Hinweis zur Website-Bearbeitung
 
 Wurde eine Vorlage (z. B. „Startseite“) früher im Website-Editor geändert, liegt diese Fassung in der Datenbank und überdeckt die neue Vorlage des Themes. Abhilfe: **Design → Editor → Vorlagen → Startseite → ⋮ → Anpassungen zurücksetzen**.
+
+## Produktkarte (verbindlich seit 09.12.2026, Theme 0.16.2)
+
+Wunsch von E: alle Produktboxen seitenweit gleich, keine Box in Box.
+
+- **Eine Vorlage:** Jedes Amazon-Produkt in einem Regal kommt aus `Shelf::item()` (bid-sources). Neue Regalarten bauen kein eigenes Karten-Markup.
+- **Ein CSS-Ort:** Abschnitt „Produktkarte“ am Ende von `theme/brauchichdoch/style.css`. Plugins ergänzen nur die Aufteilung (z. B. zwei Seiten bei „Dies oder das?“), keine Kartenregeln.
+- **Nur ein Rahmen:** Das Regal ist die Karte. Produkte darin haben keinen eigenen Rahmen und keinen eigenen Hintergrund.
+- **Zwei Anordnungen:**
+  - Kacheln (`.bid-shelf__list`): große Regale auf Welten, Kategorien, Startseite.
+  - Zeilen (`.bid-shelf__list--compact` und Seitenleiste im Beitrag): Bild 120 px links, Text rechts, Trennlinie, mehrspaltig ab 2 × 280 px.
+- **Knopf „Bei Amazon ansehen“:** überall gleich (12 px, 31 px hoch, volle Breite der Textspalte, Text mittig).
