@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (ein Rahmen statt Box in Box, Theme 0.16.1)
+- Alle Amazon-Regale (Kacheln, Top 10, Seitenleiste, kompakte Regale) haben nur noch einen Rahmen: das Regal selbst. Produkte stehen frei, Listen-Regale zeigen Zeilen mit Trennlinie und großem Bild (Seitenleiste 96 px, Handy 120 px statt 64–72 px). Am Handy weniger Innenabstand, Knöpfe in Kachel-Regalen passen in die Spalte.
+- Startseiten-Text: Listenpunkte in Karten ohne eigenen Kasten, stattdessen gelber Strich links.
+
 ### Geändert (Amazon-Regal „Dies oder das?“ entschachtelt)
 - bid-sources: Im Regal „… oder …: beides bei Amazon“ gibt es nur noch eine Karte. Die Seiten „Für Team …“ und die Produkte haben keine eigenen Rahmen mehr, Produkte sind durch Linien getrennt. Produktbilder 112 px (Handy 120 px statt 64 px), am Handy weniger Innenabstand. Hell und dunkel über die Theme-Variablen.
 
