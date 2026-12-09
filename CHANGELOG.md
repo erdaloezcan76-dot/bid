@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (eine Produktkarte seitenweit, Theme 0.16.2)
+- Alle Amazon-Regale nutzen eine gemeinsame Produktkarte (Markup `Shelf::item()`, CSS an einer Stelle im Theme). Zwei Anordnungen: Kacheln (große Regale) und Zeilen (alle kompakten Regale, „Dies oder das?“, Seitenleiste). Bild 120 px in Zeilen, Knopf „Bei Amazon ansehen“ überall gleich hoch und gleich breit wie die Textspalte, Text mittig. Alte Sonderregeln für Seitenleiste, kompakte Regale und „Dies oder das?“ entfernt.
+
 ### Geändert (ein Rahmen statt Box in Box, Theme 0.16.1)
 - Alle Amazon-Regale (Kacheln, Top 10, Seitenleiste, kompakte Regale) haben nur noch einen Rahmen: das Regal selbst. Produkte stehen frei, Listen-Regale zeigen Zeilen mit Trennlinie und großem Bild (Seitenleiste 96 px, Handy 120 px statt 64–72 px). Am Handy weniger Innenabstand, Knöpfe in Kachel-Regalen passen in die Spalte.
 - Startseiten-Text: Listenpunkte in Karten ohne eigenen Kasten, stattdessen gelber Strich links.

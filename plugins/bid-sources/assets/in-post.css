@@ -41,25 +41,14 @@
 /* „Gibt's auch in …“ am Produkt-Highlight (Variants). */
 .bid-pick__variants { color: var(--bid-ink, #121212); font-size: 14px; font-weight: 600; }
 
-/* „Dies oder das?“: zwei Seiten mit je drei Produkten (Duel). Nur eine Karte (das Regal): Seiten und Produkte
-   ohne eigene Rahmen, Produkte durch Linien getrennt, Bilder groß. Farben nur über Theme-Variablen (hell/dunkel). */
+/* „Dies oder das?“: zwei Seiten mit je drei Produkten (Duel). Produkte nutzen die gemeinsame Produktkarte
+   (Zeilen) aus dem Theme, hier nur die Aufteilung in zwei Seiten. */
 .bid-duel { margin: 40px 0; }
 .bid-duel__sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px 40px; margin-top: 20px; }
 .bid-duel__side { scroll-margin-top: 96px; }
 .bid-duel__side:target .bid-duel__label { text-decoration: underline 3px var(--bid-signal, #ffd400); text-underline-offset: 6px; }
 .bid-duel__label { margin: 0 0 4px; font-size: 20px; }
 .bid-duel__label::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--bid-signal, #ffd400); vertical-align: middle; }
-.bid-duel .bid-duel__side .bid-shelf__list--compact { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
-.bid-duel .bid-duel__side .bid-shelf__item { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 6px 16px; padding: 14px 0; border: 0; border-top: 1px solid var(--bid-line, #e4e0d8); border-radius: 0; background: none; }
-.bid-duel .bid-duel__side .bid-shelf__item:first-child { border-top: 0; }
-.bid-duel .bid-duel__side .bid-shelf__image { grid-row: 1 / span 3; width: 112px; border-radius: 12px; }
-.bid-duel .bid-duel__side .bid-shelf__name { font-size: 15px; }
-.bid-duel .bid-duel__side .bid-shelf__button { margin-top: 2px; }
-@media (max-width: 600px) {
-	.bid-duel.bid-shelf { padding: 20px 16px; }
-	.bid-duel .bid-duel__side .bid-shelf__item { grid-template-columns: 120px minmax(0, 1fr); gap: 6px 14px; }
-	.bid-duel .bid-duel__side .bid-shelf__image { width: 120px; }
-}
 
 /* Steckbrief-Vergleich (Compare). Breite Tabelle scrollt auf dem Handy waagerecht. */
 .bid-compare { margin: 40px 0; }
@@ -81,4 +70,4 @@
 .bid-compare__name { display: -webkit-box; overflow: hidden; color: var(--bid-ink, #121212); font-weight: 700; text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .bid-compare__name:hover { text-decoration: underline; }
 .bid-compare__none { color: var(--bid-muted, #5c5a55); }
-.bid-compare .bid-shelf__button { display: inline-block; padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+.bid-compare .bid-shelf__button { display: inline-block; }
