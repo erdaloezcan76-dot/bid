@@ -4,6 +4,9 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Werbehinweis erklärt das Sternchen, Theme 0.16.3)
+- Theme: Enthält ein Beitrag Amazon-Textlinks mit Sternchen, lautet der Hinweis über dem Text jetzt „Anzeige: Dieser Beitrag enthält Partnerlinks, im Text mit * markiert. …“. Vorher war das Sternchen nur im Fuß der Seite erklärt. Ohne Textlinks bleibt der bisherige Wortlaut. Einen eigenen Hinweis am Artikelende gibt es bewusst nicht: Die Kennzeichnung muss vor dem Klick erkennbar sein (oben und am Link), Fuß und Regal tragen schon den Amazon-Pflichtsatz.
+
 ### Behoben (Amazon-Boxen passend zum Thema, ADR-0020)
 - bid-sources: Aufgerufene Beiträge, deren eigenes Amazon-Regal noch leer ist, werden jetzt selbst vorgemerkt und zuerst gefüllt. Vorher rückte nur ihre Kategorie in der Warteschlange vor, und Beiträge mit einer Suche ohne Treffer kamen nie wieder dran.
 - bid-sources `Amazon\Relevance`: „Bei Amazon häufig gekauft“ zeigt nur noch Produkte, deren Name zum Thema passt, nach Verkaufsrang. Auf der Kugelgrill-Seite standen vorher nur Anzünder, weil Zubehör sich öfter verkauft als ein Grill. „Passende Produkte“ und das Produkt-Highlight zeigen passende Produkte zuerst. Beiträge ordnen auch das Regal ihrer Kategorie nach ihren eigenen Suchbegriffen.
