@@ -71,3 +71,8 @@ Die Amazon-Seiten (PartnerNet, Associates Central) sind aus der Cloud gesperrt. 
 - Jeder Beitrag mit passendem Wort hat auch ohne Schnittstelle einen Weg zu Amazon.
 - Mehr Partnerlinks je Seite: Der Hinweis „Anzeige: Dieser Beitrag enthält Partnerlinks“ erscheint jetzt auf fast allen Beiträgen.
 - Seitencache: Seiten mit Textlinks tragen das Etikett `bid_amazon`, „Speichern“ unter Produkte leert sie mit.
+
+## Nachtrag 10.12.2026: Sternchen oben erklärt
+- Enthält ein Beitrag Textlinks, lautet der Hinweis über dem Text „Anzeige: Dieser Beitrag enthält Partnerlinks, im Text mit * markiert. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.“ Grund: Das Sternchen war bisher nur im Fuß erklärt. Ein Symbol ohne nahe Texterklärung gilt als riskant (LG Berlin II, 102 O 27/24, 02.08.2024).
+- Kein zusätzlicher Hinweis am Artikelende (Entscheidung E, 10.12.2026): Er kommt erst nach dem Klick und ändert an der Erkennbarkeit nichts. Amazon-Pflichtsatz bleibt im Fuß und unter jedem Regal.
+- [OFFEN] Rechtliche Prüfung der Kennzeichnung vor dem offiziellen Start (siehe `docs/recht/ABMAHN-PRUEFUNG.md`).

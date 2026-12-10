@@ -111,7 +111,11 @@ add_filter(
 		if ( ! is_singular() || ! brauchichdoch_has_partner_links( $html ) ) {
 			return $html;
 		}
-		$note = '<p class="bid-ad-note">' . esc_html__( 'Anzeige: Dieser Beitrag enthält Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' ) . '</p>';
+		// Textlinks tragen nur ein Sternchen; der Hinweis erklärt es dort, wo es auftaucht (Entscheidung des Inhabers vom 10.12.2026).
+		$text = str_contains( $html, 'bid-textlink__mark' )
+			? __( 'Anzeige: Dieser Beitrag enthält Partnerlinks, im Text mit * markiert. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' )
+			: __( 'Anzeige: Dieser Beitrag enthält Partnerlinks. Kaufst du darüber, bekommen wir eine Provision. Du zahlst nicht mehr.', 'brauchichdoch' );
+		$note = '<p class="bid-ad-note">' . esc_html( $text ) . '</p>';
 		// Hinweis in den Inhalts-Container setzen, nicht davor: Auf Beitragsseiten ist der Container eine Zelle im Raster aus Text und Seitenleiste.
 		$inside = preg_replace( '/^(\s*<[a-z][^>]*>)/i', '$1' . $note, $html, 1, $count );
 		return 1 === $count && is_string( $inside ) ? $inside : $note . $html;
