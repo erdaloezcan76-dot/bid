@@ -4,6 +4,10 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Amazon-Boxen passend zum Thema, ADR-0020)
+- bid-sources: Aufgerufene Beiträge, deren eigenes Amazon-Regal noch leer ist, werden jetzt selbst vorgemerkt und zuerst gefüllt. Vorher rückte nur ihre Kategorie in der Warteschlange vor, und Beiträge mit einer Suche ohne Treffer kamen nie wieder dran.
+- bid-sources `Amazon\Relevance`: „Bei Amazon häufig gekauft“ zeigt nur noch Produkte, deren Name zum Thema passt, nach Verkaufsrang. Auf der Kugelgrill-Seite standen vorher nur Anzünder, weil Zubehör sich öfter verkauft als ein Grill. „Passende Produkte“ und das Produkt-Highlight zeigen passende Produkte zuerst. Beiträge ordnen auch das Regal ihrer Kategorie nach ihren eigenen Suchbegriffen.
+
 ### Geändert (eine Produktkarte seitenweit, Theme 0.16.2)
 - Alle Amazon-Regale nutzen eine gemeinsame Produktkarte (Markup `Shelf::item()`, CSS an einer Stelle im Theme). Zwei Anordnungen: Kacheln (große Regale) und Zeilen (alle kompakten Regale, „Dies oder das?“, Seitenleiste). Bild 120 px in Zeilen, Knopf „Bei Amazon ansehen“ überall gleich hoch und gleich breit wie die Textspalte, Text mittig. Alte Sonderregeln für Seitenleiste, kompakte Regale und „Dies oder das?“ entfernt.
 

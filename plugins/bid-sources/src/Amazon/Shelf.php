@@ -318,18 +318,20 @@ final class Shelf {
 	}
 
 	/**
-	 * Zeilen für „Bei Amazon häufig gekauft“: nur Produkte mit Verkaufsrang, nach Rang geordnet.
-	 * Null, wenn feste Produkte im Regal liegen oder zu wenige Ränge vorliegen (dann „Passende Produkte“).
+	 * Zeilen für „Bei Amazon häufig gekauft“: nur Produkte mit Verkaufsrang, die zum Thema passen (Relevance),
+	 * nach Rang geordnet. Null, wenn feste Produkte im Regal liegen oder zu wenige passende Ränge vorliegen
+	 * (dann „Passende Produkte“).
 	 *
-	 * @param list<array<string, mixed>> $rows   Gültige Zeilen aus dem Speicher.
-	 * @param string[]                   $pinned Feste Produkte.
+	 * @param list<array<string, mixed>> $rows     Gültige Zeilen aus dem Speicher.
+	 * @param string[]                   $pinned   Feste Produkte.
+	 * @param string                     $keywords Suchbegriffe des Regals (leer: kein Themenfilter).
 	 * @return list<array<string, mixed>>|null
 	 */
-	public static function ranked( array $rows, array $pinned ): ?array {
+	public static function ranked( array $rows, array $pinned, string $keywords = '' ): ?array {
 		if ( array() !== $pinned ) {
 			return null;
 		}
-		$ranked = array_values( array_filter( $rows, static fn( array $row ): bool => (int) ( $row['sales_rank'] ?? 0 ) > 0 ) );
+		$ranked = array_values( array_filter( Relevance::filter( $rows, $keywords ), static fn( array $row ): bool => (int) ( $row['sales_rank'] ?? 0 ) > 0 ) );
 		if ( count( $ranked ) < self::MIN_RANKED ) {
 			return null;
 		}
@@ -634,6 +636,11 @@ final class Shelf {
 	 */
 	public static function render( int $term_id, int $post_id = 0 ): string {
 		$own = $term_id <= 0 && $post_id > 0 ? self::post_asins( $post_id ) : array();
+		if ( $term_id <= 0 && $post_id > 0 && array() === $own && '' !== self::post_keywords( $post_id ) ) {
+			// Beitrag mit eigenen Suchbegriffen, aber noch ohne eigene Treffer: den Beitrag selbst vormerken,
+			// damit aufgerufene Seiten zuerst ihr eigenes Regal bekommen (sonst rückte nur die Kategorie vor).
+			Demand::seen( 'post:' . $post_id, true );
+		}
 		if ( array() !== $own ) {
 			$term_id = self::post_term( $post_id );
 		} elseif ( $term_id <= 0 && $post_id > 0 ) {
@@ -665,16 +672,19 @@ final class Shelf {
 			}
 			$top = array();
 		}
-		$skip   = array_merge( array_map( 'strval', array_column( $top, 'asin' ) ), Extras::used() );
-		$rows   = array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) );
-		$ranked = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned ) : null;
-		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
-		$limit    = $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN;
-		$shown    = array_slice( $ranked ?? $rows, 0, $limit );
+		$skip     = array_merge( array_map( 'strval', array_column( $top, 'asin' ) ), Extras::used() );
 		$keywords = array() !== $own ? self::post_keywords( $post_id ) : self::keywords( $term_id );
-		$box      = array() !== $own ? 'post:' . $post_id : 'term:' . $term_id;
-		$missing  = array_values( array_diff( Store::missing( $wanted ), $skip ) );
-		$tiles    = Tiles::for_box( $box, self::need( $limit, count( $shown ), count( $missing ), '' !== $keywords && array() === $wanted ), $missing, $keywords, $name );
+		// Zum Thema passende Produkte zuerst (Relevance), „häufig gekauft“ nur aus passenden. Ein Beitrag mit eigenen
+		// Suchbegriffen ordnet auch das Ersatzregal seiner Kategorie nach seinem Thema (Kugelgrill vor Anzünder).
+		$topic  = $post_id > 0 && '' !== self::post_keywords( $post_id ) ? self::post_keywords( $post_id ) : $keywords;
+		$rows   = Relevance::prefer( array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) ), $topic );
+		$ranked = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned, $topic ) : null;
+		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
+		$limit   = $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN;
+		$shown   = array_slice( $ranked ?? $rows, 0, $limit );
+		$box     = array() !== $own ? 'post:' . $post_id : 'term:' . $term_id;
+		$missing = array_values( array_diff( Store::missing( $wanted ), $skip ) );
+		$tiles   = Tiles::for_box( $box, self::need( $limit, count( $shown ), count( $missing ), '' !== $keywords && array() === $wanted ), $missing, $keywords, $name );
 		Demand::seen( $box, array() !== $missing || ( '' !== $keywords && array() === $wanted ) );
 		$top_tiles = ! $focus && array() === $top && array() === $own ? Extras::top_fallback( $term_id, $name ) : '';
 		if ( array() === $shown && array() === $top && array() === $tiles && '' === $top_tiles ) {
