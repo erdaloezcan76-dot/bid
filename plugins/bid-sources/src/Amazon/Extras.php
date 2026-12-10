@@ -125,7 +125,7 @@ final class Extras {
 	 * @return list<array<string, mixed>>
 	 */
 	public static function kind_rows( string $kind, int $term_id ): array {
-		return in_array( $kind, self::enabled(), true ) ? self::pick( $kind, self::rows( $kind, array( $term_id ), self::$used ) ) : array();
+		return in_array( $kind, self::enabled(), true ) ? self::pick( $kind, self::rows( $kind, array( $term_id ), self::$used ), Shelf::keywords( $term_id ) ) : array();
 	}
 
 	/**
@@ -343,17 +343,19 @@ final class Extras {
 	}
 
 	/**
-	 * Zeilen für die Anzeige auswählen. „Häufig gekauft“ nur mit Verkaufsrang und mindestens drei Produkten,
+	 * Zeilen für die Anzeige auswählen. „Häufig gekauft“ nur mit Verkaufsrang, nur zum Thema passend (Relevance,
+	 * sonst stünden billige Zubehörteile vor dem eigentlichen Produkt) und mit mindestens drei Produkten,
 	 * die anderen ab zwei Produkten.
 	 *
-	 * @param string                     $kind Art.
-	 * @param list<array<string, mixed>> $rows Gültige Zeilen.
+	 * @param string                     $kind     Art.
+	 * @param list<array<string, mixed>> $rows     Gültige Zeilen.
+	 * @param string                     $keywords Suchbegriffe der Kategorie (leer: kein Themenfilter).
 	 * @return list<array<string, mixed>>
 	 */
-	public static function pick( string $kind, array $rows ): array {
+	public static function pick( string $kind, array $rows, string $keywords = '' ): array {
 		$rows = Shelf::unique_rows( $rows );
 		if ( 'haeufig' === $kind ) {
-			$rows = array_values( array_filter( $rows, static fn( array $row ): bool => (int) ( $row['sales_rank'] ?? 0 ) > 0 ) );
+			$rows = array_values( array_filter( Relevance::filter( $rows, $keywords ), static fn( array $row ): bool => (int) ( $row['sales_rank'] ?? 0 ) > 0 ) );
 			usort( $rows, static fn( array $a, array $b ): int => (int) $a['sales_rank'] <=> (int) $b['sales_rank'] );
 			return count( $rows ) >= Shelf::MIN_RANKED ? array_slice( $rows, 0, self::TOP ) : array();
 		}
@@ -512,7 +514,7 @@ final class Extras {
 		$lists = array();
 		$found = array();
 		foreach ( $term_ids as $term_id ) {
-			$rows = self::pick( 'haeufig', self::rows( 'haeufig', array( (int) $term_id ), array() ) );
+			$rows = self::pick( 'haeufig', self::rows( 'haeufig', array( (int) $term_id ), array() ), Shelf::keywords( (int) $term_id ) );
 			foreach ( $rows as $row ) {
 				$found[ (string) $row['asin'] ] = $row;
 			}

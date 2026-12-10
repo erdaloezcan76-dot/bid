@@ -111,7 +111,8 @@ final class InPost {
 
 		$insert = array();
 		if ( null !== $slots['pick'] ) {
-			$rows = Shelf::valid_rows( array() !== $own ? $own : Shelf::asins( $term_id ), Extras::used() );
+			// Das Highlight soll das Thema zeigen (Kugelgrill statt Anzünder): passende Produkte zuerst.
+			$rows = Relevance::prefer( Shelf::valid_rows( array() !== $own ? $own : Shelf::asins( $term_id ), Extras::used() ), array() !== $own ? Shelf::post_keywords( $post_id ) : Shelf::keywords( $term_id ) );
 			if ( array() !== $rows ) {
 				Extras::mark( array( $rows[0]['asin'] ) );
 				$insert[ $slots['pick'] ] = self::pick_html( $rows[0], array() !== $own ? '' : $name, $images );
