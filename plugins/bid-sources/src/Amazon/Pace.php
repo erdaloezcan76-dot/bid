@@ -30,21 +30,37 @@ final class Pace {
 	public const SPREAD_OPTION       = 'bid_amazon_spread';
 	public const TERM_HOURS          = 22;
 	public const POST_HOURS          = 168;
+	public const BURST_OPTION        = 'bid_amazon_burst_until';
+	public const BURST_SECONDS       = 7200;
 
 	/**
-	 * Tagesbudget dieser Seite (1 bis 8.640 Anfragen).
+	 * Tagesbudget dieser Seite (0 = keine eigene Grenze, sonst 1 bis 8.640 Anfragen).
 	 */
 	public static function site_budget(): int {
 		return self::clean_budget( get_option( self::SITE_BUDGET_OPTION, self::DEFAULT_SITE_BUDGET ) );
 	}
 
 	/**
-	 * Eingabe für das Tagesbudget bereinigen (ohne WordPress testbar).
+	 * Eingabe für das Tagesbudget bereinigen (ohne WordPress testbar). 0 heißt: keine eigene Grenze, es gilt nur das
+	 * Tageskontingent des Zugangs.
 	 *
 	 * @param mixed $value Wert.
 	 */
 	public static function clean_budget( mixed $value ): int {
-		return is_numeric( $value ) ? max( 1, min( self::MAX_SITE_BUDGET, (int) $value ) ) : self::DEFAULT_SITE_BUDGET;
+		if ( ! is_numeric( $value ) ) {
+			return self::DEFAULT_SITE_BUDGET;
+		}
+		return (int) $value <= 0 ? 0 : min( self::MAX_SITE_BUDGET, (int) $value );
+	}
+
+	/**
+	 * Wirksames Tageslimit aus Kontingent des Zugangs und Budget der Seite (ohne WordPress testbar).
+	 *
+	 * @param int $account Tageskontingent des Zugangs.
+	 * @param int $site    Budget der Seite (0 = keine eigene Grenze).
+	 */
+	public static function effective_limit( int $account, int $site ): int {
+		return $site <= 0 ? max( 0, $account ) : min( max( 0, $account ), $site );
 	}
 
 	/**
@@ -54,7 +70,40 @@ final class Pace {
 	 * @param string $today  Heute (Y-m-d, UTC).
 	 */
 	public static function slow_on( mixed $stored, string $today ): bool {
-		return is_string( $stored ) && $stored === $today;
+		return self::slow_state( $stored, $today )['count'] > 0;
+	}
+
+	/**
+	 * Drosselungen heute (ohne WordPress testbar). Älterer Speicherstand war nur das Datum.
+	 *
+	 * @param mixed  $stored Gespeicherter Stand.
+	 * @param string $today  Heute (Y-m-d, UTC).
+	 * @return array{day: string, count: int}
+	 */
+	public static function slow_state( mixed $stored, string $today ): array {
+		if ( is_string( $stored ) && $stored === $today ) {
+			return array(
+				'day'   => $today,
+				'count' => 1,
+			);
+		}
+		if ( is_array( $stored ) && ( $stored['day'] ?? '' ) === $today && is_numeric( $stored['count'] ?? null ) ) {
+			return array(
+				'day'   => $today,
+				'count' => max( 0, (int) $stored['count'] ),
+			);
+		}
+		return array(
+			'day'   => $today,
+			'count' => 0,
+		);
+	}
+
+	/**
+	 * Wie oft Amazon heute gedrosselt hat.
+	 */
+	public static function throttles_today(): int {
+		return self::slow_state( get_option( self::SLOW_OPTION ), gmdate( 'Y-m-d' ) )['count'];
 	}
 
 	/**
@@ -68,7 +117,48 @@ final class Pace {
 	 * Drosselung gemeldet: für den Rest des Tages langsamer.
 	 */
 	public static function mark_slow(): void {
-		update_option( self::SLOW_OPTION, gmdate( 'Y-m-d' ), false );
+		$state = self::slow_state( get_option( self::SLOW_OPTION ), gmdate( 'Y-m-d' ) );
+		++$state['count'];
+		update_option( self::SLOW_OPTION, $state, false );
+	}
+
+	/**
+	 * Läuft zügiges Laden (ohne WordPress testbar)?
+	 *
+	 * @param mixed $stored Ende als Unix-Zeit.
+	 * @param int   $now    Jetzt.
+	 */
+	public static function burst_on( mixed $stored, int $now ): bool {
+		return is_numeric( $stored ) && (int) $stored > $now && (int) $stored - $now <= self::BURST_SECONDS;
+	}
+
+	/**
+	 * Zügiges Laden aktiv (Knopf „Offene Boxen jetzt laden“, höchstens 2 Stunden)?
+	 */
+	public static function burst(): bool {
+		return self::burst_on( get_option( self::BURST_OPTION ), time() );
+	}
+
+	/**
+	 * Ende des zügigen Ladens (0 = aus).
+	 */
+	public static function burst_until(): int {
+		$until = get_option( self::BURST_OPTION );
+		return self::burst_on( $until, time() ) ? (int) $until : 0;
+	}
+
+	/**
+	 * Zügiges Laden starten.
+	 */
+	public static function start_burst(): void {
+		update_option( self::BURST_OPTION, time() + self::BURST_SECONDS, false );
+	}
+
+	/**
+	 * Zügiges Laden beenden (nichts mehr offen).
+	 */
+	public static function stop_burst(): void {
+		delete_option( self::BURST_OPTION );
 	}
 
 	/**

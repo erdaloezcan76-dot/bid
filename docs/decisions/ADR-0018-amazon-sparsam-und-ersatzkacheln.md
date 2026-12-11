@@ -55,3 +55,13 @@ Bestandsaufnahme am 08.12.2026 (vor dieser Änderung):
 - **Hinweise im Admin:** Ein gelber Hinweis erscheint bei Drosselung oder halbem Tempo, ein roter bei gesperrtem Zugang (Backoff `auth`). Beide zeigen sich auf allen Admin-Seiten für die Redaktion.
 - **Läufe unter 1 Minute:** Die Warteschlange beginnt nach 35 Sekunden keinen neuen Schritt mehr. Das Laufprotokoll (`Amazon\RunLog`) zeigt Start, Ende, Dauer, Anfragen, Abbruch und die letzte Fehlermeldung.
 - **Server-Cron:** Er soll künftig jede Minute laufen statt alle 5 Minuten. Diese Änderung am Hostinger-Cron nimmt Claude erst nach E's Freigabe vor.
+
+## Nachtrag 11.12.2026: Boxen füllten sich kaum (41 von 600)
+
+- **Befund:** 176 Anfragen bis 15 Uhr bei 1.500 Budget. Das Fenster von 20 Anfragen je 10 Minuten (nach Drosselung 10) war schnell voll. Regal- und Einzelprodukt-Läufe beendeten sich dann sofort, ohne den nächsten Lauf einzuplanen, und es ging erst mit dem stündlichen Lauf weiter. „Weitere Regale“ lief während einer Pause alle 10 Minuten mit 0 Anfragen. In der `.htaccess` fehlte der `noabort`-Block für wp-cron.php.
+- **Fenster nur noch Notbremse:** 150 Anfragen je 10 Minuten. Es begrenzen das Laufbudget (15 Anfragen, 20 Sekunden), der Abstand (1,1 s, nach Drosselung bis Mitternacht 4 s) und das Tagesbudget (0 = keine eigene Grenze).
+- **Selbstheilung** (`Demand::heal` auf `init` im Cron): Ist etwas offen, kein Lauf geplant und keiner aktiv, wird der nächste eingeplant. Normal geschieht das höchstens alle 5 Minuten, nach einer Pause zu deren Ende.
+- **Zügiges Laden** (Knopf „Offene Boxen jetzt laden“): bis zu 100 Anfragen und 40 Sekunden je Lauf, 15 Sekunden Abstand zwischen Läufen, höchstens 2 Stunden. Kein Lauf dauert länger als 40 Sekunden, weil WP-Cron seine Sperre nach 60 Sekunden weitergibt.
+- **Laufanzeige:** Der Eintrag wird beim Start gespeichert, die Anfragen nach jeder Anfrage. Fehlt nach 2 Minuten das Ende, gilt der Lauf als „vom Server abgebrochen“. Die erste PHP-Warnung und schwere Fehler werden ohne Serverpfade gespeichert.
+- **Betrieb** (Produktivänderung, nach Go von E): LiteSpeed-Block ganz oben in der `.htaccess` (`docs/amazon/PRODUKTE.md`). Der Server-Cron läuft schon seit 08.12. jede Minute.
+- Weiter offen: KI-Symbolbilder (Entscheidung von E).

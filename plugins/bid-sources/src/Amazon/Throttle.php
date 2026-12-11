@@ -12,9 +12,11 @@ namespace BrauchIchDoch\Sources\Amazon;
 /**
  * Hält alle Amazon-Abrufe klein und gleichmäßig verteilt (Wunsch von E, 06.12.2026), damit Amazon nicht drosselt:
  *
- * - höchstens eine Anfrage je 1,1 Sekunden (die Creators API erlaubt etwa eine je Sekunde),
- * - höchstens `bid_amazon_window_limit` Anfragen je 10 Minuten (Standard 20, also höchstens 120 je Stunde),
- *   egal wie viele Hintergrundaufgaben gerade laufen; ist das Fenster voll, warten alle bis zum nächsten,
+ * - höchstens eine Anfrage je 1,1 Sekunden (die Creators API erlaubt etwa eine je Sekunde), nach einer Drosselung
+ *   bis Mitternacht eine je 4 Sekunden, damit mehrere Seiten mit demselben Zugang zusammen unter 1 je Sekunde bleiben,
+ * - höchstens `bid_amazon_window_limit` Anfragen je 10 Minuten (Standard 150, nur noch Notbremse; bis 11.12.2026
+ *   waren es 20, das bremste das Füllen auf rund 12 Anfragen je Stunde). Die eigentliche Grenze sind Laufbudget
+ *   (RunGuard) und Tagesbudget (Pace),
  * - Pausen nach Störungen (429, 401/403, Serverfehler) regelt Backoff.
  */
 final class Throttle {
@@ -22,8 +24,9 @@ final class Throttle {
 	public const OPTION        = 'bid_amazon_window';
 	public const LIMIT_OPTION  = 'bid_amazon_window_limit';
 	public const WINDOW        = 600;
-	public const DEFAULT_LIMIT = 20;
+	public const DEFAULT_LIMIT = 150;
 	public const GAP           = 1.1;
+	public const SLOW_GAP      = 4.0;
 
 	/**
 	 * Zeitpunkt der letzten Anfrage in diesem Aufruf.
@@ -59,7 +62,7 @@ final class Throttle {
 	 */
 	public static function limit(): int {
 		$limit = get_option( self::LIMIT_OPTION, self::DEFAULT_LIMIT );
-		$limit = is_numeric( $limit ) ? max( 1, min( 60, (int) $limit ) ) : self::DEFAULT_LIMIT;
+		$limit = is_numeric( $limit ) ? max( 1, min( 600, (int) $limit ) ) : self::DEFAULT_LIMIT;
 		// Nach einer Drosselung durch Amazon bis Tagesende nur halb so viele (Pace).
 		return Pace::halve( $limit, Pace::slow() );
 	}
@@ -72,6 +75,16 @@ final class Throttle {
 	}
 
 	/**
+	 * Mindestabstand zwischen zwei Anfragen in Sekunden: 1,1 s, nach einer Drosselung bis Mitternacht 4 s
+	 * (ohne WordPress testbar).
+	 *
+	 * @param bool $slow Langsamer Tag.
+	 */
+	public static function gap( bool $slow ): float {
+		return $slow ? self::SLOW_GAP : self::GAP;
+	}
+
+	/**
 	 * Eine Anfrage anmelden: wartet den Mindestabstand ab und zählt sie im Fenster. False, wenn das Fenster voll ist.
 	 */
 	public static function take(): bool {
@@ -81,7 +94,7 @@ final class Throttle {
 		}
 		++$state['count'];
 		update_option( self::OPTION, $state, false );
-		$min = Pace::slow() ? self::GAP * 2 : self::GAP;
+		$min = self::gap( Pace::slow() );
 		$gap = microtime( true ) - self::$last;
 		if ( $gap < $min ) {
 			usleep( (int) ( ( $min - $gap ) * 1000000 ) );

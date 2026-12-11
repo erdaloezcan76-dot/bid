@@ -16,12 +16,13 @@ namespace BrauchIchDoch\Sources\Amazon;
  */
 final class DefaultKeywords {
 
-	public const OPTION     = 'bid_sources_shelf_keywords_seeded';
-	public const HOOK_FIRST = 'bid_amazon_shelves_first';
-	public const PER_RUN    = 4;
-	public const META_TRIED = 'bid_amazon_shelf_tried';
-	public const OPTION_IDX = 'bid_sources_shelf_index_seeded';
-	public const OPTION_PST = 'bid_sources_post_keywords_seeded';
+	public const OPTION        = 'bid_sources_shelf_keywords_seeded';
+	public const HOOK_FIRST    = 'bid_amazon_shelves_first';
+	public const PER_RUN       = 4;
+	public const BURST_PER_RUN = 30;
+	public const META_TRIED    = 'bid_amazon_shelf_tried';
+	public const OPTION_IDX    = 'bid_sources_shelf_index_seeded';
+	public const OPTION_PST    = 'bid_sources_post_keywords_seeded';
 
 	/**
 	 * Stand von shelf-keywords.json. Höher setzen, wenn neue Kategorien dazukommen: Leere Felder werden dann einmal nachgetragen.
@@ -296,19 +297,20 @@ final class DefaultKeywords {
 			return;
 		}
 		$jobs = self::unfilled();
-		foreach ( array_slice( $jobs, 0, self::PER_RUN ) as $job ) {
+		$per  = Pace::burst() ? self::BURST_PER_RUN : self::PER_RUN;
+		foreach ( array_slice( $jobs, 0, $per ) as $job ) {
 			$stop = Client::paused();
 			if ( ! $stop ) {
 				$stop = ! self::run_job( $job )['ok'] && Client::paused();
 			}
 			if ( $stop ) {
 				// Fenster voll oder Amazon drosselt: im nächsten Fenster weiter.
-				wp_schedule_single_event( time() + Throttle::WINDOW + 30, self::HOOK_FIRST );
+				wp_schedule_single_event( time() + max( Demand::follow_up(), Backoff::current()['until'] - time() + 5 ), self::HOOK_FIRST );
 				return;
 			}
 		}
-		if ( count( $jobs ) > self::PER_RUN ) {
-			wp_schedule_single_event( time() + 300, self::HOOK_FIRST );
+		if ( count( $jobs ) > $per ) {
+			wp_schedule_single_event( time() + Demand::follow_up(), self::HOOK_FIRST );
 		}
 	}
 

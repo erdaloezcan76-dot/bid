@@ -26,6 +26,10 @@ final class Demand {
 	public const SEED          = 'bid_amazon_demand_seeded';
 	public const QUEUE_HOOK    = 'bid_amazon_queue';
 	public const STEP_DEADLINE = 35;
+	public const OPEN_OPTION   = 'bid_amazon_open';
+	public const LAST_OPTION   = 'bid_amazon_queue_last';
+	public const HEAL_GAP      = 300;
+	public const BURST_GAP     = 15;
 
 	/**
 	 * In diesem Aufruf gesehene Boxen (Schlüssel => wartet auf Daten).
@@ -48,6 +52,90 @@ final class Demand {
 		add_action( 'shutdown', array( self::class, 'save' ) );
 		add_action( self::QUEUE_HOOK, RunLog::wrap( self::QUEUE_HOOK, array( self::class, 'run_queue' ) ) );
 		add_action( 'admin_init', array( self::class, 'maybe_seed' ) );
+		add_action( 'init', array( self::class, 'heal' ), 99 );
+	}
+
+	/**
+	 * Wann der nächste Lauf eingeplant werden soll, 0 = nicht nötig (ohne WordPress testbar).
+	 *
+	 * Selbstheilung: Bricht ein Lauf ab (Server, Pause, volles Fenster), plante früher niemand den nächsten ein, und
+	 * offene Boxen warteten bis zum nächsten stündlichen Lauf. Jetzt prüft jeder Cron-Aufruf, ob etwas offen ist.
+	 *
+	 * @param array{configured: bool, scheduled: bool, locked: bool, open: bool, budget: bool, paused_until: int, last: int, burst: bool} $s Lage.
+	 * @param int                                                                                                                         $now Jetzt.
+	 */
+	public static function heal_at( array $s, int $now ): int {
+		if ( ! $s['configured'] || $s['scheduled'] || $s['locked'] || ! $s['open'] || ! $s['budget'] ) {
+			return 0;
+		}
+		if ( $s['paused_until'] > $now ) {
+			return $s['paused_until'] + 5;
+		}
+		$gap = $s['burst'] ? self::BURST_GAP : self::HEAL_GAP;
+		return $now - $s['last'] >= $gap ? $now : 0;
+	}
+
+	/**
+	 * Abstand bis zum Folgelauf, wenn noch etwas offen ist: 5 Minuten, beim zügigen Laden 15 Sekunden.
+	 */
+	public static function follow_up(): int {
+		return Pace::burst() ? self::BURST_GAP : self::HEAL_GAP;
+	}
+
+	/**
+	 * Ist noch etwas zu laden (wartende Boxen, fehlende ASINs oder Rest aus dem letzten Lauf)?
+	 */
+	public static function open(): bool {
+		if ( ! empty( get_option( self::OPEN_OPTION ) ) ) {
+			return true;
+		}
+		$state = self::current();
+		$now   = time();
+		foreach ( $state['boxes'] as $box ) {
+			if ( $box['pending'] && $now - $box['seen'] < self::MAX_AGE ) {
+				return true;
+			}
+		}
+		return array() !== self::pending_asins( $now );
+	}
+
+	/**
+	 * Merken, ob nach diesem Lauf noch etwas offen ist (dringende Regale, die nicht mehr drankamen).
+	 *
+	 * @param bool $open Offen.
+	 */
+	public static function left_open( bool $open ): void {
+		if ( $open ) {
+			update_option( self::OPEN_OPTION, time(), false );
+		} else {
+			delete_option( self::OPEN_OPTION );
+		}
+	}
+
+	/**
+	 * Bei jedem Cron-Aufruf: Ist etwas offen und weder ein Lauf geplant noch einer aktiv, den nächsten einplanen.
+	 */
+	public static function heal(): void {
+		if ( ! RunGuard::in_cron() ) {
+			return;
+		}
+		$configured = Credentials::configured();
+		$at         = self::heal_at(
+			array(
+				'configured'   => $configured,
+				'scheduled'    => false !== wp_next_scheduled( self::QUEUE_HOOK ),
+				'locked'       => false !== get_transient( RunGuard::LOCK ),
+				'open'         => $configured && self::open(),
+				'budget'       => Client::usage()->allows( Client::daily_limit() ),
+				'paused_until' => Backoff::current()['until'],
+				'last'         => (int) get_option( self::LAST_OPTION, 0 ),
+				'burst'        => Pace::burst(),
+			),
+			time()
+		);
+		if ( $at > 0 ) {
+			wp_schedule_single_event( max( time() - 1, $at ), self::QUEUE_HOOK );
+		}
 	}
 
 	/**
@@ -241,6 +329,7 @@ final class Demand {
 	 */
 	public static function run_queue(): void {
 		$start = time();
+		update_option( self::LAST_OPTION, $start, false );
 		$steps = array(
 			'regale'         => array( Shelf::class, 'refresh_all' ),
 			'weitere-regale' => array( Extras::class, 'run' ),
@@ -253,6 +342,21 @@ final class Demand {
 				return;
 			}
 			RunLog::run( $name, $step );
+		}
+		self::after_run();
+	}
+
+	/**
+	 * Nach dem Lauf: Beim zügigen Laden gleich weiter, solange etwas offen ist; sonst zügiges Laden beenden.
+	 */
+	private static function after_run(): void {
+		if ( ! Pace::burst() ) {
+			return;
+		}
+		if ( self::open() ) {
+			self::soon( self::BURST_GAP );
+		} else {
+			Pace::stop_burst();
 		}
 	}
 

@@ -170,7 +170,7 @@ final class Refresher {
 			Demand::resolved( $batch );
 		}
 		if ( count( $due ) > $saved && array() === $messages ) {
-			Demand::soon( 300 );
+			Demand::soon( Demand::follow_up() );
 		}
 		update_option(
 			self::LOG_OPTION,

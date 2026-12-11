@@ -43,11 +43,11 @@ final class PaceTest extends TestCase {
 	}
 
 	/**
-	 * Tagesbudget je Seite: Zahl zwischen 1 und 8.640, sonst Standard.
+	 * Tagesbudget je Seite: 0 = keine eigene Grenze, sonst höchstens 8.640; Unsinn ergibt den Standard.
 	 */
 	public function test_site_budget_clean(): void {
 		$this->assertSame( 2000, Pace::clean_budget( '2000' ) );
-		$this->assertSame( 1, Pace::clean_budget( 0 ) );
+		$this->assertSame( 0, Pace::clean_budget( 0 ) );
 		$this->assertSame( Pace::MAX_SITE_BUDGET, Pace::clean_budget( 99999 ) );
 		$this->assertSame( Pace::DEFAULT_SITE_BUDGET, Pace::clean_budget( 'viel' ) );
 	}
