@@ -4,6 +4,15 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Behoben (Amazon-Boxen füllen sich zügig, Nachtrag ADR-0018)
+- bid-sources: Die Boxen füllten sich kaum (11.12.: 41 von 600 gefüllt, 176 Anfragen bis 15 Uhr). Ursache: Das Fenster von 20 Anfragen je 10 Minuten war schnell voll, und danach plante niemand den nächsten Lauf ein. Das Fenster ist jetzt nur noch Notbremse (150 je 10 Minuten); es begrenzen Laufbudget (15 Anfragen, 20 Sekunden) und Tagesbudget.
+- Selbstheilung: Jeder Cron-Aufruf prüft, ob noch etwas offen ist, und plant dann den nächsten Lauf ein (normal höchstens alle 5 Minuten, nach einer Pause zu deren Ende).
+- Knopf „Offene Boxen jetzt laden“ startet zügiges Laden: bis zu 100 Anfragen und 40 Sekunden je Lauf, Läufe direkt hintereinander, höchstens 2 Stunden. Danach wieder sparsam.
+- Nach einer Drosselung bis Mitternacht 4 Sekunden Abstand je Anfrage (vorher 2,2), die Übersicht zeigt die Drosselungen des Tages.
+- Tagesbudget 0 = keine eigene Grenze.
+- Laufanzeige: Jeder Lauf speichert schon beim Start einen Eintrag und nach jeder Anfrage den Zähler. Ohne Ende nach 2 Minuten steht dort „vom Server abgebrochen nach n Anfragen“. Die erste PHP-Warnung und schwere Fehler des Laufs erscheinen ohne Serverpfade. „Nächster Lauf“ zeigt den frühesten geplanten Amazon-Lauf.
+- Parser: Maße mit unterschiedlichen Einheiten erzeugen keine PHP-Warnung mehr.
+
 ### Geändert (Werbehinweis erklärt das Sternchen, Theme 0.16.3)
 - Theme: Enthält ein Beitrag Amazon-Textlinks mit Sternchen, lautet der Hinweis über dem Text jetzt „Anzeige: Dieser Beitrag enthält Partnerlinks, im Text mit * markiert. …“. Vorher war das Sternchen nur im Fuß der Seite erklärt. Ohne Textlinks bleibt der bisherige Wortlaut. Einen eigenen Hinweis am Artikelende gibt es bewusst nicht: Die Kennzeichnung muss vor dem Klick erkennbar sein (oben und am Link), Fuß und Regal tragen schon den Amazon-Pflichtsatz.
 

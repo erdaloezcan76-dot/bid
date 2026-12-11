@@ -212,9 +212,9 @@ final class Parser {
 			$parts[] = self::number( (float) $value['displayValue'] );
 			$units[] = self::unit( $value['unit'] ?? '' );
 		}
-		$units = array_values( array_unique( $units ) );
-		if ( 1 === count( $units ) ) {
-			return trim( implode( ' × ', $parts ) . ' ' . $units[0] );
+		$distinct = array_values( array_unique( $units ) );
+		if ( 1 === count( $distinct ) ) {
+			return trim( implode( ' × ', $parts ) . ' ' . $distinct[0] );
 		}
 		$list = array();
 		foreach ( $parts as $i => $part ) {

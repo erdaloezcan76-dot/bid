@@ -24,25 +24,26 @@ namespace BrauchIchDoch\Sources\Amazon;
  * Suchen laufen im Hintergrund für höchstens vier Kategorien je Lauf (12 Anfragen), jede Kategorie etwa einmal am Tag
  * (nach 22 Stunden), nur wenn sie in den letzten 7 Tagen jemand angesehen hat.
  * Sind danach noch Kategorien offen, folgt der nächste Lauf nach fünf Minuten. Alle Anfragen gehen durch die
- * Drossel (Throttle): ist ihr Fenster voll, geht es im nächsten Fenster weiter.
+ * Drossel (Throttle, Backoff): ist das Fenster voll oder pausiert Amazon, geht es danach weiter.
  *
  * Produkte im Beitragstext (Highlight, kleine Box, Box unter dem Text) baut InPost.
  */
 final class Extras {
 
-	public const OPTION      = 'bid_amazon_extra_shelves';
-	public const META_PREFIX = 'bid_amazon_extra_';
-	public const META_FILLED = 'bid_amazon_extra_filled';
-	public const HOOK        = 'bid_amazon_extras';
-	public const HOOK_SOON   = 'bid_amazon_extras_soon';
-	public const OPTION_INL  = 'bid_amazon_inline_box';
-	public const OPTION_VER  = 'bid_amazon_extras_version';
-	public const VERSION     = '2';
-	public const PER_RUN     = 4;
-	public const SHOWN       = 4;
-	public const TOP         = 10;
-	public const INLINE      = 3;
-	public const MIN_RATING  = 4;
+	public const OPTION        = 'bid_amazon_extra_shelves';
+	public const META_PREFIX   = 'bid_amazon_extra_';
+	public const META_FILLED   = 'bid_amazon_extra_filled';
+	public const HOOK          = 'bid_amazon_extras';
+	public const HOOK_SOON     = 'bid_amazon_extras_soon';
+	public const OPTION_INL    = 'bid_amazon_inline_box';
+	public const OPTION_VER    = 'bid_amazon_extras_version';
+	public const VERSION       = '2';
+	public const PER_RUN       = 4;
+	public const BURST_PER_RUN = 20;
+	public const SHOWN         = 4;
+	public const TOP           = 10;
+	public const INLINE        = 3;
+	public const MIN_RATING    = 4;
 
 	/**
 	 * ASINs, die die Box im Beitrag schon zeigt (damit das Regal am Ende sie nicht wiederholt).
@@ -273,7 +274,8 @@ final class Extras {
 			return;
 		}
 		if ( Client::paused() ) {
-			self::soon( Throttle::WINDOW + 30 );
+			// Nach dem Ende einer Pause weiter, sonst im nächsten Lauf.
+			self::soon( max( Demand::follow_up(), Backoff::current()['until'] - time() + 5 ) );
 			return;
 		}
 		$terms = get_terms(
@@ -302,17 +304,17 @@ final class Extras {
 		$boxes = Demand::current()['boxes'];
 		$due   = Demand::order( $due, $boxes, 'term', $never, time(), PHP_INT_MAX );
 		// Erneuerungen gleichmäßig über den Tag (Pace), leere und wartende Kategorien zuerst.
-		$pick = Pace::pick( Pace::split( $due, $boxes, 'term', $never ), Pace::renew_left( 'extras', $total, Pace::TERM_HOURS ), self::PER_RUN );
+		$pick = Pace::pick( Pace::split( $due, $boxes, 'term', $never ), Pace::renew_left( 'extras', $total, Pace::TERM_HOURS ), Pace::burst() ? self::BURST_PER_RUN : self::PER_RUN );
 		Pace::renewed( 'extras', $pick['renew'] );
 		foreach ( $pick['ids'] as $term_id ) {
 			if ( ! self::fill( $term_id ) ) {
-				self::soon( Throttle::WINDOW + 30 );
+				self::soon( Demand::follow_up() );
 				return;
 			}
 		}
 		if ( $pick['more'] ) {
-			// Noch leere oder wartende Kategorien offen: in fünf Minuten weiter.
-			self::soon();
+			// Noch leere oder wartende Kategorien offen: in fünf Minuten weiter (beim zügigen Laden gleich).
+			self::soon( Demand::follow_up() );
 		}
 	}
 

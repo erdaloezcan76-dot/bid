@@ -95,7 +95,7 @@ final class Client {
 		$limit = get_option( self::LIMIT_OPTION, self::DEFAULT_LIMIT );
 		$limit = is_numeric( $limit ) ? max( 0, (int) $limit ) : self::DEFAULT_LIMIT;
 		// Mehrere Seiten teilen sich den Partnerzugang: diese Seite nutzt höchstens ihr eigenes Tagesbudget (Pace).
-		return min( $limit, Pace::site_budget() );
+		return Pace::effective_limit( $limit, Pace::site_budget() );
 	}
 
 	/**
@@ -130,6 +130,7 @@ final class Client {
 		}
 		RunGuard::count();
 		update_option( Usage::OPTION, $usage->increment()->to_array(), false );
+		RunLog::progress();
 		$response = wp_remote_post(
 			$url,
 			array(

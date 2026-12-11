@@ -86,13 +86,32 @@ Amazon sperrt bei zu vielen Anfragen (HTTP 429). Deshalb holen alle Läufe nur w
 
 - **Nie beim Seitenaufruf** (`Amazon\RunGuard`): Besucherseiten lesen nur aus dem Speicher. Abgefragt wird im Hintergrund (WP-Cron), im Admin oder per WP-CLI.
 - **Ein Lauf zur Zeit**, höchstens 15 Anfragen und 20 Sekunden je Lauf (Option `bid_amazon_run_budget`). Der Rest wartet auf den nächsten Lauf.
-- `Amazon\Throttle`: höchstens 20 Anfragen je 10 Minuten, 1,1 s Abstand.
+- `Amazon\Throttle`: 1,1 s Abstand, nach einer Drosselung bis Mitternacht (UTC) 4 s. Fenster höchstens 150 Anfragen je 10 Minuten (nur Notbremse; bis 11.12.2026 waren es 20, siehe unten).
 - **Pausen nach Störungen** (`Amazon\Backoff`, mit bis zu 20 % Zufall): 429 5 → 10 → 20 → 40 → 60 Minuten (Retry-After zählt), 401/403/Anmeldung 30 Minuten bis 6 Stunden, Netz/5xx ab dem dritten Fehler 5 bis 60 Minuten. Erfolg, neue Zugangsdaten oder „Verbindung jetzt testen“ setzen zurück.
 - **Nur angesehene Boxen** (`Amazon\Demand`): Seiten merken gezeigte Boxen und fehlende ASINs. Wartende und nie gefüllte Boxen zuerst, dann zuletzt angesehene; 7 Tage nicht angesehen: keine Erneuerung.
 - Suchen je Box nach 22 Stunden (Daten gelten 23), ohne Treffer nach 6 Stunden. Beiträge wöchentlich.
 - getItems (`Amazon\Refresher`) nur für fehlende ASINs angesehener Boxen und fest gewählte Produkte, je 10 ASINs pro Anfrage. Nicht gelieferte ASINs warten 6 Stunden.
-- Übersicht unter BrauchIchDoch → Produkte → „Abruf-Übersicht“, Knopf „Offene Boxen jetzt laden“ (merkt nur vor).
-- **Server-Cron empfohlen**: Ohne Besucher läuft WP-Cron nicht. In Hostinger (hPanel → Erweitert → Cron-Jobs) alle 5 Minuten `/usr/bin/php /home/<Benutzer>/domains/brauchichdoch.de/public_html/wp-cron.php` und in wp-config.php `define( 'DISABLE_WP_CRON', true );`. `[OFFEN]` Freigabe von E (Produktivänderung).
+- Übersicht unter BrauchIchDoch → Produkte → „Abruf-Übersicht“: Boxen, Anfragen heute, Tempo (normal/langsam, Drosselungen heute, zügiges Laden), nächster Lauf, letzter Lauf (läuft / vom Server abgebrochen nach n Anfragen / Ende), erste PHP-Warnung des Laufs.
+- **Knopf „Offene Boxen jetzt laden“**: merkt vor und startet zügiges Laden (`Pace::burst`, Option `bid_amazon_burst_until`): bis zu 100 Anfragen und 40 Sekunden je Lauf, Läufe im Abstand von 15 Sekunden, höchstens 2 Stunden oder bis nichts mehr offen ist.
+- **Selbstheilung** (`Demand::heal`, bei jedem Cron-Aufruf): Ist etwas offen (wartende Boxen, fehlende ASINs, Rest aus dem letzten Lauf in `bid_amazon_open`), kein Lauf geplant und keiner aktiv, wird der nächste eingeplant: normal höchstens alle 5 Minuten, nach einer Pause zu deren Ende, beim zügigen Laden sofort. Vorher plante nach einer Pause oder einem vollen Fenster niemand weiter, und es ging erst mit dem stündlichen Lauf weiter.
+- **Tagesbudget dieser Seite** (`bid_amazon_site_budget`): Standard 1.500, 0 = keine eigene Grenze, höchstens 8.640.
+- **Server-Cron** (eingerichtet 08.12.2026, `DISABLE_WP_CRON` in wp-config.php): Hostinger-Cron `wget -q -O /dev/null "https://brauchichdoch.de/wp-cron.php?doing_wp_cron"`, Ziel **jede Minute** (bis 11.12. alle 5 Minuten).
+- **LiteSpeed**: Ganz oben in die `.htaccess`, sonst bricht LiteSpeed den Cron-Prozess ab, sobald wp-cron.php geantwortet hat:
+  ```
+  # BEGIN Cron
+  <IfModule LiteSpeed>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} wp-cron\.php
+  RewriteRule .* - [E=noabort:1,E=noconntimeout:1]
+  </IfModule>
+  # END Cron
+  ```
+
+### Befund 11.12.2026 (nur 41 von 600 Boxen gefüllt, 176 Anfragen bis 15 Uhr)
+
+- Das Fenster von 20 Anfragen je 10 Minuten (nach Drosselung 10) war die eigentliche Bremse. War es voll, beendeten sich Regal- und Einzelprodukt-Läufe sofort, ohne den nächsten Lauf einzuplanen. Es ging erst mit dem nächsten stündlichen Lauf weiter, daher rund 12 Anfragen je Stunde.
+- „Weitere Regale“ plante sich während einer Pause alle 10 Minuten neu ein und lief dann mit 0 Anfragen (der „0 s“-Lauf in der Übersicht). Jetzt erst zum Ende der Pause.
+- Die `.htaccess` hatte keinen `noabort`-Block für wp-cron.php.
 
 ## Ersatzkacheln (Stand 08.12.2026, ADR-0018)
 

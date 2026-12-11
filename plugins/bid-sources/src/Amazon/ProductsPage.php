@@ -90,10 +90,16 @@ final class ProductsPage {
 	public static function handle_budget(): void {
 		self::guard( 'budget' );
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- in guard() geprüft.
-		$budget = Pace::clean_budget( absint( wp_unslash( $_POST['bid_site_budget'] ?? 0 ) ) );
+		$budget = Pace::clean_budget( isset( $_POST['bid_site_budget'] ) ? absint( wp_unslash( $_POST['bid_site_budget'] ) ) : Pace::DEFAULT_SITE_BUDGET );
 		update_option( Pace::SITE_BUDGET_OPTION, $budget, false );
-		/* translators: %d: Anfragen je Tag. */
-		self::back( sprintf( __( 'Gespeichert: höchstens %d Amazon-Anfragen am Tag für diese Seite.', 'bid-sources' ), $budget ), true, array() );
+		self::back(
+			0 === $budget
+				? __( 'Gespeichert: keine eigene Grenze, es gilt nur das Tageskontingent des Amazon-Zugangs.', 'bid-sources' )
+				/* translators: %d: Anfragen je Tag. */
+				: sprintf( __( 'Gespeichert: höchstens %d Amazon-Anfragen am Tag für diese Seite.', 'bid-sources' ), $budget ),
+			true,
+			array()
+		);
 	}
 
 	/**
@@ -580,6 +586,60 @@ final class ProductsPage {
 	}
 
 	/**
+	 * Nächster geplanter Amazon-Lauf (0 = keiner).
+	 */
+	private static function next_run(): int {
+		$next = 0;
+		foreach ( array( Demand::QUEUE_HOOK, Shelf::HOOK, Extras::HOOK, Extras::HOOK_SOON, Refresher::HOOK, DefaultKeywords::HOOK_FIRST ) as $hook ) {
+			$time = (int) wp_next_scheduled( $hook );
+			if ( $time > 0 && ( 0 === $next || $time < $next ) ) {
+				$next = $time;
+			}
+		}
+		return $next;
+	}
+
+	/**
+	 * Zeile „Tempo“: normal, langsam nach Drosselung oder zügiges Laden.
+	 *
+	 * @param int $burst Ende des zügigen Ladens (0 = aus).
+	 */
+	private static function tempo_text( int $burst ): string {
+		$text = Pace::slow()
+			/* translators: %d: Drosselungen heute. */
+			? sprintf( __( 'langsam bis Mitternacht (UTC): 4 s Abstand, %d Drosselungen heute', 'bid-sources' ), Pace::throttles_today() )
+			: __( 'normal: 1,1 s Abstand', 'bid-sources' );
+		if ( $burst > 0 ) {
+			/* translators: %s: Uhrzeit. */
+			$text .= ' · ' . sprintf( __( 'zügiges Laden bis %s', 'bid-sources' ), wp_date( 'H:i', $burst ) );
+		}
+		return $text;
+	}
+
+	/**
+	 * Zeile „Letzter Hintergrundlauf“.
+	 *
+	 * @param array{hook: string, started: int, finished: int, requests: int, aborted: bool, error: string, error_time: int, error_hook: string, warning: string} $run    Lauf.
+	 * @param string                                                                                                                                              $status Zustand.
+	 */
+	private static function run_text( array $run, string $status ): string {
+		if ( $run['started'] <= 0 ) {
+			return __( 'noch keiner protokolliert', 'bid-sources' );
+		}
+		if ( 'running' === $status ) {
+			/* translators: 1: Startzeit, 2: Name des Laufs, 3: Anfragen. */
+			return sprintf( __( 'läuft seit %1$s (%2$s), bisher %3$d Anfragen', 'bid-sources' ), wp_date( 'H:i:s', $run['started'] ), $run['hook'], $run['requests'] );
+		}
+		if ( 'killed' === $status ) {
+			/* translators: 1: Startzeit, 2: Name des Laufs, 3: Anfragen. */
+			return sprintf( __( 'Start %1$s (%2$s), vom Server abgebrochen nach %3$d Anfragen', 'bid-sources' ), wp_date( 'd.m.Y H:i:s', $run['started'] ), $run['hook'], $run['requests'] );
+		}
+		/* translators: 1: Startzeit, 2: Endzeit, 3: Dauer in Sekunden, 4: Name des Laufs, 5: Anfragen, 6: Ergebnis. */
+		return sprintf( __( 'Start %1$s, Ende %2$s (%3$d s, %4$s), %5$d Anfragen, %6$s', 'bid-sources' ), wp_date( 'd.m.Y H:i:s', $run['started'] ), wp_date( 'H:i:s', max( $run['started'], $run['finished'] ) ), max( 0, $run['finished'] - $run['started'] ), $run['hook'], $run['requests'], $run['aborted'] ? __( 'ABGEBROCHEN', 'bid-sources' ) : __( 'ohne Abbruch', 'bid-sources' ) )
+			. ( $run['finished'] - $run['started'] > RunLog::LIMIT ? ' ' . __( '(länger als 1 Minute)', 'bid-sources' ) : '' );
+	}
+
+	/**
 	 * Abruf-Übersicht und Knopf „Offene Boxen jetzt laden“ (merkt nur vor, fragt nicht selbst ab).
 	 */
 	private static function render_fill(): void {
@@ -587,9 +647,10 @@ final class ProductsPage {
 		$boxes   = Demand::summary();
 		$usage   = Client::usage();
 		$backoff = Backoff::current();
-		$next    = $backoff['until'] > time() ? $backoff['until'] : (int) wp_next_scheduled( Demand::QUEUE_HOOK );
-		$next    = $next > 0 ? $next : (int) wp_next_scheduled( Refresher::HOOK );
+		$next    = $backoff['until'] > time() ? $backoff['until'] : self::next_run();
 		$run     = RunLog::current();
+		$status  = RunLog::status( $run, time() );
+		$burst   = Pace::burst_until();
 		echo '<h2>' . esc_html__( 'Abruf-Übersicht', 'bid-sources' ) . '</h2>';
 		echo '<table class="widefat striped" style="max-width:1000px"><tbody>';
 		$rows = array(
@@ -598,33 +659,33 @@ final class ProductsPage {
 			/* translators: 1: Anfragen heute, 2: davon Fehler, 3: Tagesbudget. */
 			__( 'Anfragen heute', 'bid-sources' )          => sprintf( __( '%1$d (davon %2$d Fehler) von höchstens %3$d', 'bid-sources' ), $usage->count, $usage->errors, Client::daily_limit() ) . ( Pace::slow() ? ' ' . __( '(heute halbes Tempo nach Drosselung)', 'bid-sources' ) : '' ),
 			__( 'Fehler in Folge', 'bid-sources' )         => (string) $backoff['streak'],
-			__( 'Nächster Versuch', 'bid-sources' )        => $next > 0
+			__( 'Nächster Lauf', 'bid-sources' )           => $next > 0
 				? wp_date( 'd.m.Y H:i', $next ) . ( $backoff['until'] > time() ? ' ' . __( '(Pause nach Störung, danach geht es von selbst weiter)', 'bid-sources' ) : '' )
 				: __( 'nicht eingeplant', 'bid-sources' ),
 			__( 'Leere Regale mit Suchbegriffen', 'bid-sources' ) => (string) $empty,
-			__( 'Letzter Hintergrundlauf', 'bid-sources' ) => $run['started'] > 0
-				/* translators: 1: Startzeit, 2: Endzeit, 3: Dauer in Sekunden, 4: Name des Laufs, 5: Anfragen, 6: Ergebnis. */
-				? sprintf( __( 'Start %1$s, Ende %2$s (%3$d s, %4$s), %5$d Anfragen, %6$s', 'bid-sources' ), wp_date( 'd.m.Y H:i:s', $run['started'] ), wp_date( 'H:i:s', max( $run['started'], $run['finished'] ) ), max( 0, $run['finished'] - $run['started'] ), $run['hook'], $run['requests'], $run['aborted'] ? __( 'ABGEBROCHEN', 'bid-sources' ) : __( 'ohne Abbruch', 'bid-sources' ) )
-					. ( $run['finished'] - $run['started'] > RunLog::LIMIT ? ' ' . __( '(länger als 1 Minute)', 'bid-sources' ) : '' )
-				: __( 'noch keiner protokolliert', 'bid-sources' ),
+			__( 'Tempo', 'bid-sources' )                   => self::tempo_text( $burst ),
+			__( 'Letzter Hintergrundlauf', 'bid-sources' ) => self::run_text( $run, $status ),
 			__( 'Letzte Fehlermeldung im Hintergrund', 'bid-sources' ) => '' !== $run['error']
 				? wp_date( 'd.m.Y H:i:s', $run['error_time'] ) . ' (' . $run['error_hook'] . '): ' . $run['error']
 				: __( 'keine', 'bid-sources' ),
 		);
+		if ( '' !== $run['warning'] ) {
+			$rows[ __( 'Erste Warnung im letzten Lauf', 'bid-sources' ) ] = $run['warning'];
+		}
 		foreach ( $rows as $label => $value ) {
 			echo '<tr><td style="width:320px"><strong>' . esc_html( $label ) . '</strong></td><td>' . esc_html( $value ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
-		echo '<p class="description">' . esc_html__( 'Seiten fragen Amazon nie selbst ab. Fehlende Daten werden vorgemerkt und im Hintergrund geladen, höchstens 15 Anfragen je Lauf, zuletzt angesehene Boxen zuerst. Bis dahin zeigen die Boxen Ersatzkacheln.', 'bid-sources' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Seiten fragen Amazon nie selbst ab. Fehlende Daten werden vorgemerkt und im Hintergrund geladen, höchstens 15 Anfragen und 20 Sekunden je Lauf (beim zügigen Laden 100 Anfragen und 40 Sekunden), zuletzt angesehene Boxen zuerst. Bis dahin zeigen die Boxen Ersatzkacheln.', 'bid-sources' ) . '</p>';
 		echo '<p>' . self::form( 'budget' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
 		echo '<label for="bid-site-budget"><strong>' . esc_html__( 'Tagesbudget dieser Seite', 'bid-sources' ) . '</strong></label> ';
-		echo '<input type="number" min="1" max="' . esc_attr( (string) Pace::MAX_SITE_BUDGET ) . '" id="bid-site-budget" name="bid_site_budget" class="small-text" value="' . esc_attr( (string) Pace::site_budget() ) . '" /> ';
+		echo '<input type="number" min="0" max="' . esc_attr( (string) Pace::MAX_SITE_BUDGET ) . '" id="bid-site-budget" name="bid_site_budget" class="small-text" value="' . esc_attr( (string) Pace::site_budget() ) . '" /> ';
 		submit_button( __( 'Speichern', 'bid-sources' ), 'secondary', 'submit', false );
-		echo ' <span class="description">' . esc_html__( 'Anfragen je Tag. Alle Seiten mit demselben Amazon-Partnerzugang teilen sich dessen Grenze: Die Budgets aller Seiten zusammen sollten darunter bleiben.', 'bid-sources' ) . '</span></form></p>';
+		echo ' <span class="description">' . esc_html__( 'Anfragen je Tag, 0 = keine eigene Grenze. Alle Seiten mit demselben Amazon-Partnerzugang teilen sich dessen Grenze: Die Budgets aller Seiten zusammen sollten darunter bleiben.', 'bid-sources' ) . '</span></form></p>';
 		if ( Credentials::configured() ) {
 			echo '<p>' . self::form( 'fill' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- in form() escaped.
 			submit_button( __( 'Offene Boxen jetzt laden', 'bid-sources' ), 'secondary', 'submit', false );
-			echo ' <span class="description">' . esc_html__( 'Merkt leere und wartende Boxen vor. Geladen wird gleich danach im Hintergrund.', 'bid-sources' ) . '</span></form></p>';
+			echo ' <span class="description">' . esc_html__( 'Merkt leere und wartende Boxen vor und lädt zügig: Läufe direkt hintereinander mit bis zu 100 Anfragen, höchstens 2 Stunden oder bis alles da ist. Danach wieder sparsam.', 'bid-sources' ) . '</span></form></p>';
 		}
 	}
 
@@ -642,9 +703,11 @@ final class ProductsPage {
 				$keys[] = (string) $key;
 			}
 		}
+		Pace::start_burst();
+		Demand::left_open( true );
 		$count = Demand::enqueue( array_values( array_unique( $keys ) ) );
 		/* translators: %d: Anzahl vorgemerkter Boxen. */
-		self::back( sprintf( __( '%d Boxen vorgemerkt. Sie werden in den nächsten Minuten im Hintergrund geladen.', 'bid-sources' ), $count ), true, array() );
+		self::back( sprintf( __( '%d Boxen vorgemerkt. Zügiges Laden läuft bis zu 2 Stunden im Hintergrund.', 'bid-sources' ), $count ), true, array() );
 	}
 
 	/**

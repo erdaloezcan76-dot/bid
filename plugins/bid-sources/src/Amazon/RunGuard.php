@@ -17,6 +17,8 @@ namespace BrauchIchDoch\Sources\Amazon;
  * - Im Hintergrund verhindert eine Sperre (Transient, 2 Minuten), dass zwei Läufe gleichzeitig abfragen.
  * - Jeder Hintergrundlauf hat ein festes Budget: höchstens `bid_amazon_run_budget` Anfragen (Standard 15)
  *   und 20 Sekunden. Der Rest wartet auf den nächsten Lauf.
+ * - Zügiges Laden (Knopf „Offene Boxen jetzt laden“, höchstens 2 Stunden, Pace::burst): bis zu 100 Anfragen und
+ *   40 Sekunden je Lauf. Kein Lauf dauert länger, weil WP-Cron seine Sperre nach 60 Sekunden weitergibt.
  */
 final class RunGuard {
 
@@ -25,6 +27,8 @@ final class RunGuard {
 	public const BUDGET_OPTION  = 'bid_amazon_run_budget';
 	public const DEFAULT_BUDGET = 15;
 	public const SECONDS        = 20;
+	public const BURST_BUDGET   = 100;
+	public const BURST_SECONDS  = 40;
 
 	/**
 	 * Kennung dieses Laufs (für die Sperre).
@@ -64,18 +68,43 @@ final class RunGuard {
 	 * @param int   $used    Bisherige Anfragen.
 	 * @param int   $budget  Höchstzahl.
 	 * @param float $elapsed Sekunden seit der ersten Anfrage.
+	 * @param int   $seconds Höchstdauer in Sekunden.
 	 */
-	public static function within( int $used, int $budget, float $elapsed ): bool {
-		return $used < max( 1, $budget ) && $elapsed < self::SECONDS;
+	public static function within( int $used, int $budget, float $elapsed, int $seconds = self::SECONDS ): bool {
+		return $used < max( 1, $budget ) && $elapsed < $seconds;
 	}
 
 	/**
-	 * Budget je Lauf (1–40).
+	 * Budget und Höchstdauer eines Laufs (ohne WordPress testbar).
+	 *
+	 * @param int  $normal Normales Budget.
+	 * @param bool $burst  Zügiges Laden.
+	 * @param bool $slow   Langsamer Tag nach Drosselung.
+	 * @return array{budget: int, seconds: int}
 	 */
-	public static function budget(): int {
+	public static function limits( int $normal, bool $burst, bool $slow ): array {
+		return array(
+			'budget'  => Pace::halve( $burst ? self::BURST_BUDGET : $normal, $slow ),
+			'seconds' => $burst ? self::BURST_SECONDS : self::SECONDS,
+		);
+	}
+
+	/**
+	 * Budget je Lauf (1–40, beim zügigen Laden 100) und Höchstdauer in Sekunden.
+	 *
+	 * @return array{budget: int, seconds: int}
+	 */
+	public static function current_limits(): array {
 		$budget = get_option( self::BUDGET_OPTION, self::DEFAULT_BUDGET );
 		$budget = is_numeric( $budget ) ? max( 1, min( 40, (int) $budget ) ) : self::DEFAULT_BUDGET;
-		return Pace::halve( $budget, Pace::slow() );
+		return self::limits( $budget, Pace::burst(), Pace::slow() );
+	}
+
+	/**
+	 * Budget je Lauf.
+	 */
+	public static function budget(): int {
+		return self::current_limits()['budget'];
 	}
 
 	/**
@@ -113,7 +142,8 @@ final class RunGuard {
 			return true;
 		}
 		$elapsed = self::$start > 0 ? microtime( true ) - self::$start : 0.0;
-		return ! self::within( self::$used, self::budget(), $elapsed );
+		$limits  = self::current_limits();
+		return ! self::within( self::$used, $limits['budget'], $elapsed, $limits['seconds'] );
 	}
 
 	/**
