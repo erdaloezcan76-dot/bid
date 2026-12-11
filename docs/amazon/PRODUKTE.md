@@ -95,7 +95,7 @@ Amazon sperrt bei zu vielen Anfragen (HTTP 429). Deshalb holen alle Läufe nur w
 - **Knopf „Offene Boxen jetzt laden“**: merkt vor und startet zügiges Laden (`Pace::burst`, Option `bid_amazon_burst_until`): bis zu 100 Anfragen und 40 Sekunden je Lauf, Läufe im Abstand von 15 Sekunden, höchstens 2 Stunden oder bis nichts mehr offen ist.
 - **Selbstheilung** (`Demand::heal`, bei jedem Cron-Aufruf): Ist etwas offen (wartende Boxen, fehlende ASINs, Rest aus dem letzten Lauf in `bid_amazon_open`), kein Lauf geplant und keiner aktiv, wird der nächste eingeplant: normal höchstens alle 5 Minuten, nach einer Pause zu deren Ende, beim zügigen Laden sofort. Vorher plante nach einer Pause oder einem vollen Fenster niemand weiter, und es ging erst mit dem stündlichen Lauf weiter.
 - **Tagesbudget dieser Seite** (`bid_amazon_site_budget`): Standard 1.500, 0 = keine eigene Grenze, höchstens 8.640.
-- **Server-Cron** (eingerichtet 08.12.2026, `DISABLE_WP_CRON` in wp-config.php): Hostinger-Cron `wget -q -O /dev/null "https://brauchichdoch.de/wp-cron.php?doing_wp_cron"`, Ziel **jede Minute** (bis 11.12. alle 5 Minuten).
+- **Server-Cron** (eingerichtet 08.12.2026, `DISABLE_WP_CRON` in wp-config.php): Hostinger-Cron `wget -q -O /dev/null "https://brauchichdoch.de/wp-cron.php?doing_wp_cron"`, **jede Minute** (seit 08.12.2026).
 - **LiteSpeed**: Ganz oben in die `.htaccess`, sonst bricht LiteSpeed den Cron-Prozess ab, sobald wp-cron.php geantwortet hat:
   ```
   # BEGIN Cron
