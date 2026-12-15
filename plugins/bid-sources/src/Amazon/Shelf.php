@@ -692,7 +692,7 @@ final class Shelf {
 		// Ersatzkacheln mit den Suchbegriffen des Beitrags (sonst stünden Bodylotions unter dem Deo-Beitrag).
 		$borrowed = array() === $own && $post_id > 0 && '' !== self::post_keywords( $post_id );
 		$rows     = array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) );
-		$rows     = $borrowed ? Relevance::filter( $rows, $topic ) : Relevance::prefer( $rows, $topic );
+		$rows     = $borrowed ? Relevance::filter( $rows, $topic ) : Relevance::narrow( $rows, $topic, self::MIN_RANKED );
 		$ranked   = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned, $topic ) : null;
 		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
 		$limit   = $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN;

@@ -97,6 +97,20 @@ final class Relevance {
 	}
 
 	/**
+	 * Nur passende Zeilen, wenn es davon genug gibt, sonst passende zuerst (Rückfall wie `prefer`).
+	 * Für „Passende Produkte“: Lieber nur Handtücher als Handtücher und Geschirrtücher gemischt.
+	 *
+	 * @param list<array<string, mixed>> $rows     Zeilen mit `title`.
+	 * @param string                     $keywords Suchbegriffe.
+	 * @param int                        $min      Mindestzahl passender Zeilen.
+	 * @return list<array<string, mixed>>
+	 */
+	public static function narrow( array $rows, string $keywords, int $min ): array {
+		$matching = self::filter( $rows, $keywords );
+		return count( $matching ) >= $min ? $matching : self::prefer( $rows, $keywords );
+	}
+
+	/**
 	 * Passende Zeilen zuerst (mehr Treffer vor weniger), sonst stabile Reihenfolge.
 	 *
 	 * @param list<array<string, mixed>> $rows     Zeilen mit `title`.
