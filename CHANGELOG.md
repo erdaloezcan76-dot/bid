@@ -5,7 +5,7 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 ## [Unreleased]
 
 ### Behoben (Passende Produkte nur passend, Nachtrag ADR-0020)
-- bid-sources `Amazon\Relevance::narrow()`: „Passende Produkte“ zeigt nur noch Produkte, die zum Thema passen, sobald es mindestens drei davon gibt. Sonst wie bisher passende zuerst. In der Kategorie Bad standen vorher Geschirrtücher zwischen den Handtüchern.
+- bid-sources `Amazon\Relevance::narrow()`: „Passende Produkte“ zeigt nur noch Produkte, die zum Thema passen, sobald es mindestens drei davon gibt. Sonst wie bisher passende zuerst. In der Kategorie Bad standen vorher Geschirrtücher zwischen den Handtüchern. Steht schon eine Top-Liste über der Box, gibt es keinen Rückfall: Lieber weniger Produkte (oder Ersatzkacheln) als unpassende.
 
 ### Geändert (Search Console 15.12.: passende Boxen, Titel, Direktantworten, Nachtrag ADR-0020)
 - bid-sources `Amazon\Relevance`: Material-, Farb- und Hauttyp-Wörter („Baumwolle“, „schwarz“, „fettige Haut“) zählen nur noch, wenn die Suchbegriffe sonst nichts enthalten. In der Kategorie Bad („Handtuch Baumwolle“) standen vorher Geschirrtücher aus Baumwolle in „Bei Amazon häufig gekauft“.
