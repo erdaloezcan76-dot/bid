@@ -148,4 +148,30 @@ final class RelevanceTest extends TestCase {
 		);
 		$this->assertSame( array( 'D2', 'D3' ), array_column( Relevance::filter( $rows, 'Deodorant Antitranspirant' ), 'asin' ) );
 	}
+
+	/**
+	 * „Passende Produkte“: nur passende, wenn genug da sind, sonst alle mit passenden zuerst.
+	 */
+	public function test_narrow(): void {
+		$rows = array(
+			array(
+				'asin'  => 'N1',
+				'title' => '10er Set Geschirrtücher Baumwolle',
+			),
+			array(
+				'asin'  => 'N2',
+				'title' => 'Saunahandtuch 80×200 cm',
+			),
+			array(
+				'asin'  => 'N3',
+				'title' => 'Duschhandtuch Waffelpiqué',
+			),
+			array(
+				'asin'  => 'N4',
+				'title' => 'Gästehandtuch 30×50 cm',
+			),
+		);
+		$this->assertSame( array( 'N2', 'N3', 'N4' ), array_column( Relevance::narrow( $rows, 'Handtuch Baumwolle', 3 ), 'asin' ) );
+		$this->assertSame( array( 'N2', 'N3', 'N4', 'N1' ), array_column( Relevance::narrow( $rows, 'Handtuch Baumwolle', 4 ), 'asin' ) );
+	}
 }
