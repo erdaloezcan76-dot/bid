@@ -179,6 +179,10 @@
    ],
    "paragraphs": [
     "Bettwäsche suchen viele nach Muster aus. Verständlich, die Farbe sieht man ja. Aber was du nachts auf der Haut spürst, ist der Stoff. Er entscheidet, ob du dich in kalte Laken legst oder in warme, ob du im Sommer klebst oder nicht, und ob du nach dem Waschen das Bügeleisen rausholst. Dieser Überblick ordnet die gängigen Stoffe ein und verweist auf die Beiträge, die einzelne Varianten genauer zeigen.",
+    "h2:Welcher Bettwäsche-Stoff passt zu wem?",
+    "Den einen besten Stoff gibt es nicht. Entscheidend ist, ob du eher frierst oder schwitzt, wie sich der Stoff auf der Haut anfühlen soll und ob du bügeln magst. Die Kurzfassung:",
+    "table:Stoff|Fühlt sich an|Passt gut für|Pflege\nBiber und Flanell|weich, flauschig, sofort warm|kalte Schlafzimmer, Winter, kalte Füße|kann mit der Zeit etwas fusseln\nMako-Satin|glatt, kühl, leicht glänzend|ganzjährig, alle, die es glatt mögen|knittert wenig\nLeinen|kühl, anfangs etwas rau, mit jeder Wäsche weicher|heiße Nächte|Knitterlook gehört dazu\nSeersucker|gewellt, liegt nicht flächig auf|Sommer und Gästebett|gilt als bügelfrei\nJersey|dehnbar und weich wie ein T-Shirt|Spannbettlaken, unkomplizierter Alltag|knitterarm\nRenforcé|einfach und robust|Alltag|pflegeleicht\nLyocell|glatt, kühl, fließend|alle, die nachts schwitzen|oft empfindlicher, keine hohen Temperaturen",
+    "Am wärmsten wirken für die meisten Biber und Flanell, am kühlsten Leinen und Seersucker. Als besonders weich empfinden viele Biber, Jersey und Satin, nur eben auf ganz unterschiedliche Art: flauschig, dehnbar oder glatt.",
     "h2:Biber und Flanell: warm vom ersten Moment",
     "Biber ist Baumwolle, deren Oberfläche aufgeraut wurde. Dadurch entsteht ein weicher, flauschiger Griff, der sich beim Hinlegen sofort warm anfühlt. Für Schlafzimmer, die im Winter kühl bleiben, und für alle, die kalte Füße kennen, ist das oft ein kleiner Luxus. Im Sommer ist Biber vielen zu warm, und mit der Zeit kann der Stoff etwas fusseln. Mehr dazu im Beitrag über [[biber-bettwaesche|Biberbettwäsche gegen kalte Laken]].",
     "h2:Satin: glatt, kühl, leicht glänzend",
@@ -207,8 +211,17 @@
     {
      "q": "Wie viele Garnituren Bettwäsche braucht man pro Bett?",
      "a": "Viele kommen mit zwei bis drei Garnituren pro Bett gut aus: eine auf dem Bett, eine in der Wäsche, eine im Schrank als Reserve. Wer zwischen Sommer- und Winterbettwäsche wechselt, kann pro Saison je zwei einplanen. So bleibt auch bei Krankheit oder Besuch immer frische Wäsche griffbereit."
+    },
+    {
+     "q": "Welche Bettwäsche ist am wärmsten?",
+     "a": "Biber und Flanell fühlen sich beim Hinlegen sofort warm an, weil die aufgeraute Oberfläche nicht kühl und glatt auf der Haut liegt. Für kühle Schlafzimmer im Winter sind sie deshalb für viele die erste Wahl. Im Sommer wird es darunter dafür schnell zu warm."
+    },
+    {
+     "q": "Welcher Stoff ist für Bettwäsche am besten?",
+     "a": "Das hängt davon ab, wie du schläfst. Wer friert, ist mit Biber oder Flanell gut bedient, wer schwitzt, eher mit Leinen, Seersucker oder Lyocell. Satin passt für alle, die es glatt mögen, Jersey und Renforcé für den pflegeleichten Alltag. Viele haben deshalb eine Winter- und eine Sommergarnitur."
     }
-   ]
+   ],
+   "seo_title": "Bettwäsche-Stoffe im Vergleich: welcher passt zu dir?"
   },
   {
    "slug": "kopfkissen-finden",

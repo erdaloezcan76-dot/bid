@@ -687,15 +687,21 @@ final class Shelf {
 		$keywords = array() !== $own ? self::post_keywords( $post_id ) : self::keywords( $term_id );
 		// Zum Thema passende Produkte zuerst (Relevance), „häufig gekauft“ nur aus passenden. Ein Beitrag mit eigenen
 		// Suchbegriffen ordnet auch das Ersatzregal seiner Kategorie nach seinem Thema (Kugelgrill vor Anzünder).
-		$topic  = $post_id > 0 && '' !== self::post_keywords( $post_id ) ? self::post_keywords( $post_id ) : $keywords;
-		$rows   = Relevance::prefer( array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) ), $topic );
-		$ranked = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned, $topic ) : null;
+		$topic = $post_id > 0 && '' !== self::post_keywords( $post_id ) ? self::post_keywords( $post_id ) : $keywords;
+		// Ersatzregal eines Beitrags mit eigenem Thema: nur passende Produkte der Kategorie, der Rest wird zu
+		// Ersatzkacheln mit den Suchbegriffen des Beitrags (sonst stünden Bodylotions unter dem Deo-Beitrag).
+		$borrowed = array() === $own && $post_id > 0 && '' !== self::post_keywords( $post_id );
+		$rows     = array_values( array_filter( self::unique_rows( $rows ), static fn( array $row ): bool => ! in_array( (string) $row['asin'], $skip, true ) ) );
+		$rows     = $borrowed ? Relevance::filter( $rows, $topic ) : Relevance::prefer( $rows, $topic );
+		$ranked   = array() === $top && self::ORDER_RANK === self::order( $term_id ) ? self::ranked( $rows, $pinned, $topic ) : null;
 		// In Beiträgen steht das Regal in der schmalen Textspalte: dort 6 Produkte, sonst 8.
 		$limit   = $post_id > 0 ? self::MAX_IN_POST : self::MAX_SHOWN;
 		$shown   = array_slice( $ranked ?? $rows, 0, $limit );
 		$box     = array() !== $own ? 'post:' . $post_id : 'term:' . $term_id;
 		$missing = array_values( array_diff( Store::missing( $wanted ), $skip ) );
-		$tiles   = Tiles::for_box( $box, self::need( $limit, count( $shown ), count( $missing ), '' !== $keywords && array() === $wanted ), $missing, $keywords, $name );
+		$tiles   = $borrowed
+			? Tiles::for_box( 'post:' . $post_id, self::need( $limit, count( $shown ), 0, true ), array(), $topic, $name )
+			: Tiles::for_box( $box, self::need( $limit, count( $shown ), count( $missing ), '' !== $keywords && array() === $wanted ), $missing, $keywords, $name );
 		Demand::seen( $box, array() !== $missing || ( '' !== $keywords && array() === $wanted ) );
 		$top_tiles = ! $focus && array() === $top && array() === $own ? Extras::top_fallback( $term_id, $name ) : '';
 		if ( array() === $shown && array() === $top && array() === $tiles && '' === $top_tiles ) {

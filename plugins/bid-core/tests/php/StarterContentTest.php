@@ -249,4 +249,34 @@ final class StarterContentTest extends TestCase {
 			}
 		}
 	}
+
+	/**
+	 * SEO-Titel aus den Daten: optional, höchstens 60 Zeichen, nie mit Formatnamen vorn.
+	 */
+	public function test_seo_titles(): void {
+		$posts = StarterContent::posts(
+			array(
+				'posts' => array(
+					array(
+						'slug'      => 'a',
+						'title'     => 'A',
+						'seo_title' => '  Titel für Google  ',
+					),
+					array(
+						'slug'  => 'b',
+						'title' => 'B',
+					),
+				),
+			)
+		);
+		$this->assertSame( 'Titel für Google', $posts[0]['seo_title'] );
+		$this->assertSame( '', $posts[1]['seo_title'] );
+		$all  = StarterContent::posts( StarterContent::load( dirname( __DIR__, 2 ) . '/data/starter-content.json' ) );
+		$with = array_filter( $all, static fn( array $post ): bool => '' !== $post['seo_title'] );
+		$this->assertGreaterThanOrEqual( 10, count( $with ) );
+		foreach ( $with as $post ) {
+			$this->assertLessThanOrEqual( 60, mb_strlen( $post['seo_title'] ), $post['slug'] );
+			$this->assertDoesNotMatchRegularExpression( '/^(Brauch ich|Kleines Geld|Ein Problem)/', $post['seo_title'], $post['slug'] );
+		}
+	}
 }

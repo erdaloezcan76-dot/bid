@@ -101,4 +101,51 @@ final class RelevanceTest extends TestCase {
 		$this->assertSame( array( 'A3', 'A4', 'A7' ), array_column( Extras::pick( 'haeufig', $rows, 'grill holzkohle' ), 'asin' ) );
 		$this->assertSame( array( 'A5', 'A1', 'A2', 'A6', 'A3', 'A4', 'A7' ), array_column( Extras::pick( 'haeufig', $rows ), 'asin' ) );
 	}
+
+	/**
+	 * Material- und Hauttyp-Wörter zählen nur, wenn sonst nichts bleibt.
+	 */
+	public function test_attributes_only_as_last_resort(): void {
+		$this->assertSame( array( 'handtuch' ), Relevance::tokens( 'Handtuch Baumwolle' ) );
+		$this->assertSame( array( 'creme' ), Relevance::tokens( 'Gel Creme fettige Haut' ) );
+		$this->assertSame( array( 'leinen' ), Relevance::tokens( 'Leinen' ) );
+	}
+
+	/**
+	 * Kategorie Bad („Handtuch Baumwolle“): Geschirrtücher aus Baumwolle passen nicht mehr.
+	 */
+	public function test_material_alone_does_not_match(): void {
+		$rows = array(
+			array(
+				'asin'  => 'B1',
+				'title' => '10er Set Geschirrtücher Baumwolle in 46×70 cm',
+			),
+			array(
+				'asin'  => 'B2',
+				'title' => 'Saunahandtuch 2er Set 80×200 cm, XL Duschtuch, 100% Baumwolle',
+			),
+		);
+		$this->assertSame( array( 'B2' ), array_column( Relevance::filter( $rows, 'Handtuch Baumwolle' ), 'asin' ) );
+	}
+
+	/**
+	 * Deo-Durchblick: Bodylotion passt nicht zu „Deodorant Antitranspirant“, ein Antitranspirant-Spray schon.
+	 */
+	public function test_deo_topic(): void {
+		$rows = array(
+			array(
+				'asin'  => 'D1',
+				'title' => 'Feuchtigkeitslotion für trockene Haut, 120h Feuchtigkeit',
+			),
+			array(
+				'asin'  => 'D2',
+				'title' => 'Rexona Deo Spray Anti-Transpirant, 150 ml',
+			),
+			array(
+				'asin'  => 'D3',
+				'title' => 'Deodorant Roll-On ohne Aluminium, 50 ml',
+			),
+		);
+		$this->assertSame( array( 'D2', 'D3' ), array_column( Relevance::filter( $rows, 'Deodorant Antitranspirant' ), 'asin' ) );
+	}
 }

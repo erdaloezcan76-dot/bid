@@ -21,6 +21,8 @@
    ],
    "paragraphs": [
     "Irgendwann ist es so weit: Vogelkot auf der Motorhaube, Salzränder an den Türen, und auf der Heckscheibe hat jemand „Wasch mich“ geschrieben. Die Frage ist nicht ob, sondern wo und wie. Waschstraße, Selbstwaschbox, Eimer vor der Haustür oder die Sprühflasche in der Tiefgarage, jede Variante hat ihre Stärken. Welche zu dir passt, hängt von drei Dingen ab: wie viel Zeit du hast, wie empfindlich dein Lack ist und wo du überhaupt waschen darfst.",
+    "h2:Die vier Wege im Vergleich",
+    "table:Variante|Zeitaufwand|Schonung für den Lack|Gut für\nWaschstraße|gering|ordentlich, wenn das Auto nicht stark verdreckt hineinfährt|Alltag mit wenig Zeit, Salz und Unterboden im Winter\nSelbstwaschbox|mittel|gut, wenn du die Bürste am Stiel meidest|Vorspülen, Felgen, Radkästen, volle Kontrolle\nZu Hause mit zwei Eimern|hoch|am schonendsten, richtig gemacht|dunklen Lack und gepflegte Autos, sofern es erlaubt ist\nWasserlos aus der Sprühflasche|gering|nur bei leichtem Staub schonend|Laternenparker und Tiefgarage zwischen zwei Wäschen",
     "h2:Die Waschstraße: schnell und bequem",
     "Reinfahren, Gang raus, warten, fertig. Die Waschanlage ist für viele die einfachste Lösung, vor allem im Alltag mit wenig Zeit. Moderne Anlagen arbeiten oft mit weichen Textil- oder Schaumstoffbürsten, die schonender sind als die harten Borsten von früher. Trotzdem kann jede Bürste Sand und Schmutz über den Lack ziehen, wenn das Auto stark verdreckt hineinfährt. Feine Kratzer, die in der Sonne wie Spinnweben aussehen, kommen oft genau daher.",
     "Ein Trick hilft: Bei starkem Dreck erst grob vorspülen, etwa in der Waschbox nebenan, und dann in die Anlage. Programme mit Unterbodenwäsche sind vor allem im Winter interessant, weil Streusalz sich gern an Stellen festsetzt, die du selbst kaum erreichst. Spiegel einklappen und lose Anbauteile wie Antennen vorher prüfen, das sagt dir meist auch die Anlage selbst.",
@@ -52,8 +54,13 @@
     {
      "q": "Darf man das Auto auf der Straße waschen?",
      "a": "Das hängt von deiner Gemeinde ab. In vielen Orten ist das Waschen auf Straße, Hof oder Einfahrt eingeschränkt oder untersagt, weil Öl, Reiniger und Schmutz ins Abwasser oder Grundwasser gelangen können. Die Regeln stehen meist in der örtlichen Satzung, Auskunft gibt die Gemeinde- oder Stadtverwaltung."
+    },
+    {
+     "q": "Was brauche ich, um mein Auto in der Waschbox selbst zu waschen?",
+     "a": "Das Wichtigste stellt die Box: Hochdruckreiniger, Shampoo-Programm und Spülwasser. Viele bringen zusätzlich einen eigenen Eimer, einen Waschhandschuh und ein großes Trockentuch mit, weil die Bürste am Stiel oft Sand von anderen Autos trägt. Ob eigenes Waschzeug erlaubt ist, entscheidet der Betreiber."
     }
-   ]
+   ],
+   "seo_title": "Auto selbst waschen: Waschbox, zu Hause oder Waschstraße?"
   },
   {
    "slug": "lackpflege-reinigen-polieren-versiegeln",

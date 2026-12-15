@@ -21,6 +21,8 @@ namespace BrauchIchDoch\Sources\Amazon;
  * - Ein Wort passt auch, wenn das Suchwort darauf endet („Grill“ zu „Kugelgrill“) oder beide dasselbe Grundwort
  *   mit mindestens fünf Buchstaben haben („Holzkohlegrill“ und „Kugelgrill“).
  * - Einfache Mehrzahl-Endungen zählen nicht („Pfannen“ = „Pfanne“).
+ * - Material-, Farb- und Hauttyp-Wörter („Baumwolle“, „schwarz“, „fettige Haut“) zählen nur, wenn die Suchbegriffe
+ *   sonst nichts enthalten. Sonst wären bei „Handtuch Baumwolle“ auch Geschirrtücher aus Baumwolle passend.
  *
  * Nur ein Hilfsmittel für Reihenfolge und Auswahl. Es bewertet keine Produkte.
  */
@@ -30,6 +32,11 @@ final class Relevance {
 	 * Wörter, die nichts über die Produktart sagen.
 	 */
 	private const STOP = array( 'damen', 'herren', 'kinder', 'unisex', 'set', 'sets', 'stück', 'groß', 'klein', 'mini', 'extra', 'super', 'neue', 'neuer', 'neues', 'oder', 'ohne', 'für', 'fuer', 'mit', 'und', 'aus', 'von', 'zum', 'zur', 'der', 'die', 'das', 'auto', 'haushalt', 'küche', 'kueche', 'elektrisch', 'leicht', 'wasserdicht', 'einsteiger', 'anfänger' );
+
+	/**
+	 * Wörter für Eigenschaften statt Produktarten: Material, Farbe, Hauttyp. Sie zählen nur, wenn sonst kein Suchwort bleibt.
+	 */
+	private const ATTRIBUTES = array( 'baumwolle', 'bio', 'wolle', 'merino', 'merinowolle', 'leinen', 'seide', 'satin', 'leder', 'kunstleder', 'wildleder', 'fleece', 'daunen', 'edelstahl', 'gusseisen', 'aluminium', 'metall', 'holz', 'bambus', 'silikon', 'glas', 'keramik', 'porzellan', 'kunststoff', 'plastik', 'schwarz', 'weiss', 'weiß', 'grau', 'blau', 'rot', 'grün', 'gruen', 'beige', 'braun', 'rosa', 'haut', 'fettige', 'trockene', 'sensible', 'empfindliche' );
 
 	/**
 	 * Endungen, die bei gleichem Ende nichts über das Grundwort sagen.
@@ -45,11 +52,13 @@ final class Relevance {
 	public static function tokens( string $keywords ): array {
 		$out = array();
 		foreach ( self::words( $keywords ) as $word ) {
-			if ( mb_strlen( $word ) >= 4 && ! in_array( $word, self::STOP, true ) && ! preg_match( '/^\d/u', $word ) ) {
+			if ( mb_strlen( $word ) >= 3 && ! in_array( $word, self::STOP, true ) && ! preg_match( '/^\d/u', $word ) && ( mb_strlen( $word ) >= 4 || in_array( $word, self::ATTRIBUTES, true ) ) ) {
 				$out[] = $word;
 			}
 		}
-		return array_values( array_unique( $out ) );
+		$out  = array_values( array_unique( $out ) );
+		$kind = array_values( array_filter( $out, static fn( string $word ): bool => ! in_array( $word, self::ATTRIBUTES, true ) ) );
+		return array() !== $kind ? $kind : $out;
 	}
 
 	/**
