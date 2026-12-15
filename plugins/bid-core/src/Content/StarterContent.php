@@ -178,7 +178,7 @@ final class StarterContent {
 	 * Gültige Beiträge aus den Daten.
 	 *
 	 * @param array<mixed> $data Inhalt der Datei.
-	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[]}>
+	 * @return list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[], seo_title: string}>
 	 */
 	public static function posts( array $data ): array {
 		$posts = array();
@@ -193,18 +193,19 @@ final class StarterContent {
 				continue;
 			}
 			$posts[] = array(
-				'slug'     => $slug,
-				'world'    => sanitize_title( (string) ( $row['world'] ?? '' ) ),
-				'type'     => $type,
-				'title'    => $title,
-				'excerpt'  => trim( (string) ( $row['excerpt'] ?? '' ) ),
-				'kernsatz' => Kernsatz::clean( (string) ( $row['kernsatz'] ?? '' ) ),
-				'related'  => array_values( array_filter( array_map( static fn( $slug ): string => (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $slug ) ), (array) ( $row['related'] ?? array() ) ) ) ),
-				'category' => trim( (string) ( $row['category'] ?? '' ) ),
-				'format'   => (string) preg_replace( '/[^a-z0-9\-]/', '', (string) ( $row['format'] ?? '' ) ),
-				'tags'     => array_values( array_filter( array_map( 'strval', (array) ( $row['tags'] ?? array() ) ) ) ),
-				'content'  => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ) . self::faq_blocks( self::faq( $row['faq'] ?? array() ) ),
-				'previous' => array_values( array_filter( array_map( 'strval', (array) ( $row['previous'] ?? array() ) ), static fn( string $hash ): bool => 1 === preg_match( '/^[a-f0-9]{32}$/', $hash ) ) ),
+				'slug'      => $slug,
+				'world'     => sanitize_title( (string) ( $row['world'] ?? '' ) ),
+				'type'      => $type,
+				'title'     => $title,
+				'excerpt'   => trim( (string) ( $row['excerpt'] ?? '' ) ),
+				'kernsatz'  => Kernsatz::clean( (string) ( $row['kernsatz'] ?? '' ) ),
+				'related'   => array_values( array_filter( array_map( static fn( $slug ): string => (string) preg_replace( '/[^a-z0-9\-]/', '', strtolower( (string) $slug ) ), (array) ( $row['related'] ?? array() ) ) ) ),
+				'category'  => trim( (string) ( $row['category'] ?? '' ) ),
+				'format'    => (string) preg_replace( '/[^a-z0-9\-]/', '', (string) ( $row['format'] ?? '' ) ),
+				'tags'      => array_values( array_filter( array_map( 'strval', (array) ( $row['tags'] ?? array() ) ) ) ),
+				'content'   => self::blocks( array_map( 'strval', (array) ( $row['paragraphs'] ?? array() ) ) ) . self::faq_blocks( self::faq( $row['faq'] ?? array() ) ),
+				'previous'  => array_values( array_filter( array_map( 'strval', (array) ( $row['previous'] ?? array() ) ), static fn( string $hash ): bool => 1 === preg_match( '/^[a-f0-9]{32}$/', $hash ) ) ),
+				'seo_title' => trim( (string) ( $row['seo_title'] ?? '' ) ),
 			);
 		}
 		return $posts;
@@ -337,6 +338,20 @@ final class StarterContent {
 	public static function fingerprint( string $content ): string {
 		$text = html_entity_decode( strip_tags( $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- reine Funktion, auch ohne WordPress testbar.
 		return md5( trim( (string) preg_replace( '/\s+/u', ' ', $text ) ) );
+	}
+
+	/**
+	 * SEO-Titel aus der Datei setzen, aber nur in ein leeres Feld (bid-catalog, Meta `bid_seo_title`).
+	 * Für Beiträge, deren Überschrift mit dem Formatnamen beginnt: Bei Google zählt der Suchbegriff vorn.
+	 *
+	 * @param int    $id    Beitrag.
+	 * @param string $title SEO-Titel aus der Datei (oder leer).
+	 */
+	private static function seo_title( int $id, string $title ): void {
+		$title = sanitize_text_field( $title );
+		if ( '' !== $title && '' === (string) get_post_meta( $id, PageSeeder::SEO_META['seo_title'], true ) ) {
+			update_post_meta( $id, PageSeeder::SEO_META['seo_title'], $title );
+		}
 	}
 
 	/**
@@ -610,6 +625,7 @@ final class StarterContent {
 			}
 			update_post_meta( $id, self::META, '1' );
 			update_post_meta( $id, self::HASH, self::fingerprint( $post['content'] ) );
+			self::seo_title( $id, $post['seo_title'] );
 			if ( '' !== $post['kernsatz'] ) {
 				update_post_meta( $id, Kernsatz::META, $post['kernsatz'] );
 			}
@@ -649,8 +665,8 @@ final class StarterContent {
 	/**
 	 * Vorhandene, unbearbeitete Startbeiträge auf den Stand der Datei bringen.
 	 *
-	 * @param list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[]}> $posts  Beiträge aus der Datei.
-	 * @param array{update: int, new: int, skip: int, current: int, skipped: string[]}                                                                                                                                               $report Bericht, wird fortgeschrieben.
+	 * @param list<array{slug: string, world: string, type: string, title: string, excerpt: string, kernsatz: string, related: list<string>, category: string, format: string, tags: string[], content: string, previous: string[], seo_title: string}> $posts  Beiträge aus der Datei.
+	 * @param array{update: int, new: int, skip: int, current: int, skipped: string[]}                                                                                                                                                                  $report Bericht, wird fortgeschrieben.
 	 */
 	private function update_existing( array $posts, array &$report ): void {
 		foreach ( $posts as $post ) {
@@ -665,6 +681,8 @@ final class StarterContent {
 			if ( '' !== $post['kernsatz'] && '' === (string) get_post_meta( $existing->ID, Kernsatz::META, true ) ) {
 				update_post_meta( $existing->ID, Kernsatz::META, $post['kernsatz'] );
 			}
+			// SEO-Titel ebenso nur in leere Felder (auch bei von Hand bearbeitetem Text).
+			self::seo_title( $existing->ID, $post['seo_title'] );
 			$next   = self::fingerprint( $post['content'] );
 			$action = self::refresh_action( self::fingerprint( $existing->post_content ), (string) get_post_meta( $existing->ID, self::HASH, true ), $post['previous'], $next );
 			if ( 'update' === $action ) {

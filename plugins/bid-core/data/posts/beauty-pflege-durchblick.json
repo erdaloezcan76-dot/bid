@@ -186,6 +186,7 @@
     "Im Drogerieregal stehen gefühlt hundert Deos nebeneinander, und auf allen steht irgendwas mit 48 Stunden, frisch und Schutz. Dabei geht es im Kern um zwei Fragen: Willst du vor allem keinen Geruch, oder willst du weniger schwitzen? Und welche Form fühlt sich für dich angenehm an? Hier ordnen wir die wichtigsten Arten ein, damit du nicht mehr nach Farbe der Kappe auswählen musst.",
     "h2:Deodorant oder Antitranspirant",
     "Ein Deodorant kümmert sich um den Geruch. Schweiß selbst riecht kaum, unangenehm wird es erst, wenn Bakterien auf der Haut ihn zersetzen. Deos enthalten deshalb oft Stoffe, die das Bakterienwachstum bremsen, dazu Duft, der überdeckt. Du schwitzt mit einem Deo aber ganz normal weiter. Ein Antitranspirant geht einen Schritt weiter: Es enthält meist Aluminiumsalze, die die Schweißdrüsen vorübergehend verengen können. Dadurch kommt weniger Schweiß an die Oberfläche, was viele bei Flecken auf dem Shirt schätzen.",
+    "table:Unterschied|Deodorant|Antitranspirant\nWirkt gegen|Geruch|Schweiß und damit auch Geruch\nSo funktioniert es|bremst Bakterien, die Geruch bilden, oft mit Duft|verengt die Schweißdrüsen vorübergehend, meist mit Aluminiumsalzen\nSchwitzen|ganz normal weiter|weniger\nPasst für|alle, die vor allem frisch riechen wollen|starkes Schwitzen und Flecken unter den Armen\nAuftragen|auf trockene Haut, meist morgens|auf trockene Haut, gern abends",
     "Ob Aluminiumsalze bedenklich sind, wird seit Jahren diskutiert. Nach heutigem Kenntnisstand gelten übliche Mengen in Antitranspirantien für gesunde Haut als unbedenklich, auf frisch rasierter oder verletzter Haut lieber vorsichtig sein. Wer lieber darauf verzichtet, findet viele Alternativen. Was ein [[deo-ohne-aluminium|Deo ohne Aluminium]] leisten kann und was nicht, steht im eigenen Beitrag.",
     "h2:Die Formen im Überblick",
     "Spray trocknet schnell, fühlt sich frisch an und lässt sich gut teilen, etwa in der Sporttasche. Dafür landet ein Teil in der Luft statt unter dem Arm, und manche empfinden den Sprühnebel als unangenehm beim Einatmen. Roll-ons tragen gezielt auf und gelten als sparsam, brauchen aber einen Moment zum Trocknen, bevor das Shirt drüber kann. Sticks sind fest, praktisch für unterwegs und kleckern nicht, können aber auf dunkler Kleidung Spuren hinterlassen. Deocremes werden mit dem Finger aufgetragen, sind oft sehr ergiebig und kommen häufig ohne Alkohol aus.",
@@ -214,8 +215,13 @@
     {
      "q": "Warum riecht man trotz Deo nach Schweiß?",
      "a": "Das kann mehrere Gründe haben: Das Deo passt nicht zum Schwitzverhalten, es wurde auf nasse Haut aufgetragen, oder die Kleidung hält Geruch fest. Auch Stress, Ernährung und Hormone können den Geruch verändern. Hilft nichts davon und hat sich der Geruch stark verändert, kann ärztlicher Rat sinnvoll sein."
+    },
+    {
+     "q": "Was ist besser, Deo oder Antitranspirant?",
+     "a": "Keins ist grundsätzlich besser, sie lösen unterschiedliche Probleme. Stört dich vor allem Geruch, reicht oft ein Deodorant. Stören dich nasse Flecken, hilft ein Antitranspirant meist mehr. Manche kombinieren beides: abends Antitranspirant, morgens ein Deo für den Duft."
     }
-   ]
+   ],
+   "seo_title": "Deo oder Antitranspirant? Unterschied und welche Form passt"
   },
   {
    "slug": "bodylotion-koerperoel-koerperbutter",

@@ -27,3 +27,11 @@ Eine Bestsellerliste liefert die Creators API nicht (siehe `docs/amazon/PRODUKTE
 - Die Rangliste kann kürzer werden (z. B. Top 4 statt Top 10), wenn Amazon zu einem Suchbegriff viel Zubehör liefert. Abhilfe: genauere Suchbegriffe in der Kategorie oder im Beitrag.
 - Der Filter bewertet keine Produkte, er prüft nur, ob der Name zum Thema passt. Keine Amazon-Daten verlassen die Seite, keine Preise.
 - Die Regel ist eine Heuristik für deutsche Produktnamen. Fehlgriffe lassen sich wie bisher mit festen oder ausgeblendeten Produkten im Regal korrigieren.
+
+## Nachtrag 15.12.2026 (Search-Console-Auswertung)
+
+Live-Prüfung der meistgesehenen Seiten: Der Deo-Durchblick zeigte Bodylotions, die Winterjacke Fleece-Pullover, die Bettwäsche-Stoffe Spannbettlaken, die Kategorie Bad Geschirrtücher. Ursachen und Änderungen:
+
+- **Durchblicke und Kollektionen hatten keine eigenen Suchbegriffe** und zeigten deshalb immer das Regal ihrer Kategorie. Neu: `data/post-keywords/durchblicke-kollektionen.json` mit 51 Seiten, die Google schon zeigt. Weitere Seiten folgen bei Bedarf.
+- **Das Ersatzregal ordnete nur um, statt zu filtern.** Hat ein Beitrag eigene Suchbegriffe, aber noch kein eigenes Regal, zeigt das Ersatzregal jetzt nur Produkte der Kategorie, die zum Beitrag passen. Freie Plätze werden Ersatzkacheln mit den Suchbegriffen des Beitrags (ADR-0018). Lieber Kacheln als falsche Produkte.
+- **Material zählte als Treffer.** „Handtuch Baumwolle“ ließ jedes Baumwollprodukt durch. Material-, Farb- und Hauttyp-Wörter zählen nur noch, wenn die Suchbegriffe sonst nichts enthalten.

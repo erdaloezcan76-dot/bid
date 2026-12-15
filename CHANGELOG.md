@@ -4,6 +4,13 @@ Alle nutzerrelevanten Änderungen, je Komponente nach SemVer.
 
 ## [Unreleased]
 
+### Geändert (Search Console 15.12.: passende Boxen, Titel, Direktantworten, Nachtrag ADR-0020)
+- bid-sources `Amazon\Relevance`: Material-, Farb- und Hauttyp-Wörter („Baumwolle“, „schwarz“, „fettige Haut“) zählen nur noch, wenn die Suchbegriffe sonst nichts enthalten. In der Kategorie Bad („Handtuch Baumwolle“) standen vorher Geschirrtücher aus Baumwolle in „Bei Amazon häufig gekauft“.
+- bid-sources `Amazon\Shelf`: Hat ein Beitrag eigene Suchbegriffe, aber noch kein eigenes Regal, zeigt das Ersatzregal der Kategorie nur noch Produkte, die zu seinem Thema passen. Freie Plätze werden Ersatzkacheln mit den Suchbegriffen des Beitrags. Vorher standen unter dem Deo-Durchblick Bodylotions und unter der Winterjacke Fleece-Pullover.
+- bid-sources: Suchbegriffe für 51 Durchblicke und Kollektionen, die Google schon zeigt (`data/post-keywords/durchblicke-kollektionen.json`). Werden beim nächsten Aufruf des Admin-Bereichs in leere Felder eingetragen, gepflegte bleiben.
+- bid-core `Content\StarterContent`: Startbeiträge können einen SEO-Titel mitbringen (`seo_title`). Er wird nur in ein leeres Feld eingetragen. Gesetzt für 10 Seiten, bei denen der Titel bisher mit dem Formatnamen begann oder den Suchbegriff nicht vorn hatte (u. a. Deo, Winterjacke, Tee, Bettwäsche, Ladegerät, fettige Haut, Basics).
+- Inhalte: Übersichtstabellen und neue häufige Fragen in den Durchblicken Tee zubereiten (Temperatur und Ziehzeit je Sorte), Bettwäsche-Stoffe, Deo oder Antitranspirant, Auto waschen, Kaffeemühle und Milch aufschäumen. Übernahme mit „Startbeiträge aktualisieren“; von Hand bearbeitete Beiträge bleiben unberührt.
+
 ### Behoben (Amazon-Boxen füllen sich zügig, Nachtrag ADR-0018)
 - bid-sources: Die Boxen füllten sich kaum (11.12.: 41 von 600 gefüllt, 176 Anfragen bis 15 Uhr). Ursache: Das Fenster von 20 Anfragen je 10 Minuten war schnell voll, und danach plante niemand den nächsten Lauf ein. Das Fenster ist jetzt nur noch Notbremse (150 je 10 Minuten); es begrenzen Laufbudget (15 Anfragen, 20 Sekunden) und Tagesbudget.
 - Selbstheilung: Jeder Cron-Aufruf prüft, ob noch etwas offen ist, und plant dann den nächsten Lauf ein (normal höchstens alle 5 Minuten, nach einer Pause zu deren Ende).

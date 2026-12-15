@@ -268,6 +268,28 @@ final class ShelfTest extends TestCase {
 	}
 
 	/**
+	 * Suchbegriffe für Durchblicke und Kollektionen: Jeder Slug existiert in den Startdaten, keine Preiswörter.
+	 */
+	public function test_guide_and_collection_keywords(): void {
+		$root  = dirname( __DIR__, 3 );
+		$data  = json_decode( (string) file_get_contents( dirname( __DIR__, 2 ) . '/data/post-keywords/durchblicke-kollektionen.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+		$posts = DefaultKeywords::post_pairs( is_array( $data ) ? $data : array() );
+		$this->assertGreaterThanOrEqual( 50, count( $posts ) );
+		$types = array();
+		foreach ( (array) glob( $root . '/bid-core/data/posts/*.json' ) as $file ) {
+			$rows = json_decode( (string) file_get_contents( (string) $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Testdaten.
+			foreach ( (array) ( is_array( $rows ) ? $rows['posts'] : array() ) as $row ) {
+				$types[ (string) $row['slug'] ] = (string) $row['type'];
+			}
+		}
+		foreach ( $posts as $slug => $keywords ) {
+			$this->assertArrayHasKey( $slug, $types, $slug );
+			$this->assertContains( $types[ $slug ], array( 'bid_guide', 'bid_collection' ), $slug );
+			$this->assertDoesNotMatchRegularExpression( '/preis|euro|€|günstig|billig|bestseller|angebot/iu', $keywords );
+		}
+	}
+
+	/**
 	 * Gleiche ASIN oder gleicher Titel bei gleicher Marke erscheint nur einmal.
 	 */
 	public function test_unique_rows(): void {
